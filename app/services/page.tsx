@@ -1,79 +1,179 @@
-import Services from '@/components/Services';
-import CTA from '@/components/CTA';
-import type { Metadata } from 'next';
+import type { Metadata } from 'next'
+import Header from '../../components/Header'
+import Footer from '../../components/Footer'
+import CTA from '../../components/CTA'
+import ScrollReveal from '../../components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Our Services | AI-Powered Marketing for Nigerian Businesses',
-  description: 'Four-phase marketing system that delivers qualified leads in 60 days. Strategy, website, campaigns, and optimization. Pay per phase, no lock-in.',
-};
+  title: 'Our Services',
+  description: 'Our 4-Phase Revenue System builds complete marketing infrastructure for Nigerian businesses. From strategy to pipeline in 60 days.',
+}
 
-const faqs = [
+const phases = [
   {
-    q: 'Do I have to commit to all 4 phases?',
-    a: 'No. Each phase is standalone. You can stop after any phase and keep all deliverables. Most clients continue because the results speak for themselves.',
+    number: '01',
+    title: 'Positioning & Brand Identity',
+    subtitle: 'The Foundation',
+    duration: '8-12 days',
+    price: 'N1,100,000',
+    description: 'Before we build anything, we need to know exactly who you serve, what makes you different, and where your competitors are vulnerable. This phase gives you absolute clarity on your market position.',
+    deliverables: [
+      { name: 'Revenue Strategy Brief', desc: 'Complete market analysis, ICP definition, and channel strategy' },
+      { name: 'Brand Identity Package', desc: 'Color system, typography, voice guidelines, and logo direction' },
+      { name: 'Competitive Intelligence', desc: 'Deep analysis of your top competitors and their weaknesses' },
+      { name: 'Keyword & Topic Map', desc: 'SEO opportunities ranked by impact and difficulty' },
+      { name: 'Channel Strategy', desc: 'Which 1-2 channels will deliver fastest ROI for your business' },
+    ],
+    outcome: 'You walk away with a complete strategic blueprint. Even if you stop here, you have a roadmap any team can execute.',
+    color: 'primary',
   },
   {
-    q: 'What is the Unicorn model?',
-    a: 'Zero upfront cost. We build and run your marketing system, and take a percentage of the revenue we generate. We only win when you win. Available for qualifying businesses.',
+    number: '02',
+    title: 'Authority & Conversion Assets',
+    subtitle: 'The Infrastructure',
+    duration: '10-14 days',
+    price: 'N1,650,000',
+    description: 'Now we build your digital presence. A lean authority website designed to convert visitors into qualified leads, backed by messaging that resonates with your ideal customer.',
+    deliverables: [
+      { name: 'Authority Website', desc: 'SEO-optimized, conversion-focused website with your brand identity' },
+      { name: 'Messaging Framework', desc: 'Headlines, value propositions, and objection rebuttals' },
+      { name: 'Lead Capture System', desc: 'Contact forms, intake forms, and qualification scoring' },
+      { name: 'Email Nurture Sequence', desc: '4-email automated sequence to warm leads' },
+      { name: 'Analytics & Tracking', desc: 'GA4, conversion tracking, and reporting dashboard' },
+    ],
+    outcome: 'Your digital presence is live and ready to capture leads. Every visitor interaction is tracked and measured.',
+    color: 'secondary',
   },
   {
-    q: 'How quickly will I see results?',
-    a: 'Phase 1 delivers your strategy in 5-7 days. Phase 2 gives you a live website in 2-3 weeks. Phase 3 starts generating leads within 4-6 weeks of campaign launch.',
+    number: '03',
+    title: 'Pipeline Activation',
+    subtitle: 'The Engine',
+    duration: '14-21 days',
+    price: 'N2,200,000',
+    description: 'Time to turn on the engine. We activate targeted campaigns on the channels identified in Phase 1, driving qualified prospects to the assets built in Phase 2.',
+    deliverables: [
+      { name: 'LinkedIn Campaign', desc: 'Founder personal brand + direct outreach to decision-makers' },
+      { name: 'Google Search Ads', desc: 'High-intent keyword campaigns targeting your ICP' },
+      { name: 'Content Calendar', desc: '3-5 LinkedIn posts/week + 2 authority articles/month' },
+      { name: 'WhatsApp Integration', desc: 'Lead conversion channel with automated responses' },
+      { name: 'Pipeline Dashboard', desc: 'Real-time tracking of leads, conversations, and conversions' },
+    ],
+    outcome: 'First qualified conversations within 14 days. A predictable pipeline of prospects who already understand your value.',
+    color: 'accent',
   },
   {
-    q: 'Do you work with businesses outside Nigeria?',
-    a: 'Our system works globally, but our deep expertise is in the Nigerian market. If you sell to Nigerian businesses or consumers, we are your best option.',
+    number: '04',
+    title: 'Optimization & Growth',
+    subtitle: 'The Compound Effect',
+    duration: 'Monthly Retainer',
+    price: 'N1,800,000 - N3,000,000/mo',
+    description: 'Marketing is not set-and-forget. We continuously optimize what works, cut what does not, and compound your results month over month.',
+    deliverables: [
+      { name: 'Monthly Performance Report', desc: 'Clear ROI calculations tied to revenue' },
+      { name: 'A/B Testing Program', desc: 'Systematic testing of headlines, CTAs, and landing pages' },
+      { name: 'Campaign Optimization', desc: 'Budget reallocation based on performance data' },
+      { name: 'Conversion Rate Optimization', desc: 'Continuous improvement of website and funnel' },
+      { name: 'Growth Strategy', desc: 'New channel evaluation and expansion planning' },
+    ],
+    outcome: 'Your marketing compounds. Each month builds on the last, creating an ever-widening competitive moat.',
+    color: 'primary',
   },
-  {
-    q: 'What makes you different from other agencies?',
-    a: 'Three things: (1) AI-powered speed means we deliver in weeks, not months. (2) Phased pricing means zero risk. (3) Revenue-first metrics mean we track pipeline, not vanity numbers.',
-  },
-];
+]
+
+const colorClasses: Record<string, { gradient: string; badge: string; number: string; dot: string }> = {
+  primary: { gradient: 'from-primary/10 to-primary/5', badge: 'bg-primary-100 text-primary-700', number: 'text-primary', dot: 'bg-primary' },
+  secondary: { gradient: 'from-secondary/10 to-secondary/5', badge: 'bg-secondary-100 text-secondary-700', number: 'text-secondary', dot: 'bg-secondary' },
+  accent: { gradient: 'from-accent/10 to-accent/5', badge: 'bg-accent-100 text-accent-700', number: 'text-accent', dot: 'bg-accent' },
+}
 
 export default function ServicesPage() {
   return (
-    <>
-      <section className="pt-32 pb-16 bg-gradient-to-b from-[#F8FAFC] to-white">
-        <div className="container mx-auto px-6 text-center">
-          <span className="text-sm font-semibold text-[#3B82F6] uppercase tracking-wider">
-            How We Work
-          </span>
-          <h1
-            className="text-4xl md:text-6xl font-bold text-[#0F172A] mt-3 mb-6"
-            style={{ fontFamily: 'Space Grotesk, sans-serif' }}
-          >
-            A System, Not a Gamble
-          </h1>
-          <p className="text-xl text-[#64748B] max-w-2xl mx-auto">
-            Most agencies sell you a retainer and hope something works.
-            We built a 4-phase system where you see results before you commit further.
-          </p>
+    <main>
+      <Header />
+
+      {/* Hero */}
+      <section className="pt-32 pb-20 bg-gradient-to-br from-neutral-50 via-primary-50/20 to-accent-50/10">
+        <div className="container">
+          <ScrollReveal>
+            <div className="max-w-3xl">
+              <span className="text-sm font-semibold text-primary uppercase tracking-wider">Our Services</span>
+              <h1 className="mt-4 text-neutral-950">
+                A system, not a campaign.{' '}
+                <span className="gradient-text">Each phase compounds.</span>
+              </h1>
+              <p className="mt-6 text-xl text-neutral-600 leading-relaxed">
+                Our 4-Phase Revenue System builds your marketing infrastructure piece by piece.
+                Each phase delivers standalone value. No lock-in. No wasted spend.
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
-      <Services />
 
-      <section className="py-24 bg-[#F8FAFC]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto">
-            <h2
-              className="text-3xl font-bold text-[#0F172A] mb-8 text-center"
-              style={{ fontFamily: 'Space Grotesk, sans-serif' }}
-            >
-              Frequently Asked Questions
-            </h2>
-            <div className="space-y-6">
-              {faqs.map((faq, i) => (
-                <div key={i} className="bg-white rounded-xl p-6 border border-[#E2E8F0]">
-                  <h3 className="text-lg font-semibold text-[#0F172A] mb-2">{faq.q}</h3>
-                  <p className="text-[#64748B]">{faq.a}</p>
-                </div>
-              ))}
-            </div>
+      {/* Phases */}
+      <section className="section bg-white">
+        <div className="container">
+          <div className="space-y-20">
+            {phases.map((phase, i) => {
+              const colors = colorClasses[phase.color]
+              return (
+                <ScrollReveal key={i}>
+                  <div className={`rounded-3xl bg-gradient-to-br ${colors.gradient} p-8 md:p-12 border border-neutral-100`}>
+                    {/* Phase header */}
+                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-8">
+                      <div>
+                        <div className="flex items-center gap-4 mb-3">
+                          <span className={`text-5xl font-heading font-bold ${colors.number} opacity-50`}>{phase.number}</span>
+                          <div>
+                            <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">{phase.subtitle}</div>
+                            <h2 className="text-3xl font-heading font-bold text-neutral-950">{phase.title}</h2>
+                          </div>
+                        </div>
+                        <p className="text-lg text-neutral-600 max-w-2xl">{phase.description}</p>
+                      </div>
+                      <div className="flex flex-col items-end gap-2 flex-shrink-0">
+                        <span className={`px-4 py-2 rounded-full text-sm font-semibold ${colors.badge}`}>{phase.duration}</span>
+                        <span className="text-2xl font-heading font-bold text-neutral-900">{phase.price}</span>
+                      </div>
+                    </div>
+
+                    {/* Deliverables */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                      {phase.deliverables.map((d, j) => (
+                        <div key={j} className="bg-white rounded-xl p-5 border border-neutral-100">
+                          <div className="flex items-start gap-3">
+                            <div className={`w-2 h-2 rounded-full ${colors.dot} mt-2 flex-shrink-0`} />
+                            <div>
+                              <div className="font-heading font-semibold text-neutral-900 mb-1">{d.name}</div>
+                              <div className="text-sm text-neutral-500">{d.desc}</div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Outcome */}
+                    <div className="bg-white/80 rounded-xl p-6 border border-neutral-100">
+                      <div className="flex items-start gap-3">
+                        <svg className={`w-6 h-6 ${colors.number} flex-shrink-0 mt-0.5`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <div>
+                          <div className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-1">What You Get</div>
+                          <p className="text-neutral-700 font-medium">{phase.outcome}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              )
+            })}
           </div>
         </div>
       </section>
 
       <CTA />
-    </>
-  );
+      <Footer />
+    </main>
+  )
 }

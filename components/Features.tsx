@@ -1,66 +1,74 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import { fadeInUp } from "@/lib/animations";
+import ScrollReveal from './ScrollReveal';
 
-const pillars = [
+const features = [
   {
-    icon: "⚡",
-    title: "AI-Powered Speed",
-    desc: "What takes traditional agencies 3 months, we deliver in weeks. Deep research, conversion copy, and complete digital assets — built at machine speed, refined by human strategy.",
+    icon: '01',
+    title: 'Strategic Positioning',
+    description: 'We decode your market, define your ideal customer, and craft messaging that makes competitors irrelevant.',
   },
   {
-    icon: "💰",
-    title: "Revenue-First Metrics",
-    desc: "We track calls booked and deals closed. Not likes. Every metric ties directly to your bottom line — cost per lead, pipeline value, close rate.",
+    icon: '02',
+    title: 'Authority Assets',
+    description: 'Stunning websites, conversion-optimized copy, and brand systems that command premium pricing.',
   },
   {
-    icon: "🛡️",
-    title: "Zero-Risk Phases",
-    desc: "Start with ₦1.1M. See results. Then decide. Each phase delivers standalone value you own — whether you continue or not.",
+    icon: '03',
+    title: 'Pipeline Activation',
+    description: 'Targeted campaigns across the channels where your buyers actually spend their time and attention.',
   },
   {
-    icon: "🇳🇬",
-    title: "Built for Nigeria",
-    desc: "We understand that relationships close deals here. That WhatsApp is a business tool. Our strategies are built on Nigerian buyer behavior, not copy-pasted Western playbooks.",
-  },
-  {
-    icon: "🔍",
-    title: "Total Transparency",
-    desc: "No black boxes. You see everything — every step, every number, every decision. Progress reports, satisfaction surveys, and monthly reviews.",
+    icon: '04',
+    title: 'Growth Engine',
+    description: 'Monthly optimization cycles that compound results. Every month better than the last, guaranteed.',
   },
 ];
 
 export default function Features() {
   return (
-    <section className="py-24 bg-[#F8FAFC]">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial="hidden" whileInView="visible" viewport={{ once: true }}
-          variants={fadeInUp} className="text-center mb-16"
-        >
-          <span className="text-sm font-semibold text-[#3B82F6] uppercase tracking-wider">
-            Why Choose Us
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-[#0F172A] mt-3" style={{ fontFamily: "Space Grotesk, sans-serif" }}>
-            Marketing That Actually Works
-          </h2>
-          <p className="text-xl text-[#64748B] mt-4 max-w-2xl mx-auto">
-            Five principles that separate us from every other agency in Nigeria
-          </p>
-        </motion.div>
+    <section className="section-padding bg-dark-900 relative overflow-hidden">
+      {/* Subtle background accent */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {pillars.map((p, i) => (
-            <motion.div key={i} initial="hidden" whileInView="visible"
-              viewport={{ once: true }} variants={fadeInUp}
-              transition={{ delay: i * 0.1 }}
-              className={`bg-white rounded-2xl p-8 shadow-sm border border-[#E2E8F0] hover:shadow-lg hover:border-[#3B82F6]/30 transition-all duration-300 ${i === 4 ? "md:col-span-2 lg:col-span-1" : ""}`}
-            >
-              <span className="text-4xl mb-4 block">{p.icon}</span>
-              <h3 className="text-xl font-bold text-[#0F172A] mb-3">{p.title}</h3>
-              <p className="text-[#64748B] leading-relaxed">{p.desc}</p>
-            </motion.div>
+      <div className="container">
+        <ScrollReveal>
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <span className="section-label">
+              <span className="w-2 h-2 rounded-full bg-electric" />
+              Our Process
+            </span>
+            <h2 className="section-title mt-6">
+              Four Phases to{' '}
+              <span className="gradient-text">Predictable Revenue</span>
+            </h2>
+            <p className="section-subtitle mx-auto mt-6">
+              Each phase delivers standalone value. No phase requires commitment to the next.
+              Results at every step.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((feature, i) => (
+            <ScrollReveal key={i} delay={i * 100}>
+              <div className="group glass-card-hover p-8 h-full">
+                {/* Number */}
+                <div className="text-5xl font-display font-bold text-accent/20 group-hover:text-accent/40 transition-colors duration-500">
+                  {feature.icon}
+                </div>
+
+                {/* Accent line */}
+                <div className="mt-6 w-12 h-0.5 bg-accent-gradient rounded-full group-hover:w-20 transition-all duration-500" />
+
+                <h3 className="mt-6 text-xl font-semibold text-white group-hover:text-accent transition-colors duration-300">
+                  {feature.title}
+                </h3>
+                <p className="mt-4 text-dark-300 leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

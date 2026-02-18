@@ -1,61 +1,39 @@
-import { Metadata } from 'next';
-
-const SITE_NAME = 'Agency';
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-
-interface SEOProps {
-  title?: string;
-  description?: string;
-  path?: string;
-  image?: string;
-  noIndex?: boolean;
+export interface PageSEO {
+  title: string
+  description: string
+  keywords?: string[]
+  ogImage?: string
 }
 
-export function generateSEO({
-  title,
-  description = 'Agency — where creativity meets strategy',
-  path = '',
-  image = '/og-image.png',
-  noIndex = false,
-}: SEOProps = {}): Metadata {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
-  const url = `${SITE_URL}${path}`;
-
-  return {
-    title: fullTitle,
-    description,
-    ...(noIndex && { robots: { index: false, follow: false } }),
-    openGraph: {
-      title: fullTitle,
-      description,
-      url,
-      siteName: SITE_NAME,
-      images: [{ url: image, width: 1200, height: 630 }],
-      locale: 'en_US',
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: fullTitle,
-      description,
-      images: [image],
-    },
-    alternates: {
-      canonical: url,
-    },
-  };
-}
-
-export function generateJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: SITE_URL,
-    description: 'Agency — where creativity meets strategy',
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer service',
-    },
-  };
+export const seoConfig: Record<string, PageSEO> = {
+  home: {
+    title: 'Marketing4Effect | AI-Powered Marketing Systems for Nigerian Businesses',
+    description: 'We make the people who need you, know you. AI-powered marketing systems that deliver pipeline results in 60 days for established Nigerian businesses.',
+    keywords: ['digital marketing agency Nigeria', 'marketing agency Lagos', 'AI marketing', 'lead generation Nigeria'],
+  },
+  services: {
+    title: 'Our Services',
+    description: 'Our 4-Phase Revenue System builds complete marketing infrastructure for Nigerian businesses. From strategy to pipeline in 60 days.',
+    keywords: ['marketing services Lagos', 'digital marketing services Nigeria', 'B2B marketing agency'],
+  },
+  pricing: {
+    title: 'Pricing',
+    description: 'Transparent, phased pricing starting at N1.1M. Each phase delivers standalone value. No lock-in contracts.',
+    keywords: ['marketing agency pricing Nigeria', 'digital marketing cost Lagos'],
+  },
+  about: {
+    title: 'About Us',
+    description: 'We are an AI-powered digital marketing agency building revenue systems for Nigerian businesses. Built for this market, not imported from abroad.',
+    keywords: ['about marketing4effect', 'AI marketing agency Nigeria'],
+  },
+  contact: {
+    title: 'Contact Us',
+    description: 'Book your free 30-minute marketing audit. We will review your online presence and show you exactly where the opportunities are.',
+    keywords: ['contact marketing agency Lagos', 'free marketing audit Nigeria'],
+  },
+  caseStudies: {
+    title: 'Our Process',
+    description: 'See how our 4-Phase Revenue System transforms businesses from invisible to generating consistent qualified leads.',
+    keywords: ['marketing case studies Nigeria', 'marketing results Lagos'],
+  },
 }

@@ -1,90 +1,92 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { fadeInUp, fadeIn } from '@/lib/animations';
+"use client"
+import Link from 'next/link'
+import ScrollReveal from './ScrollReveal'
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-      {/* Background gradient */}
-      <div
-        className="absolute inset-0 -z-10"
-        style={{
-          background: `
-            radial-gradient(ellipse 80% 50% at 50% -20%, #0F172A22, transparent),
-            radial-gradient(ellipse 60% 40% at 80% 50%, #F59E0B15, transparent),
-            #FFFFFF
-          `,
-        }}
-      />
+    <section className="relative min-h-screen flex items-center overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-neutral-50 via-primary-50/30 to-accent-50/20" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-primary/10 via-accent/5 to-transparent rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-secondary/10 to-transparent rounded-full blur-3xl" />
 
-      {/* Animated shapes */}
-      <motion.div
-        className="absolute top-20 right-10 w-72 h-72 rounded-full opacity-10 -z-10 bg-[#0F172A]"
-        animate={{ scale: [1, 1.2, 1], x: [0, 30, 0], y: [0, -20, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-5 -z-10 bg-[#F59E0B]"
-        animate={{ scale: [1, 1.1, 1], x: [0, -20, 0], y: [0, 30, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-      />
+      {/* Grid pattern */}
+      <div className="absolute inset-0 opacity-[0.03]" style={{
+        backgroundImage: 'linear-gradient(#4F46E5 1px, transparent 1px), linear-gradient(90deg, #4F46E5 1px, transparent 1px)',
+        backgroundSize: '60px 60px',
+      }} />
 
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div initial="hidden" animate="visible" variants={fadeIn} className="mb-6">
-            <span className="inline-block px-4 py-2 rounded-full text-sm font-medium bg-[#0F172A]/10 text-[#0F172A]">
-              AI-Powered Marketing Systems for Nigerian Businesses
-            </span>
-          </motion.div>
+      <div className="container relative z-10 pt-32 pb-20">
+        <div className="max-w-4xl">
+          <ScrollReveal>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-100/60 border border-primary-200/50 mb-8">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <span className="text-sm font-medium text-primary-700">AI-Powered Marketing Systems</span>
+            </div>
+          </ScrollReveal>
 
-          <motion.h1
-            initial="hidden" animate="visible" variants={fadeInUp}
-            className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-[#0F172A]"
-            style={{ fontFamily: 'Space Grotesk, Inter, sans-serif' }}
-          >
-            We Make the People Who Need You,{' '}
-            <span className="text-[#3B82F6]">Know You</span>
-          </motion.h1>
+          <ScrollReveal delay={100}>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-neutral-950 leading-[1.1] mb-6">
+              Your competitors aren&apos;t better.{' '}
+              <span className="gradient-text">They&apos;re just more visible.</span>
+            </h1>
+          </ScrollReveal>
 
-          <motion.p
-            initial="hidden" animate="visible" variants={fadeInUp}
-            transition={{ delay: 0.1 }}
-            className="text-xl md:text-2xl mb-10 max-w-2xl mx-auto text-[#64748B]"
-          >
-            Qualified leads in 60 days. Not impressions. Not likes. 
-            Real pipeline that turns into revenue.
-          </motion.p>
+          <ScrollReveal delay={200}>
+            <p className="text-xl md:text-2xl text-neutral-600 font-body leading-relaxed mb-10 max-w-3xl">
+              While you rely on referrals and hope, they&apos;re capturing every prospect
+              searching for what you sell. Our 4-Phase Revenue System changes that &mdash;
+              making the people who need you, know you.
+            </p>
+          </ScrollReveal>
 
-          <motion.div
-            initial="hidden" animate="visible" variants={fadeInUp}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-          >
-            <Link
-              href="/contact"
-              className="px-8 py-4 rounded-lg text-lg font-semibold text-[#0F172A] bg-[#F59E0B] hover:bg-[#D97706] transition-colors shadow-lg shadow-[#F59E0B]/25"
-            >
-              Get Your Revenue Strategy &mdash; &#8358;1.1M
-            </Link>
-            <Link
-              href="/services"
-              className="px-8 py-4 rounded-lg text-lg font-semibold text-[#0F172A] border-2 border-[#E2E8F0] hover:border-[#3B82F6] transition-colors"
-            >
-              See How It Works
-            </Link>
-          </motion.div>
+          <ScrollReveal delay={300}>
+            <div className="flex flex-col sm:flex-row gap-4 mb-16">
+              <Link href="/contact" className="btn-primary text-lg !py-4 !px-10">
+                Book Your Free Audit
+                <svg className="w-5 h-5 ml-2 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+              <Link href="/services" className="btn-secondary text-lg !py-4 !px-10">
+                See How It Works
+              </Link>
+            </div>
+          </ScrollReveal>
 
-          <motion.p
-            initial="hidden" animate="visible" variants={fadeIn}
-            transition={{ delay: 0.4 }}
-            className="mt-6 text-sm text-[#94A3B8]"
-          >
-            No lock-in contracts &bull; Pay per phase &bull; Results before commitment
-          </motion.p>
+          <ScrollReveal delay={400}>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-lg bg-primary-100 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                </div>
+                <div>
+                  <div className="text-2xl font-heading font-bold text-neutral-900">8-12</div>
+                  <div className="text-sm text-neutral-500">Days to complete strategy</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-lg bg-accent-100 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <div>
+                  <div className="text-2xl font-heading font-bold text-neutral-900">60</div>
+                  <div className="text-sm text-neutral-500">Days to first qualified leads</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-lg bg-secondary-100 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
+                </div>
+                <div>
+                  <div className="text-2xl font-heading font-bold text-neutral-900">4-Phase</div>
+                  <div className="text-sm text-neutral-500">Revenue system that compounds</div>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
-  );
+  )
 }

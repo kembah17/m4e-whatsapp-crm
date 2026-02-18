@@ -1,137 +1,217 @@
-import Link from 'next/link';
-import CTA from '@/components/CTA';
-import type { Metadata } from 'next';
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import Header from '../../components/Header'
+import Footer from '../../components/Footer'
+import ScrollReveal from '../../components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Pricing | Transparent, Phased Marketing Investment',
-  description: 'Start with N1.1M for a complete revenue strategy. Each phase delivers standalone value. No lock-in contracts.',
-};
+  title: 'Pricing',
+  description: 'Transparent, phased pricing starting at N1.1M. Each phase delivers standalone value. No lock-in contracts.',
+}
 
-const tiers = [
+const plans = [
   {
-    name: "Phase 1", title: "Positioning & Strategy",
-    price: "1.1M", duration: "5-7 days",
-    desc: "Complete revenue strategy with ICP, competitive analysis, and channel recommendation.",
-    features: ["Revenue Strategy Brief", "Ideal Customer Profile", "Competitive Analysis", "Channel Recommendation", "Client Progress Report"],
-    highlight: false, color: "#3B82F6",
+    name: 'Phase 1',
+    subtitle: 'Positioning & Brand',
+    price: 'N1,100,000',
+    period: 'one-time',
+    description: 'Complete strategic foundation and brand identity.',
+    features: [
+      'Revenue Strategy Brief',
+      'Brand Identity Package',
+      'Competitive Analysis',
+      'ICP Definition',
+      'Channel Strategy',
+      'Keyword & Topic Map',
+    ],
+    cta: 'Start Here',
+    popular: false,
+    color: 'primary',
   },
   {
-    name: "Phase 2", title: "Authority & Assets",
-    price: "2.5M", duration: "2-3 weeks",
-    desc: "Conversion-optimized website, messaging framework, and lead capture system.",
-    features: ["Everything in Phase 1", "Messaging Framework", "Conversion Website", "Lead Capture System", "Analytics Setup", "Client Intake Form"],
-    highlight: true, color: "#F59E0B",
+    name: 'Phase 1-2',
+    subtitle: 'Strategy + Website',
+    price: 'N2,750,000',
+    period: 'one-time',
+    description: 'Strategy plus a conversion-ready digital presence.',
+    features: [
+      'Everything in Phase 1',
+      'Authority Website',
+      'Messaging Framework',
+      'Lead Capture System',
+      'Email Nurture Sequence',
+      'Analytics & Tracking',
+    ],
+    cta: 'Most Popular',
+    popular: true,
+    color: 'accent',
   },
   {
-    name: "Phase 3", title: "Pipeline Activation",
-    price: "3.8M", duration: "4-6 weeks",
-    desc: "Launch targeted campaigns and start filling your pipeline with qualified leads.",
-    features: ["Everything in Phase 1-2", "Campaign Launch", "Content Calendar", "LinkedIn Outreach", "Lead Nurture Sequence", "Weekly Optimization"],
-    highlight: false, color: "#10B981",
+    name: 'Full System',
+    subtitle: 'Phases 1-3',
+    price: 'N4,950,000',
+    period: 'one-time',
+    description: 'Complete system from strategy to active pipeline.',
+    features: [
+      'Everything in Phase 1-2',
+      'LinkedIn Campaign',
+      'Google Search Ads',
+      'Content Calendar',
+      'WhatsApp Integration',
+      'Pipeline Dashboard',
+    ],
+    cta: 'Full System',
+    popular: false,
+    color: 'secondary',
   },
-];
-
-const phase4Features = [
-  "Monthly Performance Report", "A/B Testing & Optimization",
-  "Pipeline Monitoring", "Revenue Attribution",
-  "Content Refresh", "Competitive Monitoring",
-  "Satisfaction Reviews", "Strategy Adjustments",
-];
+]
 
 export default function PricingPage() {
   return (
-    <>
-      <section className="pt-32 pb-16 bg-gradient-to-b from-[#F8FAFC] to-white">
-        <div className="container mx-auto px-6 text-center">
-          <span className="text-sm font-semibold text-[#3B82F6] uppercase tracking-wider">Pricing</span>
-          <h1 className="text-4xl md:text-6xl font-bold text-[#0F172A] mt-3 mb-6" style={{ fontFamily: "Space Grotesk, sans-serif" }}>
-            Invest in Results, Not Promises
-          </h1>
-          <p className="text-xl text-[#64748B] max-w-2xl mx-auto">
-            Each phase delivers standalone value. Pay as you go. See results before you commit further.
-          </p>
+    <main>
+      <Header />
+
+      {/* Hero */}
+      <section className="pt-32 pb-20 bg-gradient-to-br from-neutral-50 via-primary-50/20 to-accent-50/10">
+        <div className="container">
+          <ScrollReveal>
+            <div className="text-center max-w-3xl mx-auto">
+              <span className="text-sm font-semibold text-primary uppercase tracking-wider">Pricing</span>
+              <h1 className="mt-4 text-neutral-950">
+                Transparent pricing.{' '}
+                <span className="gradient-text">No surprises.</span>
+              </h1>
+              <p className="mt-6 text-xl text-neutral-600 leading-relaxed">
+                Each phase delivers standalone value. Start with Phase 1 and see results
+                before committing further. No lock-in contracts.
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {tiers.map((tier, i) => (
-              <div key={i} className={`rounded-2xl p-8 border-2 ${tier.highlight ? "border-[#F59E0B] shadow-xl shadow-[#F59E0B]/10 relative" : "border-[#E2E8F0]"}`}>
-                {tier.highlight && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-sm font-semibold text-[#0F172A] bg-[#F59E0B]">
-                    Most Popular
+      {/* Pricing Cards */}
+      <section className="section bg-white">
+        <div className="container">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {plans.map((plan, i) => (
+              <ScrollReveal key={i} delay={i * 150}>
+                <div className={`rounded-2xl p-8 h-full flex flex-col ${
+                  plan.popular
+                    ? 'bg-gradient-to-br from-primary-950 via-primary-900 to-accent-950 text-white ring-2 ring-primary shadow-2xl scale-105'
+                    : 'bg-white border border-neutral-200 hover:border-primary-200 hover:shadow-lg transition-all'
+                }`}>
+                  {plan.popular && (
+                    <div className="text-center mb-4">
+                      <span className="px-4 py-1 rounded-full bg-accent text-white text-xs font-bold uppercase tracking-wider">
+                        Most Popular
+                      </span>
+                    </div>
+                  )}
+                  <div className="text-center mb-6">
+                    <h3 className={`text-lg font-heading font-bold ${
+                      plan.popular ? 'text-white' : 'text-neutral-900'
+                    }`}>{plan.name}</h3>
+                    <p className={`text-sm ${
+                      plan.popular ? 'text-neutral-300' : 'text-neutral-500'
+                    }`}>{plan.subtitle}</p>
                   </div>
-                )}
-                <div className="mb-6">
-                  <span className="text-sm font-semibold uppercase tracking-wider" style={{ color: tier.color }}>{tier.name}</span>
-                  <h3 className="text-xl font-bold text-[#0F172A] mt-1">{tier.title}</h3>
+                  <div className="text-center mb-6">
+                    <div className={`text-3xl font-heading font-bold ${
+                      plan.popular ? 'text-white' : 'text-neutral-900'
+                    }`}>{plan.price}</div>
+                    <div className={`text-sm ${
+                      plan.popular ? 'text-neutral-400' : 'text-neutral-500'
+                    }`}>{plan.period}</div>
+                  </div>
+                  <p className={`text-sm mb-6 ${
+                    plan.popular ? 'text-neutral-300' : 'text-neutral-600'
+                  }`}>{plan.description}</p>
+                  <ul className="space-y-3 mb-8 flex-1">
+                    {plan.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-3">
+                        <svg className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
+                          plan.popular ? 'text-accent-300' : 'text-primary'
+                        }`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span className={`text-sm ${
+                          plan.popular ? 'text-neutral-200' : 'text-neutral-700'
+                        }`}>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/contact"
+                    className={`block text-center py-3 px-6 rounded-lg font-heading font-semibold transition-all ${
+                      plan.popular
+                        ? 'bg-white text-primary hover:bg-neutral-100'
+                        : 'btn-primary w-full'
+                    }`}
+                  >
+                    {plan.cta}
+                  </Link>
                 </div>
-                <div className="mb-6">
-                  <span className="text-sm text-[#64748B]">₦</span>
-                  <span className="text-4xl font-bold text-[#0F172A]" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{tier.price}</span>
-                  <span className="text-[#64748B] ml-2">{tier.duration}</span>
-                </div>
-                <p className="text-[#64748B] mb-6">{tier.desc}</p>
-                <ul className="space-y-3 mb-8">
-                  {tier.features.map((f, j) => (
-                    <li key={j} className="flex items-start gap-2 text-sm text-[#1E293B]">
-                      <span className="text-[#10B981] mt-0.5">✓</span>{f}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/contact" className={`block text-center px-6 py-3 rounded-lg font-semibold transition-colors ${tier.highlight ? "bg-[#F59E0B] text-[#0F172A] hover:bg-[#D97706]" : "bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]"}`}>
-                  Get Started
-                </Link>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
 
-          <div className="max-w-3xl mx-auto mt-16 text-center">
-            <div className="bg-gradient-to-r from-[#0F172A] to-[#1E40AF] rounded-2xl p-8 md:p-12 text-white">
-              <h3 className="text-2xl md:text-3xl font-bold mb-4" style={{ fontFamily: "Space Grotesk, sans-serif" }}>
-                The Unicorn Model
-              </h3>
-              <p className="text-[#CBD5E1] text-lg mb-6">
-                Zero upfront cost. We build and run your entire marketing system.
-                We take a percentage of the revenue we generate. We only win when you win.
-              </p>
-              <Link href="/contact" className="inline-block px-8 py-4 rounded-lg text-lg font-semibold text-[#0F172A] bg-[#F59E0B] hover:bg-[#D97706] transition-colors">
-                Apply for Unicorn Model
-              </Link>
-              <p className="text-sm text-[#94A3B8] mt-3">Available for qualifying businesses with proven product-market fit</p>
-            </div>
-          </div>
-
-          <div className="max-w-3xl mx-auto mt-16">
-            <h3 className="text-2xl font-bold text-[#0F172A] text-center mb-8" style={{ fontFamily: "Space Grotesk, sans-serif" }}>
-              Ongoing: Phase 4 Retainer
-            </h3>
-            <div className="bg-white rounded-2xl p-8 border border-[#E2E8F0]">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                <div>
-                  <h4 className="text-xl font-bold text-[#0F172A]">Optimize & Scale</h4>
-                  <p className="text-[#64748B]">Monthly optimization and growth</p>
+          {/* Unicorn Model */}
+          <ScrollReveal>
+            <div className="mt-20 max-w-3xl mx-auto">
+              <div className="glass bg-gradient-to-br from-primary-950 via-primary-900 to-accent-950 p-10 rounded-2xl text-center">
+                <div className="text-4xl mb-4">&#x1F984;</div>
+                <h3 className="text-2xl font-heading font-bold text-white mb-4">The Unicorn Model</h3>
+                <p className="text-neutral-300 mb-6 leading-relaxed">
+                  For qualified businesses, we offer a revenue-share model. We invest our time
+                  and expertise upfront, and take 15% of the revenue generated by our marketing
+                  system. We only win when you win.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+                  <div>
+                    <div className="text-2xl font-heading font-bold text-white">15%</div>
+                    <div className="text-sm text-neutral-400">Revenue Share</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-heading font-bold text-white">N0</div>
+                    <div className="text-sm text-neutral-400">Upfront Cost</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-heading font-bold text-white">12 mo</div>
+                    <div className="text-sm text-neutral-400">Minimum Term</div>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <span className="text-sm text-[#64748B]">₦</span>
-                  <span className="text-3xl font-bold text-[#0F172A]" style={{ fontFamily: "Space Grotesk, sans-serif" }}>2.8M</span>
-                  <span className="text-[#64748B]">/month</span>
-                </div>
+                <Link href="/contact" className="inline-flex items-center justify-center px-8 py-3 bg-white text-primary font-heading font-bold rounded-lg hover:bg-neutral-100 transition-all">
+                  Apply for Unicorn Model
+                </Link>
               </div>
-              <div className="grid md:grid-cols-2 gap-3">
-                {phase4Features.map((f, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm text-[#1E293B]">
-                    <span className="text-[#10B981]">✓</span>{f}
+            </div>
+          </ScrollReveal>
+
+          {/* FAQ */}
+          <ScrollReveal>
+            <div className="mt-20 max-w-3xl mx-auto">
+              <h2 className="text-center text-neutral-950 mb-12">Frequently Asked Questions</h2>
+              <div className="space-y-6">
+                {[
+                  { q: 'Can I start with just Phase 1?', a: 'Absolutely. Each phase delivers standalone value. Many clients start with Phase 1 to validate the approach before committing to further phases.' },
+                  { q: 'What if I am not satisfied?', a: 'We collect satisfaction feedback at every phase gate. If your average rating falls below 3.5/5, we pause and address concerns before proceeding.' },
+                  { q: 'How long until I see results?', a: 'Phase 1 delivers strategic clarity in 8-12 days. If you proceed through Phase 3, expect first qualified conversations within 60 days of starting.' },
+                  { q: 'Do you work with businesses outside Nigeria?', a: 'Our system is optimized for the Nigerian market, but the methodology works globally. Contact us to discuss your specific situation.' },
+                  { q: 'What is the Unicorn Model?', a: 'For qualified businesses with proven product-market fit, we waive upfront fees and take 15% of revenue generated by our marketing system. Minimum 12-month commitment.' },
+                ].map((faq, i) => (
+                  <div key={i} className="bg-neutral-50 rounded-xl p-6 border border-neutral-100">
+                    <h4 className="text-lg font-heading font-semibold text-neutral-900 mb-2">{faq.q}</h4>
+                    <p className="text-neutral-600">{faq.a}</p>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      <CTA />
-    </>
-  );
+      <Footer />
+    </main>
+  )
 }
