@@ -1,92 +1,67 @@
-import Link from 'next/link'
+"use client"
 import ScrollReveal from './ScrollReveal'
 
 const phases = [
   {
     number: '01',
-    title: 'Positioning & Brand Identity',
-    duration: '8-12 days',
-    price: '$1,700',
-    description: 'We decode your market. Deep competitive analysis, ideal customer profiling, and a complete brand identity. You walk away with a strategy any team can execute.',
-    color: 'primary',
+    title: 'Know Your Market',
+    description: 'We study your competitors, define your ideal customer, and build your brand identity. You walk away with a clear strategy any team can follow.',
   },
   {
     number: '02',
-    title: 'Authority Website & Messaging',
-    duration: '10-14 days',
-    price: '$5,000',
-    description: 'We build your digital presence. A website designed to turn visitors into qualified leads, backed by messaging that speaks your customer’s language.',
-    color: 'secondary',
+    title: 'Build Your Presence',
+    description: 'We create your website and write the words that turn visitors into enquiries. Every page is designed to start conversations with the right people.',
   },
   {
     number: '03',
-    title: 'Pipeline Activation',
-    duration: '14-21 days',
-    price: '$2,500',
-    description: 'We turn on the engine. Targeted campaigns on LinkedIn and Google driving qualified prospects to your website. First conversations within 14 days.',
-    color: 'accent',
+    title: 'Get Customers',
+    description: 'We run targeted campaigns on LinkedIn and Google to bring qualified buyers to your website. First conversations within 14 days.',
   },
   {
     number: '04',
-    title: 'Optimization & Growth',
-    duration: 'Monthly',
-    price: '$3,000/mo',
-    description: 'We compound your results. Continuous testing, budget reallocation, and expansion. Each month builds on the last.',
-    color: 'primary',
+    title: 'Grow Every Month',
+    description: 'We test what works, cut what does not, and put more money behind the winners. Each month builds on the last.',
   },
 ]
 
-const colorMap: Record<string, { bg: string; text: string; badge: string }> = {
-  primary: { bg: 'from-primary/10 to-primary/5', text: 'text-primary', badge: 'bg-primary-100 text-primary-700' },
-  secondary: { bg: 'from-secondary/10 to-secondary/5', text: 'text-secondary', badge: 'bg-secondary-100 text-secondary-700' },
-  accent: { bg: 'from-accent/10 to-accent/5', text: 'text-accent', badge: 'bg-accent-100 text-accent-700' },
-}
-
 export default function Services() {
   return (
-    <section className="section bg-neutral-50">
+    <section className="py-24">
       <div className="container">
         <ScrollReveal>
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-sm font-semibold text-primary uppercase tracking-wider">How It Works</span>
-            <h2 className="mt-4 text-neutral-950">
-              A system, not a campaign. Each phase compounds.
+          <div className="text-center mb-16">
+            <span className="text-primary-400 font-medium text-sm uppercase tracking-wider">How It Works</span>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold mt-3 mb-6">
+              Four phases. Each one pays for itself.
             </h2>
-            <p className="mt-4 text-lg text-neutral-600">
-              Four phases. Each one delivers standalone value you keep.
-              Start with Phase 1 and see results before committing further.
+            <p className="text-neutral-400 text-lg max-w-2xl mx-auto">
+              Start with Phase 1 and see results before going further.
+              No lock-in. No wasted spend. Each phase gives you something your business keeps.
             </p>
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {phases.map((phase, i) => {
-            const colors = colorMap[phase.color]
-            return (
-              <ScrollReveal key={i} delay={i * 100}>
-                <div className={`card h-full bg-gradient-to-br ${colors.bg} border-0`}>
-                  <div className="flex items-center gap-4 mb-4">
-                    <span className={`text-4xl font-heading font-bold ${colors.text} opacity-40`}>{phase.number}</span>
-                    <div>
-                      <h3 className="text-xl font-heading font-bold text-neutral-900">{phase.title}</h3>
-                      <div className="flex items-center gap-3 mt-1">
-                        <span className={`px-3 py-1 rounded-full text-xs font-semibold ${colors.badge}`}>{phase.duration}</span>
-                        <span className="text-sm font-heading font-bold text-neutral-700">{phase.price}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-neutral-600 leading-relaxed">{phase.description}</p>
-                </div>
-              </ScrollReveal>
-            )
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          {phases.map((phase, i) => (
+            <ScrollReveal key={i} delay={i * 0.1}>
+              <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 hover:border-primary/30 transition-all duration-300 h-full">
+                <span className="text-primary-400 font-heading text-sm font-bold">
+                  Phase {phase.number}
+                </span>
+                <h3 className="font-heading text-2xl font-bold text-white mt-2 mb-4">
+                  {phase.title}
+                </h3>
+                <p className="text-neutral-400 leading-relaxed">{phase.description}</p>
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
 
-        <ScrollReveal>
-          <div className="text-center mt-12">
-            <Link href="/services" className="btn-primary">
+        <ScrollReveal delay={0.4}>
+          <div className="text-center">
+            <a href="/services" className="btn-secondary">
               See Full Details
-            </Link>
+            </a>
           </div>
         </ScrollReveal>
       </div>

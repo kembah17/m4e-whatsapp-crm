@@ -2,11 +2,10 @@ import Link from 'next/link'
 
 const footerLinks = {
   services: [
-    { label: 'Positioning & Strategy', href: '/services' },
-    { label: 'Brand Identity', href: '/services' },
-    { label: 'Authority Website', href: '/services' },
-    { label: 'Pipeline Activation', href: '/services' },
-    { label: 'Ongoing Optimization', href: '/services' },
+    { label: 'Know Your Market', href: '/services' },
+    { label: 'Build Your Presence', href: '/services' },
+    { label: 'Get Customers', href: '/services' },
+    { label: 'Grow Every Month', href: '/services' },
   ],
   company: [
     { label: 'About Us', href: '/about' },
@@ -31,8 +30,10 @@ export default function Footer() {
                 Marketing<span className="text-primary-400">4</span>Effect
               </span>
             </Link>
+            <p className="text-sm leading-relaxed mb-2 text-accent-400 font-medium">
+              We make businesses that need you, know you.
+            </p>
             <p className="text-sm leading-relaxed mb-6">
-              We make the businesses that need you, know you.
               Simple, effective, measurable online marketing that scales.
             </p>
             <div className="flex gap-3">
