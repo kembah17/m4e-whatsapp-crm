@@ -1,173 +1,137 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
-import Header from '../../components/Header'
-import Footer from '../../components/Footer'
-import ScrollReveal from '../../components/ScrollReveal'
-
-export const metadata: Metadata = {
-  title: 'Our Services | Marketing4Effect',
-  description: 'Our 4-phase system takes your business from invisible online to getting real customers. From strategy to your first new customers in 60 days.',
-}
 
 const phases = [
   {
     number: '01',
-    title: 'Know Your Market',
-    subtitle: 'The Foundation',
-    price: '$1,700',
-    timeline: '8-12 days',
-    description: 'Before we build anything, we need to know exactly who your best customers are, what makes you different, and where your competitors are weak. This phase gives you total clarity on where you stand and a brand identity that shows it.',
-    deliverables: [
-      { name: 'Revenue Strategy Brief', detail: 'Complete market study, ideal customer definition, and channel plan' },
-      { name: 'Brand Identity Package', detail: 'Colours, fonts, voice guidelines, and logo direction' },
-      { name: 'Competitive Intelligence', detail: 'Deep study of your top competitors and their weaknesses' },
-      { name: 'Keyword and Topic Map', detail: 'Search opportunities ranked by impact and difficulty' },
-      { name: 'Channel Plan', detail: 'Which 1-2 channels will bring you customers fastest' },
+    name: 'Know Your Market',
+    duration: '8-12 days',
+    description: 'We study your business, your competitors, and the people most likely to buy from you. By the end, you will have a clear picture of exactly where your best opportunities are.',
+    includes: [
+      'Deep dive into your business and goals',
+      'Research on your competitors and what they do well (and badly)',
+      'A detailed profile of your ideal customer',
+      'Your brand identity: colours, fonts, voice, and style',
+      'A clear strategy for which marketing channels to use',
     ],
-    outcome: 'You walk away with a complete strategic blueprint and brand identity. Even if you stop here, you have a roadmap any team can follow.',
+    result: 'A complete strategy document that becomes the blueprint for everything we build.',
   },
   {
     number: '02',
-    title: 'Build Your Presence',
-    subtitle: 'Your Digital Home',
-    price: '$3,500',
-    timeline: '10-15 days',
-    description: 'Now we build your online presence. A website designed to turn visitors into enquiries, backed by words that speak your customer’s language.',
-    deliverables: [
-      { name: 'Professional Website', detail: 'Built on your brand identity, designed to turn visitors into enquiries' },
-      { name: 'Messaging That Sells', detail: 'Headlines, value statements, and answers to common objections — in your voice' },
-      { name: 'Enquiry Capture System', detail: 'Contact forms, intake forms, and a way to score which enquiries are worth your time' },
-      { name: 'Email Follow-Up Sequence', detail: '4 emails that keep interested prospects warm' },
-      { name: 'Tracking and Measurement', detail: 'So you can see exactly where your visitors come from and what they do' },
+    name: 'Build Your Presence',
+    duration: '2-3 weeks',
+    description: 'We build your digital home base: a professional website designed to turn visitors into enquiries, with messaging that speaks directly to your ideal customers.',
+    includes: [
+      'Professional website built to convert visitors into leads',
+      'Clear, compelling messaging throughout every page',
+      'Contact forms designed to capture qualified enquiries',
+      'Analytics setup so you can see exactly what is happening',
+      'Search engine basics so people can find you on Google',
     ],
-    outcome: 'Your online presence is live and ready to capture enquiries. Every visitor interaction is tracked and measured.',
+    result: 'A website you are proud of that actually brings in business.',
   },
   {
     number: '03',
-    title: 'Get Customers',
-    subtitle: 'Turn It On',
-    price: '$4,000',
-    timeline: '14-20 days',
-    description: 'Time to bring buyers to your door. We run targeted campaigns on the channels we identified in Phase 1, sending qualified prospects to the website we built in Phase 2.',
-    deliverables: [
-      { name: 'LinkedIn Campaign', detail: 'Your personal brand content and direct outreach to decision-makers' },
-      { name: 'Google Search Ads', detail: 'Campaigns targeting people actively searching for what you sell' },
-      { name: 'Content Calendar', detail: '3-5 posts per week that position you as the go-to in your space' },
-      { name: 'WhatsApp Channel', detail: 'Response templates and a system for converting enquiries into meetings' },
-      { name: 'Results Dashboard', detail: 'Real-time tracking of enquiries, conversations, and new customers' },
+    name: 'Get Customers',
+    duration: 'Ongoing',
+    description: 'We put your business in front of the right people using targeted campaigns. You start seeing enquiries within weeks, and you know exactly where every naira goes.',
+    includes: [
+      'Targeted advertising campaigns on the right platforms',
+      'Search engine campaigns so customers find you first',
+      'Content that positions you as the expert in your field',
+      'Lead tracking so you know which campaigns bring customers',
+      'Weekly reports in plain English, not marketing jargon',
     ],
-    outcome: 'First qualified conversations within 14 days. A steady flow of prospects who already understand what you do.',
+    result: 'A steady flow of qualified enquiries from people who need what you sell.',
   },
   {
     number: '04',
-    title: 'Grow Every Month',
-    subtitle: 'Keep Getting Better',
-    price: '$3,000/mo',
-    timeline: 'Ongoing',
-    description: 'Marketing is not something you set up and forget. We test what works, cut what does not, and put more money behind the winners. Each month builds on the last.',
-    deliverables: [
-      { name: 'Monthly Performance Report', detail: 'Clear numbers showing what you spent and what it brought in — in plain English' },
-      { name: 'Testing Programme', detail: 'We test different headlines, calls to action, and landing pages to find what works best' },
-      { name: 'Campaign Adjustments', detail: 'Budget moved to what works, pulled from what does not' },
-      { name: 'Website Improvements', detail: 'Continuous improvements to turn more visitors into enquiries' },
-      { name: 'Growth Planning', detail: 'New channel evaluation and expansion when you are ready' },
+    name: 'Grow Every Month',
+    duration: 'Monthly',
+    description: 'Marketing is not a one-time project. We review your results every month, cut what is not working, double down on what is, and continuously improve your return.',
+    includes: [
+      'Monthly performance review with clear recommendations',
+      'Campaign adjustments based on real data',
+      'New opportunities identified and tested',
+      'Competitor monitoring so you stay ahead',
+      'Quarterly strategy sessions to plan ahead',
     ],
-    outcome: 'Your marketing gets stronger every single month, creating an ever-widening gap between you and your competitors.',
+    result: 'Marketing that gets better and cheaper every month.',
   },
 ]
 
-export default function ServicesPage() {
+export default function Services() {
   return (
-    <>
-      <Header />
-      <main className="pt-20">
-        {/* Hero */}
-        <section className="py-24 bg-gradient-to-b from-neutral-950 to-neutral-900">
-          <div className="container">
-            <ScrollReveal>
-              <div className="max-w-3xl">
-                <span className="text-primary-400 font-medium text-sm uppercase tracking-wider">Our Services</span>
-                <h1 className="font-heading text-5xl md:text-6xl font-bold mt-3 mb-6">
-                  Four phases.<br />
-                  <span className="text-primary-400">Each one pays for itself.</span>
-                </h1>
-                <p className="text-xl text-neutral-300 leading-relaxed">
-                  Our 4-phase system builds your online marketing piece by piece.
-                  Each phase gives you something valuable on its own. No lock-in. No wasted spend.
-                  Start with Phase 1 for $1,700 and see results before going further.
-                </p>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
+    <div>
+      {/* Hero */}
+      <section className="bg-primary-950">
+        <div className="container py-20 md:py-28">
+          <p className="text-sm font-body font-semibold uppercase tracking-widest text-primary-300 mb-4">
+            Our Services
+          </p>
+          <h1 className="text-white max-w-3xl">
+            A Clear Process That Gets Results
+          </h1>
+          <p className="mt-6 text-lg text-neutral-300 max-w-2xl leading-relaxed">
+            No mystery. No jargon. Four clear steps from "nobody knows we exist" to "we have more enquiries than we can handle."
+          </p>
+        </div>
+      </section>
 
-        {/* Phases */}
-        {phases.map((phase, i) => (
-          <section key={i} className={`py-20 ${i % 2 === 0 ? 'bg-neutral-950' : 'bg-neutral-900/50'}`}>
-            <div className="container">
-              <ScrollReveal>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-                  {/* Left - Info */}
-                  <div>
-                    <div className="flex items-center gap-4 mb-4">
-                      <span className="text-primary-400 font-heading text-sm font-bold">Phase {phase.number}</span>
-                      <span className="text-neutral-600">|</span>
-                      <span className="text-neutral-500 text-sm">{phase.subtitle}</span>
-                    </div>
-                    <h2 className="font-heading text-4xl font-bold text-white mb-2">{phase.title}</h2>
-                    <div className="flex items-center gap-4 mb-6">
-                      <span className="text-accent-400 font-heading text-2xl font-bold">{phase.price}</span>
-                      <span className="text-neutral-500">|</span>
-                      <span className="text-neutral-400">{phase.timeline}</span>
-                    </div>
-                    <p className="text-neutral-300 text-lg leading-relaxed mb-8">{phase.description}</p>
-                    <div className="bg-neutral-800/50 border border-neutral-700 rounded-xl p-6">
-                      <p className="text-neutral-300 italic">{phase.outcome}</p>
+      {/* Phases */}
+      <section className="section bg-white">
+        <div className="container">
+          <div className="space-y-16">
+            {phases.map((phase, idx) => (
+              <div key={phase.number} className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-start ${idx % 2 === 1 ? 'lg:direction-rtl' : ''}`}>
+                <div>
+                  <div className="flex items-center gap-4 mb-4">
+                    <span className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary text-white font-heading text-xl font-bold">
+                      {phase.number}
+                    </span>
+                    <div>
+                      <h2 className="text-2xl font-heading font-bold text-neutral-900">{phase.name}</h2>
+                      <p className="text-sm text-primary font-body font-semibold">{phase.duration}</p>
                     </div>
                   </div>
-
-                  {/* Right - Deliverables */}
-                  <div>
-                    <h3 className="font-heading text-lg font-semibold text-white mb-6">What You Get</h3>
-                    <div className="space-y-4">
-                      {phase.deliverables.map((d, j) => (
-                        <div key={j} className="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-                          <div className="flex items-start gap-3">
-                            <svg className="w-5 h-5 text-accent-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            <div>
-                              <h4 className="font-semibold text-white">{d.name}</h4>
-                              <p className="text-neutral-400 text-sm mt-1">{d.detail}</p>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                  <p className="text-neutral-600 leading-relaxed mb-6">{phase.description}</p>
+                  <div className="bg-primary-50 rounded-lg p-4">
+                    <p className="text-sm font-body font-semibold text-primary-800 mb-1">The Result:</p>
+                    <p className="text-neutral-700">{phase.result}</p>
                   </div>
                 </div>
-              </ScrollReveal>
-            </div>
-          </section>
-        ))}
-
-        {/* CTA */}
-        <section className="py-24 bg-gradient-to-r from-primary/10 to-accent/10">
-          <div className="container text-center">
-            <ScrollReveal>
-              <h2 className="font-heading text-4xl font-bold mb-6">Ready to start?</h2>
-              <p className="text-neutral-300 text-lg mb-8 max-w-2xl mx-auto">
-                Book a 30-minute strategy call. We will look at your business, your competitors,
-                and tell you honestly whether we can help.
-              </p>
-              <Link href="/contact" className="btn-primary text-lg px-8 py-4">
-                Book a Strategy Call
-              </Link>
-            </ScrollReveal>
+                <div className="bg-neutral-50 rounded-xl p-8 border border-neutral-100">
+                  <h3 className="text-lg font-heading font-bold text-neutral-900 mb-4">What is included:</h3>
+                  <ul className="space-y-3">
+                    {phase.includes.map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span className="text-neutral-600">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
           </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section bg-primary-950">
+        <div className="container text-center">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
+            Ready to Start?
+          </h2>
+          <p className="text-lg text-neutral-300 max-w-2xl mx-auto mb-8">
+            Book a free 30-minute strategy call. We will look at your business, your market, and tell you exactly what we would do to get you more customers.
+          </p>
+          <Link href="/contact" className="btn-primary bg-primary-500 hover:bg-primary-400 text-base px-10 py-4">
+            Book a Strategy Call
+          </Link>
+        </div>
+      </section>
+    </div>
   )
 }

@@ -1,81 +1,123 @@
-import type { Metadata } from 'next'
-import Header from '../../components/Header'
-import Footer from '../../components/Footer'
-import Contact from '../../components/Contact'
-import ScrollReveal from '../../components/ScrollReveal'
+import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: 'Contact Us | Marketing4Effect',
-  description: 'Book a 30-minute strategy call with Marketing4Effect. We review your situation and tell you honestly if we can help. No pitch, no pressure.',
-}
-
-export default function ContactPage() {
+export default function Contact() {
   return (
-    <>
-      <Header />
-      <main className="pt-20">
-        {/* Hero */}
-        <section className="py-16 bg-gradient-to-b from-neutral-950 to-neutral-900">
-          <div className="container">
-            <ScrollReveal>
-              <div className="max-w-2xl">
-                <span className="text-primary-400 font-medium text-sm uppercase tracking-wider">Get In Touch</span>
-                <h1 className="font-heading text-5xl md:text-6xl font-bold mt-3 mb-6">
-                  Book a <span className="text-primary-400">strategy call</span>
-                </h1>
-                <p className="text-xl text-neutral-300 leading-relaxed">
-                  30 minutes. No pitch, no pressure. We review your situation
-                  and tell you honestly if we can help.
+    <div>
+      {/* Hero */}
+      <section className="bg-primary-950">
+        <div className="container py-20 md:py-28">
+          <p className="text-sm font-body font-semibold uppercase tracking-widest text-primary-300 mb-4">
+            Contact Us
+          </p>
+          <h1 className="text-white max-w-3xl">
+            Let Us Talk About Your Business
+          </h1>
+          <p className="mt-6 text-lg text-neutral-300 max-w-2xl leading-relaxed">
+            Book a free 30-minute strategy call. No sales pitch, no pressure. Just an honest conversation about your business and how we can help.
+          </p>
+        </div>
+      </section>
+
+      {/* Contact Form + Info */}
+      <section className="section bg-white">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+            {/* Form */}
+            <div>
+              <h2 className="text-2xl font-heading font-bold text-neutral-900 mb-6">Send Us a Message</h2>
+              <form className="space-y-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-sm font-body font-semibold text-neutral-700 mb-2">First Name</label>
+                    <input type="text" placeholder="Your first name" className="w-full px-4 py-3 rounded-lg border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-body font-semibold text-neutral-700 mb-2">Last Name</label>
+                    <input type="text" placeholder="Your last name" className="w-full px-4 py-3 rounded-lg border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-body font-semibold text-neutral-700 mb-2">Email Address</label>
+                  <input type="email" placeholder="you@company.com" className="w-full px-4 py-3 rounded-lg border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+                </div>
+                <div>
+                  <label className="block text-sm font-body font-semibold text-neutral-700 mb-2">Phone Number</label>
+                  <input type="tel" placeholder="+234 xxx xxx xxxx" className="w-full px-4 py-3 rounded-lg border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+                </div>
+                <div>
+                  <label className="block text-sm font-body font-semibold text-neutral-700 mb-2">Company Name</label>
+                  <input type="text" placeholder="Your company" className="w-full px-4 py-3 rounded-lg border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+                </div>
+                <div>
+                  <label className="block text-sm font-body font-semibold text-neutral-700 mb-2">How Can We Help?</label>
+                  <select className="w-full px-4 py-3 rounded-lg border border-neutral-300 text-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    <option value="">Select an option</option>
+                    <option value="phase1">I need help understanding my market</option>
+                    <option value="phase2">I need a website that brings in business</option>
+                    <option value="phase3">I need more customers from online marketing</option>
+                    <option value="full">I want the full package</option>
+                    <option value="unicorn">Tell me about the Unicorn Programme</option>
+                    <option value="other">Something else</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-body font-semibold text-neutral-700 mb-2">Tell Us More</label>
+                  <textarea rows={5} placeholder="What does your business do? What are you struggling with? What would success look like for you?" className="w-full px-4 py-3 rounded-lg border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none" />
+                </div>
+                <button type="submit" className="w-full btn-primary py-4 text-base">
+                  Book My Free Strategy Call
+                </button>
+                <p className="text-sm text-neutral-500 text-center">
+                  We respond within 24 hours. No spam, no sales pressure.
                 </p>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
+              </form>
+            </div>
 
-        {/* Contact Form */}
-        <Contact />
+            {/* Contact Info */}
+            <div>
+              <h2 className="text-2xl font-heading font-bold text-neutral-900 mb-6">Get In Touch</h2>
+              <div className="space-y-8">
+                <div>
+                  <h3 className="text-lg font-heading font-bold text-neutral-900 mb-2">Email</h3>
+                  <a href="mailto:hello@marketing4effect.com" className="text-primary hover:text-primary-600 transition-colors">
+                    hello@marketing4effect.com
+                  </a>
+                </div>
+                <div>
+                  <h3 className="text-lg font-heading font-bold text-neutral-900 mb-2">Location</h3>
+                  <p className="text-neutral-600">Lagos, Nigeria</p>
+                  <p className="text-neutral-500 text-sm mt-1">Serving businesses across Nigeria</p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-heading font-bold text-neutral-900 mb-2">Working Hours</h3>
+                  <p className="text-neutral-600">Monday - Friday: 9am - 6pm WAT</p>
+                  <p className="text-neutral-500 text-sm mt-1">We respond to messages within 24 hours</p>
+                </div>
 
-        {/* Info */}
-        <section className="py-16 bg-neutral-900/50">
-          <div className="container">
-            <ScrollReveal>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <h3 className="font-semibold text-white mb-1">Email</h3>
-                  <p className="text-neutral-400 text-sm">hello@marketing4effect.com</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <h3 className="font-semibold text-white mb-1">Location</h3>
-                  <p className="text-neutral-400 text-sm">Lagos, Nigeria</p>
-                  <p className="text-neutral-500 text-xs">Serving Lagos, Abuja & Port Harcourt</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <h3 className="font-semibold text-white mb-1">Response Time</h3>
-                  <p className="text-neutral-400 text-sm">Within 24 hours</p>
-                  <p className="text-neutral-500 text-xs">Usually much faster</p>
+                {/* What to Expect */}
+                <div className="bg-primary-50 rounded-xl p-6 mt-8">
+                  <h3 className="text-lg font-heading font-bold text-neutral-900 mb-4">What Happens Next?</h3>
+                  <ol className="space-y-3">
+                    {[
+                      'We review your message and research your business',
+                      'We schedule a free 30-minute strategy call',
+                      'On the call, we discuss your goals and challenges',
+                      'We tell you honestly if and how we can help',
+                    ].map((step, i) => (
+                      <li key={step} className="flex items-start gap-3">
+                        <span className="flex-shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-white text-xs font-bold">
+                          {i + 1}
+                        </span>
+                        <span className="text-neutral-700">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </div>
-            </ScrollReveal>
+            </div>
           </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+        </div>
+      </section>
+    </div>
   )
 }

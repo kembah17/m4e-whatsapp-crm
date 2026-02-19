@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,17 +10,17 @@
   }
 
   body {
-    @apply font-body text-neutral-800 bg-white;
+    @apply font-body text-neutral-700 bg-white;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold tracking-tight;
+    @apply font-heading text-neutral-900;
   }
 
-  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
-  h2 { @apply text-3xl md:text-4xl; }
-  h3 { @apply text-2xl md:text-3xl; }
-  h4 { @apply text-xl md:text-2xl; }
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight; }
+  h2 { @apply text-3xl md:text-4xl font-bold leading-tight; }
+  h3 { @apply text-xl md:text-2xl font-semibold; }
+  h4 { @apply text-lg md:text-xl font-semibold; }
 }
 
 @layer components {
@@ -30,77 +28,29 @@
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .section-label {
+    @apply text-sm font-body font-semibold uppercase tracking-widest text-primary mb-3;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-heading font-bold text-neutral-900 mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-neutral-600 max-w-2xl;
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-heading font-semibold rounded-lg
-           hover:bg-primary-600 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5;
+    @apply inline-flex items-center justify-center px-8 py-3.5 bg-primary text-white font-body font-semibold rounded-lg
+           hover:bg-primary-600 transition-all duration-200 text-base;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-8 py-4 border-2 border-primary text-primary font-heading font-semibold rounded-lg
-           hover:bg-primary hover:text-white transition-all duration-300;
+    @apply inline-flex items-center justify-center px-8 py-3.5 border-2 border-primary text-primary font-body font-semibold rounded-lg
+           hover:bg-primary hover:text-white transition-all duration-200 text-base;
   }
-
-  .btn-accent {
-    @apply inline-flex items-center justify-center px-8 py-4 bg-accent text-white font-heading font-semibold rounded-lg
-           hover:bg-accent-600 transition-all duration-300 shadow-lg hover:shadow-xl;
-  }
-
-  .section {
-    @apply py-20 md:py-28;
-  }
-
-  .section-dark {
-    @apply py-20 md:py-28 bg-neutral-950 text-white;
-  }
-
-  .section-gradient {
-    @apply py-20 md:py-28 bg-gradient-to-br from-primary-950 via-primary-900 to-accent-950 text-white;
-  }
-
-  .card {
-    @apply bg-white rounded-2xl p-8 shadow-sm border border-neutral-100
-           hover:shadow-lg hover:border-primary-100 transition-all duration-300;
-  }
-
-  .card-dark {
-    @apply bg-neutral-900 rounded-2xl p-8 border border-neutral-800
-           hover:border-primary-700 transition-all duration-300;
-  }
-
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent;
-  }
-
-  .glass {
-    @apply bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl;
-  }
-}
-
-/* Scroll reveal animation */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-neutral-100;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-primary-300 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-primary-400;
 }
