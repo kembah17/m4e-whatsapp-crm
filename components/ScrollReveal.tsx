@@ -1,61 +1,53 @@
-"use client"
-import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+'use client'
+
+import { useEffect, useRef, useState, ReactNode } from 'react'
 
 interface ScrollRevealProps {
   children: ReactNode
-  className?: string
   delay?: number
-  direction?: 'up' | 'left' | 'right' | 'fade'
+  className?: string
 }
 
-export default function ScrollReveal({ children, className = '', delay = 0, direction = 'up' }: ScrollRevealProps) {
+export default function ScrollReveal({ children, delay = 0, className = '' }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const [hasAnimated, setHasAnimated] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
 
   useEffect(() => {
-    // Mark as mounted so we can start hiding elements for animation
     setIsMounted(true)
-
     const el = ref.current
     if (!el) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => setHasAnimated(true), delay)
-          observer.unobserve(entry.target)
+          setTimeout(() => setIsVisible(true), delay)
+          observer.unobserve(el)
         }
       },
-      { threshold: 0.05, rootMargin: '50px 0px -20px 0px' }
+      { threshold: 0.1, rootMargin: '50px' }
     )
+
     observer.observe(el)
     return () => observer.disconnect()
   }, [delay])
 
-  const transforms: Record<string, string> = {
-    up: 'translateY(30px)',
-    left: 'translateX(-30px)',
-    right: 'translateX(30px)',
-    fade: 'none',
-  }
-
-  // Before JS mounts: fully visible (SSR/no-JS friendly)
-  // After mount but before intersection: hidden with transform
-  // After intersection: animate in
-  const shouldHide = isMounted && !hasAnimated
+  // Before JS hydration: fully visible (no layout shift)
+  // After hydration: animate in when scrolled into view
+  const style: React.CSSProperties = isMounted
+    ? {
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+        transition: `opacity 0.6s ease-out, transform 0.6s ease-out`,
+      }
+    : {
+        // SSR / pre-hydration: fully visible
+        opacity: 1,
+        transform: 'none',
+      }
 
   return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: shouldHide ? 0 : 1,
-        transform: shouldHide ? transforms[direction] : 'none',
-        transition: isMounted ? 'opacity 0.6s ease-out, transform 0.6s ease-out' : 'none',
-      }}
-    >
+    <div ref={ref} style={style} className={className}>
       {children}
     </div>
   )

@@ -7,73 +7,47 @@ import ScrollReveal from '../../components/ScrollReveal'
 
 export const metadata: Metadata = {
   title: 'Our Process',
-  description: 'See how our 4-Phase Revenue System transforms businesses from invisible to generating consistent qualified leads.',
+  description: 'See how our 4-Phase Revenue System works. Marketing4Effect is building its own case study in real time.',
 }
 
 const processSteps = [
   {
-    phase: 'Phase 1',
-    title: 'We Decode Your Market',
-    description: 'Deep competitive analysis, ideal customer profiling, and channel strategy. You get absolute clarity on where to focus.',
-    details: [
-      'Analyze 10+ competitors in your space',
-      'Define your ideal customer with precision',
-      'Identify the 1-2 channels that will deliver fastest ROI',
-      'Map keywords and topics your prospects are searching',
-      'Build complete brand identity aligned to your positioning',
-    ],
-    result: 'A Revenue Strategy Brief that any team can execute. Your brand identity package with colors, typography, and voice guidelines.',
-    color: 'primary',
+    step: '01',
+    title: 'We Listen',
+    description: 'Before we touch a single tool, we sit down and understand your business. Who are your best customers? What makes them choose you over competitors? Where are you losing deals? This is not a questionnaire. It is a conversation.',
+    duration: 'Day 1-3',
   },
   {
-    phase: 'Phase 2',
-    title: 'We Build Your Digital Presence',
-    description: 'A lean authority website designed to convert visitors into qualified leads, backed by messaging that resonates.',
-    details: [
-      'SEO-optimized website with your brand identity',
-      'Messaging framework with tested headlines and CTAs',
-      'Lead capture system with qualification scoring',
-      'Email nurture sequence to warm leads automatically',
-      'Analytics tracking so every interaction is measured',
-    ],
-    result: 'A live website that captures and qualifies leads 24/7. Complete analytics showing exactly what is working.',
-    color: 'secondary',
+    step: '02',
+    title: 'We Research',
+    description: 'We study your competitors. Not just their websites, but their entire digital presence. Where they advertise, what they rank for, how they position themselves. We find the gaps they are leaving open for you.',
+    duration: 'Day 3-7',
   },
   {
-    phase: 'Phase 3',
-    title: 'We Activate Your Pipeline',
-    description: 'Targeted campaigns on the channels identified in Phase 1, driving qualified prospects to the assets built in Phase 2.',
-    details: [
-      'LinkedIn outbound targeting decision-makers in your ICP',
-      'Google Search ads capturing high-intent prospects',
-      'Content calendar building your authority week by week',
-      'WhatsApp integration for Nigerian-style lead conversion',
-      'Real-time pipeline dashboard tracking every lead',
-    ],
-    result: 'First qualified conversations within 14 days. A predictable pipeline of prospects who already understand your value.',
-    color: 'accent',
+    step: '03',
+    title: 'We Position',
+    description: 'Based on what we learn, we craft your positioning. This is the foundation everything else builds on. Your ideal customer profile, your unique value, your messaging. Written in plain English, not marketing speak.',
+    duration: 'Day 7-10',
   },
   {
-    phase: 'Phase 4',
-    title: 'We Compound Your Results',
-    description: 'Continuous optimization based on real data. We double down on what works and cut what does not.',
-    details: [
-      'Monthly performance reports with clear ROI calculations',
-      'A/B testing of headlines, CTAs, and landing pages',
-      'Budget reallocation based on performance data',
-      'Conversion rate optimization across the funnel',
-      'New channel evaluation and expansion planning',
-    ],
-    result: 'Your marketing compounds month over month. Each period builds on the last, creating an ever-widening competitive moat.',
-    color: 'primary',
+    step: '04',
+    title: 'We Build',
+    description: 'Your brand identity and website come to life. Every color, every word, every page is designed to turn visitors into conversations. We use AI tools to move fast without cutting corners.',
+    duration: 'Day 10-24',
+  },
+  {
+    step: '05',
+    title: 'We Activate',
+    description: 'Campaigns go live. LinkedIn outreach to decision-makers. Google ads targeting people actively searching for what you sell. Content that positions you as the authority in your space.',
+    duration: 'Day 24-45',
+  },
+  {
+    step: '06',
+    title: 'We Compound',
+    description: 'Every month, we look at what worked and what did not. We move budget to winners, cut losers, and test new approaches. Your marketing gets stronger every single month.',
+    duration: 'Ongoing',
   },
 ]
-
-const colorMap: Record<string, { bg: string; text: string; border: string; badge: string }> = {
-  primary: { bg: 'bg-primary-50', text: 'text-primary', border: 'border-primary-200', badge: 'bg-primary-100 text-primary-700' },
-  secondary: { bg: 'bg-secondary-50', text: 'text-secondary', border: 'border-secondary-200', badge: 'bg-secondary-100 text-secondary-700' },
-  accent: { bg: 'bg-accent-50', text: 'text-accent', border: 'border-accent-200', badge: 'bg-accent-100 text-accent-700' },
-}
 
 export default function CaseStudiesPage() {
   return (
@@ -84,15 +58,15 @@ export default function CaseStudiesPage() {
       <section className="pt-32 pb-20 bg-gradient-to-br from-neutral-50 via-primary-50/20 to-accent-50/10">
         <div className="container">
           <ScrollReveal>
-            <div className="text-center max-w-3xl mx-auto">
+            <div className="max-w-3xl">
               <span className="text-sm font-semibold text-primary uppercase tracking-wider">Our Process</span>
               <h1 className="mt-4 text-neutral-950">
-                From invisible to{' '}
-                <span className="gradient-text">undeniable</span>
+                How we turn invisible businesses into{' '}
+                <span className="gradient-text">market leaders</span>
               </h1>
               <p className="mt-6 text-xl text-neutral-600 leading-relaxed">
-                Here is exactly how we transform businesses from relying on referrals
-                to generating consistent, qualified leads through a systematic approach.
+                We are building our own case study in real time. This page shows
+                exactly how our process works, step by step, with nothing hidden.
               </p>
             </div>
           </ScrollReveal>
@@ -103,78 +77,103 @@ export default function CaseStudiesPage() {
       <section className="section bg-white">
         <div className="container">
           <div className="max-w-4xl mx-auto">
-            {processSteps.map((step, i) => {
-              const colors = colorMap[step.color]
-              return (
-                <ScrollReveal key={i}>
-                  <div className={`relative mb-16 last:mb-0 ${
-                    i < processSteps.length - 1 ? 'pb-16' : ''
-                  }`}>
-                    {/* Connector line */}
-                    {i < processSteps.length - 1 && (
-                      <div className="absolute left-6 top-16 bottom-0 w-0.5 bg-gradient-to-b from-primary-200 to-accent-200 hidden md:block" />
-                    )}
-
-                    <div className="flex gap-8">
-                      {/* Phase indicator */}
-                      <div className="hidden md:flex flex-col items-center">
-                        <div className={`w-12 h-12 rounded-full ${colors.badge} flex items-center justify-center font-heading font-bold text-sm flex-shrink-0`}>
-                          {String(i + 1).padStart(2, '0')}
-                        </div>
-                      </div>
-
-                      {/* Content */}
-                      <div className="flex-1">
-                        <span className={`inline-flex px-3 py-1 rounded-full text-xs font-semibold ${colors.badge} mb-3`}>
-                          {step.phase}
-                        </span>
-                        <h2 className="text-2xl md:text-3xl font-heading font-bold text-neutral-950 mb-3">
-                          {step.title}
-                        </h2>
-                        <p className="text-lg text-neutral-600 mb-6">{step.description}</p>
-
-                        <div className={`${colors.bg} rounded-xl p-6 border ${colors.border} mb-6`}>
-                          <h4 className="font-heading font-semibold text-neutral-900 mb-4">What we do:</h4>
-                          <ul className="space-y-3">
-                            {step.details.map((detail, j) => (
-                              <li key={j} className="flex items-start gap-3">
-                                <svg className={`w-5 h-5 ${colors.text} flex-shrink-0 mt-0.5`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span className="text-neutral-700">{detail}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="bg-white rounded-xl p-6 border border-neutral-100 shadow-sm">
-                          <div className="flex items-start gap-3">
-                            <svg className={`w-6 h-6 ${colors.text} flex-shrink-0 mt-0.5`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            <div>
-                              <span className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">The Result</span>
-                              <p className="text-neutral-800 font-medium mt-1">{step.result}</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+            {processSteps.map((item, i) => (
+              <ScrollReveal key={i} delay={i * 50}>
+                <div className="flex gap-8 mb-12 last:mb-0">
+                  {/* Timeline */}
+                  <div className="flex flex-col items-center flex-shrink-0">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                      <span className="text-white font-heading font-bold text-lg">{item.step}</span>
                     </div>
+                    {i < processSteps.length - 1 && (
+                      <div className="w-0.5 h-full bg-gradient-to-b from-primary/30 to-transparent mt-4" />
+                    )}
                   </div>
-                </ScrollReveal>
-              )
-            })}
-          </div>
 
-          {/* Bottom CTA */}
+                  {/* Content */}
+                  <div className="pb-12">
+                    <div className="flex items-center gap-3 mb-2">
+                      <h3 className="text-2xl font-heading font-bold text-neutral-950">{item.title}</h3>
+                      <span className="px-3 py-1 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">
+                        {item.duration}
+                      </span>
+                    </div>
+                    <p className="text-neutral-600 leading-relaxed text-lg">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Own Case Study */}
+      <section className="section-gradient">
+        <div className="container">
           <ScrollReveal>
-            <div className="text-center mt-16">
-              <p className="text-lg text-neutral-600 mb-6">
-                Ready to start your transformation?
+            <div className="max-w-3xl mx-auto text-center">
+              <span className="text-sm font-semibold text-primary-300 uppercase tracking-wider">Transparency</span>
+              <h2 className="mt-4 text-white">
+                We are our own first client
+              </h2>
+              <p className="mt-6 text-lg text-neutral-300 leading-relaxed">
+                Marketing4Effect is running the exact same 4-Phase system on ourselves.
+                We built our positioning, created our brand identity, launched this website,
+                and are now activating our pipeline. Every claim we make, we test on ourselves first.
               </p>
-              <Link href="/contact" className="btn-primary text-lg">
-                Book Your Free Audit
-              </Link>
+              <p className="mt-4 text-lg text-neutral-300 leading-relaxed">
+                As we sign clients and deliver results, their stories will appear here.
+                Real numbers, real outcomes, real businesses. No stock photos of
+                smiling people in suits.
+              </p>
+              <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-heading font-bold rounded-xl hover:bg-neutral-100 transition-all text-lg">
+                  Be Our Next Success Story
+                </Link>
+                <Link href="/pricing" className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-heading font-semibold rounded-xl hover:bg-white/10 transition-all text-lg">
+                  See Pricing
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* What Makes Us Different */}
+      <section className="section bg-white">
+        <div className="container">
+          <ScrollReveal>
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-3xl font-heading font-bold text-neutral-950 text-center mb-12">
+                Why this process works
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {[
+                  {
+                    title: 'Strategy Before Tactics',
+                    desc: 'Most agencies start building before they understand your market. We spend the first 10 days making sure every dollar goes to the right place.',
+                  },
+                  {
+                    title: 'Each Phase Compounds',
+                    desc: 'Phase 1 informs Phase 2. Phase 2 powers Phase 3. Phase 3 feeds Phase 4. The system gets stronger over time, not weaker.',
+                  },
+                  {
+                    title: 'You Own Everything',
+                    desc: 'Every document, every asset, every campaign. If you leave after any phase, you take it all with you. No hostage situations.',
+                  },
+                  {
+                    title: 'Built for Nigerian Business',
+                    desc: 'WhatsApp follow-ups, trust-based selling, relationship-driven decisions. We build for how your customers actually buy.',
+                  },
+                ].map((item, i) => (
+                  <div key={i} className="card">
+                    <h3 className="text-lg font-heading font-bold text-neutral-900 mb-2">{item.title}</h3>
+                    <p className="text-neutral-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </ScrollReveal>
         </div>

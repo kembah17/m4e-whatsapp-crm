@@ -21,7 +21,7 @@ export default function Hero() {
           <ScrollReveal>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-100/60 border border-primary-200/50 mb-8">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-sm font-medium text-primary-700">AI-Powered Marketing Systems</span>
+              <span className="text-sm font-medium text-primary-700">Built for Nigerian Businesses</span>
             </div>
           </ScrollReveal>
 
@@ -35,15 +35,15 @@ export default function Hero() {
           <ScrollReveal delay={200}>
             <p className="text-xl md:text-2xl text-neutral-600 font-body leading-relaxed mb-10 max-w-3xl">
               While you rely on referrals and hope, they&apos;re capturing every prospect
-              searching for what you sell. Our 4-Phase Revenue System changes that &mdash;
-              making the people who need you, know you.
+              searching for what you sell. We build the system that changes that &mdash;
+              making the businesses that need you, know you.
             </p>
           </ScrollReveal>
 
           <ScrollReveal delay={300}>
             <div className="flex flex-col sm:flex-row gap-4 mb-16">
               <Link href="/contact" className="btn-primary text-lg !py-4 !px-10">
-                Book Your Free Audit
+                Book a Strategy Call
                 <svg className="w-5 h-5 ml-2 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -61,8 +61,8 @@ export default function Hero() {
                   <svg className="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                 </div>
                 <div>
-                  <div className="text-2xl font-heading font-bold text-neutral-900">8-12</div>
-                  <div className="text-sm text-neutral-500">Days to complete strategy</div>
+                  <div className="text-2xl font-heading font-bold text-neutral-900">10 Days</div>
+                  <div className="text-sm text-neutral-500">Strategy complete</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -70,17 +70,17 @@ export default function Hero() {
                   <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <div className="text-2xl font-heading font-bold text-neutral-900">60</div>
-                  <div className="text-sm text-neutral-500">Days to first qualified leads</div>
+                  <div className="text-2xl font-heading font-bold text-neutral-900">You Own It</div>
+                  <div className="text-sm text-neutral-500">Every asset we build is yours</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-lg bg-secondary-100 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
+                  <svg className="w-5 h-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <div className="text-2xl font-heading font-bold text-neutral-900">4-Phase</div>
-                  <div className="text-sm text-neutral-500">Revenue system that compounds</div>
+                  <div className="text-2xl font-heading font-bold text-neutral-900">$1,700</div>
+                  <div className="text-sm text-neutral-500">Phase 1 starting price</div>
                 </div>
               </div>
             </div>

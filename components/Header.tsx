@@ -56,7 +56,7 @@ export default function Header() {
               </Link>
             ))}
             <Link href="/contact" className="btn-primary text-sm !py-3 !px-6">
-              Book Free Audit
+              Book a Strategy Call
             </Link>
           </nav>
 
@@ -100,7 +100,7 @@ export default function Header() {
               onClick={() => setIsMobileOpen(false)}
               className="btn-primary text-center mt-2"
             >
-              Book Free Audit
+              Book a Strategy Call
             </Link>
           </nav>
         </div>

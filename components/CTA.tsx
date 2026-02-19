@@ -1,38 +1,32 @@
-"use client"
 import Link from 'next/link'
 import ScrollReveal from './ScrollReveal'
 
 export default function CTA() {
   return (
-    <section className="section-gradient relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl" />
-
-      <div className="container relative z-10">
+    <section className="section bg-white">
+      <div className="container">
         <ScrollReveal>
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-white mb-6">
-              Ready to become the obvious choice?
+          <div className="bg-gradient-to-br from-primary-950 via-primary-900 to-accent-950 rounded-3xl p-10 md:p-16 text-center">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-6">
+              Your competitors are getting the customers that should be yours
             </h2>
-            <p className="text-xl text-neutral-300 mb-10 leading-relaxed">
-              Book a free 30-minute marketing audit. We will review your online presence,
-              analyze your competitors, and show you exactly where the opportunities are.
-              No pitch. Just clarity.
+            <p className="text-lg text-neutral-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+              Every month you wait, they get stronger online and you fall further behind.
+              A 30-minute strategy call costs you nothing. Walking away from it could cost you everything.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact" className="inline-flex items-center justify-center px-10 py-4 bg-white text-primary font-heading font-bold rounded-lg hover:bg-neutral-100 transition-all duration-300 shadow-xl hover:shadow-2xl text-lg">
-                Book Free Audit
+              <Link href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-heading font-bold rounded-xl hover:bg-neutral-100 transition-all text-lg">
+                Book a Strategy Call
                 <svg className="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </Link>
-              <Link href="/pricing" className="inline-flex items-center justify-center px-10 py-4 border-2 border-white/30 text-white font-heading font-semibold rounded-lg hover:bg-white/10 transition-all duration-300 text-lg">
-                View Pricing
+              <Link href="/pricing" className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-heading font-semibold rounded-xl hover:bg-white/10 transition-all text-lg">
+                See Pricing
               </Link>
             </div>
-            <p className="mt-8 text-sm text-neutral-400">
-              No commitment required. Takes 30 minutes. You keep the insights either way.
+            <p className="mt-6 text-sm text-neutral-400">
+              30 minutes. No pitch, no pressure. We review your situation and tell you honestly if we can help.
             </p>
           </div>
         </ScrollReveal>

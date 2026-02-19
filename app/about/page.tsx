@@ -7,46 +7,25 @@ import ScrollReveal from '../../components/ScrollReveal'
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'We are an AI-powered digital marketing agency building revenue systems for Nigerian businesses. Built for this market, not imported from abroad.',
+  description: 'Marketing4Effect is an AI-powered digital marketing agency built for Nigerian businesses. We make the businesses that need you, know you.',
 }
 
 const values = [
   {
-    title: 'Systems Over Tactics',
-    description: 'We build marketing infrastructure that compounds. Every piece connects to the next, creating a machine that generates leads predictably.',
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h8m-8 6h16" />
-      </svg>
-    ),
+    title: 'Radical Transparency',
+    description: 'You see exactly what we spend, what it brings in, and what we recommend next. No vanity metrics. No hiding behind jargon.',
   },
   {
-    title: 'Transparency First',
-    description: 'No vanity metrics. No hidden fees. Every naira is tracked, every result is measured, and every report tells the truth.',
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-      </svg>
-    ),
+    title: 'Skin in the Game',
+    description: 'Our Unicorn Programme means we take a percentage of the revenue we generate. If we do not deliver, we do not get paid. That is how confident we are.',
   },
   {
-    title: 'De-Risked Partnership',
-    description: 'Each phase delivers standalone value. You see results before committing further. Our Unicorn Model means we only win when you win.',
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-      </svg>
-    ),
+    title: 'Simplicity Over Complexity',
+    description: 'Marketing does not need to be complicated. We focus on what works, explain it in plain English, and cut everything that does not move the needle.',
   },
   {
-    title: 'Built for Nigeria',
-    description: 'We understand the Nigerian market. WhatsApp-first communication, trust-based selling, and strategies that work in this economy.',
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    ),
+    title: 'Built for Africa',
+    description: 'We understand how business works in Nigeria. WhatsApp conversations, trust-based relationships, and decisions made over lunch. We build for that reality.',
   },
 ]
 
@@ -62,13 +41,13 @@ export default function AboutPage() {
             <div className="max-w-3xl">
               <span className="text-sm font-semibold text-primary uppercase tracking-wider">About Us</span>
               <h1 className="mt-4 text-neutral-950">
-                We make the people who need you,{' '}
+                We make the businesses that need you,{' '}
                 <span className="gradient-text">know you.</span>
               </h1>
               <p className="mt-6 text-xl text-neutral-600 leading-relaxed">
-                Marketing4Effect is an AI-powered digital marketing agency that builds
-                revenue systems for established Nigerian businesses. We combine strategic
-                thinking with AI-powered execution to deliver results in weeks, not months.
+                Marketing4Effect exists because Nigerian businesses deserve marketing
+                that actually works. Not vanity metrics. Not jargon-filled reports.
+                Real customers walking through your door.
               </p>
             </div>
           </ScrollReveal>
@@ -81,50 +60,55 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <ScrollReveal direction="left">
               <div>
-                <span className="text-sm font-semibold text-primary uppercase tracking-wider">Our Story</span>
-                <h2 className="mt-4 text-neutral-950 mb-6">Born from frustration with the status quo</h2>
+                <h2 className="text-3xl font-heading font-bold text-neutral-950 mb-6">
+                  Why we started this
+                </h2>
                 <div className="space-y-4 text-neutral-600 leading-relaxed">
                   <p>
-                    We saw too many Nigerian businesses with excellent products and services
-                    struggling to find customers. Not because they were not good enough, but
-                    because nobody knew they existed.
+                    We watched too many Nigerian businesses get burned by marketing agencies.
+                    Agencies that charged premium fees, delivered reports full of numbers
+                    that meant nothing, and disappeared when asked about actual results.
                   </p>
                   <p>
-                    Meanwhile, traditional agencies were charging premium fees for random acts
-                    of marketing &mdash; a social media post here, a Google ad there &mdash; with no
-                    coherent system connecting it all.
+                    The pattern was always the same: big promises, confusing jargon,
+                    months of waiting, and nothing to show for it. Business owners felt
+                    stupid for not understanding their own marketing reports. They were
+                    not stupid. The reports were designed to confuse.
                   </p>
                   <p>
-                    We built Marketing4Effect to solve this. A systematic, phased approach that
-                    builds real marketing infrastructure. Not campaigns that disappear when the
-                    budget runs out, but systems that compound over time.
+                    We built Marketing4Effect to be the opposite. Every report is written
+                    so a business owner can understand it. Every phase delivers something
+                    you keep. And with our Unicorn Programme, we literally share the risk
+                    with you.
                   </p>
                   <p>
-                    By leveraging AI, we deliver in weeks what traditional agencies take months
-                    to produce &mdash; at a fraction of the cost. And our phased model means you
-                    see results before committing further.
+                    We use AI tools to work faster and smarter, but the thinking behind
+                    every strategy is deeply human. We understand Nigerian business culture,
+                    Nigerian buyers, and what it takes to build trust in this market.
                   </p>
                 </div>
               </div>
             </ScrollReveal>
 
             <ScrollReveal direction="right">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="card text-center">
-                  <div className="text-4xl font-heading font-bold gradient-text mb-2">4</div>
-                  <div className="text-sm text-neutral-500">Phase System</div>
-                </div>
-                <div className="card text-center">
-                  <div className="text-4xl font-heading font-bold gradient-text mb-2">60</div>
-                  <div className="text-sm text-neutral-500">Days to Pipeline</div>
-                </div>
-                <div className="card text-center">
-                  <div className="text-4xl font-heading font-bold gradient-text mb-2">AI</div>
-                  <div className="text-sm text-neutral-500">Powered Research</div>
-                </div>
-                <div className="card text-center">
-                  <div className="text-4xl font-heading font-bold gradient-text mb-2">0</div>
-                  <div className="text-sm text-neutral-500">Lock-in Contracts</div>
+              <div className="bg-gradient-to-br from-primary-950 via-primary-900 to-accent-950 rounded-3xl p-10">
+                <div className="space-y-8">
+                  <div>
+                    <div className="text-4xl font-heading font-bold text-white">60</div>
+                    <div className="text-sm text-neutral-300 mt-1">Days from start to first qualified leads</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-heading font-bold text-white">$1,700</div>
+                    <div className="text-sm text-neutral-300 mt-1">Starting price for Phase 1 &mdash; no lock-in</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-heading font-bold text-white">0</div>
+                    <div className="text-sm text-neutral-300 mt-1">Jargon in our reports. We checked.</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-heading font-bold text-accent-400">100%</div>
+                    <div className="text-sm text-neutral-300 mt-1">Of assets we build belong to you</div>
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
@@ -138,7 +122,9 @@ export default function AboutPage() {
           <ScrollReveal>
             <div className="text-center max-w-3xl mx-auto mb-16">
               <span className="text-sm font-semibold text-primary uppercase tracking-wider">Our Values</span>
-              <h2 className="mt-4 text-neutral-950">What we believe</h2>
+              <h2 className="mt-4 text-neutral-950">
+                What we believe
+              </h2>
             </div>
           </ScrollReveal>
 
@@ -146,11 +132,12 @@ export default function AboutPage() {
             {values.map((value, i) => (
               <ScrollReveal key={i} delay={i * 100}>
                 <div className="card h-full">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-100 to-accent-100 flex items-center justify-center text-primary mb-4">
-                    {value.icon}
-                  </div>
-                  <h3 className="text-xl font-heading font-bold text-neutral-900 mb-3">{value.title}</h3>
-                  <p className="text-neutral-600 leading-relaxed">{value.description}</p>
+                  <h3 className="text-xl font-heading font-bold text-neutral-900 mb-3">
+                    {value.title}
+                  </h3>
+                  <p className="text-neutral-600 leading-relaxed">
+                    {value.description}
+                  </p>
                 </div>
               </ScrollReveal>
             ))}
@@ -158,63 +145,55 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Approach */}
-      <section className="section-gradient">
+      {/* Differentiator */}
+      <section className="section bg-white">
         <div className="container">
           <ScrollReveal>
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="text-sm font-semibold text-primary-300 uppercase tracking-wider">Our Approach</span>
-              <h2 className="mt-4 text-white">How we are different</h2>
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-3xl font-heading font-bold text-neutral-950 mb-8 text-center">
+                How we are different
+              </h2>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b-2 border-neutral-200">
+                      <th className="text-left py-4 pr-4 font-heading font-semibold text-neutral-500 text-sm uppercase tracking-wider">What You Get</th>
+                      <th className="text-center py-4 px-4 font-heading font-semibold text-neutral-500 text-sm uppercase tracking-wider">Typical Agency</th>
+                      <th className="text-center py-4 pl-4 font-heading font-semibold text-primary text-sm uppercase tracking-wider">Marketing4Effect</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-sm">
+                    {[
+                      ['Reports you understand', false, true],
+                      ['Own everything we build', false, true],
+                      ['No lock-in contracts', false, true],
+                      ['Revenue-share pricing option', false, true],
+                      ['60-day results timeline', false, true],
+                      ['AI-powered speed', false, true],
+                      ['Nigerian market expertise', 'partial', true],
+                      ['Transparent spending', false, true],
+                    ].map(([feature, typical, m4e], i) => (
+                      <tr key={i} className="border-b border-neutral-100">
+                        <td className="py-3 pr-4 text-neutral-700">{feature as string}</td>
+                        <td className="py-3 px-4 text-center">
+                          {typical === true ? (
+                            <span className="text-green-500">&#10003;</span>
+                          ) : typical === 'partial' ? (
+                            <span className="text-amber-500">~</span>
+                          ) : (
+                            <span className="text-neutral-300">&#10005;</span>
+                          )}
+                        </td>
+                        <td className="py-3 pl-4 text-center">
+                          <span className="text-primary font-bold">&#10003;</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </ScrollReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: 'Traditional Agency',
-                items: ['Random campaigns', 'Monthly retainer from day one', 'Vanity metrics', 'Generic strategies', '3-6 month timelines'],
-                highlight: false,
-              },
-              {
-                title: 'Marketing4Effect',
-                items: ['Systematic 4-phase approach', 'Pay per phase, see results first', 'Pipeline metrics tied to revenue', 'Built for Nigerian market', '60 days to qualified leads'],
-                highlight: true,
-              },
-              {
-                title: 'DIY / Freelancers',
-                items: ['Disconnected tactics', 'No strategic foundation', 'Inconsistent quality', 'No accountability', 'Slow trial and error'],
-                highlight: false,
-              },
-            ].map((col, i) => (
-              <ScrollReveal key={i} delay={i * 150}>
-                <div className={`rounded-2xl p-8 h-full ${
-                  col.highlight
-                    ? 'bg-white text-neutral-900 shadow-2xl ring-2 ring-primary'
-                    : 'glass'
-                }`}>
-                  <h3 className={`text-xl font-heading font-bold mb-6 ${
-                    col.highlight ? 'gradient-text' : 'text-white'
-                  }`}>{col.title}</h3>
-                  <ul className="space-y-3">
-                    {col.items.map((item, j) => (
-                      <li key={j} className="flex items-start gap-3">
-                        {col.highlight ? (
-                          <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                          </svg>
-                        ) : (
-                          <svg className="w-5 h-5 text-neutral-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                          </svg>
-                        )}
-                        <span className={col.highlight ? 'text-neutral-700' : 'text-neutral-300'}>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
         </div>
       </section>
 

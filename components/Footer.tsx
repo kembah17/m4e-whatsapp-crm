@@ -14,10 +14,6 @@ const footerLinks = {
     { label: 'Pricing', href: '/pricing' },
     { label: 'Contact', href: '/contact' },
   ],
-  resources: [
-    { label: 'Free Marketing Audit', href: '/contact' },
-    { label: 'Blog', href: '#' },
-  ],
 }
 
 export default function Footer() {
@@ -36,8 +32,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm leading-relaxed mb-6">
-              AI-powered marketing systems that make the people who need you, know you.
-              Built for Nigerian businesses ready to grow.
+              We make the businesses that need you, know you.
+              Simple, effective, measurable online marketing that scales.
             </p>
             <div className="flex gap-3">
               <a href="#" className="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center hover:bg-primary transition-colors" aria-label="LinkedIn">
@@ -79,9 +75,9 @@ export default function Footer() {
           {/* CTA */}
           <div>
             <h4 className="font-heading font-semibold text-white text-sm uppercase tracking-wider mb-4">Ready to Grow?</h4>
-            <p className="text-sm mb-4">Book a free 30-minute marketing audit and discover your growth opportunities.</p>
+            <p className="text-sm mb-4">Book a 30-minute strategy call. We will review your situation and tell you honestly if we can help.</p>
             <Link href="/contact" className="btn-primary text-sm !py-3 !px-6">
-              Book Free Audit
+              Book a Strategy Call
             </Link>
           </div>
         </div>
