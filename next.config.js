@@ -20,4 +20,3 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
-// v8.1 deploy trigger
