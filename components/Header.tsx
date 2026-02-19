@@ -17,9 +17,9 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-white border-b border-neutral-200">
       <div className="container flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2 group">
           <span className="font-heading text-2xl font-bold text-primary">
-            Marketing<span className="text-accent">4</span>Effect
+            Marketing<span className="text-accent-500 group-hover:text-accent-400 transition-colors duration-200">4</span>Effect
           </span>
         </Link>
 
@@ -29,7 +29,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-body font-medium text-neutral-600 hover:text-primary transition-colors"
+              className="relative text-sm font-body font-medium text-neutral-600 hover:text-primary transition-colors duration-200 py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent-500 after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </Link>
@@ -38,7 +38,7 @@ export default function Header() {
 
         {/* CTA Button */}
         <div className="hidden md:block">
-          <Link href="/contact" className="btn-primary text-sm">
+          <Link href="/contact" className="btn-primary text-sm hover:shadow-lg hover:shadow-primary/20 transition-all duration-200">
             Book a Strategy Call
           </Link>
         </div>
@@ -68,7 +68,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-base font-body font-medium text-neutral-700 hover:text-primary py-2"
+                className="text-base font-body font-medium text-neutral-700 hover:text-primary py-2 border-l-2 border-transparent hover:border-accent-500 pl-3 transition-all duration-200"
               >
                 {link.label}
               </Link>

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import ScrollReveal from '@/components/ScrollReveal'
 
 const plans = [
   {
@@ -60,7 +61,7 @@ export default function Pricing() {
       {/* Hero */}
       <section className="bg-primary-950">
         <div className="container py-20 md:py-28 text-center">
-          <p className="text-sm font-body font-semibold uppercase tracking-widest text-primary-300 mb-4">
+          <p className="text-sm font-body font-semibold uppercase tracking-widest text-accent-400 mb-4">
             Pricing
           </p>
           <h1 className="text-white max-w-3xl mx-auto">
@@ -76,90 +77,104 @@ export default function Pricing() {
       <section className="section bg-white">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {plans.map((plan) => (
-              <div
-                key={plan.name}
-                className={`rounded-xl p-8 border-2 transition-all duration-300 ${
-                  plan.highlight
-                    ? 'border-primary bg-primary-50 shadow-lg scale-105'
-                    : 'border-neutral-200 bg-white hover:border-primary-200 hover:shadow-md'
-                }`}
-              >
-                <p className="text-sm font-body font-semibold text-primary uppercase tracking-wider">{plan.phase}</p>
-                <h3 className="text-xl font-heading font-bold text-neutral-900 mt-1">{plan.name}</h3>
-                <div className="mt-4 mb-2">
-                  <span className="text-4xl font-heading font-bold text-neutral-900">{plan.price}</span>
-                  <span className="text-neutral-500 ml-2">{plan.duration}</span>
-                </div>
-                <p className="text-neutral-600 leading-relaxed mb-6">{plan.description}</p>
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
-                      <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                      <span className="text-neutral-600 text-sm">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/contact"
-                  className={`block text-center py-3 rounded-lg font-body font-semibold transition-all duration-200 ${
+            {plans.map((plan, idx) => (
+              <ScrollReveal key={plan.name} delay={idx * 0.1}>
+                <div
+                  className={`relative rounded-xl p-8 border-2 transition-all duration-300 h-full ${
                     plan.highlight
-                      ? 'bg-primary text-white hover:bg-primary-600'
-                      : 'bg-neutral-100 text-neutral-800 hover:bg-primary hover:text-white'
+                      ? 'border-accent-500 bg-white shadow-lg scale-105'
+                      : 'border-neutral-200 bg-white hover:border-primary-200 hover:shadow-lg hover:scale-[1.02]'
                   }`}
                 >
-                  {plan.cta}
-                </Link>
-              </div>
+                  {/* Most Popular badge */}
+                  {plan.highlight && (
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                      <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-accent-500 text-white text-xs font-body font-bold uppercase tracking-wider shadow-md">
+                        Most Popular
+                      </span>
+                    </div>
+                  )}
+                  <p className="text-sm font-body font-semibold text-accent-600 uppercase tracking-wider">{plan.phase}</p>
+                  <h3 className="text-xl font-heading font-bold text-neutral-900 mt-1">{plan.name}</h3>
+                  <div className="mt-4 mb-2">
+                    <span className="text-4xl font-heading font-bold text-neutral-900">{plan.price}</span>
+                    <span className="text-neutral-500 ml-2">{plan.duration}</span>
+                  </div>
+                  <p className="text-neutral-600 leading-relaxed mb-6">{plan.description}</p>
+                  <ul className="space-y-3 mb-8">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3">
+                        <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span className="text-neutral-600 text-sm">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/contact"
+                    className={`block text-center py-3 rounded-lg font-body font-semibold transition-all duration-200 ${
+                      plan.highlight
+                        ? 'bg-accent-500 text-white hover:bg-accent-600'
+                        : 'bg-neutral-100 text-neutral-800 hover:bg-primary hover:text-white'
+                    }`}
+                  >
+                    {plan.cta}
+                  </Link>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
 
           {/* Unicorn Programme */}
-          <div className="mt-16 bg-primary-950 rounded-2xl p-8 md:p-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              <div>
-                <p className="text-sm font-body font-semibold uppercase tracking-widest text-accent mb-2">The Unicorn Programme</p>
-                <h2 className="text-2xl md:text-3xl font-heading font-bold text-white mb-4">
-                  Pay Less Upfront. Share the Results.
-                </h2>
-                <p className="text-neutral-300 leading-relaxed">
-                  Not ready for the full investment? Our Unicorn Programme lets you start with a $3,000 strategy session, then we work on a revenue-share basis. We only win when you win.
-                </p>
-              </div>
-              <div className="bg-white/10 rounded-xl p-6 backdrop-blur-sm">
-                <ul className="space-y-3">
-                  {[
-                    '$3,000 one-time strategy and setup fee',
-                    '10-20% revenue share on campaign-generated business',
-                    'Revenue share negotiated after year one',
-                    'Full transparency on attribution and tracking',
-                    'We are invested in your success',
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <svg className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                      <span className="text-neutral-200 text-sm">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/contact" className="mt-6 block text-center py-3 rounded-lg bg-accent text-neutral-900 font-body font-bold hover:bg-accent-400 transition-all duration-200">
-                  Ask About the Unicorn Programme
-                </Link>
+          <ScrollReveal>
+            <div className="mt-16 bg-primary-950 rounded-2xl p-8 md:p-12">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                  <p className="text-sm font-body font-semibold uppercase tracking-widest text-accent-400 mb-2">The Unicorn Programme</p>
+                  <h2 className="text-2xl md:text-3xl font-heading font-bold text-white mb-4">
+                    Pay Less Upfront. Share the Results.
+                  </h2>
+                  <p className="text-neutral-300 leading-relaxed">
+                    Not ready for the full investment? Our Unicorn Programme lets you start with a $3,000 strategy session, then we work on a revenue-share basis. We only win when you win.
+                  </p>
+                </div>
+                <div className="bg-white/10 rounded-xl p-6 backdrop-blur-sm border border-accent-500/20">
+                  <ul className="space-y-3">
+                    {[
+                      '$3,000 one-time strategy and setup fee',
+                      '10-20% revenue share on campaign-generated business',
+                      'Revenue share negotiated after year one',
+                      'Full transparency on attribution and tracking',
+                      'We are invested in your success',
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <svg className="w-5 h-5 text-accent-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span className="text-neutral-200 text-sm">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/contact" className="mt-6 block text-center py-3 rounded-lg bg-accent-500 text-white font-body font-bold hover:bg-accent-400 transition-all duration-200">
+                    Ask About the Unicorn Programme
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="section bg-neutral-50">
         <div className="container max-w-3xl">
-          <div className="text-center mb-12">
-            <h2 className="section-title">Common Questions</h2>
-          </div>
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <p className="text-sm font-body font-semibold uppercase tracking-widest text-accent-500 mb-3">FAQ</p>
+              <h2 className="section-title">Common Questions</h2>
+            </div>
+          </ScrollReveal>
           <div className="space-y-6">
             {[
               {
@@ -182,11 +197,13 @@ export default function Pricing() {
                 q: 'What is the Unicorn Programme exactly?',
                 a: 'Instead of paying the full phase fees, you pay a reduced upfront fee and we take a percentage of the revenue our marketing generates for you. It means we are financially invested in your success.',
               },
-            ].map((faq) => (
-              <div key={faq.q} className="bg-white rounded-xl p-6 border border-neutral-200">
-                <h3 className="text-lg font-heading font-bold text-neutral-900 mb-2">{faq.q}</h3>
-                <p className="text-neutral-600 leading-relaxed">{faq.a}</p>
-              </div>
+            ].map((faq, idx) => (
+              <ScrollReveal key={faq.q} delay={idx * 0.05}>
+                <div className="bg-white rounded-xl p-6 border border-neutral-200">
+                  <h3 className="text-lg font-heading font-bold text-neutral-900 mb-2">{faq.q}</h3>
+                  <p className="text-neutral-600 leading-relaxed">{faq.a}</p>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

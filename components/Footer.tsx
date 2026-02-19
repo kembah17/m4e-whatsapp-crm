@@ -17,6 +17,8 @@ const footerLinks = {
 export default function Footer() {
   return (
     <footer className="bg-neutral-900 text-neutral-300">
+      {/* Gold accent line at top */}
+      <div className="h-1 bg-gradient-to-r from-accent-700 via-accent-500 to-accent-700" />
       <div className="container py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           {/* Brand */}
@@ -31,11 +33,11 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-heading text-sm font-semibold text-white uppercase tracking-wider mb-4">Our Process</h4>
+            <h4 className="font-heading text-sm font-semibold text-accent-400 uppercase tracking-wider mb-4">Our Process</h4>
             <ul className="space-y-2">
               {footerLinks.services.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-neutral-400 hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm text-neutral-400 hover:text-white transition-colors duration-200">
                     {link.label}
                   </Link>
                 </li>
@@ -45,11 +47,11 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="font-heading text-sm font-semibold text-white uppercase tracking-wider mb-4">Company</h4>
+            <h4 className="font-heading text-sm font-semibold text-accent-400 uppercase tracking-wider mb-4">Company</h4>
             <ul className="space-y-2">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-neutral-400 hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm text-neutral-400 hover:text-white transition-colors duration-200">
                     {link.label}
                   </Link>
                 </li>
@@ -59,11 +61,11 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-heading text-sm font-semibold text-white uppercase tracking-wider mb-4">Get In Touch</h4>
+            <h4 className="font-heading text-sm font-semibold text-accent-400 uppercase tracking-wider mb-4">Get In Touch</h4>
             <ul className="space-y-2 text-sm text-neutral-400">
               <li>Lagos, Nigeria</li>
               <li>
-                <a href="mailto:hello@marketing4effect.com" className="hover:text-white transition-colors">
+                <a href="mailto:hello@marketing4effect.com" className="hover:text-accent-400 transition-colors duration-200">
                   hello@marketing4effect.com
                 </a>
               </li>
