@@ -1,385 +1,356 @@
-import ScrollReveal from '@/components/ScrollReveal';
-import Link from 'next/link';
+"use client"
 
-/* ───────────────────────── HERO ───────────────────────── */
-function Hero() {
-  return (
-    <section className="relative min-h-screen flex items-center bg-primary-950 overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-950" />
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-secondary-500/10 rounded-full blur-[128px]" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent-500/5 rounded-full blur-[96px]" />
-      </div>
+import Image from 'next/image'
+import Link from 'next/link'
+import ScrollReveal from '@/components/ScrollReveal'
+import {
+  Search,
+  Globe,
+  Users,
+  TrendingUp,
+  ArrowRight,
+  Star,
+  CheckCircle2,
+  Sparkles,
+  Target,
+  BarChart3,
+} from 'lucide-react'
 
-      <div className="container-premium relative z-10 py-32 lg:py-0">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left: Copy */}
-          <div>
-            <span className="inline-block text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold mb-6">
-              Online Marketing Agency
-            </span>
-            <h1 className="font-heading font-bold text-white text-5xl md:text-6xl lg:text-7xl tracking-tighter leading-[1.05] mb-6">
-              We Make Businesses That Need You,{' '}
-              <span className="bg-gradient-to-r from-accent-400 to-accent-600 bg-clip-text text-transparent">
-                Know You
-              </span>
-            </h1>
-            <p className="text-lg lg:text-xl text-neutral-300 leading-relaxed max-w-xl mb-10">
-              Simple, effective, measurable online marketing that scales.
-              From your first strategy session to your first new customers
-              in 60 days.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-full font-semibold bg-accent-500 hover:bg-accent-600 text-primary-950 px-8 py-4 text-base transition-all duration-200 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/30"
-              >
-                Start Growing Today
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center rounded-full font-semibold border-2 border-white/20 hover:bg-white/10 text-white px-8 py-4 text-base transition-all duration-200"
-              >
-                See How It Works
-              </Link>
-            </div>
-          </div>
-
-          {/* Right: Geometric SVG */}
-          <div className="hidden lg:flex items-center justify-center">
-            <div className="relative w-[480px] h-[480px]">
-              {/* Glow */}
-              <div className="absolute inset-0 bg-accent-500/10 rounded-full blur-[64px]" />
-              <svg viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg" className="relative z-10">
-                {/* Outer ring */}
-                <circle cx="240" cy="240" r="200" stroke="url(#grad1)" strokeWidth="1" opacity="0.3" />
-                <circle cx="240" cy="240" r="160" stroke="url(#grad1)" strokeWidth="1" opacity="0.2" />
-                {/* Geometric shapes */}
-                <polygon points="240,80 380,320 100,320" stroke="url(#grad2)" strokeWidth="1.5" fill="none" opacity="0.4" />
-                <polygon points="240,400 100,160 380,160" stroke="url(#grad3)" strokeWidth="1.5" fill="none" opacity="0.3" />
-                {/* Center diamond */}
-                <polygon points="240,140 340,240 240,340 140,240" stroke="url(#grad2)" strokeWidth="2" fill="url(#grad4)" opacity="0.6" />
-                {/* Accent dots */}
-                <circle cx="240" cy="80" r="4" fill="#D4940A" opacity="0.8" />
-                <circle cx="380" cy="320" r="4" fill="#D4940A" opacity="0.6" />
-                <circle cx="100" cy="320" r="4" fill="#D4940A" opacity="0.6" />
-                <circle cx="240" cy="140" r="3" fill="#D4940A" />
-                <circle cx="340" cy="240" r="3" fill="#D4940A" />
-                <circle cx="240" cy="340" r="3" fill="#D4940A" />
-                <circle cx="140" cy="240" r="3" fill="#D4940A" />
-                {/* Connecting lines */}
-                <line x1="240" y1="80" x2="240" y2="140" stroke="#D4940A" strokeWidth="0.5" opacity="0.4" />
-                <line x1="380" y1="320" x2="340" y2="240" stroke="#D4940A" strokeWidth="0.5" opacity="0.4" />
-                <line x1="100" y1="320" x2="140" y2="240" stroke="#D4940A" strokeWidth="0.5" opacity="0.4" />
-                <defs>
-                  <linearGradient id="grad1" x1="0" y1="0" x2="480" y2="480">
-                    <stop offset="0%" stopColor="#4F46E5" />
-                    <stop offset="100%" stopColor="#9E46E5" />
-                  </linearGradient>
-                  <linearGradient id="grad2" x1="100" y1="80" x2="380" y2="400">
-                    <stop offset="0%" stopColor="#D4940A" />
-                    <stop offset="100%" stopColor="#4F46E5" />
-                  </linearGradient>
-                  <linearGradient id="grad3" x1="100" y1="400" x2="380" y2="80">
-                    <stop offset="0%" stopColor="#9E46E5" />
-                    <stop offset="100%" stopColor="#D4940A" />
-                  </linearGradient>
-                  <linearGradient id="grad4" x1="140" y1="140" x2="340" y2="340">
-                    <stop offset="0%" stopColor="#D4940A" stopOpacity="0.05" />
-                    <stop offset="100%" stopColor="#4F46E5" stopOpacity="0.1" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────────────────── FEATURES ───────────────────────── */
 const features = [
   {
-    num: '01',
-    title: 'We Learn Your Business',
-    desc: 'Before we touch a single ad or write a single word, we sit down and understand what makes your business tick. Your customers, your competitors, your strengths.',
+    icon: Search,
+    title: 'Find Your Ideal Customers',
+    description:
+      'We dig into your market to find out exactly who needs what you offer, where they spend time online, and what makes them choose.',
+    color: 'from-[#4F46E5] to-[#6366f1]',
   },
   {
-    num: '02',
-    title: 'We Build What Works',
-    desc: 'No fancy websites that look pretty but do nothing. We build pages that turn visitors into customers, with clear messages and easy next steps.',
+    icon: Globe,
+    title: 'Build a Presence That Sells',
+    description:
+      'Your website, your profiles, your content — all working together to make the right first impression and turn visitors into enquiries.',
+    color: 'from-[#9E46E5] to-[#a855f7]',
   },
   {
-    num: '03',
-    title: 'We Bring You Customers',
-    desc: 'We put your business in front of the right people at the right time. Then we track every click, every call, every new customer so you know exactly what you are getting.',
+    icon: Users,
+    title: 'Bring In Real Customers',
+    description:
+      'Targeted campaigns that put your business in front of people who are already looking for what you do. No wasted spend.',
+    color: 'from-[#D4940A] to-[#E8B931]',
   },
-];
-
-function Features() {
-  return (
-    <section className="py-24 lg:py-32 bg-white">
-      <div className="container-premium">
-        <ScrollReveal>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="section-label">Why Choose Us</span>
-            <h2 className="section-title">Marketing That Actually Makes Sense</h2>
-            <p className="section-subtitle mx-auto">
-              No jargon. No vanity metrics. Just a clear plan to get more customers through your door.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {features.map((f) => (
-            <ScrollReveal key={f.num}>
-              <div className="card-premium p-8 h-full">
-                <div className="w-12 h-12 rounded-2xl bg-accent-50 flex items-center justify-center mb-6">
-                  <span className="text-accent-500 font-heading font-bold text-lg">{f.num}</span>
-                </div>
-                <h3 className="text-xl font-heading font-bold text-neutral-900 mb-3">{f.title}</h3>
-                <p className="text-neutral-600 leading-relaxed">{f.desc}</p>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────────────────── HOW IT WORKS ───────────────────────── */
-const steps = [
   {
-    num: '1',
+    icon: TrendingUp,
+    title: 'Grow Month After Month',
+    description:
+      'Ongoing support that tracks what works, fixes what doesn’t, and keeps your marketing moving forward with clear monthly reports.',
+    color: 'from-[#4F46E5] to-[#9E46E5]',
+  },
+]
+
+const phases = [
+  {
+    number: '01',
     title: 'Know Your Market',
-    desc: 'We research your industry, study your competitors, and find out exactly where your customers are looking online.',
+    description:
+      'Deep research into your industry, competitors, and ideal customers. We find the gaps and opportunities others miss.',
+    icon: Target,
   },
   {
-    num: '2',
+    number: '02',
     title: 'Build Your Presence',
-    desc: 'We create a website and online profiles that make your business look as good as it actually is.',
+    description:
+      'A professional website, polished profiles, and content that positions you as the clear choice in your market.',
+    icon: Globe,
   },
   {
-    num: '3',
+    number: '03',
     title: 'Get Customers',
-    desc: 'We run targeted campaigns that put your business in front of people who are actively looking for what you sell.',
+    description:
+      'Targeted advertising and outreach that brings qualified leads to your door — people ready to buy.',
+    icon: Users,
   },
   {
-    num: '4',
+    number: '04',
     title: 'Grow Every Month',
-    desc: 'We track the numbers, find what works best, and do more of it. Your marketing gets better every single month.',
+    description:
+      'Monthly reporting, campaign adjustments, and fresh content that keeps your growth steady and measurable.',
+    icon: BarChart3,
   },
-];
+]
 
-function HowItWorks() {
-  return (
-    <section className="py-24 lg:py-32 bg-neutral-50">
-      <div className="container-premium">
-        <ScrollReveal>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="section-label">Our Process</span>
-            <h2 className="section-title">Four Steps to More Customers</h2>
-            <p className="section-subtitle mx-auto">
-              A proven system that takes you from invisible online to fully booked. Step by step.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {steps.map((s) => (
-            <ScrollReveal key={s.num}>
-              <div className="card-premium p-8 flex gap-6">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-accent-500/20">
-                  <span className="text-white font-heading font-bold text-xl">{s.num}</span>
-                </div>
-                <div>
-                  <h3 className="text-xl font-heading font-bold text-neutral-900 mb-2">{s.title}</h3>
-                  <p className="text-neutral-600 leading-relaxed">{s.desc}</p>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────────────────── TESTIMONIALS ───────────────────────── */
 const testimonials = [
   {
-    quote: 'Before M4E, we were spending money on ads with nothing to show for it. Within three months, we had a steady stream of new enquiries every week. Real people, ready to buy.',
-    name: 'Adebayo Ogundimu',
-    role: 'CEO, Ogundimu & Partners',
-    city: 'Lagos',
+    name: 'Adebayo Ogunlesi',
+    role: 'CEO, TechBridge Solutions',
+    quote:
+      'Marketing4Effect transformed how we reach our customers. Within three months, our enquiries doubled and we could actually see where every naira was going.',
+    rating: 5,
   },
   {
-    quote: 'They explained everything in plain English. No confusing reports, no tech jargon. Just clear numbers showing how many new customers we got and how much each one cost us.',
-    name: 'Ngozi Eze',
-    role: 'Managing Director, Eze Logistics',
-    city: 'Port Harcourt',
+    name: 'Funke Adeyemi',
+    role: 'Founder, GreenLeaf Organics',
+    quote:
+      'They didn’t just build us a website — they built us a system that brings in new customers every week. The monthly reports make it easy to see the value.',
+    rating: 5,
   },
   {
-    quote: 'We tried three agencies before M4E. The difference? They actually listened to what our business needed instead of selling us things we did not need.',
-    name: 'Ibrahim Musa',
-    role: 'Founder, Musa Properties',
-    city: 'Abuja',
+    name: 'Chukwuma Eze',
+    role: 'Director, Precision Engineering Ltd',
+    quote:
+      'Before Marketing4Effect, we relied entirely on word of mouth. Now we have a steady stream of qualified leads from our online presence.',
+    rating: 5,
   },
-];
+]
 
-function Stars() {
-  return (
-    <div className="flex gap-1 mb-4">
-      {[...Array(5)].map((_, i) => (
-        <svg key={i} className="w-5 h-5 text-accent-500" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-        </svg>
-      ))}
-    </div>
-  );
-}
-
-function Testimonials() {
-  return (
-    <section className="py-24 lg:py-32 bg-primary-950">
-      <div className="container-premium">
-        <ScrollReveal>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold mb-4 block">
-              Client Stories
-            </span>
-            <h2 className="font-heading font-bold text-white text-4xl lg:text-5xl tracking-tight mb-4">
-              Real Results for Real Businesses
-            </h2>
-            <p className="text-lg text-neutral-400 leading-relaxed">
-              Do not take our word for it. Here is what our clients have to say.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((t) => (
-            <ScrollReveal key={t.name}>
-              <div className="bg-primary-900/50 border border-neutral-700/30 rounded-2xl p-8 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-                <Stars />
-                <div className="mb-6">
-                  <span className="text-accent-500 text-4xl font-heading leading-none">&ldquo;</span>
-                  <p className="text-neutral-300 leading-relaxed mt-2">{t.quote}</p>
-                </div>
-                <div className="border-t border-neutral-700/30 pt-4">
-                  <p className="text-white font-semibold">{t.name}</p>
-                  <p className="text-neutral-400 text-sm">{t.role}</p>
-                  <p className="text-accent-500 text-sm">{t.city}</p>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────────────────── CTA ───────────────────────── */
-function CTASection() {
-  return (
-    <section className="py-24 lg:py-32 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-950 relative overflow-hidden">
-      {/* Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent-500/5 rounded-full blur-[128px]" />
-
-      <div className="container-premium relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left */}
-          <div>
-            <span className="text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold mb-4 block">
-              Get Started
-            </span>
-            <h2 className="font-heading font-bold text-white text-4xl lg:text-5xl tracking-tight mb-6">
-              Ready to Get More Customers?
-            </h2>
-            <p className="text-lg text-neutral-300 leading-relaxed mb-8">
-              Book a free 30-minute call. We will look at your business, your market, and tell you exactly what we would do to bring you more customers.
-            </p>
-            <ul className="space-y-4">
-              {[
-                'Free market analysis of your industry',
-                'Clear plan with real numbers',
-                'No obligation, no pressure',
-                'Results within 60 days or your money back',
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-neutral-300">
-                  <svg className="w-5 h-5 text-accent-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Right: Contact Form Card */}
-          <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-premium">
-            <h3 className="font-heading font-bold text-neutral-900 text-2xl mb-2">Book Your Free Call</h3>
-            <p className="text-neutral-500 mb-8">Fill in your details and we will be in touch within 24 hours.</p>
-            <form className="space-y-5">
-              <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-1.5">Full Name</label>
-                <input
-                  type="text"
-                  placeholder="Your full name"
-                  className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-1.5">Email Address</label>
-                <input
-                  type="email"
-                  placeholder="you@company.com"
-                  className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-1.5">Phone Number</label>
-                <input
-                  type="tel"
-                  placeholder="+234 ..."
-                  className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-1.5">Tell Us About Your Business</label>
-                <textarea
-                  rows={3}
-                  placeholder="What does your business do? What are you looking for?"
-                  className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400 resize-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full rounded-full font-semibold bg-accent-500 hover:bg-accent-600 text-primary-950 px-8 py-4 text-base transition-all duration-200 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/30"
-              >
-                Book My Free Call
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────────────────── PAGE ───────────────────────── */
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Features />
-      <HowItWorks />
-      <Testimonials />
-      <CTASection />
+      {/* ===== HERO SECTION ===== */}
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <Image
+            src="/images/hero-photo.png"
+            alt="Distinguished businessman welcoming clients in modern office"
+            fill
+            className="object-cover object-center"
+            priority
+            quality={90}
+          />
+          {/* Dark overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F1A]/90 via-[#0F0F1A]/70 to-[#0F0F1A]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F1A] via-transparent to-[#0F0F1A]/30" />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 py-32 lg:py-0">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-8">
+              <Sparkles size={14} className="text-[#D4940A]" />
+              <span className="text-sm font-medium text-[#D4940A]">
+                Online Marketing That Works
+              </span>
+            </div>
+
+            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
+              <span className="gradient-text-light">
+                We make businesses that need you, know you
+              </span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-10">
+              Clear strategy. Strong online presence. Real customers.
+              We help businesses across Nigeria get found by the people
+              who need them most.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link href="/contact" className="btn-gold text-lg">
+                Start Growing Today
+                <ArrowRight size={20} className="ml-2" />
+              </Link>
+              <Link href="/services" className="btn-outline text-lg">
+                See How It Works
+              </Link>
+            </div>
+
+            {/* Trust indicators */}
+            <div className="mt-12 flex items-center gap-8 text-white/40 text-sm">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-[#D4940A]" />
+                <span>No long-term contracts</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-[#D4940A]" />
+                <span>Clear monthly reports</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom gradient fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F8F7F4] to-transparent" />
+      </section>
+
+      {/* ===== FEATURES SECTION ===== */}
+      <section className="section-light relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <span className="inline-block text-sm font-semibold uppercase tracking-wider text-[#4F46E5] mb-4">
+                What We Do
+              </span>
+              <h2 className="font-heading text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
+                Everything you need to{' '}
+                <span className="gradient-text">get found online</span>
+              </h2>
+              <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
+                From market research to monthly growth — we handle your entire
+                online marketing so you can focus on running your business.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {features.map((feature, i) => (
+              <ScrollReveal key={feature.title} delay={i * 100}>
+                <div className="card-premium bg-white group cursor-default h-full">
+                  <div
+                    className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} mb-6 shadow-lg transition-transform duration-500 group-hover:scale-110`}
+                  >
+                    <feature.icon size={24} className="text-white" />
+                  </div>
+                  <h3 className="font-heading text-xl font-bold text-neutral-900 mb-3">
+                    {feature.title}
+                  </h3>
+                  <p className="text-neutral-600 leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== HOW IT WORKS SECTION ===== */}
+      <section className="section-dark relative py-24 lg:py-32 overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-[#4F46E5]/10 to-[#9E46E5]/5 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <span className="inline-block text-sm font-semibold uppercase tracking-wider text-[#D4940A] mb-4">
+                Our Process
+              </span>
+              <h2 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6">
+                Four phases to{' '}
+                <span className="gradient-text-light">real growth</span>
+              </h2>
+              <p className="text-lg text-white/60 max-w-2xl mx-auto">
+                A clear, step-by-step approach that takes you from unknown
+                to unmissable in your market.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {phases.map((phase, i) => (
+              <ScrollReveal key={phase.number} delay={i * 120}>
+                <div className="card-dark group cursor-default h-full">
+                  <div className="flex items-center gap-3 mb-6">
+                    <span className="text-3xl font-heading font-bold text-[#D4940A]/30">
+                      {phase.number}
+                    </span>
+                    <div className="h-px flex-1 bg-gradient-to-r from-[#D4940A]/20 to-transparent" />
+                  </div>
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/5 border border-white/10 mb-5 transition-colors duration-500 group-hover:border-[#D4940A]/30">
+                    <phase.icon size={22} className="text-[#4F46E5]" />
+                  </div>
+                  <h3 className="font-heading text-lg font-bold text-white mb-3">
+                    {phase.title}
+                  </h3>
+                  <p className="text-sm text-white/50 leading-relaxed">
+                    {phase.description}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal delay={500}>
+            <div className="text-center mt-12">
+              <Link href="/services" className="btn-gold">
+                Explore Our Services
+                <ArrowRight size={18} className="ml-2" />
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ===== TESTIMONIALS SECTION ===== */}
+      <section className="section-cream relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <span className="inline-block text-sm font-semibold uppercase tracking-wider text-[#9E46E5] mb-4">
+                Client Stories
+              </span>
+              <h2 className="font-heading text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
+                Trusted by businesses{' '}
+                <span className="gradient-text">across Nigeria</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, i) => (
+              <ScrollReveal key={testimonial.name} delay={i * 100}>
+                <div className="card-premium bg-white h-full flex flex-col">
+                  {/* Stars */}
+                  <div className="flex gap-1 mb-6">
+                    {Array.from({ length: testimonial.rating }).map((_, j) => (
+                      <Star
+                        key={j}
+                        size={18}
+                        className="fill-[#D4940A] text-[#D4940A]"
+                      />
+                    ))}
+                  </div>
+                  <blockquote className="text-neutral-700 leading-relaxed mb-6 flex-1">
+                    &ldquo;{testimonial.quote}&rdquo;
+                  </blockquote>
+                  <div className="pt-6 border-t border-neutral-100">
+                    <p className="font-heading font-semibold text-neutral-900">
+                      {testimonial.name}
+                    </p>
+                    <p className="text-sm text-neutral-500">
+                      {testimonial.role}
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== CTA SECTION ===== */}
+      <section className="relative py-24 lg:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
+
+        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-8 text-center">
+          <ScrollReveal>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-8">
+              <Sparkles size={14} className="text-[#D4940A]" />
+              <span className="text-sm font-medium text-[#D4940A]">
+                Ready to Grow?
+              </span>
+            </div>
+
+            <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+              Let’s make your business{' '}
+              <span className="gradient-text-light">impossible to ignore</span>
+            </h2>
+
+            <p className="text-lg text-white/60 max-w-2xl mx-auto mb-10">
+              Book a free consultation and we’ll show you exactly how
+              we’d grow your business online. No pressure, no jargon —
+              just a clear plan.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/contact" className="btn-gold text-lg animate-glow-pulse">
+                Book Your Free Consultation
+                <ArrowRight size={20} className="ml-2" />
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
     </>
-  );
+  )
 }

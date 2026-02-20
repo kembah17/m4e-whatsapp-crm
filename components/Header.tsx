@@ -1,6 +1,9 @@
-'use client';
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
+"use client"
+
+import { useState, useEffect } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { Menu, X } from 'lucide-react'
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -8,133 +11,125 @@ const navLinks = [
   { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
-];
+]
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const handleScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    setIsOpen(false)
+  }, [pathname])
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'backdrop-blur-xl bg-white/80 border-b border-neutral-200/60 shadow-sm'
+          ? 'glass-nav shadow-lg shadow-black/10'
           : 'bg-transparent'
       }`}
     >
-      <div className="container-premium">
-        <nav className="flex items-center justify-between h-20">
+      <nav className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center shadow-lg">
-              <span className="text-white font-heading font-bold text-lg">M</span>
-            </div>
-            <div className="flex flex-col">
-              <span className={`font-heading font-bold text-lg leading-tight tracking-tight transition-colors ${
-                scrolled ? 'text-primary-950' : 'text-white'
-              }`}>
-                Marketing4Effect
-              </span>
-              <span className={`text-[10px] uppercase tracking-[0.15em] font-medium transition-colors ${
-                scrolled ? 'text-accent-500' : 'text-accent-400'
-              }`}>
-                M4E
+          <Link href="/" className="group flex items-center gap-2">
+            <div className="flex items-center gap-1">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#D4940A] to-[#E8B931] shadow-lg shadow-[#D4940A]/20 transition-shadow duration-300 group-hover:shadow-[#D4940A]/40" />
+              <span className="font-heading text-xl font-bold text-white">
+                Marketing<span className="text-[#D4940A]">4</span>Effect
               </span>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                  scrolled
-                    ? 'text-neutral-600 hover:text-primary-950 hover:bg-neutral-100'
-                    : 'text-white/80 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop CTA */}
-          <div className="hidden lg:block">
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
+                    isActive
+                      ? 'text-[#D4940A]'
+                      : 'text-white/70 hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-6 rounded-full bg-gradient-to-r from-[#D4940A] to-[#E8B931]" />
+                  )}
+                </Link>
+              )
+            })}
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full font-medium bg-accent-500 hover:bg-accent-600 text-primary-950 transition-all duration-200 text-sm px-6 py-2.5 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/30"
+              className="ml-4 btn-gold text-sm !px-6 !py-2.5"
             >
               Get Started
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Toggle */}
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden relative w-10 h-10 flex items-center justify-center"
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden relative z-50 p-2 text-white"
             aria-label="Toggle menu"
           >
-            <div className="flex flex-col gap-1.5">
-              <span
-                className={`block w-6 h-0.5 transition-all duration-300 ${
-                  mobileOpen
-                    ? `rotate-45 translate-y-2 ${scrolled ? 'bg-primary-950' : 'bg-white'}`
-                    : scrolled ? 'bg-primary-950' : 'bg-white'
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 transition-all duration-300 ${
-                  mobileOpen ? 'opacity-0' : scrolled ? 'bg-primary-950' : 'bg-white'
-                }`}
-              />
-              <span
-                className={`block w-6 h-0.5 transition-all duration-300 ${
-                  mobileOpen
-                    ? `-rotate-45 -translate-y-2 ${scrolled ? 'bg-primary-950' : 'bg-white'}`
-                    : scrolled ? 'bg-primary-950' : 'bg-white'
-                }`}
-              />
-            </div>
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
-        </nav>
-      </div>
+        </div>
 
-      {/* Mobile Menu */}
-      <div
-        className={`lg:hidden transition-all duration-300 overflow-hidden ${
-          mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-        }`}
-      >
-        <div className="backdrop-blur-xl bg-white/95 border-t border-neutral-200/60 px-6 py-6 space-y-1">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="block px-4 py-3 rounded-xl text-neutral-700 hover:text-primary-950 hover:bg-neutral-50 font-medium transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <div className="pt-3">
+        {/* Mobile Nav */}
+        <div
+          className={`md:hidden fixed inset-0 bg-[#0F0F1A]/98 backdrop-blur-xl transition-all duration-500 ${
+            isOpen
+              ? 'opacity-100 pointer-events-auto'
+              : 'opacity-0 pointer-events-none'
+          }`}
+          style={{ top: 0 }}
+        >
+          <div className="flex flex-col items-center justify-center h-full gap-6">
+            {navLinks.map((link, i) => {
+              const isActive = pathname === link.href
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-2xl font-heading font-semibold transition-all duration-300 ${
+                    isActive ? 'text-[#D4940A]' : 'text-white/80 hover:text-white'
+                  }`}
+                  style={{
+                    transitionDelay: isOpen ? `${i * 75}ms` : '0ms',
+                    opacity: isOpen ? 1 : 0,
+                    transform: isOpen ? 'translateY(0)' : 'translateY(20px)',
+                  }}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
             <Link
               href="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="block text-center rounded-full font-medium bg-accent-500 hover:bg-accent-600 text-primary-950 transition-all duration-200 px-6 py-3"
+              className="btn-gold mt-4 text-lg"
+              style={{
+                transitionDelay: isOpen ? '375ms' : '0ms',
+                opacity: isOpen ? 1 : 0,
+                transform: isOpen ? 'translateY(0)' : 'translateY(20px)',
+              }}
             >
               Get Started
             </Link>
           </div>
         </div>
-      </div>
+      </nav>
     </header>
-  );
+  )
 }

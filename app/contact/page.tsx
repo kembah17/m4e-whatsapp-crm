@@ -1,215 +1,402 @@
-import ScrollReveal from '@/components/ScrollReveal';
+"use client"
+
+import { useState } from 'react'
+import ScrollReveal from '@/components/ScrollReveal'
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  Send,
+  Sparkles,
+  CheckCircle2,
+  MessageCircle,
+  ArrowRight,
+} from 'lucide-react'
 
 const contactInfo = [
   {
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-      </svg>
-    ),
+    icon: Mail,
     label: 'Email',
     value: 'hello@marketing4effect.com',
-    desc: 'We reply within 24 hours',
+    href: 'mailto:hello@marketing4effect.com',
   },
   {
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-      </svg>
-    ),
+    icon: Phone,
     label: 'Phone',
-    value: '+234 (0) 800 M4E GROW',
-    desc: 'Monday to Friday, 9am to 6pm WAT',
+    value: '+234 800 000 0000',
+    href: 'tel:+2348000000000',
   },
   {
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-      </svg>
-    ),
-    label: 'Locations',
-    value: 'Lagos \u2022 Abuja \u2022 Port Harcourt',
-    desc: 'Serving businesses across Nigeria',
+    icon: MapPin,
+    label: 'Location',
+    value: 'Lagos, Nigeria',
+    href: null,
   },
   {
-    icon: (
-      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    ),
-    label: 'Business Hours',
-    value: 'Mon \u2013 Fri: 9:00 AM \u2013 6:00 PM',
-    desc: 'West Africa Time (WAT)',
+    icon: Clock,
+    label: 'Response Time',
+    value: 'Within 24 hours',
+    href: null,
   },
-];
+]
+
+const reasons = [
+  'Free consultation — no obligation',
+  'Clear plan tailored to your business',
+  'Transparent pricing, no hidden fees',
+  'Monthly reports you can understand',
+]
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    budget: '',
+    message: '',
+  })
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    setSubmitted(true)
+  }
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+  }
+
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-primary-950 overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-950" />
-          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent-500/5 rounded-full blur-[128px]" />
-        </div>
-        <div className="container-premium relative z-10">
-          <span className="inline-block text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold mb-4">
-            Contact Us
-          </span>
-          <h1 className="font-heading font-bold text-white text-5xl md:text-6xl tracking-tighter leading-[1.05] mb-6 max-w-3xl">
-            Let&apos;s Talk About{' '}
-            <span className="bg-gradient-to-r from-accent-400 to-accent-600 bg-clip-text text-transparent">
-              Growing Your Business
-            </span>
-          </h1>
-          <p className="text-lg lg:text-xl text-neutral-300 leading-relaxed max-w-2xl">
-            Book a free 30-minute call. No sales pitch, no pressure. Just an honest conversation about where your business is and where it could be.
-          </p>
+      {/* ===== HERO ===== */}
+      <section className="relative py-32 lg:py-40 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4940A]/5 rounded-full blur-3xl" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 text-center">
+          <ScrollReveal>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-8">
+              <MessageCircle size={14} className="text-[#D4940A]" />
+              <span className="text-sm font-medium text-[#D4940A]">
+                Get in Touch
+              </span>
+            </div>
+
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+              Let’s talk about{' '}
+              <span className="gradient-text-light">growing your business</span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
+              Tell us about your business and what you’re looking to
+              achieve. We’ll come back with a clear plan — no jargon,
+              no pressure.
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-24 lg:py-32 bg-white">
-        <div className="container-premium">
-          <div className="grid lg:grid-cols-5 gap-16">
-            {/* Left: Contact Info */}
+      {/* ===== FORM + SIDEBAR ===== */}
+      <section className="section-light relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+            {/* Form */}
             <div className="lg:col-span-2">
               <ScrollReveal>
-                <span className="section-label">Get In Touch</span>
-                <h2 className="section-title">We Would Love to Hear From You</h2>
-                <p className="text-neutral-600 leading-relaxed mb-10">
-                  Whether you have a question about our services, pricing, or just want to chat about your business goals, we are here to help.
-                </p>
-
-                <div className="space-y-8">
-                  {contactInfo.map((info) => (
-                    <div key={info.label} className="flex gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-accent-50 flex items-center justify-center flex-shrink-0 text-accent-500">
-                        {info.icon}
+                <div className="card-premium bg-white p-8 md:p-10">
+                  {submitted ? (
+                    <div className="text-center py-16">
+                      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#4F46E5] to-[#9E46E5] mb-6">
+                        <CheckCircle2 size={36} className="text-white" />
                       </div>
-                      <div>
-                        <h4 className="text-xs uppercase tracking-[0.15em] text-accent-500 font-semibold mb-1">
-                          {info.label}
-                        </h4>
-                        <p className="text-neutral-900 font-medium">{info.value}</p>
-                        <p className="text-neutral-500 text-sm">{info.desc}</p>
-                      </div>
+                      <h3 className="font-heading text-2xl font-bold text-neutral-900 mb-3">
+                        Message Sent!
+                      </h3>
+                      <p className="text-neutral-600 max-w-md mx-auto">
+                        Thank you for reaching out. We’ll review your
+                        message and get back to you within 24 hours with a
+                        clear next step.
+                      </p>
                     </div>
-                  ))}
+                  ) : (
+                    <>
+                      <div className="mb-8">
+                        <h2 className="font-heading text-2xl font-bold text-neutral-900 mb-2">
+                          Tell us about your business
+                        </h2>
+                        <p className="text-neutral-500">
+                          Fill in the form below and we’ll get back to you
+                          with a tailored plan.
+                        </p>
+                      </div>
+
+                      <form onSubmit={handleSubmit} className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div>
+                            <label
+                              htmlFor="name"
+                              className="block text-sm font-medium text-neutral-700 mb-2"
+                            >
+                              Your Name *
+                            </label>
+                            <input
+                              type="text"
+                              id="name"
+                              name="name"
+                              required
+                              value={formData.name}
+                              onChange={handleChange}
+                              className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
+                              placeholder="John Doe"
+                            />
+                          </div>
+                          <div>
+                            <label
+                              htmlFor="email"
+                              className="block text-sm font-medium text-neutral-700 mb-2"
+                            >
+                              Email Address *
+                            </label>
+                            <input
+                              type="email"
+                              id="email"
+                              name="email"
+                              required
+                              value={formData.email}
+                              onChange={handleChange}
+                              className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
+                              placeholder="john@company.com"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div>
+                            <label
+                              htmlFor="phone"
+                              className="block text-sm font-medium text-neutral-700 mb-2"
+                            >
+                              Phone Number
+                            </label>
+                            <input
+                              type="tel"
+                              id="phone"
+                              name="phone"
+                              value={formData.phone}
+                              onChange={handleChange}
+                              className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
+                              placeholder="+234 800 000 0000"
+                            />
+                          </div>
+                          <div>
+                            <label
+                              htmlFor="company"
+                              className="block text-sm font-medium text-neutral-700 mb-2"
+                            >
+                              Company Name
+                            </label>
+                            <input
+                              type="text"
+                              id="company"
+                              name="company"
+                              value={formData.company}
+                              onChange={handleChange}
+                              className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
+                              placeholder="Your Company Ltd"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="budget"
+                            className="block text-sm font-medium text-neutral-700 mb-2"
+                          >
+                            Monthly Marketing Budget
+                          </label>
+                          <select
+                            id="budget"
+                            name="budget"
+                            value={formData.budget}
+                            onChange={handleChange}
+                            className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
+                          >
+                            <option value="">Select a range</option>
+                            <option value="under-500k">
+                              Under ₦500,000
+                            </option>
+                            <option value="500k-1m">
+                              ₦500,000 – ₦1,000,000
+                            </option>
+                            <option value="1m-3m">
+                              ₦1,000,000 – ₦3,000,000
+                            </option>
+                            <option value="3m-5m">
+                              ₦3,000,000 – ₦5,000,000
+                            </option>
+                            <option value="above-5m">
+                              Above ₦5,000,000
+                            </option>
+                          </select>
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="message"
+                            className="block text-sm font-medium text-neutral-700 mb-2"
+                          >
+                            Tell us about your business and goals *
+                          </label>
+                          <textarea
+                            id="message"
+                            name="message"
+                            required
+                            rows={5}
+                            value={formData.message}
+                            onChange={handleChange}
+                            className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300 resize-none"
+                            placeholder="What does your business do? What are you hoping to achieve with marketing?"
+                          />
+                        </div>
+
+                        <button
+                          type="submit"
+                          className="btn-gold w-full md:w-auto text-lg"
+                        >
+                          <Send size={18} className="mr-2" />
+                          Send Message
+                        </button>
+                      </form>
+                    </>
+                  )}
                 </div>
               </ScrollReveal>
             </div>
 
-            {/* Right: Contact Form */}
-            <div className="lg:col-span-3">
-              <ScrollReveal>
-                <div className="card-premium p-8 lg:p-10">
-                  <h3 className="font-heading font-bold text-neutral-900 text-2xl mb-2">
-                    Book Your Free Strategy Call
-                  </h3>
-                  <p className="text-neutral-500 mb-8">
-                    Fill in your details below and we will get back to you within 24 hours to schedule your call.
-                  </p>
+            {/* Sidebar */}
+            <div className="lg:col-span-1">
+              <ScrollReveal delay={200}>
+                <div className="space-y-8">
+                  {/* Contact Info Card */}
+                  <div className="rounded-2xl bg-[#0F0F1A] p-8">
+                    <h3 className="font-heading text-lg font-bold text-white mb-6">
+                      Contact Information
+                    </h3>
+                    <ul className="space-y-5">
+                      {contactInfo.map((item) => (
+                        <li key={item.label}>
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              className="flex items-start gap-4 group"
+                            >
+                              <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 transition-colors duration-300 group-hover:border-[#D4940A]/30">
+                                <item.icon
+                                  size={18}
+                                  className="text-[#4F46E5]"
+                                />
+                              </div>
+                              <div>
+                                <p className="text-xs text-white/40 uppercase tracking-wider mb-1">
+                                  {item.label}
+                                </p>
+                                <p className="text-white/80 text-sm group-hover:text-white transition-colors">
+                                  {item.value}
+                                </p>
+                              </div>
+                            </a>
+                          ) : (
+                            <div className="flex items-start gap-4">
+                              <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
+                                <item.icon
+                                  size={18}
+                                  className="text-[#4F46E5]"
+                                />
+                              </div>
+                              <div>
+                                <p className="text-xs text-white/40 uppercase tracking-wider mb-1">
+                                  {item.label}
+                                </p>
+                                <p className="text-white/80 text-sm">
+                                  {item.value}
+                                </p>
+                              </div>
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                  <form className="space-y-6">
-                    <div className="grid sm:grid-cols-2 gap-6">
-                      <div>
-                        <label className="block text-sm font-medium text-neutral-700 mb-1.5">First Name</label>
-                        <input
-                          type="text"
-                          placeholder="Your first name"
-                          className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-neutral-700 mb-1.5">Last Name</label>
-                        <input
-                          type="text"
-                          placeholder="Your last name"
-                          className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-neutral-700 mb-1.5">Email Address</label>
-                      <input
-                        type="email"
-                        placeholder="you@company.com"
-                        className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-neutral-700 mb-1.5">Phone Number</label>
-                      <input
-                        type="tel"
-                        placeholder="+234 ..."
-                        className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-neutral-700 mb-1.5">Company Name</label>
-                      <input
-                        type="text"
-                        placeholder="Your company name"
-                        className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-neutral-700 mb-1.5">What Are You Looking For?</label>
-                      <select className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 bg-white">
-                        <option value="">Select an option</option>
-                        <option value="phase1">Market Research (Phase 1)</option>
-                        <option value="phase2">Build My Online Presence (Phase 2)</option>
-                        <option value="phase3">Get More Customers (Phase 3)</option>
-                        <option value="full">Full Programme (All Phases)</option>
-                        <option value="unicorn">Unicorn Programme</option>
-                        <option value="other">Something Else</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-neutral-700 mb-1.5">Tell Us About Your Business</label>
-                      <textarea
-                        rows={4}
-                        placeholder="What does your business do? What challenges are you facing? What would success look like for you?"
-                        className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 placeholder:text-neutral-400 resize-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-neutral-700 mb-1.5">Approximate Annual Revenue</label>
-                      <select className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all text-neutral-900 bg-white">
-                        <option value="">Select a range</option>
-                        <option value="under2m">Under $2 million</option>
-                        <option value="2to5m">$2 million \u2013 $5 million</option>
-                        <option value="5to10m">$5 million \u2013 $10 million</option>
-                        <option value="10to20m">$10 million \u2013 $20 million</option>
-                        <option value="over20m">Over $20 million</option>
-                      </select>
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full rounded-full font-semibold bg-accent-500 hover:bg-accent-600 text-primary-950 px-8 py-4 text-base transition-all duration-200 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/30"
-                    >
-                      Book My Free Strategy Call
-                    </button>
-
-                    <p className="text-center text-neutral-400 text-sm">
-                      No spam. No obligation. Just a conversation about your business.
-                    </p>
-                  </form>
+                  {/* Why Reach Out Card */}
+                  <div className="rounded-2xl bg-gradient-to-br from-[#4F46E5]/5 to-[#9E46E5]/5 border border-[#4F46E5]/10 p-8">
+                    <h3 className="font-heading text-lg font-bold text-neutral-900 mb-4">
+                      Why reach out?
+                    </h3>
+                    <ul className="space-y-3">
+                      {reasons.map((reason) => (
+                        <li
+                          key={reason}
+                          className="flex items-start gap-3"
+                        >
+                          <CheckCircle2
+                            size={16}
+                            className="text-[#D4940A] flex-shrink-0 mt-0.5"
+                          />
+                          <span className="text-sm text-neutral-600">
+                            {reason}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </ScrollReveal>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ===== MAP / CTA ===== */}
+      <section className="relative py-24 lg:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
+
+        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-8 text-center">
+          <ScrollReveal>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6">
+              Prefer a quick call?
+            </h2>
+            <p className="text-lg text-white/60 max-w-2xl mx-auto mb-10">
+              Sometimes it’s easier to just talk. Call us directly or send
+              a WhatsApp message and we’ll respond within a few hours.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="tel:+2348000000000"
+                className="btn-gold text-lg"
+              >
+                <Phone size={20} className="mr-2" />
+                Call Us Now
+              </a>
+              <a
+                href="mailto:hello@marketing4effect.com"
+                className="btn-outline text-lg"
+              >
+                <Mail size={20} className="mr-2" />
+                Send an Email
+              </a>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
     </>
-  );
+  )
 }

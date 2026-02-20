@@ -8,31 +8,47 @@ const playfair = Playfair_Display({
   subsets: ['latin'],
   variable: '--font-heading',
   display: 'swap',
+  weight: ['400', '500', '600', '700', '800', '900'],
 })
 
 const sourceSans = Source_Sans_3({
   subsets: ['latin'],
   variable: '--font-body',
   display: 'swap',
+  weight: ['300', '400', '500', '600', '700'],
 })
 
 export const metadata: Metadata = {
-  title: 'Marketing4Effect | We Make Businesses That Need You, Know You',
-  description: 'Simple, effective, measurable online marketing that scales. From your first strategy session to your first customers in 60 days.',
-  keywords: ['online marketing Nigeria', 'marketing agency Lagos', 'Marketing4Effect', 'Nigerian business marketing'],
+  title: {
+    default: 'Marketing4Effect — We Make Businesses That Need You, Know You',
+    template: '%s | Marketing4Effect',
+  },
+  description:
+    'Marketing4Effect helps businesses get found by the right customers through clear strategy, strong online presence, and measurable results.',
+  keywords: [
+    'online marketing',
+    'digital marketing Nigeria',
+    'business growth',
+    'marketing agency',
+    'Marketing4Effect',
+  ],
   openGraph: {
-    title: 'Marketing4Effect | Online Marketing for Nigerian Businesses',
-    description: 'We make businesses that need you, know you. Simple, effective, measurable online marketing that scales.',
+    title: 'Marketing4Effect — We Make Businesses That Need You, Know You',
+    description:
+      'Clear strategy. Strong presence. Real customers. Measurable growth.',
     type: 'website',
     locale: 'en_NG',
-    siteName: 'Marketing4Effect',
   },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
     <html lang="en" className={`${playfair.variable} ${sourceSans.variable}`}>
-      <body className="font-body text-neutral-800 bg-white antialiased">
+      <body className="font-body antialiased">
         <Header />
         <main>{children}</main>
         <Footer />

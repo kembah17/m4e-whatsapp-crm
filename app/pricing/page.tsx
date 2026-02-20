@@ -1,241 +1,382 @@
-import ScrollReveal from '@/components/ScrollReveal';
-import Link from 'next/link';
+"use client"
 
-const tiers = [
+import Link from 'next/link'
+import ScrollReveal from '@/components/ScrollReveal'
+import {
+  CheckCircle2,
+  ArrowRight,
+  Sparkles,
+  Star,
+  Zap,
+  Crown,
+  Rocket,
+} from 'lucide-react'
+
+const phases = [
   {
-    phase: 'Phase 1',
     title: 'Know Your Market',
-    price: '$2,500',
-    duration: '2\u20133 weeks',
-    desc: 'We research your market, study your competitors, and build a clear strategy so every dollar you spend on marketing actually works.',
+    phase: 'Phase 1',
+    price: '₦1,100,000',
+    description:
+      'Deep market research, competitor analysis, and a clear strategy for reaching your ideal customers.',
     features: [
-      'Full competitor analysis',
-      'Customer research and profiling',
-      'Keyword and search demand research',
-      'Market opportunity report',
-      'Clear marketing strategy document',
-      'One-hour strategy presentation',
+      'Customer research and buyer profiles',
+      'Competitor gap analysis',
+      'Keyword and search demand mapping',
+      'Market positioning strategy',
+      'Content and channel plan',
+      'Full marketing roadmap',
     ],
-    cta: 'Start With Research',
+    icon: Star,
+    color: 'from-[#4F46E5] to-[#6366f1]',
     popular: false,
   },
   {
-    phase: 'Phase 2',
     title: 'Build Your Presence',
-    price: '$3,500',
-    duration: '3\u20134 weeks',
-    desc: 'We build your website, set up your online profiles, and create the foundation that turns visitors into paying customers.',
+    phase: 'Phase 2',
+    price: '₦2,800,000',
+    description:
+      'Professional website, polished profiles, and content that turns visitors into enquiries.',
     features: [
-      'Professional conversion-focused website',
-      'Google Business Profile setup',
+      'Professional website design and build',
+      'Mobile-friendly, fast-loading pages',
+      'Search engine and local listing setup',
       'Social media profile creation',
-      'Brand-consistent content writing',
-      'Mobile-optimised responsive design',
-      'Analytics and tracking setup',
-      'SEO foundation and site structure',
+      'Brand messaging and tone of voice',
+      'Content writing for all key pages',
     ],
-    cta: 'Build My Presence',
+    icon: Zap,
+    color: 'from-[#9E46E5] to-[#a855f7]',
     popular: true,
   },
   {
-    phase: 'Phase 3',
     title: 'Get Customers',
-    price: '$3,200',
-    duration: 'per month',
-    desc: 'We run targeted campaigns, track every result, and bring you a steady stream of new customers every single month.',
+    phase: 'Phase 3',
+    price: '₦1,800,000',
+    description:
+      'Targeted campaigns that bring qualified leads to your door — people ready to buy.',
     features: [
-      'Google Ads campaign management',
+      'Google Ads campaign setup',
       'Social media advertising',
-      'Search engine optimisation',
-      'Email marketing campaigns',
+      'Email marketing sequences',
+      'Campaign landing pages',
+      'Lead tracking systems',
       'Monthly performance reports',
-      'Continuous optimisation',
-      'Dedicated account manager',
     ],
-    cta: 'Get Customers Now',
+    icon: Rocket,
+    color: 'from-[#D4940A] to-[#E8B931]',
     popular: false,
   },
-];
+]
 
-function CheckIcon() {
-  return (
-    <svg className="w-5 h-5 text-accent-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-    </svg>
-  );
+const fullEngagement = {
+  title: 'Full Engagement',
+  subtitle: 'Phases 1–3 + Ongoing Growth',
+  price: '₦5,700,000',
+  retainer: '+ ₦2,500,000/month retainer',
+  description:
+    'The complete package. We take you from market research through to ongoing monthly growth — everything handled for you.',
+  features: [
+    'Everything in Phases 1, 2, and 3',
+    'Monthly campaign management',
+    'Ongoing content creation',
+    'Search ranking improvements',
+    'Conversion rate testing',
+    'Quarterly strategy reviews',
+    'Dedicated account manager',
+    'Priority support',
+  ],
+}
+
+const unicorn = {
+  title: 'Unicorn Programme',
+  subtitle: 'For Early-Stage Businesses',
+  price: '₦450,000',
+  share: '+ 10–20% revenue share',
+  description:
+    'We believe in your business enough to share the risk. Lower upfront cost in exchange for a share of the growth we create together.',
+  features: [
+    'Full marketing strategy and setup',
+    'Professional website and online presence',
+    'Initial advertising campaigns',
+    'Monthly growth management',
+    'Revenue-share model aligned with results',
+    'Quarterly performance reviews',
+  ],
+  criteria: [
+    'Business must be less than 18 months old',
+    'Clear product-market fit or strong early traction',
+    'Willingness to share revenue data transparently',
+    'Minimum 6-month commitment',
+  ],
 }
 
 export default function PricingPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-primary-950 overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-950" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent-500/5 rounded-full blur-[128px]" />
-        </div>
-        <div className="container-premium relative z-10 text-center">
-          <span className="inline-block text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold mb-4">
-            Pricing
-          </span>
-          <h1 className="font-heading font-bold text-white text-5xl md:text-6xl tracking-tighter leading-[1.05] mb-6 max-w-3xl mx-auto">
-            Clear Pricing.{' '}
-            <span className="bg-gradient-to-r from-accent-400 to-accent-600 bg-clip-text text-transparent">
-              No Surprises.
-            </span>
-          </h1>
-          <p className="text-lg lg:text-xl text-neutral-300 leading-relaxed max-w-2xl mx-auto">
-            Every price is fixed. Every deliverable is listed. You know exactly what you are paying for before we start.
-          </p>
+      {/* ===== HERO ===== */}
+      <section className="relative py-32 lg:py-40 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#9E46E5]/5 rounded-full blur-3xl" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 text-center">
+          <ScrollReveal>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-8">
+              <Sparkles size={14} className="text-[#D4940A]" />
+              <span className="text-sm font-medium text-[#D4940A]">
+                Transparent Pricing
+              </span>
+            </div>
+
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+              Invest in growth that{' '}
+              <span className="gradient-text-light">you can measure</span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
+              Choose individual phases or go all-in with a full engagement.
+              Every naira tracked, every result reported.
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* Pricing Tiers */}
-      <section className="py-24 lg:py-32 bg-white">
-        <div className="container-premium">
-          <div className="grid md:grid-cols-3 gap-8 mb-20">
-            {tiers.map((tier) => (
-              <ScrollReveal key={tier.phase}>
-                <div className={`relative rounded-2xl border p-8 lg:p-10 h-full flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
-                  tier.popular
-                    ? 'border-accent-500 shadow-xl shadow-accent-500/10'
-                    : 'border-neutral-200/60 shadow-premium'
-                }`}>
+      {/* ===== PHASE PRICING ===== */}
+      <section className="section-light relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <span className="inline-block text-sm font-semibold uppercase tracking-wider text-[#4F46E5] mb-4">
+                Individual Phases
+              </span>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-neutral-900">
+                Start where you need it most
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {phases.map((tier, i) => (
+              <ScrollReveal key={tier.phase} delay={i * 120}>
+                <div
+                  className={`relative rounded-2xl p-8 h-full flex flex-col transition-all duration-500 ease-out hover:-translate-y-2 ${
+                    tier.popular
+                      ? 'bg-white ring-2 ring-[#D4940A] shadow-[0_8px_30px_rgba(212,148,10,0.15)]'
+                      : 'bg-white card-premium'
+                  }`}
+                >
                   {tier.popular && (
                     <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                      <span className="inline-block bg-accent-500 text-primary-950 text-xs font-semibold uppercase tracking-wider px-4 py-1.5 rounded-full">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#D4940A] to-[#E8B931] px-4 py-1.5 text-xs font-semibold text-white shadow-lg">
+                        <Crown size={12} />
                         Most Popular
                       </span>
                     </div>
                   )}
 
                   <div className="mb-6">
-                    <span className="text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold">
+                    <div
+                      className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${tier.color} shadow-lg mb-4`}
+                    >
+                      <tier.icon size={22} className="text-white" />
+                    </div>
+                    <p className="text-sm font-semibold text-[#4F46E5] uppercase tracking-wider">
                       {tier.phase}
-                    </span>
-                    <h3 className="font-heading font-bold text-neutral-900 text-2xl mt-2 mb-3">
+                    </p>
+                    <h3 className="font-heading text-xl font-bold text-neutral-900 mt-1">
                       {tier.title}
                     </h3>
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-heading font-bold text-4xl text-neutral-900">{tier.price}</span>
-                      <span className="text-neutral-500 text-sm">{tier.duration}</span>
-                    </div>
                   </div>
 
-                  <p className="text-neutral-600 leading-relaxed mb-8">{tier.desc}</p>
+                  <div className="mb-6">
+                    <span className="font-heading text-4xl font-bold text-neutral-900">
+                      {tier.price}
+                    </span>
+                  </div>
 
-                  <ul className="space-y-3 mb-10 flex-1">
-                    {tier.features.map((f) => (
-                      <li key={f} className="flex items-start gap-3">
-                        <CheckIcon />
-                        <span className="text-neutral-700 text-sm">{f}</span>
+                  <p className="text-neutral-600 text-sm leading-relaxed mb-8">
+                    {tier.description}
+                  </p>
+
+                  <ul className="space-y-3 mb-8 flex-1">
+                    {tier.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3">
+                        <CheckCircle2
+                          size={16}
+                          className="text-[#4F46E5] flex-shrink-0 mt-0.5"
+                        />
+                        <span className="text-sm text-neutral-600">
+                          {feature}
+                        </span>
                       </li>
                     ))}
                   </ul>
 
                   <Link
                     href="/contact"
-                    className={`block text-center rounded-full font-semibold px-8 py-4 transition-all duration-200 ${
+                    className={`w-full text-center rounded-full px-8 py-4 font-semibold transition-all duration-300 ${
                       tier.popular
-                        ? 'bg-accent-500 hover:bg-accent-600 text-primary-950 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/30'
-                        : 'bg-primary-950 hover:bg-primary-900 text-white'
+                        ? 'btn-gold'
+                        : 'bg-neutral-900 text-white hover:bg-neutral-800'
                     }`}
                   >
-                    {tier.cta}
+                    Get Started
                   </Link>
                 </div>
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Full Programme */}
+      {/* ===== FULL ENGAGEMENT ===== */}
+      <section className="section-dark relative py-24 lg:py-32 overflow-hidden">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#4F46E5]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-[#9E46E5]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 mx-auto max-w-5xl px-6 lg:px-8">
           <ScrollReveal>
-            <div className="bg-neutral-50 rounded-2xl border border-neutral-200/60 p-8 lg:p-12 mb-12">
-              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-                <div className="flex-1">
-                  <span className="text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold mb-2 block">
-                    Best Value
-                  </span>
-                  <h3 className="font-heading font-bold text-neutral-900 text-3xl tracking-tight mb-3">
-                    Full Programme &mdash; All 3 Phases
-                  </h3>
-                  <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl mb-4">
-                    Get everything above in one package. Research, build, and launch in one smooth process. Save $1,000 compared to buying each phase separately.
-                  </p>
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-heading font-bold text-4xl text-neutral-900">$9,200</span>
-                    <span className="text-neutral-400 line-through">$10,200</span>
-                    <span className="text-accent-500 font-semibold text-sm">Save $1,000</span>
-                  </div>
-                </div>
+            <div className="rounded-2xl border border-[#D4940A]/20 bg-gradient-to-br from-white/5 to-white/[0.02] p-10 md:p-14">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center rounded-full font-semibold bg-accent-500 hover:bg-accent-600 text-primary-950 px-8 py-4 text-base transition-all duration-200 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/30 whitespace-nowrap"
-                  >
-                    Get the Full Programme
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-6">
+                    <Crown size={14} className="text-[#D4940A]" />
+                    <span className="text-sm font-medium text-[#D4940A]">
+                      Best Value
+                    </span>
+                  </div>
+
+                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-2">
+                    {fullEngagement.title}
+                  </h2>
+                  <p className="text-white/50 text-sm mb-6">
+                    {fullEngagement.subtitle}
+                  </p>
+
+                  <div className="mb-6">
+                    <span className="font-heading text-5xl font-bold text-white">
+                      {fullEngagement.price}
+                    </span>
+                    <p className="text-[#D4940A] font-medium mt-2">
+                      {fullEngagement.retainer}
+                    </p>
+                  </div>
+
+                  <p className="text-white/60 leading-relaxed mb-8 max-w-md">
+                    {fullEngagement.description}
+                  </p>
+
+                  <Link href="/contact" className="btn-gold">
+                    Book a Consultation
+                    <ArrowRight size={18} className="ml-2" />
                   </Link>
+                </div>
+
+                <div>
+                  <h3 className="font-heading text-lg font-bold text-white mb-6">
+                    Everything Included
+                  </h3>
+                  <ul className="space-y-4">
+                    {fullEngagement.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3">
+                        <CheckCircle2
+                          size={18}
+                          className="text-[#D4940A] flex-shrink-0 mt-0.5"
+                        />
+                        <span className="text-white/70 text-sm">
+                          {feature}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
           </ScrollReveal>
+        </div>
+      </section>
 
-          {/* Unicorn Programme */}
+      {/* ===== UNICORN PROGRAMME ===== */}
+      <section className="section-cream relative py-24 lg:py-32">
+        <div className="mx-auto max-w-5xl px-6 lg:px-8">
           <ScrollReveal>
-            <div className="relative rounded-2xl border-2 border-accent-500/30 bg-gradient-to-br from-accent-50/50 to-white p-8 lg:p-12">
-              <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-accent-500/5 rounded-full blur-[80px]" />
-              <div className="relative z-10">
-                <div className="flex flex-col lg:flex-row lg:items-start gap-8">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center shadow-lg shadow-accent-500/20">
-                        <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-                        </svg>
-                      </div>
-                      <div>
-                        <span className="text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold block">
-                          Limited Availability
-                        </span>
-                        <h3 className="font-heading font-bold text-neutral-900 text-2xl">
-                          The Unicorn Programme
-                        </h3>
-                      </div>
-                    </div>
+            <div className="rounded-2xl bg-white card-premium p-10 md:p-14">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                  <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4F46E5]/10 to-[#9E46E5]/10 border border-[#4F46E5]/20 px-4 py-1.5 mb-6">
+                    <Sparkles size={14} className="text-[#9E46E5]" />
+                    <span className="text-sm font-medium text-[#9E46E5]">
+                      Limited Spots
+                    </span>
+                  </div>
 
-                    <p className="text-lg text-neutral-600 leading-relaxed mb-6 max-w-2xl">
-                      For businesses we believe in. We invest in your success by reducing the upfront cost and sharing in the revenue we help generate. We only take on two Unicorn clients per quarter.
+                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-neutral-900 mb-2">
+                    {unicorn.title}
+                  </h2>
+                  <p className="text-neutral-500 text-sm mb-6">
+                    {unicorn.subtitle}
+                  </p>
+
+                  <div className="mb-6">
+                    <span className="font-heading text-5xl font-bold text-neutral-900">
+                      {unicorn.price}
+                    </span>
+                    <p className="text-[#9E46E5] font-medium mt-2">
+                      {unicorn.share}
                     </p>
+                  </div>
 
-                    <div className="flex items-baseline gap-3 mb-8">
-                      <span className="font-heading font-bold text-4xl text-neutral-900">$3,000</span>
-                      <span className="text-neutral-500">+ revenue share</span>
-                    </div>
+                  <p className="text-neutral-600 leading-relaxed mb-8 max-w-md">
+                    {unicorn.description}
+                  </p>
 
-                    <ul className="grid sm:grid-cols-2 gap-3">
-                      {[
-                        'Everything in the Full Programme',
-                        'Reduced upfront investment',
-                        'We share the risk with you',
-                        'Priority support and attention',
-                        'Quarterly strategy reviews',
-                        'Performance-based partnership',
-                      ].map((f) => (
-                        <li key={f} className="flex items-start gap-3">
-                          <CheckIcon />
-                          <span className="text-neutral-700 text-sm">{f}</span>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center rounded-full px-8 py-4 font-semibold text-white transition-all duration-300 bg-gradient-to-r from-[#4F46E5] to-[#9E46E5] hover:shadow-[0_0_20px_rgba(79,70,229,0.4)]"
+                  >
+                    Apply for Unicorn Programme
+                    <ArrowRight size={18} className="ml-2" />
+                  </Link>
+                </div>
+
+                <div>
+                  <div className="mb-8">
+                    <h3 className="font-heading text-lg font-bold text-neutral-900 mb-4">
+                      What You Get
+                    </h3>
+                    <ul className="space-y-3">
+                      {unicorn.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-3">
+                          <CheckCircle2
+                            size={16}
+                            className="text-[#4F46E5] flex-shrink-0 mt-0.5"
+                          />
+                          <span className="text-sm text-neutral-600">
+                            {feature}
+                          </span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="lg:pt-8">
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center justify-center rounded-full font-semibold bg-accent-500 hover:bg-accent-600 text-primary-950 px-8 py-4 text-base transition-all duration-200 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/30 whitespace-nowrap"
-                    >
-                      Apply for Unicorn
-                    </Link>
+                  <div>
+                    <h3 className="font-heading text-lg font-bold text-neutral-900 mb-4">
+                      Who Qualifies
+                    </h3>
+                    <ul className="space-y-3">
+                      {unicorn.criteria.map((item) => (
+                        <li key={item} className="flex items-start gap-3">
+                          <Star
+                            size={16}
+                            className="text-[#D4940A] flex-shrink-0 mt-0.5"
+                          />
+                          <span className="text-sm text-neutral-600">
+                            {item}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -244,28 +385,28 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* FAQ / Trust */}
-      <section className="py-24 lg:py-32 bg-primary-950">
-        <div className="container-premium text-center">
+      {/* ===== FAQ / CTA ===== */}
+      <section className="relative py-24 lg:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
+
+        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-8 text-center">
           <ScrollReveal>
-            <span className="text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold mb-4 block">
-              No Risk
-            </span>
-            <h2 className="font-heading font-bold text-white text-4xl lg:text-5xl tracking-tight mb-6">
-              Our Promise to You
+            <h2 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6">
+              Not sure which phase to start with?
             </h2>
-            <p className="text-lg text-neutral-300 leading-relaxed max-w-2xl mx-auto mb-12">
-              If we do not deliver measurable results within 60 days of launching your campaigns, we will refund your Phase 3 fees. No arguments, no small print.
+            <p className="text-lg text-white/60 max-w-2xl mx-auto mb-10">
+              Book a free consultation. We’ll look at where your business
+              stands today and recommend the best starting point — no
+              pressure, no obligation.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-full font-semibold bg-accent-500 hover:bg-accent-600 text-primary-950 px-8 py-4 text-base transition-all duration-200 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/30"
-            >
-              Book Your Free Call
+            <Link href="/contact" className="btn-gold text-lg animate-glow-pulse">
+              Book Your Free Consultation
+              <ArrowRight size={20} className="ml-2" />
             </Link>
           </ScrollReveal>
         </div>
       </section>
     </>
-  );
+  )
 }

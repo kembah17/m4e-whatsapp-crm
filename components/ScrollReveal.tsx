@@ -1,40 +1,53 @@
-'use client';
-import { useEffect, useRef, ReactNode } from 'react';
+"use client"
 
-export default function ScrollReveal({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+import { useEffect, useRef, useState } from 'react'
+
+interface ScrollRevealProps {
+  children: React.ReactNode
+  className?: string
+  delay?: number
+}
+
+export default function ScrollReveal({
+  children,
+  className = '',
+  delay = 0,
+}: ScrollRevealProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    // Ensure content is always visible first
-    el.style.opacity = '1';
-    el.style.transform = 'translateY(0)';
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-          el.style.opacity = '1';
-          el.style.transform = 'translateY(0)';
-          observer.unobserve(el);
+          setIsVisible(true)
+          observer.unobserve(entry.target)
         }
       },
-      { threshold: 0.1 }
-    );
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    )
 
-    // Set initial state for animation (content still visible at 0.3 opacity)
-    el.style.opacity = '0.3';
-    el.style.transform = 'translateY(20px)';
-    observer.observe(el);
+    if (ref.current) {
+      observer.observe(ref.current)
+    }
 
-    return () => observer.disconnect();
-  }, []);
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <div ref={ref} className={className} style={{ opacity: 1, transform: 'translateY(0)' }}>
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: isVisible ? 1 : 0.92,
+        transform: isVisible ? 'translateY(0px)' : 'translateY(12px)',
+        transition: `opacity 0.7s ease-out ${delay}ms, transform 0.7s ease-out ${delay}ms`,
+      }}
+    >
       {children}
     </div>
-  );
+  )
 }
