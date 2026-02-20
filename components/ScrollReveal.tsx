@@ -1,45 +1,40 @@
-"use client"
-import { useRef, useEffect, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+'use client';
+import { useEffect, useRef, ReactNode } from 'react';
 
-interface ScrollRevealProps {
-  children: React.ReactNode
-  className?: string
-  delay?: number
-}
-
-export default function ScrollReveal({
-  children,
-  className = '',
-  delay = 0,
-}: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '-40px' })
-  const [hasMounted, setHasMounted] = useState(false)
+export default function ScrollReveal({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setHasMounted(true)
-  }, [])
+    const el = ref.current;
+    if (!el) return;
 
-  // SSR and pre-hydration: render children normally, fully visible
-  if (!hasMounted) {
-    return <div className={className}>{children}</div>
-  }
+    // Ensure content is always visible first
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
 
-  // Post-hydration: subtle slide-up animation, content ALWAYS visible
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    // Set initial state for animation (content still visible at 0.3 opacity)
+    el.style.opacity = '0.3';
+    el.style.transform = 'translateY(20px)';
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div ref={ref} className={className}>
-      <motion.div
-        initial={{ opacity: 1, y: 16 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 16 }}
-        transition={{
-          duration: 0.5,
-          delay,
-          ease: [0.21, 0.47, 0.32, 0.98],
-        }}
-      >
-        {children}
-      </motion.div>
+    <div ref={ref} className={className} style={{ opacity: 1, transform: 'translateY(0)' }}>
+      {children}
     </div>
-  )
+  );
 }

@@ -10,47 +10,78 @@
   }
 
   body {
-    @apply font-body text-neutral-700 bg-white;
+    @apply font-body text-neutral-600 bg-white;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading text-neutral-900;
   }
 
-  h1 { @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight; }
-  h2 { @apply text-3xl md:text-4xl font-bold leading-tight; }
-  h3 { @apply text-xl md:text-2xl font-semibold; }
-  h4 { @apply text-lg md:text-xl font-semibold; }
+  h1 {
+    @apply text-5xl md:text-6xl font-bold leading-none;
+    letter-spacing: -1.2px;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl font-bold;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    @apply text-xl font-semibold;
+    letter-spacing: -0.16px;
+  }
+
+  h4 {
+    @apply text-lg font-semibold;
+  }
 }
 
 @layer components {
-  .container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
-
-  .section {
-    @apply py-16 md:py-24;
+  .container-premium {
+    @apply max-w-6xl mx-auto px-6 lg:px-8;
   }
 
   .section-label {
-    @apply text-sm font-body font-semibold uppercase tracking-widest text-primary mb-3;
+    @apply font-body uppercase mb-4;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: #D4940A;
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl font-heading font-bold text-neutral-900 mb-4;
+    @apply font-heading font-bold text-neutral-900 mb-4;
+    @apply text-3xl md:text-4xl;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
   }
 
   .section-subtitle {
-    @apply text-lg text-neutral-600 max-w-2xl;
+    @apply text-lg text-neutral-600 max-w-2xl leading-relaxed;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center px-8 py-3.5 bg-primary text-white font-body font-semibold rounded-lg
-           hover:bg-primary-600 transition-all duration-200 text-base;
+    @apply inline-flex items-center justify-center rounded-full font-body font-medium
+           bg-neutral-900 text-white hover:bg-neutral-800
+           transition-all duration-200;
+    font-size: 15px;
+    padding: 12px 32px;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-8 py-3.5 border-2 border-primary text-primary font-body font-semibold rounded-lg
-           hover:bg-primary hover:text-white transition-all duration-200 text-base;
+    @apply inline-flex items-center justify-center rounded-full font-body font-medium
+           border border-neutral-300 text-neutral-700
+           hover:bg-neutral-50 transition-all duration-200;
+    font-size: 15px;
+    padding: 12px 32px;
+  }
+
+  .card-premium {
+    @apply bg-white rounded-xl border border-neutral-200/50 p-6
+           shadow-premium hover:-translate-y-0.5 hover:shadow-premium-hover
+           transition-all duration-300;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 }

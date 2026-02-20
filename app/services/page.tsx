@@ -1,145 +1,155 @@
-import Link from 'next/link'
-import ScrollReveal from '@/components/ScrollReveal'
+import ScrollReveal from '@/components/ScrollReveal';
+import Link from 'next/link';
 
-const phases = [
+const services = [
   {
-    number: '01',
-    name: 'Know Your Market',
-    duration: '8-12 days',
-    description: 'We study your business, your competitors, and the people most likely to buy from you. By the end, you will have a clear picture of exactly where your best opportunities are.',
-    includes: [
-      'Deep dive into your business and goals',
-      'Research on your competitors and what they do well (and badly)',
-      'A detailed profile of your ideal customer',
-      'Your brand identity: colours, fonts, voice, and style',
-      'A clear strategy for which marketing channels to use',
+    phase: 'Phase 1',
+    id: 'know-your-market',
+    title: 'Know Your Market',
+    desc: 'Before we spend a single naira on marketing, we need to understand your business inside and out. Who are your best customers? What do they search for online? What are your competitors doing? We find the answers.',
+    items: [
+      'Deep dive into your business, your customers, and your goals',
+      'Full competitor analysis showing what they do well and where they fall short',
+      'Keyword research to find exactly what your customers search for',
+      'Market opportunity report showing where the biggest wins are',
+      'Clear strategy document you can actually understand',
     ],
-    result: 'A complete strategy document that becomes the blueprint for everything we build.',
   },
   {
-    number: '02',
-    name: 'Build Your Presence',
-    duration: '2-3 weeks',
-    description: 'We build your digital home base: a professional website designed to turn visitors into enquiries, with messaging that speaks directly to your ideal customers.',
-    includes: [
-      'Professional website built to convert visitors into leads',
-      'Clear, compelling messaging throughout every page',
-      'Contact forms designed to capture qualified enquiries',
-      'Analytics setup so you can see exactly what is happening',
-      'Search engine basics so people can find you on Google',
+    phase: 'Phase 2',
+    id: 'build-your-presence',
+    title: 'Build Your Presence',
+    desc: 'Your website is your best salesperson. It works 24 hours a day, never takes a break, and talks to every potential customer who finds you online. We make sure it does its job properly.',
+    items: [
+      'Professional website that turns visitors into enquiries',
+      'Google Business Profile setup and optimisation',
+      'Social media profiles that look professional and consistent',
+      'Content that speaks your customers language, not marketing jargon',
+      'Mobile-friendly design that works on every device',
     ],
-    result: 'A website you are proud of that actually brings in business.',
   },
   {
-    number: '03',
-    name: 'Get Customers',
-    duration: 'Ongoing',
-    description: 'We put your business in front of the right people using targeted campaigns. You start seeing enquiries within weeks, and you know exactly where every naira goes.',
-    includes: [
-      'Targeted advertising campaigns on the right platforms',
-      'Search engine campaigns so customers find you first',
-      'Content that positions you as the expert in your field',
-      'Lead tracking so you know which campaigns bring customers',
-      'Weekly reports in plain English, not marketing jargon',
+    phase: 'Phase 3',
+    id: 'get-customers',
+    title: 'Get Customers',
+    desc: 'This is where it gets exciting. We put your business in front of people who are actively looking for what you sell. Every click, every call, every new customer is tracked so you know exactly what your money is doing.',
+    items: [
+      'Google Ads campaigns targeting people ready to buy',
+      'Social media advertising to reach your ideal customers',
+      'Search engine optimisation for long-term free traffic',
+      'Email marketing to turn enquiries into paying customers',
+      'Monthly reporting showing exactly how many customers you got',
     ],
-    result: 'A steady flow of qualified enquiries from people who need what you sell.',
   },
   {
-    number: '04',
-    name: 'Grow Every Month',
-    duration: 'Monthly',
-    description: 'Marketing is not a one-time project. We review your results every month, cut what is not working, double down on what is, and continuously improve your return.',
-    includes: [
-      'Monthly performance review with clear recommendations',
-      'Campaign adjustments based on real data',
-      'New opportunities identified and tested',
-      'Competitor monitoring so you stay ahead',
+    phase: 'Phase 4',
+    id: 'grow-every-month',
+    title: 'Grow Every Month',
+    desc: 'Marketing is not a one-time thing. Every month we look at the numbers, find what works best, and do more of it. Your marketing gets smarter and more effective over time.',
+    items: [
+      'Monthly performance review with clear, jargon-free reports',
+      'Continuous testing to improve results',
+      'Budget optimisation to get more customers for less money',
+      'New campaign ideas based on what the data tells us',
       'Quarterly strategy sessions to plan ahead',
     ],
-    result: 'Marketing that gets better and cheaper every month.',
   },
-]
+];
 
-export default function Services() {
+export default function ServicesPage() {
   return (
-    <div>
+    <>
       {/* Hero */}
-      <section className="bg-primary-950">
-        <div className="container py-20 md:py-28">
-          <p className="text-sm font-body font-semibold uppercase tracking-widest text-accent-400 mb-4">
+      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-primary-950 overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-950" />
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary-500/10 rounded-full blur-[128px]" />
+        </div>
+        <div className="container-premium relative z-10">
+          <span className="inline-block text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold mb-4">
             Our Services
-          </p>
-          <h1 className="text-white max-w-3xl">
-            A Clear Process That Gets Results
+          </span>
+          <h1 className="font-heading font-bold text-white text-5xl md:text-6xl tracking-tighter leading-[1.05] mb-6 max-w-3xl">
+            Everything You Need to{' '}
+            <span className="bg-gradient-to-r from-accent-400 to-accent-600 bg-clip-text text-transparent">
+              Grow Online
+            </span>
           </h1>
-          <p className="mt-6 text-lg text-neutral-300 max-w-2xl leading-relaxed">
-            No mystery. No jargon. Four clear steps from "nobody knows we exist" to "we have more enquiries than we can handle."
+          <p className="text-lg lg:text-xl text-neutral-300 leading-relaxed max-w-2xl">
+            Four clear phases. No mystery. No jargon. Just a proven system that takes your business from invisible online to fully booked.
           </p>
         </div>
       </section>
 
-      {/* Phases */}
-      <section className="section bg-white">
-        <div className="container">
+      {/* Services */}
+      <section className="py-24 lg:py-32 bg-white">
+        <div className="container-premium">
           <div className="space-y-16">
-            {phases.map((phase, idx) => (
-              <ScrollReveal key={phase.number}>
-                <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-start ${idx % 2 === 1 ? 'lg:direction-rtl' : ''}`}>
-                  <div>
-                    <div className="flex items-center gap-4 mb-4">
-                      <span className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-accent-500 text-white font-heading text-xl font-bold">
-                        {phase.number}
-                      </span>
-                      <div>
-                        <h2 className="text-2xl font-heading font-bold text-neutral-900">{phase.name}</h2>
-                        <p className="text-sm text-accent-600 font-body font-semibold">{phase.duration}</p>
+            {services.map((s, i) => (
+              <ScrollReveal key={s.id}>
+                <div id={s.id} className="scroll-mt-24">
+                  <div className="card-premium p-8 lg:p-12">
+                    <div className="flex flex-col lg:flex-row lg:items-start gap-8">
+                      {/* Phase Badge */}
+                      <div className="flex-shrink-0">
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center shadow-lg shadow-accent-500/20">
+                          <span className="text-white font-heading font-bold text-2xl">{i + 1}</span>
+                        </div>
+                        <span className="block text-xs uppercase tracking-[0.15em] text-accent-500 font-semibold mt-3 text-center">
+                          {s.phase}
+                        </span>
+                      </div>
+
+                      {/* Content */}
+                      <div className="flex-1">
+                        <h2 className="font-heading font-bold text-neutral-900 text-3xl lg:text-4xl tracking-tight mb-4">
+                          {s.title}
+                        </h2>
+                        <p className="text-lg text-neutral-600 leading-relaxed mb-8 max-w-2xl">
+                          {s.desc}
+                        </p>
+                        <div className="bg-neutral-50 rounded-xl p-6">
+                          <h4 className="text-xs uppercase tracking-[0.2em] text-accent-500 font-semibold mb-4">
+                            What You Get
+                          </h4>
+                          <ul className="space-y-3">
+                            {s.items.map((item) => (
+                              <li key={item} className="flex items-start gap-3">
+                                <svg className="w-5 h-5 text-accent-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                </svg>
+                                <span className="text-neutral-700">{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                     </div>
-                    <p className="text-neutral-600 leading-relaxed mb-6">{phase.description}</p>
-                    <div className="bg-accent-50 rounded-lg p-4 border border-accent-100">
-                      <p className="text-sm font-body font-semibold text-accent-800 mb-1">The Result:</p>
-                      <p className="text-neutral-700">{phase.result}</p>
-                    </div>
-                  </div>
-                  <div className="bg-neutral-50 rounded-xl p-8 border border-neutral-100">
-                    <h3 className="text-lg font-heading font-bold text-neutral-900 mb-4">What is included:</h3>
-                    <ul className="space-y-3">
-                      {phase.includes.map((item) => (
-                        <li key={item} className="flex items-start gap-3">
-                          <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                          <span className="text-neutral-600">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </div>
               </ScrollReveal>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Divider */}
-      <div className="w-24 h-1 bg-accent-500 mx-auto rounded-full" />
-
-      {/* CTA */}
-      <section className="section bg-primary-950">
-        <div className="container text-center">
+          {/* Bottom CTA */}
           <ScrollReveal>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
-              Ready to Start?
-            </h2>
-            <p className="text-lg text-neutral-300 max-w-2xl mx-auto mb-8">
-              Book a free 30-minute strategy call. We will look at your business, your market, and tell you exactly what we would do to get you more customers.
-            </p>
-            <Link href="/contact" className="btn-primary bg-primary-500 hover:bg-primary-400 text-base px-10 py-4">
-              Book a Strategy Call
-            </Link>
+            <div className="mt-20 text-center">
+              <h2 className="font-heading font-bold text-neutral-900 text-3xl lg:text-4xl tracking-tight mb-4">
+                Ready to Get Started?
+              </h2>
+              <p className="text-lg text-neutral-600 leading-relaxed max-w-xl mx-auto mb-8">
+                Book a free 30-minute call and we will show you exactly how we would grow your business online.
+              </p>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-full font-semibold bg-accent-500 hover:bg-accent-600 text-primary-950 px-8 py-4 text-base transition-all duration-200 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/30"
+              >
+                Book Your Free Call
+              </Link>
+            </div>
           </ScrollReveal>
         </div>
       </section>
-    </div>
-  )
+    </>
+  );
 }
