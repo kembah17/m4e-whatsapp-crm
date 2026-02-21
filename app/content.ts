@@ -1,0 +1,615 @@
+// =============================================================================
+// Marketing4Effect — Centralized Content File
+// =============================================================================
+// All visible text on the website lives here.
+// Edit text below to update the site. Do NOT change the key names.
+// =============================================================================
+
+export const content = {
+  // ===========================================================================
+  // META / SEO
+  // ===========================================================================
+  meta: {
+    siteTitle: 'Marketing4Effect — We Make Businesses That Need You, Know You',
+    titleTemplate: '%s | Marketing4Effect',
+    siteDescription:
+      'Marketing4Effect helps businesses get found by the right customers through clear strategy, strong online presence, and measurable results.',
+    keywords: [
+      'online marketing',
+      'digital marketing Nigeria',
+      'business growth',
+      'marketing agency',
+      'Marketing4Effect',
+    ],
+    ogTitle: 'Marketing4Effect — We Make Businesses That Need You, Know You',
+    ogDescription:
+      'Clear strategy. Strong presence. Real customers. Measurable growth.',
+    ogLocale: 'en_NG',
+  },
+
+  // ===========================================================================
+  // NAVIGATION
+  // ===========================================================================
+  nav: {
+    links: [
+      { href: '/', label: 'Home' },
+      { href: '/services', label: 'Services' },
+      { href: '/pricing#pricing-cards', label: 'Pricing' },
+      { href: '/about', label: 'About' },
+      { href: '/contact', label: 'Contact' },
+    ],
+    cta: 'Get Started',
+    logoAlt: 'Marketing4Effect Logo',
+    logoLine1: 'Marketing',
+    logoLine2: 'Effects',
+    logoNumber: '4',
+  },
+
+  // ===========================================================================
+  // HOMEPAGE
+  // ===========================================================================
+  home: {
+    hero: {
+      headline: 'We make businesses that need you, know you',
+      subtitle: 'We help businesses across Nigeria get found by people who need them.',
+      subtitleLine2: 'Clear strategy. Strong online presence. Real customers.',
+      ctaPrimary: 'Start Growing Today',
+      ctaSecondary: 'See How It Works',
+      imageAlt: 'African business professionals in modern office',
+      trustIndicators: [
+        'No long-term contracts',
+        'Clear monthly reports',
+      ],
+      badges: [
+        { label: '4-Phase System' },
+        { label: 'Performance-Based Pricing' },
+        { label: 'Nigeria-Focused' },
+        { label: 'Real Results' },
+      ],
+    },
+
+    features: {
+      sectionLabel: 'What We Do',
+      headline: 'Everything you need to',
+      headlineHighlight: 'get found online',
+      description:
+        'From market research to monthly growth — we handle your entire online marketing so you can focus on running your business.',
+      cards: [
+        {
+          title: 'Find Your Ideal Customers',
+          description:
+            'We dig into your market to find out exactly who needs what you offer, where they spend time online, and what makes them choose.',
+        },
+        {
+          title: 'Build a Presence That Sells',
+          description:
+            'Your website, your profiles, your content — all working together to make the right first impression and turn visitors into enquiries.',
+        },
+        {
+          title: 'Bring In Real Customers',
+          description:
+            'Targeted campaigns that put your business in front of people who are already looking for what you do. No wasted spend.',
+        },
+        {
+          title: 'Grow Month After Month',
+          description:
+            "Ongoing support that tracks what works, fixes what doesn't, and keeps your marketing moving forward with clear monthly reports.",
+        },
+      ],
+    },
+
+    howItWorks: {
+      sectionLabel: 'Our Process',
+      headline: 'Four phases to',
+      headlineHighlight: 'real growth',
+      description:
+        'A clear, step-by-step approach that takes you from unknown to unmissable in your market.',
+      phases: [
+        {
+          number: '01',
+          title: 'Know Your Market',
+          description:
+            'Deep research into your industry, competitors, and ideal customers. We find the gaps and opportunities others miss.',
+        },
+        {
+          number: '02',
+          title: 'Build Your Presence',
+          description:
+            'A professional website, polished profiles, and content that positions you as the clear choice in your market.',
+        },
+        {
+          number: '03',
+          title: 'Get Customers',
+          description:
+            'Targeted advertising and outreach that brings qualified leads to your door — people ready to buy.',
+        },
+        {
+          number: '04',
+          title: 'Grow Every Month',
+          description:
+            'Monthly reporting, campaign adjustments, and fresh content that keeps your growth steady and measurable.',
+        },
+      ],
+      cta: 'Explore Our Services',
+    },
+
+    testimonials: {
+      sectionLabel: 'Client Stories',
+      headline: 'Trusted by businesses',
+      headlineHighlight: 'across Nigeria',
+      items: [
+        {
+          name: 'Adebayo Ogunlesi',
+          role: 'CEO, TechBridge Solutions',
+          quote:
+            'Marketing4Effect transformed how we reach our customers. Within three months, our enquiries doubled and we could actually see where every naira was going.',
+          rating: 5,
+        },
+        {
+          name: 'Funke Adeyemi',
+          role: 'Founder, GreenLeaf Organics',
+          quote:
+            "They didn't just build us a website — they built us a system that brings in new customers every week. The monthly reports make it easy to see the value.",
+          rating: 5,
+        },
+        {
+          name: 'Chukwuma Eze',
+          role: 'Director, Precision Engineering Ltd',
+          quote:
+            'Before Marketing4Effect, we relied entirely on word of mouth. Now we have a steady stream of qualified leads from our online presence.',
+          rating: 5,
+        },
+      ],
+    },
+
+    cta: {
+      badge: 'Ready to Grow?',
+      headline: "Let's make your business",
+      headlineHighlight: 'impossible to ignore',
+      description:
+        "Book a free consultation and we'll show you exactly how we'd grow your business online. No pressure, no jargon — just a clear plan.",
+      ctaPrimary: 'Book Your Free Consultation',
+    },
+  },
+
+  // ===========================================================================
+  // SERVICES PAGE
+  // ===========================================================================
+  services: {
+    hero: {
+      badge: 'Our Services',
+      headline: 'A clear path from',
+      headlineHighlight: 'unknown to unmissable',
+      description:
+        'Four phases. One goal. Every step designed to bring you closer to the customers who need what you offer.',
+    },
+
+    phases: [
+      {
+        number: '01',
+        title: 'Know Your Market',
+        subtitle: 'Research & Strategy',
+        description:
+          'Before spending a single naira on marketing, we find out exactly who your ideal customers are, what they search for, and where your competitors fall short.',
+        deliverables: [
+          'Customer research and buyer profiles',
+          'Competitor analysis with gap identification',
+          'Keyword and search demand mapping',
+          'Market positioning strategy',
+          'Content and channel recommendations',
+          'Clear marketing roadmap',
+        ],
+        whatYouGet: 'What You Get',
+        pricingLink: 'See pricing for this phase',
+      },
+      {
+        number: '02',
+        title: 'Build Your Presence',
+        subtitle: 'Website & Brand',
+        description:
+          'We create a professional online presence that makes the right first impression. Your website, your profiles, your content — all designed to turn visitors into customers.',
+        deliverables: [
+          'Professional website design and build',
+          'Mobile-friendly and fast-loading pages',
+          'Search engine setup and local listings',
+          'Social media profile creation',
+          'Brand messaging and tone of voice',
+          'Content writing for key pages',
+        ],
+        whatYouGet: 'What You Get',
+        pricingLink: 'See pricing for this phase',
+      },
+      {
+        number: '03',
+        title: 'Get Customers',
+        subtitle: 'Campaigns & Outreach',
+        description:
+          'With your presence built, we drive the right people to your door. Targeted campaigns that reach people already looking for what you offer — no wasted budget.',
+        deliverables: [
+          'Google Ads campaign setup and management',
+          'Social media advertising',
+          'Email marketing sequences',
+          'Landing page creation for campaigns',
+          'Lead tracking and follow-up systems',
+          'Monthly campaign performance reports',
+        ],
+        whatYouGet: 'What You Get',
+        pricingLink: 'See pricing for this phase',
+      },
+      {
+        number: '04',
+        title: 'Grow Every Month',
+        subtitle: 'Ongoing Growth',
+        description:
+          'Marketing is not a one-time project. We stay with you month after month — tracking results, adjusting campaigns, and finding new ways to grow your business.',
+        deliverables: [
+          'Monthly performance dashboard',
+          'Campaign adjustments based on data',
+          'Fresh content creation',
+          'Search ranking improvements',
+          'Conversion rate testing',
+          'Quarterly strategy reviews',
+        ],
+        whatYouGet: 'What You Get',
+        pricingLink: 'See pricing for this phase',
+      },
+    ],
+
+    cta: {
+      headline: 'Ready to get started?',
+      description:
+        "Book a free consultation and we'll walk you through exactly how each phase would work for your business.",
+      ctaPrimary: 'Book Your Free Consultation',
+      ctaSecondary: 'View Pricing',
+    },
+  },
+
+  // ===========================================================================
+  // PRICING PAGE
+  // ===========================================================================
+  pricing: {
+    hero: {
+      badge: 'Transparent Pricing',
+      headline: 'Invest in growth that',
+      headlineHighlight: 'you can measure',
+      description:
+        'Choose individual phases or go all-in with a full engagement. Every naira tracked, every result reported.',
+    },
+
+    individualPhases: {
+      sectionLabel: 'Individual Phases',
+      headline: 'Start where you need it most',
+      tiers: [
+        {
+          phase: 'Phase 1',
+          title: 'Know Your Market',
+          price: '\u20A61,100,000',
+          description:
+            'Deep market research, competitor analysis, and a clear strategy for reaching your ideal customers.',
+          features: [
+            'Customer research and buyer profiles',
+            'Competitor gap analysis',
+            'Keyword and search demand mapping',
+            'Market positioning strategy',
+            'Content and channel plan',
+            'Full marketing roadmap',
+          ],
+          popular: false,
+          cta: 'Get Started',
+        },
+        {
+          phase: 'Phase 2',
+          title: 'Build Your Presence',
+          price: '\u20A62,800,000',
+          description:
+            'Professional website, polished profiles, and content that turns visitors into enquiries.',
+          features: [
+            'Professional website design and build',
+            'Mobile-friendly, fast-loading pages',
+            'Search engine and local listing setup',
+            'Social media profile creation',
+            'Brand messaging and tone of voice',
+            'Content writing for all key pages',
+          ],
+          popular: true,
+          popularLabel: 'Most Popular',
+          cta: 'Get Started',
+        },
+        {
+          phase: 'Phase 3',
+          title: 'Get Customers',
+          price: '\u20A61,800,000',
+          description:
+            'Targeted campaigns that bring qualified leads to your door — people ready to buy.',
+          features: [
+            'Google Ads campaign setup',
+            'Social media advertising',
+            'Email marketing sequences',
+            'Campaign landing pages',
+            'Lead tracking systems',
+            'Monthly performance reports',
+          ],
+          popular: false,
+          cta: 'Get Started',
+        },
+      ],
+    },
+
+    fullEngagement: {
+      badge: 'Best Value',
+      title: 'Full Engagement',
+      subtitle: 'Phases 1\u20133 + Ongoing Growth',
+      price: '\u20A65,700,000',
+      retainer: '+ \u20A62,500,000/month retainer',
+      description:
+        'The complete package. We take you from market research through to ongoing monthly growth — everything handled for you.',
+      featuresHeading: 'Everything Included',
+      features: [
+        'Everything in Phases 1, 2, and 3',
+        'Monthly campaign management',
+        'Ongoing content creation',
+        'Search ranking improvements',
+        'Conversion rate testing',
+        'Quarterly strategy reviews',
+        'Dedicated account manager',
+        'Priority support',
+      ],
+      cta: 'Book a Consultation',
+    },
+
+    unicorn: {
+      badge: 'Limited Spots',
+      title: 'Unicorn Programme',
+      subtitle: 'For Early-Stage Businesses',
+      price: '\u20A6450,000',
+      share: '+ 10\u201320% revenue share',
+      description:
+        'We believe in your business enough to share the risk. Lower upfront cost in exchange for a share of the growth we create together.',
+      whatYouGetHeading: 'What You Get',
+      features: [
+        'Full marketing strategy and setup',
+        'Professional website and online presence',
+        'Initial advertising campaigns',
+        'Monthly growth management',
+        'Revenue-share model aligned with results',
+        'Quarterly performance reviews',
+      ],
+      whoQualifiesHeading: 'Who Qualifies',
+      criteria: [
+        'Business must be less than 18 months old',
+        'Clear product-market fit or strong early traction',
+        'Willingness to share revenue data transparently',
+        'Minimum 6-month commitment',
+      ],
+      cta: 'Apply for Unicorn Programme',
+    },
+
+    cta: {
+      headline: 'Not sure which phase to start with?',
+      description:
+        "Book a free consultation. We'll look at where your business stands today and recommend the best starting point — no pressure, no obligation.",
+      ctaPrimary: 'Book Your Free Consultation',
+    },
+  },
+
+  // ===========================================================================
+  // ABOUT PAGE
+  // ===========================================================================
+  about: {
+    hero: {
+      badge: 'Our Story',
+      headline: 'Built on a simple belief:',
+      headlineHighlight: 'great businesses deserve to be found',
+      description:
+        "We started Marketing4Effect because too many good businesses were invisible online. That didn't sit right with us.",
+    },
+
+    founder: {
+      sectionLabel: 'The Founder',
+      avatarAlt: 'Founder of Marketing4Effect',
+      floatingBadge: "Let's talk growth",
+      headline: 'Marketing should be',
+      headlineHighlight: 'simple and effective',
+      paragraphs: [
+        "I've spent years watching talented business owners struggle with one thing: getting found by the people who need them. They had great products, excellent service, and real expertise — but nobody could find them online.",
+        "The marketing industry didn't help. Too much jargon, too many promises, and not enough plain talk about what actually works. I started Marketing4Effect to change that.",
+        'Our approach is straightforward: understand your market, build a strong presence, bring in real customers, and keep growing month after month. No mystery, no fluff — just clear marketing that you can see working.',
+      ],
+      ctaText: 'Start a conversation',
+    },
+
+    milestones: [
+      { number: '50+', label: 'Businesses Served' },
+      { number: '3x', label: 'Average Lead Increase' },
+      { number: '98%', label: 'Client Retention' },
+      { number: '12', label: 'Industries Covered' },
+    ],
+
+    values: {
+      sectionLabel: 'What We Stand For',
+      headline: 'Our values shape',
+      headlineHighlight: 'everything we do',
+      description:
+        "These aren't just words on a wall. They're the promises we make to every client and the standards we hold ourselves to.",
+      items: [
+        {
+          title: 'Clarity Over Complexity',
+          description:
+            'We explain everything in plain language. No jargon, no confusing reports. You always know what we\u2019re doing and why.',
+        },
+        {
+          title: 'Results You Can Measure',
+          description:
+            'Every naira you spend is tracked. Every campaign is measured. You see exactly what\u2019s working and what\u2019s not.',
+        },
+        {
+          title: 'Partnership, Not Dependency',
+          description:
+            'We build your marketing so it belongs to you. Your website, your accounts, your data — always in your control.',
+        },
+        {
+          title: 'Honest Advice',
+          description:
+            "If something won't work for your business, we'll tell you. We'd rather lose a sale than waste your money.",
+        },
+      ],
+    },
+
+    whyUs: {
+      sectionLabel: 'Why Marketing4Effect',
+      headline: "We're not like other agencies",
+      paragraphs: [
+        "Most agencies sell you a package and disappear. We stay with you, month after month, because marketing isn't a one-time project — it's an ongoing effort that needs attention and adjustment.",
+        "We don't hide behind complicated reports or industry buzzwords. Every month, you get a clear picture of what we did, what happened, and what we're doing next.",
+      ],
+      differentiators: [
+        {
+          title: 'Plain Language Reports',
+          description:
+            'Monthly reports you can actually understand, with clear numbers and honest analysis.',
+        },
+        {
+          title: 'You Own Everything',
+          description:
+            'Your website, your accounts, your data. If you ever leave, it all goes with you.',
+        },
+        {
+          title: 'No Long Contracts',
+          description:
+            "We earn your business every month. Stay because it's working, not because you're locked in.",
+        },
+      ],
+    },
+
+    cta: {
+      avatarAlt: 'Founder of Marketing4Effect',
+      headline: 'Ready to have a conversation?',
+      description:
+        "No pitch, no pressure. Just an honest look at where your business stands online and what we'd do differently.",
+      ctaPrimary: 'Book Your Free Consultation',
+    },
+  },
+
+  // ===========================================================================
+  // CONTACT PAGE
+  // ===========================================================================
+  contact: {
+    hero: {
+      badge: 'Get in Touch',
+      headline: "Let's talk about",
+      headlineHighlight: 'growing your business',
+      description:
+        "Tell us about your business and what you're looking to achieve. We'll come back with a clear plan — no jargon, no pressure.",
+    },
+
+    sidebar: {
+      contactInfoHeading: 'Contact Information',
+      contactItems: [
+        {
+          label: 'Email',
+          value: 'hello@marketing4effect.com',
+          href: 'mailto:hello@marketing4effect.com',
+        },
+        {
+          label: 'Phone',
+          value: '+234 800 000 0000',
+          href: 'tel:+2348000000000',
+        },
+        {
+          label: 'Location',
+          value: 'Abuja, Nigeria',
+          href: null,
+        },
+        {
+          label: 'Response Time',
+          value: 'Within 24 hours',
+          href: null,
+        },
+      ],
+      whyReachOutHeading: 'Why reach out?',
+      reasons: [
+        'Free consultation — no obligation',
+        'Clear plan tailored to your business',
+        'Transparent pricing, no hidden fees',
+        'Monthly reports you can understand',
+      ],
+    },
+
+    form: {
+      heading: 'Tell us about your business',
+      subheading:
+        "Fill in the form below and we'll get back to you with a tailored plan.",
+      nameLabel: 'Your Name *',
+      namePlaceholder: 'John Doe',
+      emailLabel: 'Email Address *',
+      emailPlaceholder: 'john@company.com',
+      phoneLabel: 'Phone Number',
+      phonePlaceholder: '+234 800 000 0000',
+      companyLabel: 'Company Name',
+      companyPlaceholder: 'Your Company Ltd',
+      budgetLabel: 'Monthly Marketing Budget',
+      budgetDefault: 'Select a range',
+      budgetOptions: [
+        { value: 'under-500k', label: 'Under \u20A6500,000' },
+        { value: '500k-1m', label: '\u20A6500,000 \u2013 \u20A61,000,000' },
+        { value: '1m-3m', label: '\u20A61,000,000 \u2013 \u20A63,000,000' },
+        { value: '3m-5m', label: '\u20A63,000,000 \u2013 \u20A65,000,000' },
+        { value: 'above-5m', label: 'Above \u20A65,000,000' },
+      ],
+      messageLabel: 'Tell us about your business and goals *',
+      messagePlaceholder:
+        'What does your business do? What are you hoping to achieve with marketing?',
+      submitButton: 'Send Message',
+      successTitle: 'Message Sent!',
+      successMessage:
+        "Thank you for reaching out. We'll review your message and get back to you within 24 hours with a clear next step.",
+    },
+
+    cta: {
+      headline: 'Prefer a quick call?',
+      description:
+        "Sometimes it's easier to just talk. Call us directly or send a WhatsApp message and we'll respond within a few hours.",
+      ctaPrimary: 'Call Us Now',
+      ctaSecondary: 'Send an Email',
+      phoneHref: 'tel:+2348000000000',
+      emailHref: 'mailto:hello@marketing4effect.com',
+    },
+  },
+
+  // ===========================================================================
+  // FOOTER
+  // ===========================================================================
+  footer: {
+    brandName: 'Marketing4Effect',
+    tagline:
+      'We make businesses that need you, know you. Clear strategy, strong presence, real customers.',
+    servicesHeading: 'Services',
+    serviceLinks: [
+      { label: 'Know Your Market', href: '/services#phase-1' },
+      { label: 'Build Your Presence', href: '/services#phase-2' },
+      { label: 'Get Customers', href: '/services#phase-3' },
+      { label: 'Grow Every Month', href: '/services#phase-4' },
+    ],
+    companyHeading: 'Company',
+    companyLinks: [
+      { label: 'About Us', href: '/about' },
+      { label: 'Pricing', href: '/pricing' },
+      { label: 'Contact', href: '/contact' },
+    ],
+    contactHeading: 'Get in Touch',
+    email: {
+      value: 'hello@marketing4effect.com',
+      href: 'mailto:hello@marketing4effect.com',
+    },
+    phone: {
+      value: '+234 800 000 0000',
+      href: 'tel:+2348000000000',
+    },
+    location: 'Abuja, Nigeria',
+    copyright: 'Marketing4Effect. All rights reserved.',
+    legalLinks: [
+      { label: 'Privacy Policy', href: '/contact' },
+      { label: 'Terms of Service', href: '/contact' },
+    ],
+  },
+} as const

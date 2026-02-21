@@ -5,19 +5,15 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
-
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/pricing#pricing-cards', label: 'Pricing' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-]
+import { content } from '@/app/content'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
+
+  const navLinks = content.nav.links
+  const ctaText = content.nav.cta
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -44,7 +40,7 @@ export default function Header() {
             <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-[#D4940A]/40 shadow-lg shadow-[#D4940A]/20 transition-shadow duration-300 group-hover:shadow-[#D4940A]/40">
               <Image
                 src="/images/logo-m4e.jpg"
-                alt="Marketing4Effect Logo"
+                alt={content.nav.logoAlt}
                 width={48}
                 height={48}
                 className="object-cover"
@@ -61,15 +57,15 @@ export default function Header() {
                   marginTop: '0px',
                 }}
               >
-                4
+                {content.nav.logoNumber}
               </span>
               {/* Text lines stacked on top of the 4 */}
               <div className="relative z-10 flex flex-col leading-tight">
                 <span className="font-heading text-xs font-medium text-white tracking-wide">
-                  Marketing
+                  {content.nav.logoLine1}
                 </span>
                 <span className="font-heading text-xs font-medium text-white tracking-wide">
-                  Effects
+                  {content.nav.logoLine2}
                 </span>
               </div>
             </div>
@@ -100,7 +96,7 @@ export default function Header() {
               href="/contact"
               className="ml-4 btn-gold text-sm !px-6 !py-2.5"
             >
-              Get Started
+              {ctaText}
             </Link>
           </div>
 
@@ -152,7 +148,7 @@ export default function Header() {
                 transform: isOpen ? 'translateY(0)' : 'translateY(20px)',
               }}
             >
-              Get Started
+              {ctaText}
             </Link>
           </div>
         </div>
