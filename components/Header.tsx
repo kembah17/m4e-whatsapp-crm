@@ -51,16 +51,24 @@ export default function Header() {
               />
             </div>
             <div className="relative flex items-center">
-              {/* The golden 4 - positioned behind/between the two text lines */}
-              <span className="absolute left-[-2px] top-1/2 -translate-y-1/2 text-4xl font-heading font-bold text-[#D4940A] opacity-90 select-none" style={{ lineHeight: 1 }}>
+              {/* Large golden 4 - positioned absolutely behind the text */}
+              <span
+                className="absolute left-1/2 top-1/2 z-0 font-heading text-4xl font-bold text-[#D4940A] opacity-60 select-none pointer-events-none"
+                style={{
+                  transform: 'translate(-50%, -50%)',
+                  lineHeight: 1,
+                  top: '50%',
+                  marginTop: '0px',
+                }}
+              >
                 4
               </span>
-              {/* Text lines offset to the right of the 4 */}
-              <div className="flex flex-col pl-5 leading-tight">
-                <span className="font-heading text-sm font-semibold text-white tracking-wide">
+              {/* Text lines stacked on top of the 4 */}
+              <div className="relative z-10 flex flex-col leading-tight">
+                <span className="font-heading text-xs font-medium text-white tracking-wide">
                   Marketing
                 </span>
-                <span className="font-heading text-sm font-semibold text-white tracking-wide">
+                <span className="font-heading text-xs font-medium text-white tracking-wide">
                   Effects
                 </span>
               </div>

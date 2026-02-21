@@ -46,7 +46,7 @@ const features = [
     icon: TrendingUp,
     title: 'Grow Month After Month',
     description:
-      "Ongoing support that tracks what works, fixes what doesn't, and keeps your marketing moving forward with clear monthly reports.",
+      "Ongoing support that tracks what works, fixes what doesn{\"'\"}t, and keeps your marketing moving forward with clear monthly reports.",
     color: 'from-[#4F46E5] to-[#9E46E5]',
   },
 ]
@@ -113,7 +113,7 @@ const testimonials = [
     name: 'Funke Adeyemi',
     role: 'Founder, GreenLeaf Organics',
     quote:
-      "They didn't just build us a website — they built us a system that brings in new customers every week. The monthly reports make it easy to see the value.",
+      "They didn{\"'\"}t just build us a website — they built us a system that brings in new customers every week. The monthly reports make it easy to see the value.",
     rating: 5,
   },
   {
@@ -129,68 +129,58 @@ export default function HomePage() {
   return (
     <>
       {/* ===== HERO SECTION ===== */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/5 via-transparent to-[#9E46E5]/5" />
+      <section className="relative min-h-[85vh] flex items-center overflow-hidden">
+        {/* Background Image - z-0 */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/hero-photo.png"
+            alt="African business professionals in modern office"
+            fill
+            className="object-cover object-center"
+            priority
+            quality={90}
+          />
+        </div>
 
-        {/* Content */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 py-32 lg:py-0 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-            {/* LEFT SIDE - Text Content */}
-            <div className="max-w-xl">
-              <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
-                <span className="gradient-text-light">
-                  We make businesses that need you, know you
-                </span>
-              </h1>
+        {/* Dark gradient overlay - z-10 */}
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#0F0F1A]/95 via-[#0F0F1A]/80 to-[#0F0F1A]/30" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0F0F1A]/60 via-transparent to-[#0F0F1A]/40" />
 
-              <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-4">
-                We help businesses across Nigeria get found by people who need them.
-              </p>
-              <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-10">
-                Clear strategy. Strong online presence. Real customers.
-              </p>
+        {/* Text Content - z-20 */}
+        <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8 py-32 w-full">
+          <div className="max-w-2xl">
+            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
+              <span className="gradient-text-light">
+                We make businesses that need you, know you
+              </span>
+            </h1>
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/contact" className="btn-gold text-lg">
-                  Start Growing Today
-                  <ArrowRight size={20} className="ml-2" />
-                </Link>
-                <Link href="/services" className="btn-outline text-lg">
-                  See How It Works
-                </Link>
-              </div>
+            <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-4">
+              We help businesses across Nigeria get found by people who need them.
+            </p>
+            <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-10">
+              Clear strategy. Strong online presence. Real customers.
+            </p>
 
-              {/* Trust indicators */}
-              <div className="mt-12 flex items-center gap-8 text-white/40 text-sm">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#D4940A]" />
-                  <span>No long-term contracts</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#D4940A]" />
-                  <span>Clear monthly reports</span>
-                </div>
-              </div>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link href="/contact" className="btn-gold text-lg">
+                Start Growing Today
+                <ArrowRight size={20} className="ml-2" />
+              </Link>
+              <Link href="/services" className="btn-outline text-lg">
+                See How It Works
+              </Link>
             </div>
 
-            {/* RIGHT SIDE - Hero Image */}
-            <div className="relative flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-lg lg:max-w-none">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-2xl shadow-black/30">
-                  <Image
-                    src="/images/hero-photo.png"
-                    alt="African business professionals in modern office"
-                    fill
-                    className="object-cover object-center"
-                    priority
-                    quality={90}
-                  />
-                  {/* Subtle gradient overlay on edges only */}
-                  <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#0F0F1A]/20" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F1A]/30 via-transparent to-transparent" />
-                </div>
+            {/* Trust indicators */}
+            <div className="mt-12 flex items-center gap-8 text-white/40 text-sm">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-[#D4940A]" />
+                <span>No long-term contracts</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-[#D4940A]" />
+                <span>Clear monthly reports</span>
               </div>
             </div>
           </div>
@@ -214,7 +204,7 @@ export default function HomePage() {
         </div>
 
         {/* Bottom gradient fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F8F7F4] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-32 z-20 bg-gradient-to-t from-[#F8F7F4] to-transparent" />
       </section>
 
       {/* ===== FEATURES SECTION ===== */}
