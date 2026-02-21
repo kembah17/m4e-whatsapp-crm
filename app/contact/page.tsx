@@ -30,7 +30,7 @@ const contactInfo = [
   {
     icon: MapPin,
     label: 'Location',
-    value: 'Lagos, Nigeria',
+    value: 'Abuja, Nigeria',
     href: null,
   },
   {

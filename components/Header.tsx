@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/pricing', label: 'Pricing' },
+  { href: '/pricing#pricing-cards', label: 'Pricing' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
@@ -39,19 +40,37 @@ export default function Header() {
       <nav className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="group flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#D4940A] to-[#E8B931] shadow-lg shadow-[#D4940A]/20 transition-shadow duration-300 group-hover:shadow-[#D4940A]/40" />
-              <span className="font-heading text-xl font-bold text-white">
-                Marketing<span className="text-[#D4940A]">4</span>Effect
+          <Link href="/" className="group flex items-center gap-3">
+            <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-[#D4940A]/40 shadow-lg shadow-[#D4940A]/20 transition-shadow duration-300 group-hover:shadow-[#D4940A]/40">
+              <Image
+                src="/images/logo-m4e.jpg"
+                alt="Marketing4Effect Logo"
+                width={48}
+                height={48}
+                className="object-cover"
+              />
+            </div>
+            <div className="relative flex items-center">
+              {/* The golden 4 - positioned behind/between the two text lines */}
+              <span className="absolute left-[-2px] top-1/2 -translate-y-1/2 text-4xl font-heading font-bold text-[#D4940A] opacity-90 select-none" style={{ lineHeight: 1 }}>
+                4
               </span>
+              {/* Text lines offset to the right of the 4 */}
+              <div className="flex flex-col pl-5 leading-tight">
+                <span className="font-heading text-sm font-semibold text-white tracking-wide">
+                  Marketing
+                </span>
+                <span className="font-heading text-sm font-semibold text-white tracking-wide">
+                  Effects
+                </span>
+              </div>
             </div>
           </Link>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href
+              const isActive = pathname === link.href || (link.href.startsWith('/pricing') && pathname === '/pricing')
               return (
                 <Link
                   key={link.href}
@@ -98,7 +117,7 @@ export default function Header() {
         >
           <div className="flex flex-col items-center justify-center h-full gap-6">
             {navLinks.map((link, i) => {
-              const isActive = pathname === link.href
+              const isActive = pathname === link.href || (link.href.startsWith('/pricing') && pathname === '/pricing')
               return (
                 <Link
                   key={link.href}

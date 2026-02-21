@@ -16,7 +16,7 @@ const phases = [
   {
     title: 'Know Your Market',
     phase: 'Phase 1',
-    price: '₦1,100,000',
+    price: '\u20A61,100,000',
     description:
       'Deep market research, competitor analysis, and a clear strategy for reaching your ideal customers.',
     features: [
@@ -34,7 +34,7 @@ const phases = [
   {
     title: 'Build Your Presence',
     phase: 'Phase 2',
-    price: '₦2,800,000',
+    price: '\u20A62,800,000',
     description:
       'Professional website, polished profiles, and content that turns visitors into enquiries.',
     features: [
@@ -52,7 +52,7 @@ const phases = [
   {
     title: 'Get Customers',
     phase: 'Phase 3',
-    price: '₦1,800,000',
+    price: '\u20A61,800,000',
     description:
       'Targeted campaigns that bring qualified leads to your door — people ready to buy.',
     features: [
@@ -71,9 +71,9 @@ const phases = [
 
 const fullEngagement = {
   title: 'Full Engagement',
-  subtitle: 'Phases 1–3 + Ongoing Growth',
-  price: '₦5,700,000',
-  retainer: '+ ₦2,500,000/month retainer',
+  subtitle: 'Phases 1\u20133 + Ongoing Growth',
+  price: '\u20A65,700,000',
+  retainer: '+ \u20A62,500,000/month retainer',
   description:
     'The complete package. We take you from market research through to ongoing monthly growth — everything handled for you.',
   features: [
@@ -91,8 +91,8 @@ const fullEngagement = {
 const unicorn = {
   title: 'Unicorn Programme',
   subtitle: 'For Early-Stage Businesses',
-  price: '₦450,000',
-  share: '+ 10–20% revenue share',
+  price: '\u20A6450,000',
+  share: '+ 10\u201320% revenue share',
   description:
     'We believe in your business enough to share the risk. Lower upfront cost in exchange for a share of the growth we create together.',
   features: [
@@ -156,7 +156,7 @@ export default function PricingPage() {
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div id="pricing-cards" className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {phases.map((tier, i) => (
               <ScrollReveal key={tier.phase} delay={i * 120}>
                 <div
@@ -396,7 +396,7 @@ export default function PricingPage() {
               Not sure which phase to start with?
             </h2>
             <p className="text-lg text-white/60 max-w-2xl mx-auto mb-10">
-              Book a free consultation. We’ll look at where your business
+              Book a free consultation. We{"'"}ll look at where your business
               stands today and recommend the best starting point — no
               pressure, no obligation.
             </p>

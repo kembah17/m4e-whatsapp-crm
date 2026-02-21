@@ -102,7 +102,7 @@ export default function Footer() {
               <li>
                 <div className="flex items-start gap-3 text-sm text-white/50">
                   <MapPin size={16} className="text-[#4F46E5] flex-shrink-0 mt-0.5" />
-                  Lagos, Nigeria
+                  Abuja, Nigeria
                 </div>
               </li>
             </ul>

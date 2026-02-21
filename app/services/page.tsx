@@ -193,7 +193,7 @@ export default function ServicesPage() {
                   </p>
 
                   <Link
-                    href="/pricing"
+                    href="/pricing#pricing-cards"
                     className="inline-flex items-center gap-2 text-[#D4940A] font-semibold hover:gap-3 transition-all duration-300"
                   >
                     See pricing for this phase
@@ -294,7 +294,7 @@ export default function ServicesPage() {
                 Book Your Free Consultation
                 <ArrowRight size={20} className="ml-2" />
               </Link>
-              <Link href="/pricing" className="btn-outline text-lg">
+              <Link href="/pricing#pricing-cards" className="btn-outline text-lg">
                 View Pricing
               </Link>
             </div>

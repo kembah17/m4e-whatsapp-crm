@@ -14,6 +14,10 @@ import {
   Sparkles,
   Target,
   BarChart3,
+  Layers,
+  BadgeDollarSign,
+  MapPin,
+  Award,
 } from 'lucide-react'
 
 const features = [
@@ -42,7 +46,7 @@ const features = [
     icon: TrendingUp,
     title: 'Grow Month After Month',
     description:
-      'Ongoing support that tracks what works, fixes what doesn’t, and keeps your marketing moving forward with clear monthly reports.',
+      "Ongoing support that tracks what works, fixes what doesn't, and keeps your marketing moving forward with clear monthly reports.",
     color: 'from-[#4F46E5] to-[#9E46E5]',
   },
 ]
@@ -78,6 +82,25 @@ const phases = [
   },
 ]
 
+const heroFeatures = [
+  {
+    icon: Layers,
+    label: '4-Phase System',
+  },
+  {
+    icon: BadgeDollarSign,
+    label: 'Performance-Based Pricing',
+  },
+  {
+    icon: MapPin,
+    label: 'Nigeria-Focused',
+  },
+  {
+    icon: Award,
+    label: 'Real Results',
+  },
+]
+
 const testimonials = [
   {
     name: 'Adebayo Ogunlesi',
@@ -90,7 +113,7 @@ const testimonials = [
     name: 'Funke Adeyemi',
     role: 'Founder, GreenLeaf Organics',
     quote:
-      'They didn’t just build us a website — they built us a system that brings in new customers every week. The monthly reports make it easy to see the value.',
+      "They didn't just build us a website — they built us a system that brings in new customers every week. The monthly reports make it easy to see the value.",
     rating: 5,
   },
   {
@@ -107,64 +130,86 @@ export default function HomePage() {
     <>
       {/* ===== HERO SECTION ===== */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero-photo.png"
-            alt="Distinguished businessman welcoming clients in modern office"
-            fill
-            className="object-cover object-center"
-            priority
-            quality={90}
-          />
-          {/* Dark overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F1A]/90 via-[#0F0F1A]/70 to-[#0F0F1A]/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F1A] via-transparent to-[#0F0F1A]/30" />
-        </div>
+        {/* Background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/5 via-transparent to-[#9E46E5]/5" />
 
         {/* Content */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 py-32 lg:py-0">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-8">
-              <Sparkles size={14} className="text-[#D4940A]" />
-              <span className="text-sm font-medium text-[#D4940A]">
-                Online Marketing That Works
-              </span>
-            </div>
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 py-32 lg:py-0 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+            {/* LEFT SIDE - Text Content */}
+            <div className="max-w-xl">
+              <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
+                <span className="gradient-text-light">
+                  We make businesses that need you, know you
+                </span>
+              </h1>
 
-            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
-              <span className="gradient-text-light">
-                We make businesses that need you, know you
-              </span>
-            </h1>
+              <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-4">
+                We help businesses across Nigeria get found by people who need them.
+              </p>
+              <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-10">
+                Clear strategy. Strong online presence. Real customers.
+              </p>
 
-            <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-10">
-              Clear strategy. Strong online presence. Real customers.
-              We help businesses across Nigeria get found by the people
-              who need them most.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contact" className="btn-gold text-lg">
-                Start Growing Today
-                <ArrowRight size={20} className="ml-2" />
-              </Link>
-              <Link href="/services" className="btn-outline text-lg">
-                See How It Works
-              </Link>
-            </div>
-
-            {/* Trust indicators */}
-            <div className="mt-12 flex items-center gap-8 text-white/40 text-sm">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={16} className="text-[#D4940A]" />
-                <span>No long-term contracts</span>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link href="/contact" className="btn-gold text-lg">
+                  Start Growing Today
+                  <ArrowRight size={20} className="ml-2" />
+                </Link>
+                <Link href="/services" className="btn-outline text-lg">
+                  See How It Works
+                </Link>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={16} className="text-[#D4940A]" />
-                <span>Clear monthly reports</span>
+
+              {/* Trust indicators */}
+              <div className="mt-12 flex items-center gap-8 text-white/40 text-sm">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-[#D4940A]" />
+                  <span>No long-term contracts</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-[#D4940A]" />
+                  <span>Clear monthly reports</span>
+                </div>
               </div>
             </div>
+
+            {/* RIGHT SIDE - Hero Image */}
+            <div className="relative flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-lg lg:max-w-none">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-2xl shadow-black/30">
+                  <Image
+                    src="/images/hero-photo.png"
+                    alt="African business professionals in modern office"
+                    fill
+                    className="object-cover object-center"
+                    priority
+                    quality={90}
+                  />
+                  {/* Subtle gradient overlay on edges only */}
+                  <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#0F0F1A]/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F1A]/30 via-transparent to-transparent" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Hero Feature Badges - 4 items */}
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {heroFeatures.map((feature) => (
+              <div
+                key={feature.label}
+                className="flex items-center gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 px-5 py-4"
+              >
+                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#D4940A] to-[#E8B931] flex items-center justify-center">
+                  <feature.icon size={20} className="text-white" />
+                </div>
+                <span className="text-base font-semibold text-white">
+                  {feature.label}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -332,13 +377,13 @@ export default function HomePage() {
             </div>
 
             <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Let’s make your business{' '}
+              Let{"'"}s make your business{' '}
               <span className="gradient-text-light">impossible to ignore</span>
             </h2>
 
             <p className="text-lg text-white/60 max-w-2xl mx-auto mb-10">
-              Book a free consultation and we’ll show you exactly how
-              we’d grow your business online. No pressure, no jargon —
+              Book a free consultation and we{"'"}ll show you exactly how
+              we{"'"}d grow your business online. No pressure, no jargon —
               just a clear plan.
             </p>
 
