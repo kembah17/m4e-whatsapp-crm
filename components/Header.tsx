@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Menu, X, Sparkles } from 'lucide-react'
 import { content } from '@/app/content'
@@ -35,45 +34,31 @@ export default function Header() {
     >
       <nav className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="group flex items-center gap-3">
-            <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-[#D4940A]/40 shadow-lg shadow-[#D4940A]/20 transition-shadow duration-300 group-hover:shadow-[#D4940A]/40">
-              <Image
-                src="/images/logo-m4e.jpg"
-                alt={content.nav.logoAlt}
-                width={48}
-                height={48}
-                className="object-cover"
-              />
-            </div>
+          {/* Logo - matches reference: large gold 4 with Marketing/Effect text */}
+          <Link href="/" className="group flex items-center gap-0">
             <div className="relative flex items-center">
-              {/* Large golden 4 - positioned absolutely behind the text */}
-              <span
-                className="absolute left-1/2 top-1/2 z-0 font-heading text-4xl font-bold text-[#D4940A] opacity-60 select-none pointer-events-none"
-                style={{
-                  transform: 'translate(-50%, -50%)',
-                  lineHeight: 1,
-                  top: '50%',
-                  marginTop: '0px',
-                }}
-              >
-                {content.nav.logoNumber}
-              </span>
-              {/* Text lines stacked on top of the 4 */}
-              <div className="relative z-10 flex flex-col leading-tight">
-                <span className="font-heading text-xs font-medium text-white tracking-wide">
+              {/* 'Marketing' and 'Effect' text stacked on the left */}
+              <div className="flex flex-col leading-none mr-[-4px] z-10">
+                <span className="font-heading text-[13px] font-semibold text-gray-300 tracking-[0.02em] group-hover:text-white transition-colors">
                   {content.nav.logoLine1}
                 </span>
-                <span className="font-heading text-xs font-medium text-white tracking-wide">
+                <span className="font-heading text-[13px] font-semibold text-gray-300 tracking-[0.02em] group-hover:text-white transition-colors mt-[1px]">
                   {content.nav.logoLine2}
                 </span>
               </div>
+              {/* Large golden 4 - the dominant element */}
+              <span
+                className="font-heading text-[42px] font-bold text-[#D4940A] leading-none select-none group-hover:text-[#E5A50B] transition-colors"
+                style={{ marginTop: '-2px' }}
+              >
+                {content.nav.logoNumber}
+              </span>
             </div>
           </Link>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-1">
-            {navLinks.filter((link) => link.href !== '/scorecard').map((link) => {
+            {navLinks.map((link) => {
               const isActive = pathname === link.href || (link.href.startsWith('/pricing') && pathname === '/pricing')
               return (
                 <Link
@@ -92,18 +77,6 @@ export default function Header() {
                 </Link>
               )
             })}
-            {/* Highlighted Scorecard Link */}
-            <Link
-              href="/scorecard"
-              className={`relative ml-1 flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-300 ${
-                pathname === '/scorecard'
-                  ? 'border-[#D4940A] bg-[#D4940A]/20 text-[#D4940A]'
-                  : 'border-[#D4940A]/40 bg-[#D4940A]/10 text-[#D4940A] hover:bg-[#D4940A]/20 hover:border-[#D4940A]/60'
-              }`}
-            >
-              <Sparkles size={14} />
-              {navLinks.find((l) => l.href === '/scorecard')?.label ?? 'Free Scorecard'}
-            </Link>
             <Link
               href="/contact"
               className="ml-4 btn-gold text-sm !px-6 !py-2.5"
@@ -132,7 +105,7 @@ export default function Header() {
           style={{ top: 0 }}
         >
           <div className="flex flex-col items-center justify-center h-full gap-6">
-            {navLinks.filter((link) => link.href !== '/scorecard').map((link, i) => {
+            {navLinks.map((link, i) => {
               const isActive = pathname === link.href || (link.href.startsWith('/pricing') && pathname === '/pricing')
               return (
                 <Link
@@ -151,19 +124,6 @@ export default function Header() {
                 </Link>
               )
             })}
-            {/* Highlighted Scorecard Link - Mobile */}
-            <Link
-              href="/scorecard"
-              className="flex items-center gap-2 rounded-full border border-[#D4940A]/40 bg-[#D4940A]/10 px-6 py-3 text-xl font-heading font-semibold text-[#D4940A] transition-all duration-300"
-              style={{
-                transitionDelay: isOpen ? '375ms' : '0ms',
-                opacity: isOpen ? 1 : 0,
-                transform: isOpen ? 'translateY(0)' : 'translateY(20px)',
-              }}
-            >
-              <Sparkles size={18} />
-              {navLinks.find((l) => l.href === '/scorecard')?.label ?? 'Free Scorecard'}
-            </Link>
             <Link
               href="/contact"
               className="btn-gold mt-4 text-lg"

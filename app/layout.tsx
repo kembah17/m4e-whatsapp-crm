@@ -3,7 +3,6 @@ import { Playfair_Display, Source_Sans_3 } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import VoiceWidget from '@/components/VoiceWidget'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -53,7 +52,6 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
-              <VoiceWidget />
       </body>
     </html>
   )
