@@ -115,7 +115,7 @@ export async function POST(request: NextRequest) {
           'X-Title': 'Marketing4Effect Voice Assistant',
         },
         body: JSON.stringify({
-          model: 'qwen/qwen3-235b-a22b:free',
+          model: 'nvidia/nemotron-3-nano-30b-a3b:free',
           messages,
           max_tokens: 300,
           temperature: 0.7,
