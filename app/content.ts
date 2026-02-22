@@ -53,7 +53,7 @@ export const content = {
       headlineLine1: 'We Make Businesses',
       headlineLine2: 'That Need You,',
       headlineLine3: 'Know You',
-      subtitle: 'We help Nigerian businesses get found by their potential customers.',
+      subtitle: 'We help Nigerian businesses get found by their customers.',
       subtitleLine2: 'Clear strategy. Strong online presence. Real customers.',
       ctaPrimary: 'Start Growing Today',
       ctaSecondary: 'See How It Works',
