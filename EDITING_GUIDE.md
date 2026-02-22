@@ -123,3 +123,50 @@ If you edit on GitHub and the site breaks:
 3. Or ask the AI to fix it
 
 The most common error is an unescaped apostrophe (`'`) inside text.
+
+
+---
+
+## Scorecard Page (`/scorecard`)
+
+All scorecard text is in `app/content.ts` under the `scorecard` section.
+
+### Hero Section
+| Element | Location in content.ts |
+|---------|----------------------|
+| Badge text | `scorecard.hero.badge` |
+| Headline | `scorecard.hero.headline` |
+| Subtitle | `scorecard.hero.subtitle` |
+| Button text | `scorecard.hero.cta` |
+| Time estimate | `scorecard.hero.time` |
+
+### Questions (12 total)
+| Element | Location in content.ts |
+|---------|----------------------|
+| Category names | `scorecard.categories[0-3]` |
+| Question text | `scorecard.questions[0-11].question` |
+| Answer options | `scorecard.questions[0-11].options[0-3].text` |
+| Point values | `scorecard.questions[0-11].options[0-3].points` |
+
+### Lead Capture Form
+| Element | Location in content.ts |
+|---------|----------------------|
+| Headline | `scorecard.leadCapture.headline` |
+| Subtitle | `scorecard.leadCapture.subtitle` |
+| Field labels | `scorecard.leadCapture.fields.*` |
+| Industry options | `scorecard.leadCapture.industryOptions` |
+| City options | `scorecard.leadCapture.cityOptions` |
+| Button text | `scorecard.leadCapture.cta` |
+| Privacy note | `scorecard.leadCapture.privacy` |
+
+### Results Page
+| Element | Location in content.ts |
+|---------|----------------------|
+| Score range labels | `scorecard.results.ranges[0-3].label` |
+| Result headlines | `scorecard.results.ranges[0-3].headline` |
+| Result messages | `scorecard.results.ranges[0-3].message` |
+| Recommendations | `scorecard.results.ranges[0-3].recommendations` |
+| CTA messages | `scorecard.results.ranges[0-3].cta` |
+| CTA button text | `scorecard.results.ctaButton` |
+| CTA link | `scorecard.results.ctaLink` |
+| Share text | `scorecard.results.shareText` |
