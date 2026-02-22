@@ -52,20 +52,18 @@ export const content = {
   home: {
     hero: {
       headline: 'We make businesses that need you, know you',
-      subtitle: 'We help businesses across Nigeria get found by people who need them.',
+      subtitle: 'We help Nigerian businesses get found by customers who need them.',
       subtitleLine2: 'Clear strategy. Strong online presence. Real customers.',
       ctaPrimary: 'Start Growing Today',
       ctaSecondary: 'See How It Works',
       imageAlt: 'African business professionals in modern office',
-      trustIndicators: [
-        'No long-term contracts',
-        'Clear monthly reports',
+      
       ],
       badges: [
-        { label: '4-Phase System' },
-        { label: 'Performance-Based Pricing' },
-        { label: 'Nigeria-Focused' },
-        { label: 'Real Results' },
+        { label: 'AI-Powered Processes' },
+        { label: 'Value-Based Packages' },
+        { label: 'Outcome-Focused Pricing' },
+        { label: 'Measurable Results' },
       ],
     },
 
@@ -74,7 +72,7 @@ export const content = {
       headline: 'Everything you need to',
       headlineHighlight: 'get found online',
       description:
-        'From market research to monthly growth — we handle your entire online marketing so you can focus on running your business.',
+        'From market research to fortified growth — we handle your entire online marketing so you can focus on running your business.',
       cards: [
         {
           title: 'Find Your Ideal Customers',
@@ -82,19 +80,19 @@ export const content = {
             'We dig into your market to find out exactly who needs what you offer, where they spend time online, and what makes them choose.',
         },
         {
-          title: 'Build a Presence That Sells',
+          title: 'Build an Online Presence That Scales',
           description:
-            'Your website, your profiles, your content — all working together to make the right first impression and turn visitors into enquiries.',
+            'Your brand, Your website, your profiles, your content — all working together to make the right first impression and turn more visitors into customers.',
         },
         {
           title: 'Bring In Real Customers',
           description:
-            'Targeted campaigns that put your business in front of people who are already looking for what you do. No wasted spend.',
+            'Informed, targeted campaigns that put your business in front of people who are already looking for what you do. No wasted spend.',
         },
         {
-          title: 'Grow Month After Month',
+          title: 'Persistent Monthly Growth',
           description:
-            "Ongoing support that tracks what works, fixes what doesn't, and keeps your marketing moving forward with clear monthly reports.",
+            "Agile, sustained support that tracks what works, fixes or replaces what doesn't, and focuses marketing effort with clear monthly reports.",
         },
       ],
     },
@@ -110,25 +108,25 @@ export const content = {
           number: '01',
           title: 'Know Your Market',
           description:
-            'Deep research into your industry, competitors, and ideal customers. We find the gaps and opportunities others miss.',
+            'Deep research into your industry, competitors, and ideal customers. We find the gaps and opportunities many others miss.',
         },
         {
           number: '02',
-          title: 'Build Your Presence',
+          title: 'Build Your Online Presence',
           description:
-            'A professional website, polished profiles, and content that positions you as the clear choice in your market.',
+            'A functional website, polished profiles, and content that positions you as the clear choice in your market.',
         },
         {
           number: '03',
-          title: 'Get Customers',
+          title: 'Get Qualified Customers',
           description:
-            'Targeted advertising and outreach that brings qualified leads to your door — people ready to buy.',
+            'Informed and targeted advertising and outreach that brings qualified leads to your door — people ready to buy.',
         },
         {
           number: '04',
-          title: 'Grow Every Month',
+          title: 'Persistent Grow Measured Monthly',
           description:
-            'Monthly reporting, campaign adjustments, and fresh content that keeps your growth steady and measurable.',
+            'Monthly reporting, enlightened campaign adjustments, and fresh content that keeps your growth steady and measurable.',
         },
       ],
       cta: 'Explore Our Services',
@@ -182,7 +180,7 @@ export const content = {
       headline: 'A clear path from',
       headlineHighlight: 'unknown to unmissable',
       description:
-        'Four phases. One goal. Every step designed to bring you closer to the customers who need what you offer.',
+        'Four packages. One goal. Every package designed to bring you closer to the customers who need what you offer.',
     },
 
     phases: [
@@ -208,7 +206,7 @@ export const content = {
         title: 'Build Your Presence',
         subtitle: 'Website & Brand',
         description:
-          'We create a professional online presence that makes the right first impression. Your website, your profiles, your content — all designed to turn visitors into customers.',
+          'We create an effective online presence that will attract the right people. Your website, your profiles, your content — all designed to turn visitors into customers.',
         deliverables: [
           'Professional website design and build',
           'Mobile-friendly and fast-loading pages',
@@ -239,10 +237,10 @@ export const content = {
       },
       {
         number: '04',
-        title: 'Grow Every Month',
-        subtitle: 'Ongoing Growth',
+        title: 'Fortify Your Growth',
+        subtitle: 'Persistent Growth',
         description:
-          'Marketing is not a one-time project. We stay with you month after month — tracking results, adjusting campaigns, and finding new ways to grow your business.',
+          'We have a scientific approach to marketing, where we challenge theory with empirical data. Our campaigns are therefore based on data-driven strategies aimed at well defined outcomes. We track results, adjust campaigns, and find better ways to grow your business.',
         deliverables: [
           'Monthly performance dashboard',
           'Campaign adjustments based on data',
@@ -274,15 +272,15 @@ export const content = {
       headline: 'Invest in growth that',
       headlineHighlight: 'you can measure',
       description:
-        'Choose individual phases or go all-in with a full engagement. Every naira tracked, every result reported.',
+        'Choose individual packages or go all-in with a full engagement. Every naira tracked, every result reported.',
     },
 
     individualPhases: {
-      sectionLabel: 'Individual Phases',
+      sectionLabel: 'Individual Packages',
       headline: 'Start where you need it most',
       tiers: [
         {
-          phase: 'Phase 1',
+          phase: 'Package 1',
           title: 'Know Your Market',
           price: '\u20A61,100,000',
           description:
@@ -299,13 +297,13 @@ export const content = {
           cta: 'Get Started',
         },
         {
-          phase: 'Phase 2',
-          title: 'Build Your Presence',
+          phase: 'Package 2',
+          title: 'Build Your Online Presence',
           price: '\u20A62,800,000',
           description:
-            'Professional website, polished profiles, and content that turns visitors into enquiries.',
+            'Functional website, polished profiles, and content that turns visitors into customers.',
           features: [
-            'Professional website design and build',
+            'Functional website design and build',
             'Mobile-friendly, fast-loading pages',
             'Search engine and local listing setup',
             'Social media profile creation',
@@ -314,11 +312,11 @@ export const content = {
           ],
           popular: true,
           popularLabel: 'Most Popular',
-          cta: 'Get Started',
+          cta: 'Start Building',
         },
         {
-          phase: 'Phase 3',
-          title: 'Get Customers',
+          phase: 'Package 3',
+          title: 'Get Your Customers',
           price: '\u20A61,800,000',
           description:
             'Targeted campaigns that bring qualified leads to your door — people ready to buy.',
@@ -331,22 +329,22 @@ export const content = {
             'Monthly performance reports',
           ],
           popular: false,
-          cta: 'Get Started',
+          cta: 'Start Growing',
         },
       ],
     },
 
     fullEngagement: {
       badge: 'Best Value',
-      title: 'Full Engagement',
-      subtitle: 'Phases 1\u20133 + Ongoing Growth',
-      price: '\u20A65,700,000',
+      title: '6-months Full Engagement',
+      subtitle: 'Phases 1\u20133 + Persistent Growth',
+      price: 'Negotiable',
       retainer: '+ \u20A62,500,000/month retainer',
       description:
-        'The complete package. We take you from market research through to ongoing monthly growth — everything handled for you.',
+        'Strictly based on case study and client requirements.',
       featuresHeading: 'Everything Included',
       features: [
-        'Everything in Phases 1, 2, and 3',
+        'Everything in Packages 1, 2, and 3',
         'Monthly campaign management',
         'Ongoing content creation',
         'Search ranking improvements',
@@ -361,11 +359,11 @@ export const content = {
     unicorn: {
       badge: 'Limited Spots',
       title: 'Unicorn Programme',
-      subtitle: 'For Early-Stage Businesses',
+      subtitle: 'For Qualified Businesses',
       price: '\u20A6450,000',
       share: '+ 10\u201320% revenue share',
       description:
-        'We believe in your business enough to share the risk. Lower upfront cost in exchange for a share of the growth we create together.',
+        'We believe in your business enough to share the risk. Lower consultation cost in exchange for a share of the growth we create together.',
       whatYouGetHeading: 'What You Get',
       features: [
         'Full marketing strategy and setup',
@@ -377,10 +375,10 @@ export const content = {
       ],
       whoQualifiesHeading: 'Who Qualifies',
       criteria: [
-        'Business must be less than 18 months old',
-        'Clear product-market fit or strong early traction',
+        'Demonstrated capacity for success',
         'Willingness to share revenue data transparently',
-        'Minimum 6-month commitment',
+        '6-months minimum commitment',
+        'Other confidential criteria',
       ],
       cta: 'Apply for Unicorn Programme',
     },
@@ -412,9 +410,9 @@ export const content = {
       headline: 'Marketing should be',
       headlineHighlight: 'simple and effective',
       paragraphs: [
-        "I've spent years watching talented business owners struggle with one thing: getting found by the people who need them. They had great products, excellent service, and real expertise — but nobody could find them online.",
-        "The marketing industry didn't help. Too much jargon, too many promises, and not enough plain talk about what actually works. I started Marketing4Effect to change that.",
-        'Our approach is straightforward: understand your market, build a strong presence, bring in real customers, and keep growing month after month. No mystery, no fluff — just clear marketing that you can see working.',
+        "I've spent years watching talented business owners struggle with one thing: getting found by the people who need them. They had great products, excellent service, and real expertise — but couldn't be found online.",
+        "This creates an yawning gap that needs to be filled. However, many business owners have seen too many industry jargon and over-praised tools thrown at them, and not enough plain talk about what actually works. This has left them confused and unconvinced about promoting their products online. They need something that is effective and easily understood. I started Marketing4Effect to change that.",
+        'Our approach is straightforward: understand your market, formulate a strategy, build a complementing identity and conduct informed campaigns that bring real customers. We continue to fine-tune the strategy for sustained growth. No mystery, no fluff — just effective marketing that you will "feel".',
       ],
       ctaText: 'Start a conversation',
     },
@@ -431,7 +429,7 @@ export const content = {
       headline: 'Our values shape',
       headlineHighlight: 'everything we do',
       description:
-        "These aren't just words on a wall. They're the promises we make to every client and the standards we hold ourselves to.",
+        "We intend to help improve industry standards by keeping the promises we make to every client and the standards to which we hold ourselves.",
       items: [
         {
           title: 'Clarity Over Complexity',
@@ -446,28 +444,28 @@ export const content = {
         {
           title: 'Partnership, Not Dependency',
           description:
-            'We build your marketing so it belongs to you. Your website, your accounts, your data — always in your control.',
+            'We help to build your online marketing infrastructure into an organized, efficient and sustainable \u2019pipeline\u2019 for enduring growth within 6 months.',
         },
         {
-          title: 'Honest Advice',
+          title: 'Efficient Service',
           description:
-            "If something won't work for your business, we'll tell you. We'd rather lose a sale than waste your money.",
+            "We leverage on effective cutting-edge AI-powered technologies in our processes to deliver high value faster, better and more reliably.",
         },
       ],
     },
 
     whyUs: {
       sectionLabel: 'Why Marketing4Effect',
-      headline: "We're not like other agencies",
+      headline: "Simple, practical and effective marketing",
       paragraphs: [
-        "Most agencies sell you a package and disappear. We stay with you, month after month, because marketing isn't a one-time project — it's an ongoing effort that needs attention and adjustment.",
-        "We don't hide behind complicated reports or industry buzzwords. Every month, you get a clear picture of what we did, what happened, and what we're doing next.",
+        "We deliver our online marketing services in 4 value-based, stand-alone packages representing a 6-month sprint. This time based approach forces us and our clients to focus on value based outcomes and avoid distractions from other related activities. ",
+        "In implementing our packages and unicorn programme, we study, plan, execute, measure, adjust and execute persistently.",
       ],
       differentiators: [
         {
           title: 'Plain Language Reports',
           description:
-            'Monthly reports you can actually understand, with clear numbers and honest analysis.',
+            'Monthly reports you can actually understand, with clear relevant numbers and accurate interpretation.',
         },
         {
           title: 'You Own Everything',
@@ -477,7 +475,7 @@ export const content = {
         {
           title: 'No Long Contracts',
           description:
-            "We earn your business every month. Stay because it's working, not because you're locked in.",
+            "Time based marketing sprints ensure that we earn your business every month. Stay with us because it's working, not because you're locked in.",
         },
       ],
     },
@@ -589,7 +587,7 @@ export const content = {
       { label: 'Know Your Market', href: '/services#phase-1' },
       { label: 'Build Your Presence', href: '/services#phase-2' },
       { label: 'Get Customers', href: '/services#phase-3' },
-      { label: 'Grow Every Month', href: '/services#phase-4' },
+      { label: 'Persistent Growth', href: '/services#phase-4' },
     ],
     companyHeading: 'Company',
     companyLinks: [
