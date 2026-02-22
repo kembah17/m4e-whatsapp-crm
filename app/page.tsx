@@ -55,13 +55,13 @@ export default function HomePage() {
           <div className="max-w-2xl">
             {/* Headline - 3 distinct lines */}
             <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1]">
-              <span className="block gradient-text-light">
+              <span className="block gradient-text-line1">
                 {c.hero.headlineLine1}
               </span>
-              <span className="block gradient-text-light">
+              <span className="block gradient-text-line2">
                 {c.hero.headlineLine2}
               </span>
-              <span className="block gradient-text-light">
+              <span className="block gradient-text-line3">
                 {c.hero.headlineLine3}
               </span>
             </h1>
@@ -98,7 +98,7 @@ export default function HomePage() {
               return (
                 <div
                   key={card.title}
-                  className="card-premium bg-white group cursor-default h-full shadow-xl"
+                  className="card-premium bg-white/80 backdrop-blur-sm group cursor-default h-full shadow-xl"
                 >
                   <div
                     className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${color} mb-5 shadow-lg transition-transform duration-500 group-hover:scale-110`}
