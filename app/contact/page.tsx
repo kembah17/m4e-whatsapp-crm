@@ -46,7 +46,7 @@ export default function ContactPage() {
   return (
     <>
       {/* ===== HERO ===== */}
-      <section className="relative py-32 lg:py-40 overflow-hidden">
+      <section className="relative py-20 lg:py-40 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4940A]/5 rounded-full blur-3xl" />
@@ -73,7 +73,7 @@ export default function ContactPage() {
       </section>
 
       {/* ===== FORM + SIDEBAR ===== */}
-      <section className="section-light relative py-24 lg:py-32">
+      <section className="section-light relative py-24 lg:py-32 pb-32 lg:pb-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
             {/* Form */}

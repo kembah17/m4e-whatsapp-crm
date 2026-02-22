@@ -47,8 +47,8 @@ export default function HomePage() {
         </div>
 
         {/* Dark gradient overlay */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#0F0F1A]/95 via-[#0F0F1A]/80 to-[#0F0F1A]/30" />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0F0F1A]/80 via-transparent to-[#0F0F1A]/40" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#0F0F1A]/95 via-[#0F0F1A]/80 to-[#0F0F1A]/30 opacity-70 md:opacity-100" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0F0F1A]/80 via-transparent to-[#0F0F1A]/40 opacity-75 md:opacity-100" />
 
         {/* Main hero content - centered vertically in the upper portion */}
         <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8 pt-44 pb-8 w-full flex flex-col justify-center">
