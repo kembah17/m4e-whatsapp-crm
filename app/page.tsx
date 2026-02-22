@@ -33,7 +33,7 @@ export default function HomePage() {
   return (
     <>
       {/* ===== HERO SECTION ===== */}
-      <section className="relative min-h-screen flex flex-col">
+      <section className="relative min-h-[85vh] flex flex-col">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -51,7 +51,7 @@ export default function HomePage() {
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0F0F1A]/80 via-transparent to-[#0F0F1A]/40" />
 
         {/* Main hero content - centered vertically in the upper portion */}
-        <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8 pt-40 pb-16 w-full flex-1 flex flex-col justify-center">
+        <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8 pt-44 pb-8 w-full flex flex-col justify-center">
           <div className="max-w-2xl">
             {/* Headline - 3 distinct lines */}
             <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1]">
@@ -86,12 +86,28 @@ export default function HomePage() {
                 {c.hero.ctaSecondary}
               </Link>
             </div>
+
+            {/* Trust indicators */}
+            <div className="mt-12 flex flex-wrap items-center gap-6 text-white/50 text-sm">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-[#D4940A]" />
+                <span>No Long-Term Contracts</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-[#D4940A]" />
+                <span>Results in 60 Days</span>
+              </div>
+              <div className="hidden md:flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-[#D4940A]" />
+                <span>Revenue-Share Option</span>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Value cards - half visible at bottom of hero to encourage scrolling */}
         <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8 w-full pb-0">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" style={{ transform: 'translateY(50%)' }}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" style={{ transform: 'translateY(35%)' }}>
             {c.features.cards.map((card, i) => {
               const Icon = featureIcons[i]
               const color = featureColors[i]
