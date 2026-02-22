@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Sparkles } from 'lucide-react'
 import { content } from '@/app/content'
 
 export default function Header() {
@@ -73,7 +73,7 @@ export default function Header() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => {
+            {navLinks.filter((link) => link.href !== '/scorecard').map((link) => {
               const isActive = pathname === link.href || (link.href.startsWith('/pricing') && pathname === '/pricing')
               return (
                 <Link
@@ -92,6 +92,18 @@ export default function Header() {
                 </Link>
               )
             })}
+            {/* Highlighted Scorecard Link */}
+            <Link
+              href="/scorecard"
+              className={`relative ml-1 flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                pathname === '/scorecard'
+                  ? 'border-[#D4940A] bg-[#D4940A]/20 text-[#D4940A]'
+                  : 'border-[#D4940A]/40 bg-[#D4940A]/10 text-[#D4940A] hover:bg-[#D4940A]/20 hover:border-[#D4940A]/60'
+              }`}
+            >
+              <Sparkles size={14} />
+              {navLinks.find((l) => l.href === '/scorecard')?.label ?? 'Free Scorecard'}
+            </Link>
             <Link
               href="/contact"
               className="ml-4 btn-gold text-sm !px-6 !py-2.5"
@@ -120,7 +132,7 @@ export default function Header() {
           style={{ top: 0 }}
         >
           <div className="flex flex-col items-center justify-center h-full gap-6">
-            {navLinks.map((link, i) => {
+            {navLinks.filter((link) => link.href !== '/scorecard').map((link, i) => {
               const isActive = pathname === link.href || (link.href.startsWith('/pricing') && pathname === '/pricing')
               return (
                 <Link
@@ -139,11 +151,24 @@ export default function Header() {
                 </Link>
               )
             })}
+            {/* Highlighted Scorecard Link - Mobile */}
+            <Link
+              href="/scorecard"
+              className="flex items-center gap-2 rounded-full border border-[#D4940A]/40 bg-[#D4940A]/10 px-6 py-3 text-xl font-heading font-semibold text-[#D4940A] transition-all duration-300"
+              style={{
+                transitionDelay: isOpen ? '375ms' : '0ms',
+                opacity: isOpen ? 1 : 0,
+                transform: isOpen ? 'translateY(0)' : 'translateY(20px)',
+              }}
+            >
+              <Sparkles size={18} />
+              {navLinks.find((l) => l.href === '/scorecard')?.label ?? 'Free Scorecard'}
+            </Link>
             <Link
               href="/contact"
               className="btn-gold mt-4 text-lg"
               style={{
-                transitionDelay: isOpen ? '375ms' : '0ms',
+                transitionDelay: isOpen ? '450ms' : '0ms',
                 opacity: isOpen ? 1 : 0,
                 transform: isOpen ? 'translateY(0)' : 'translateY(20px)',
               }}
