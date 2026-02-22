@@ -50,8 +50,10 @@ export const content = {
   // ===========================================================================
   home: {
     hero: {
-      headline: 'We make businesses that need you, know you',
-      subtitle: 'We help Nigerian businesses get found by customers who need them.',
+      headlineLine1: 'We Make Businesses',
+      headlineLine2: 'That Need You,',
+      headlineLine3: 'Know You',
+      subtitle: 'We help Nigerian businesses get found by their potential customers.',
       subtitleLine2: 'Clear strategy. Strong online presence. Real customers.',
       ctaPrimary: 'Start Growing Today',
       ctaSecondary: 'See How It Works',

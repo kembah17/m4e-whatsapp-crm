@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Sparkles } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { content } from '@/app/content'
 
 export default function Header() {
@@ -34,22 +35,29 @@ export default function Header() {
     >
       <nav className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
-          {/* Logo - matches reference: large gold 4 with Marketing/Effect text */}
-          <Link href="/" className="group flex items-center gap-0">
+          {/* Logo - using approved M4E logo image */}
+          <Link href="/" className="group flex items-center gap-3">
+            <Image
+              src="/images/logo-m4e.jpg"
+              alt={content.nav.logoAlt}
+              width={48}
+              height={48}
+              className="rounded-lg transition-transform duration-300 group-hover:scale-105"
+            />
+            {/* Text beside logo matching reference: Marketing on top, Effect below, centered with large 4 */}
             <div className="relative flex items-center">
-              {/* 'Marketing' and 'Effect' text stacked on the left */}
-              <div className="flex flex-col leading-none mr-[-4px] z-10">
-                <span className="font-heading text-[13px] font-semibold text-gray-300 tracking-[0.02em] group-hover:text-white transition-colors">
+              <div className="flex flex-col items-start leading-none z-10">
+                <span className="font-heading text-[14px] font-semibold text-gray-300 tracking-[0.02em] group-hover:text-white transition-colors">
                   {content.nav.logoLine1}
                 </span>
-                <span className="font-heading text-[13px] font-semibold text-gray-300 tracking-[0.02em] group-hover:text-white transition-colors mt-[1px]">
+                <span className="font-heading text-[14px] font-semibold text-gray-300 tracking-[0.02em] group-hover:text-white transition-colors mt-[2px]">
                   {content.nav.logoLine2}
                 </span>
               </div>
-              {/* Large golden 4 - the dominant element */}
+              {/* Large golden 4 positioned behind/overlapping the text */}
               <span
-                className="font-heading text-[42px] font-bold text-[#D4940A] leading-none select-none group-hover:text-[#E5A50B] transition-colors"
-                style={{ marginTop: '-2px' }}
+                className="absolute -left-1 font-heading text-[48px] font-bold text-[#D4940A]/25 leading-none select-none z-0"
+                style={{ top: '50%', transform: 'translateY(-50%)' }}
               >
                 {content.nav.logoNumber}
               </span>

@@ -15,10 +15,6 @@ import {
   Sparkles,
   Target,
   BarChart3,
-  Layers,
-  BadgeDollarSign,
-  MapPin,
-  Award,
 } from 'lucide-react'
 
 const featureIcons = [Search, Globe, Users, TrendingUp]
@@ -31,16 +27,14 @@ const featureColors = [
 
 const phaseIcons = [Target, Globe, Users, BarChart3]
 
-const heroFeatureIcons = [Layers, BadgeDollarSign, MapPin, Award]
-
 export default function HomePage() {
   const c = content.home
 
   return (
     <>
       {/* ===== HERO SECTION ===== */}
-      <section className="relative min-h-[85vh] flex items-center overflow-hidden">
-        {/* Background Image - z-0 */}
+      <section className="relative min-h-screen flex flex-col">
+        {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/hero-photo.png"
@@ -52,26 +46,37 @@ export default function HomePage() {
           />
         </div>
 
-        {/* Dark gradient overlay - z-10 */}
+        {/* Dark gradient overlay */}
         <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#0F0F1A]/95 via-[#0F0F1A]/80 to-[#0F0F1A]/30" />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0F0F1A]/60 via-transparent to-[#0F0F1A]/40" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0F0F1A]/80 via-transparent to-[#0F0F1A]/40" />
 
-        {/* Text Content - z-20 */}
-        <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8 py-32 w-full">
+        {/* Main hero content - centered vertically in the upper portion */}
+        <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8 pt-40 pb-16 w-full flex-1 flex flex-col justify-center">
           <div className="max-w-2xl">
-            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
-              <span className="gradient-text-light">
-                {c.hero.headline}
+            {/* Headline - 3 distinct lines */}
+            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1]">
+              <span className="block gradient-text-light">
+                {c.hero.headlineLine1}
+              </span>
+              <span className="block gradient-text-light">
+                {c.hero.headlineLine2}
+              </span>
+              <span className="block gradient-text-light">
+                {c.hero.headlineLine3}
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-4">
-              {c.hero.subtitle}
-            </p>
-            <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mb-10">
-              {c.hero.subtitleLine2}
-            </p>
+            {/* Sub-text - clearly separated from headline */}
+            <div className="mt-10 mb-12">
+              <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl">
+                {c.hero.subtitle}
+              </p>
+              <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl mt-3">
+                {c.hero.subtitleLine2}
+              </p>
+            </div>
 
+            {/* CTA buttons - clearly separated from sub-text */}
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/contact" className="btn-gold text-lg">
                 {c.hero.ctaPrimary}
@@ -81,86 +86,40 @@ export default function HomePage() {
                 {c.hero.ctaSecondary}
               </Link>
             </div>
-
-            {/* Trust indicators */}
-            <div className="mt-12 flex items-center gap-8 text-white/40 text-sm">
-              {c.hero.trustIndicators.map((text) => (
-                <div key={text} className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#D4940A]" />
-                  <span>{text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Hero Feature Badges - 4 items */}
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
-            {c.hero.badges.map((badge, i) => {
-              const Icon = heroFeatureIcons[i]
-              return (
-                <div
-                  key={badge.label}
-                  className="flex items-center gap-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 px-5 py-4"
-                >
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#D4940A] to-[#E8B931] flex items-center justify-center">
-                    <Icon size={20} className="text-white" />
-                  </div>
-                  <span className="text-base font-semibold text-white">
-                    {badge.label}
-                  </span>
-                </div>
-              )
-            })}
           </div>
         </div>
 
-        {/* Bottom gradient fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 z-20 bg-gradient-to-t from-[#F8F7F4] to-transparent" />
-      </section>
-
-      {/* ===== FEATURES SECTION ===== */}
-      <section className="section-light relative py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="inline-block text-sm font-semibold uppercase tracking-wider text-[#4F46E5] mb-4">
-                {c.features.sectionLabel}
-              </span>
-              <h2 className="font-heading text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
-                {c.features.headline}{' '}
-                <span className="gradient-text">{c.features.headlineHighlight}</span>
-              </h2>
-              <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-                {c.features.description}
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Value cards - half visible at bottom of hero to encourage scrolling */}
+        <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8 w-full pb-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" style={{ transform: 'translateY(50%)' }}>
             {c.features.cards.map((card, i) => {
               const Icon = featureIcons[i]
               const color = featureColors[i]
               return (
-                <ScrollReveal key={card.title} delay={i * 100}>
-                  <div className="card-premium bg-white group cursor-default h-full">
-                    <div
-                      className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${color} mb-6 shadow-lg transition-transform duration-500 group-hover:scale-110`}
-                    >
-                      <Icon size={24} className="text-white" />
-                    </div>
-                    <h3 className="font-heading text-xl font-bold text-neutral-900 mb-3">
-                      {card.title}
-                    </h3>
-                    <p className="text-neutral-600 leading-relaxed">
-                      {card.description}
-                    </p>
+                <div
+                  key={card.title}
+                  className="card-premium bg-white group cursor-default h-full shadow-xl"
+                >
+                  <div
+                    className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${color} mb-5 shadow-lg transition-transform duration-500 group-hover:scale-110`}
+                  >
+                    <Icon size={24} className="text-white" />
                   </div>
-                </ScrollReveal>
+                  <h3 className="font-heading text-lg font-bold text-neutral-900 mb-3">
+                    {card.title}
+                  </h3>
+                  <p className="text-neutral-600 leading-relaxed text-sm">
+                    {card.description}
+                  </p>
+                </div>
               )
             })}
           </div>
         </div>
       </section>
+
+      {/* ===== SPACER for the overlapping cards ===== */}
+      <div className="section-light h-40 lg:h-48" />
 
       {/* ===== HOW IT WORKS SECTION ===== */}
       <section className="section-dark relative py-24 lg:py-32 overflow-hidden">
