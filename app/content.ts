@@ -73,8 +73,8 @@ export const content = {
 
     features: {
       sectionLabel: 'What We Do',
-      headline: 'Everything you need to',
-      headlineHighlight: 'get found online',
+      headline: 'Everything You Need To',
+      headlineHighlight: 'Get Found Online',
       description:
         'From market research to fortified growth — we handle your entire online marketing so you can focus on running your business.',
       cards: [
@@ -103,8 +103,8 @@ export const content = {
 
     howItWorks: {
       sectionLabel: 'Our Process',
-      headline: 'Four phases to',
-      headlineHighlight: 'real growth',
+      headline: 'Four Phases To',
+      headlineHighlight: 'Real Growth',
       description:
         'A clear, step-by-step approach that takes you from unknown to unmissable in your market.',
       phases: [
@@ -138,8 +138,8 @@ export const content = {
 
     testimonials: {
       sectionLabel: 'Client Stories',
-      headline: 'Trusted by businesses',
-      headlineHighlight: 'across Nigeria',
+      headline: 'Trusted By Businesses',
+      headlineHighlight: 'Across Nigeria',
       items: [
         {
           name: 'Adebayo Ogunlesi',
@@ -167,8 +167,8 @@ export const content = {
 
     cta: {
       badge: 'Ready to Grow?',
-      headline: "Let's make your business",
-      headlineHighlight: 'impossible to ignore',
+      headline: "Let's Make Your Business",
+      headlineHighlight: 'Impossible To Ignore',
       description:
         "Book a free consultation and we'll show you exactly how we'd grow your business online. No pressure, no jargon — just a clear plan.",
       ctaPrimary: 'Book Your Free Consultation',
@@ -181,8 +181,8 @@ export const content = {
   services: {
     hero: {
       badge: 'Our Services',
-      headline: 'A clear path from',
-      headlineHighlight: 'unknown to unmissable',
+      headline: 'A Clear Path From',
+      headlineHighlight: 'Unknown To Unmissable',
       description:
         'Four packages. One goal. Every package designed to bring you closer to the customers who need what you offer.',
     },
@@ -259,7 +259,7 @@ export const content = {
     ],
 
     cta: {
-      headline: 'Ready to get started?',
+      headline: 'Ready To Get Started?',
       description:
         "Book a free consultation and we'll walk you through exactly how each phase would work for your business.",
       ctaPrimary: 'Book Your Free Consultation',
@@ -273,15 +273,15 @@ export const content = {
   pricing: {
     hero: {
       badge: 'Transparent Pricing',
-      headline: 'Invest in growth that',
-      headlineHighlight: 'you can measure',
+      headline: 'Invest In Growth That',
+      headlineHighlight: 'You Can Measure',
       description:
         'Choose individual packages or go all-in with a full engagement. Every naira tracked, every result reported.',
     },
 
     individualPhases: {
       sectionLabel: 'Individual Packages',
-      headline: 'Start where you need it most',
+      headline: 'Start Where You Need It Most',
       tiers: [
         {
           phase: 'Package 1',
@@ -388,7 +388,7 @@ export const content = {
     },
 
     cta: {
-      headline: 'Not sure which phase to start with?',
+      headline: 'Not Sure Which Phase To Start With?',
       description:
         "Book a free consultation. We'll look at where your business stands today and recommend the best starting point — no pressure, no obligation.",
       ctaPrimary: 'Book Your Free Consultation',
@@ -401,8 +401,8 @@ export const content = {
   about: {
     hero: {
       badge: 'Our Story',
-      headline: 'Built on a simple belief:',
-      headlineHighlight: 'great businesses deserve to be found',
+      headline: 'Built On A Simple Belief:',
+      headlineHighlight: 'Great Businesses Deserve To Be Found',
       description:
         "We started Marketing4Effect because too many good businesses were invisible online. That didn't sit right with us.",
     },
@@ -411,8 +411,8 @@ export const content = {
       sectionLabel: 'The Founder',
       avatarAlt: 'Founder of Marketing4Effect',
       floatingBadge: "Let's talk growth",
-      headline: 'Marketing should be',
-      headlineHighlight: 'simple and effective',
+      headline: 'Marketing Should Be',
+      headlineHighlight: 'Simple And Effective',
       paragraphs: [
         "I've spent years watching talented business owners struggle with one thing: getting found by the people who need them. They had great products, excellent service, and real expertise — but couldn't be found online.",
         "This creates an yawning gap that needs to be filled. However, many business owners have seen too many industry jargon and over-praised tools thrown at them, and not enough plain talk about what actually works. This has left them confused and unconvinced about promoting their products online. They need something that is effective and easily understood. I started Marketing4Effect to change that.",
@@ -430,8 +430,8 @@ export const content = {
 
     values: {
       sectionLabel: 'What We Stand For',
-      headline: 'Our values shape',
-      headlineHighlight: 'everything we do',
+      headline: 'Our Values Shape',
+      headlineHighlight: 'Everything We Do',
       description:
         "We intend to help improve industry standards by keeping the promises we make to every client and the standards to which we hold ourselves.",
       items: [
@@ -460,7 +460,7 @@ export const content = {
 
     whyUs: {
       sectionLabel: 'Why Marketing4Effect',
-      headline: "Simple, practical and effective marketing",
+      headline: "Simple, Practical And Effective Marketing",
       paragraphs: [
         "We deliver our online marketing services in 4 value-based, stand-alone packages representing a 6-month sprint. This time based approach forces us and our clients to focus on value based outcomes and avoid distractions from other related activities. ",
         "In implementing our packages and unicorn programme, we study, plan, execute, measure, adjust and execute persistently.",
@@ -486,7 +486,7 @@ export const content = {
 
     cta: {
       avatarAlt: 'Founder of Marketing4Effect',
-      headline: 'Ready to have a conversation?',
+      headline: 'Ready To Have A Conversation?',
       description:
         "No pitch, no pressure. Just an honest look at where your business stands online and what we'd do differently.",
       ctaPrimary: 'Book Your Free Consultation',
@@ -499,8 +499,8 @@ export const content = {
   contact: {
     hero: {
       badge: 'Get in Touch',
-      headline: "Let's talk about",
-      headlineHighlight: 'growing your business',
+      headline: "Let's Talk About",
+      headlineHighlight: 'Growing Your Business',
       description:
         "Tell us about your business and what you're looking to achieve. We'll come back with a clear plan — no jargon, no pressure.",
     },
@@ -569,7 +569,7 @@ export const content = {
     },
 
     cta: {
-      headline: 'Prefer a quick call?',
+      headline: 'Prefer A Quick Call?',
       description:
         "Sometimes it's easier to just talk. Call us directly or send a WhatsApp message and we'll respond within a few hours.",
       ctaPrimary: 'Call Us Now',
