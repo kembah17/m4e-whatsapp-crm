@@ -619,13 +619,13 @@ export const content = {
   // ===========================================================================
   voice: {
     panelTitle: 'Marketing4Effect Assistant',
-    greeting: 'Hi! Talk to our marketing advisor',
-    statusMessages: {
-      idle: 'Click to start a conversation',
-      connecting: 'Connecting...',
-      listening: 'Listening...',
-      speaking: 'Speaking...',
-      error: 'Connection error. Please try again.',
-    },
+    greeting: 'Hello! I\'m the Marketing4Effect assistant. How can I help your business grow?',
+    placeholder: 'Type a message...',
+    listening: 'Listening...',
+    thinking: 'Thinking...',
+    speaking: 'Speaking...',
+    ready: 'Click the mic to talk',
+    error: 'Sorry, something went wrong. Please try again.',
+    unsupported: 'Voice not supported in this browser. Use text instead.',
   },
 } as const
