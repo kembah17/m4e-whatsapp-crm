@@ -835,4 +835,19 @@ export const content = {
       shareText: 'I scored {score}/36 on the Online Visibility Scorecard by Marketing4Effect. How visible is YOUR business?',
     },
   },
+
+  // ===========================================================================
+  // VOICE WIDGET
+  // ===========================================================================
+  voice: {
+    panelTitle: 'Marketing4Effect Assistant',
+    greeting: 'Hi! Talk to our marketing advisor',
+    statusMessages: {
+      idle: 'Click to start a conversation',
+      connecting: 'Connecting...',
+      listening: 'Listening...',
+      speaking: 'Speaking...',
+      error: 'Connection error. Please try again.',
+    },
+  },
 } as const

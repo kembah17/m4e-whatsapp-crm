@@ -170,3 +170,46 @@ All scorecard text is in `app/content.ts` under the `scorecard` section.
 | CTA button text | `scorecard.results.ctaButton` |
 | CTA link | `scorecard.results.ctaLink` |
 | Share text | `scorecard.results.shareText` |
+
+
+---
+
+## Voice Agent Configuration
+
+The website includes an AI voice agent widget that appears as a floating microphone button.
+
+### Setup (Required to Activate)
+
+1. Create an account with a voice provider:
+   - **ElevenLabs** (recommended): https://elevenlabs.io — Free tier available
+   - **Vapi**: https://vapi.ai — $10 free credit
+
+2. Create a voice agent/assistant in your provider dashboard
+
+3. Set environment variables in Vercel:
+   - Go to Vercel Dashboard > Project Settings > Environment Variables
+   - Add these variables:
+
+| Variable | Value | Required |
+|----------|-------|----------|
+| `NEXT_PUBLIC_VOICE_PROVIDER` | `elevenlabs` or `vapi` | Yes |
+| `NEXT_PUBLIC_VOICE_AGENT_ID` | Your agent/assistant ID | Yes |
+| `NEXT_PUBLIC_VOICE_PUBLIC_KEY` | Your public key (Vapi only) | Vapi only |
+
+4. Redeploy the site
+
+### Voice Agent Text
+
+Edit in `app/content.ts` under the `voice` section:
+- `panelTitle` — Panel header text
+- `greeting` — Tooltip shown on hover
+- `statusMessages` — Status text during calls
+
+### Detailed Setup Guide
+
+See `voice-agent/SETUP_GUIDE.md` for complete provider setup instructions.
+
+### Disabling the Voice Agent
+
+To disable, simply remove or leave empty the `NEXT_PUBLIC_VOICE_AGENT_ID` variable in Vercel.
+The widget will not render if no agent ID is configured.
