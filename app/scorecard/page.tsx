@@ -9,12 +9,10 @@ import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Share2, Clock, Sparkles
 type Screen = 'hero' | 'questions' | 'leadCapture' | 'results'
 
 interface LeadData {
-  businessName: string
-  yourName: string
+  fullName: string
   email: string
+  companyName: string
   phone: string
-  industry: string
-  city: string
 }
 
 export default function ScorecardPage() {
@@ -26,14 +24,14 @@ export default function ScorecardPage() {
   const [selectedOption, setSelectedOption] = useState<number | null>(null)
   const [transitioning, setTransitioning] = useState(false)
   const [leadData, setLeadData] = useState<LeadData>({
-    businessName: '',
-    yourName: '',
+    fullName: '',
     email: '',
+    companyName: '',
     phone: '',
-    industry: '',
-    city: '',
   })
   const [formErrors, setFormErrors] = useState<Partial<Record<keyof LeadData, boolean>>>({})
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   /* ── Computed values ── */
   const totalScore = useMemo(() => answers.reduce<number>((sum, a) => sum + (a ?? 0), 0), [answers])
@@ -94,26 +92,56 @@ export default function ScorecardPage() {
   }, [])
 
   const submitLead = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault()
       const errors: Partial<Record<keyof LeadData, boolean>> = {}
-      if (!leadData.businessName.trim()) errors.businessName = true
-      if (!leadData.yourName.trim()) errors.yourName = true
+      if (!leadData.fullName.trim()) errors.fullName = true
       if (!leadData.email.trim() || !leadData.email.includes('@')) errors.email = true
+      if (!leadData.companyName.trim()) errors.companyName = true
       if (Object.keys(errors).length) {
         setFormErrors(errors)
         return
       }
+
+      setSubmitting(true)
+      setSubmitError('')
+
+      // Submit to Google Sheets
+      const SHEET_URL = process.env.NEXT_PUBLIC_SHEET_URL || ''
+      if (SHEET_URL) {
+        try {
+          await fetch(SHEET_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fullName: leadData.fullName,
+              email: leadData.email,
+              companyName: leadData.companyName,
+              phone: leadData.phone,
+              totalScore,
+              scoreLabel: scoreRange.label,
+              categoryScores: categoryScores.join(','),
+              timestamp: new Date().toISOString(),
+            }),
+          })
+        } catch {
+          // Silently continue — show results even if sheet submission fails
+          console.warn('Sheet submission failed — results still shown')
+        }
+      }
+
+      setSubmitting(false)
       setScreen('results')
     },
-    [leadData],
+    [leadData, totalScore, scoreRange, categoryScores],
   )
 
   const retake = useCallback(() => {
     setAnswers(Array(c.questions.length).fill(null))
     setCurrentQ(0)
     setSelectedOption(null)
-    setLeadData({ businessName: '', yourName: '', email: '', phone: '', industry: '', city: '' })
+    setLeadData({ fullName: '', email: '', companyName: '', phone: '' })
     setFormErrors({})
     setScreen('hero')
   }, [c.questions.length])
@@ -359,33 +387,19 @@ export default function ScorecardPage() {
 
           <ScrollReveal delay={100}>
             <form onSubmit={submitLead} className="mt-10 space-y-5">
-              {/* Business Name */}
+              {/* Full Name */}
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                  {c.leadCapture.fields.businessName}
+                  {c.leadCapture.fields.fullName}
                 </label>
                 <input
                   type="text"
-                  value={leadData.businessName}
-                  onChange={(e) => handleLeadChange('businessName', e.target.value)}
+                  value={leadData.fullName}
+                  onChange={(e) => handleLeadChange('fullName', e.target.value)}
                   className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-gray-900 outline-none transition-all focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 ${
-                    formErrors.businessName ? 'border-red-400' : 'border-gray-200'
+                    formErrors.fullName ? 'border-red-400' : 'border-gray-200'
                   }`}
-                />
-              </div>
-
-              {/* Your Name */}
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                  {c.leadCapture.fields.yourName}
-                </label>
-                <input
-                  type="text"
-                  value={leadData.yourName}
-                  onChange={(e) => handleLeadChange('yourName', e.target.value)}
-                  className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-gray-900 outline-none transition-all focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 ${
-                    formErrors.yourName ? 'border-red-400' : 'border-gray-200'
-                  }`}
+                  placeholder="Your full name"
                 />
               </div>
 
@@ -401,6 +415,23 @@ export default function ScorecardPage() {
                   className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-gray-900 outline-none transition-all focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 ${
                     formErrors.email ? 'border-red-400' : 'border-gray-200'
                   }`}
+                  placeholder="you@company.com"
+                />
+              </div>
+
+              {/* Company Name */}
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                  {c.leadCapture.fields.companyName}
+                </label>
+                <input
+                  type="text"
+                  value={leadData.companyName}
+                  onChange={(e) => handleLeadChange('companyName', e.target.value)}
+                  className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-gray-900 outline-none transition-all focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 ${
+                    formErrors.companyName ? 'border-red-400' : 'border-gray-200'
+                  }`}
+                  placeholder="Your company name"
                 />
               </div>
 
@@ -414,50 +445,21 @@ export default function ScorecardPage() {
                   value={leadData.phone}
                   onChange={(e) => handleLeadChange('phone', e.target.value)}
                   className="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition-all focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20"
+                  placeholder="+234 xxx xxx xxxx"
                 />
               </div>
 
-              {/* Industry & City row */}
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                    {c.leadCapture.fields.industry}
-                  </label>
-                  <select
-                    value={leadData.industry}
-                    onChange={(e) => handleLeadChange('industry', e.target.value)}
-                    className="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition-all focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20"
-                  >
-                    <option value="">Select...</option>
-                    {c.leadCapture.industryOptions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                    {c.leadCapture.fields.city}
-                  </label>
-                  <select
-                    value={leadData.city}
-                    onChange={(e) => handleLeadChange('city', e.target.value)}
-                    className="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-gray-900 outline-none transition-all focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20"
-                  >
-                    <option value="">Select...</option>
-                    {c.leadCapture.cityOptions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <button type="submit" className="btn-gold w-full !py-4 text-lg">
-                {c.leadCapture.cta}
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn-gold w-full !py-4 text-lg disabled:opacity-50"
+              >
+                {submitting ? 'Sending...' : c.leadCapture.cta}
               </button>
+
+              {submitError && (
+                <p className="text-center text-sm text-red-500">{submitError}</p>
+              )}
 
               <p className="text-center text-sm text-gray-500">
                 {c.leadCapture.privacy}
@@ -484,7 +486,7 @@ export default function ScorecardPage() {
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <ScrollReveal>
             <p className="mb-2 text-sm font-medium uppercase tracking-wider text-white/50">
-              {leadData.businessName}
+              {leadData.companyName}
             </p>
             <CircularScore score={totalScore} max={36} color={rangeColor} />
             <div className="mt-6">

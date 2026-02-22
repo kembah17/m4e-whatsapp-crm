@@ -622,11 +622,11 @@ export const content = {
       description: 'Find out if your business is invisible online. Take our free 2-minute assessment and get a personalised report.',
     },
     hero: {
-      badge: 'Free Assessment',
-      headline: 'Is Your Business Invisible Online?',
-      subtitle: 'Answer 12 quick questions and find out exactly where you stand — and what to fix first.',
-      cta: 'Start Your Free Scorecard',
-      time: 'Takes about 2 minutes',
+      badge: 'Free 2-Minute Assessment',
+      headline: 'Find Out Why Customers Choose Your Competitors Instead of You',
+      subtitle: 'Answer 12 simple questions. Get a personalised report showing exactly where your business is losing customers online \u2014 and the 3 fastest fixes to start winning them back.',
+      cta: 'Get My Free Report',
+      time: 'Takes just 2 minutes. No payment needed.',
     },
     categories: [
       'Can People Find You?',
@@ -757,20 +757,16 @@ export const content = {
       },
     ],
     leadCapture: {
-      headline: 'Your results are ready!',
-      subtitle: 'Enter your details to see your personalised scorecard report.',
+      headline: 'Your report is ready!',
+      subtitle: 'Tell us where to send your personalised visibility report with specific recommendations for your business.',
       fields: {
-        businessName: 'Business Name *',
-        yourName: 'Your Name *',
+        fullName: 'Full Name *',
         email: 'Email Address *',
+        companyName: 'Company Name *',
         phone: 'Phone / WhatsApp (optional)',
-        industry: 'Industry',
-        city: 'City',
       },
-      industryOptions: ['Manufacturing', 'Professional Services', 'Real Estate', 'Healthcare', 'Technology', 'Retail', 'Construction', 'Education', 'Other'],
-      cityOptions: ['Lagos', 'Abuja', 'Port Harcourt', 'Ibadan', 'Kano', 'Other'],
-      cta: 'See My Results',
-      privacy: 'We respect your privacy. No spam, ever.',
+      cta: 'Send Me My Report',
+      privacy: 'Your details are safe. We never share your information or send spam.',
     },
     results: {
       ranges: [
