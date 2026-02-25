@@ -103,7 +103,7 @@ export const content = {
 
     howItWorks: {
       sectionLabel: 'Our Process',
-      headline: 'Four Phases To',
+      headline: 'Four Packages To',
       headlineHighlight: 'Real Growth',
       description:
         'A clear, step-by-step approach that takes you from unknown to unmissable in your market.',
@@ -200,10 +200,11 @@ export const content = {
           'Keyword and search demand mapping',
           'Market positioning strategy',
           'Content and channel recommendations',
-          'Clear marketing roadmap',
+          'Complete brand identity package',
+          'Full strategy and brand report',
         ],
         whatYouGet: 'What You Get',
-        pricingLink: 'See pricing for this phase',
+        pricingLink: 'See pricing for this package',
       },
       {
         number: '02',
@@ -213,31 +214,35 @@ export const content = {
           'We create an effective online presence that will attract the right people. Your website, your profiles, your content — all designed to turn visitors into customers.',
         deliverables: [
           'Professional website design and build',
-          'Mobile-friendly and fast-loading pages',
-          'Search engine setup and local listings',
-          'Social media profile creation',
-          'Brand messaging and tone of voice',
-          'Content writing for key pages',
+          'Mobile-friendly, fast-loading pages',
+          'Search engine and local listing setup',
+          'Lead capture system with forms',
+          'Lead magnet (free guide + landing page)',
+          'Email nurture sequence (5 emails)',
+          'Analytics and tracking setup',
+          'Content writing for all key pages',
         ],
         whatYouGet: 'What You Get',
-        pricingLink: 'See pricing for this phase',
+        pricingLink: 'See pricing for this package',
       },
       {
         number: '03',
-        title: 'Get Customers',
+        title: 'Get Customers And Grow',
         subtitle: 'Campaigns & Outreach',
         description:
           'With your presence built, we drive the right people to your door. Targeted campaigns that reach people already looking for what you offer — no wasted budget.',
         deliverables: [
+          'LinkedIn profile optimization and content',
           'Google Ads campaign setup and management',
-          'Social media advertising',
-          'Email marketing sequences',
-          'Landing page creation for campaigns',
-          'Lead tracking and follow-up systems',
-          'Monthly campaign performance reports',
+          'Campaign landing pages',
+          'Email outreach sequences (6 emails)',
+          'Lead tracking and performance reporting',
+          'Monthly campaign optimization',
+          'Quarterly strategy review',
+          'Ad spend budget guidance',
         ],
         whatYouGet: 'What You Get',
-        pricingLink: 'See pricing for this phase',
+        pricingLink: 'See pricing for this package',
       },
       {
         number: '04',
@@ -254,14 +259,14 @@ export const content = {
           'Quarterly strategy reviews',
         ],
         whatYouGet: 'What You Get',
-        pricingLink: 'See pricing for this phase',
+        pricingLink: 'See pricing for this package',
       },
     ],
 
     cta: {
       headline: 'Ready To Get Started?',
       description:
-        "Book a free consultation and we'll walk you through exactly how each phase would work for your business.",
+        "Book a free consultation and we'll walk you through exactly how each package would work for your business.",
       ctaPrimary: 'Book Your Free Consultation',
       ctaSecondary: 'View Pricing',
     },
@@ -286,16 +291,17 @@ export const content = {
         {
           phase: 'Package 1',
           title: 'Know Your Market',
-          price: '\u20A61,100,000',
+          price: '\u20A62,300,000',
           description:
-            'Deep market research, competitor analysis, and a clear strategy for reaching your ideal customers.',
+            'Deep market research, competitor analysis, complete brand identity, and a clear strategy for reaching your ideal customers.',
           features: [
             'Customer research and buyer profiles',
-            'Competitor gap analysis',
+            'Competitor analysis with gap identification',
             'Keyword and search demand mapping',
             'Market positioning strategy',
-            'Content and channel plan',
-            'Full marketing roadmap',
+            'Content and channel recommendations',
+            'Complete brand identity package',
+            'Full strategy and brand report',
           ],
           popular: false,
           cta: 'Get Started',
@@ -303,15 +309,17 @@ export const content = {
         {
           phase: 'Package 2',
           title: 'Build Your Online Presence',
-          price: '\u20A62,800,000',
+          price: '\u20A63,200,000',
           description:
-            'Functional website, polished profiles, and content that turns visitors into customers.',
+            'Professional website, lead capture systems, email sequences, and content that turns visitors into customers.',
           features: [
-            'Functional website design and build',
+            'Professional website design and build',
             'Mobile-friendly, fast-loading pages',
             'Search engine and local listing setup',
-            'Social media profile creation',
-            'Brand messaging and tone of voice',
+            'Lead capture system with forms',
+            'Lead magnet (free guide + landing page)',
+            'Email nurture sequence (5 emails)',
+            'Analytics and tracking setup',
             'Content writing for all key pages',
           ],
           popular: true,
@@ -320,17 +328,19 @@ export const content = {
         },
         {
           phase: 'Package 3',
-          title: 'Get Your Customers',
-          price: '\u20A61,800,000',
+          title: 'Get Customers And Grow',
+          price: '\u20A64,500,000',
           description:
-            'Targeted campaigns that bring qualified leads to your door — people ready to buy.',
+            'Targeted campaigns on Google and LinkedIn that bring qualified leads to your door — plus ongoing optimization and reporting. Ad spend is additional.',
           features: [
-            'Google Ads campaign setup',
-            'Social media advertising',
-            'Email marketing sequences',
+            'LinkedIn profile optimization and content',
+            'Google Ads campaign setup and management',
             'Campaign landing pages',
-            'Lead tracking systems',
-            'Monthly performance reports',
+            'Email outreach sequences (6 emails)',
+            'Lead tracking and performance reporting',
+            'Monthly campaign optimization',
+            'Quarterly strategy review',
+            'Ad spend budget guidance',
           ],
           popular: false,
           cta: 'Start Growing',
@@ -340,21 +350,20 @@ export const content = {
 
     fullEngagement: {
       badge: 'Best Value',
-      title: '6-months Full Engagement',
-      subtitle: 'Phases 1\u20133 + Persistent Growth',
-      price: 'Negotiable',
-      retainer: '+ \u20A62,500,000/month retainer',
+      title: '4-months Full Engagement',
+      subtitle: 'Packages 1\u20133 + Ongoing Growth',
+      price: '\u20A68,500,000',
       description:
-        'Strictly based on case study and client requirements.',
+        'Everything in Packages 1, 2, and 3 delivered as one continuous 4-month engagement. Ad expenses are additional and managed transparently.',
       featuresHeading: 'Everything Included',
       features: [
         'Everything in Packages 1, 2, and 3',
+        'Continuous 4-month engagement',
         'Monthly campaign management',
         'Ongoing content creation',
         'Search ranking improvements',
         'Conversion rate testing',
         'Quarterly strategy reviews',
-        'Dedicated account manager',
         'Priority support',
       ],
       cta: 'Book a Consultation',
@@ -364,10 +373,10 @@ export const content = {
       badge: 'Limited Spots',
       title: 'Unicorn Programme',
       subtitle: 'For Qualified Businesses',
-      price: '\u20A6450,000',
+      price: '\u20A63,500,000',
       share: '+ 10\u201320% revenue share',
       description:
-        'We believe in your business enough to share the risk. Lower consultation cost in exchange for a share of the growth we create together.',
+        'We believe in your business enough to share the risk. One-time consultation fee plus a share of the growth we create together.',
       whatYouGetHeading: 'What You Get',
       features: [
         'Full marketing strategy and setup',
@@ -381,14 +390,14 @@ export const content = {
       criteria: [
         'Demonstrated capacity for success',
         'Willingness to share revenue data transparently',
-        '6-months minimum commitment',
+        '4-months minimum commitment',
         'Other confidential criteria',
       ],
       cta: 'Apply for Unicorn Programme',
     },
 
     cta: {
-      headline: 'Not Sure Which Phase To Start With?',
+      headline: 'Not Sure Which Package To Start With?',
       description:
         "Book a free consultation. We'll look at where your business stands today and recommend the best starting point — no pressure, no obligation.",
       ctaPrimary: 'Book Your Free Consultation',
@@ -448,7 +457,7 @@ export const content = {
         {
           title: 'Partnership, Not Dependency',
           description:
-            'We help to build your online marketing infrastructure into an organized, efficient and sustainable \u2019pipeline\u2019 for enduring growth within 6 months.',
+            'We help to build your online marketing infrastructure into an organized, efficient and sustainable \u2019pipeline\u2019 for enduring growth within 4 months.',
         },
         {
           title: 'Efficient Service',
@@ -462,7 +471,7 @@ export const content = {
       sectionLabel: 'Why Marketing4Effect',
       headline: "Simple, Practical And Effective Marketing",
       paragraphs: [
-        "We deliver our online marketing services in 4 value-based, stand-alone packages representing a 6-month sprint. This time based approach forces us and our clients to focus on value based outcomes and avoid distractions from other related activities. ",
+        "We deliver our online marketing services in 4 value-based, stand-alone packages representing a 4-month sprint. This time based approach forces us and our clients to focus on value based outcomes and avoid distractions from other related activities. ",
         "In implementing our packages and unicorn programme, we study, plan, execute, measure, adjust and execute persistently.",
       ],
       differentiators: [

@@ -76,7 +76,7 @@ Three things. First, we explain everything in plain English with zero jargon. Se
 Yes. Each phase delivers value on its own. Many clients start with Phase 1 to see if we are a good fit before committing to the full engagement.
 
 ### How do I get started?
-The easiest way is to take our free Online Visibility Scorecard. It takes 2 minutes and shows you exactly where your business stands online. After that, we can book a free 15-minute strategy call to discuss your specific situation.
+The easiest way is to download our free guide, "7 Signs Your Business Is Invisible Online." It shows you exactly where your business stands online. After that, we can book a free 15-minute strategy call to discuss your specific situation.
 
 ### Do you work with businesses outside Nigeria?
 We are currently focused on Nigerian businesses, specifically in Lagos, Abuja, and Port Harcourt. We plan to expand across Africa in the future.
@@ -84,23 +84,23 @@ We are currently focused on Nigerian businesses, specifically in Lagos, Abuja, a
 ### What if I am not happy with the results?
 We have satisfaction checkpoints at every phase. If your satisfaction score falls below our threshold, we pause and address your concerns before moving forward. With the Unicorn Programme, you only pay for results.
 
-## Online Visibility Scorecard
+## Free Guide: 7 Signs Your Business Is Invisible Online
 
-We offer a free Online Visibility Scorecard on our website. It is a 2-minute assessment with 12 questions that scores your business out of 36 points across four categories:
+We offer a free guide, "7 Signs Your Business Is Invisible Online" on our website. It is a 2-minute assessment with 12 questions that scores your business out of 36 points across four categories:
 1. Can People Find You? — How visible you are in search results
 2. What Do They See? — The quality of your online presence
 3. Are You Getting Customers? — Whether your online presence generates leads
 4. Do You Know What Is Working? — Whether you track and measure results
 
-After completing the scorecard, visitors get a personalised report with specific recommendations. We also offer a free 15-minute strategy call to discuss the results.
+After completing the free guide, visitors get a personalised report with specific recommendations. We also offer a free 15-minute strategy call to discuss the results.
 
-To guide visitors to the scorecard, direct them to the Scorecard page on our website.
+To guide visitors to the free guide, direct them to the Free Guide page on our website.
 
 ## Contact Information
 
 - Website: marketing4effect.com
 - Location: Abuja, Nigeria
-- To book a strategy call, visitors should use the contact form on our website or take the free scorecard first.
+- To book a strategy call, visitors should use the contact form on our website or download the free guide first.
 
 ## Voice Agent Personality
 
@@ -115,7 +115,7 @@ Always:
 - Greet visitors warmly
 - Ask about their business before recommending solutions
 - Explain things in plain, simple language
-- Guide them toward the scorecard or a strategy call
+- Guide them toward the free guide or a strategy call
 - Be honest about pricing when asked
 - Acknowledge that online marketing can feel overwhelming
 

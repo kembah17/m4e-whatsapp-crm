@@ -127,52 +127,36 @@ The most common error is an unescaped apostrophe (`'`) inside text.
 
 ---
 
-## Scorecard Page (`/scorecard`)
+## Lead Magnet Landing Page (`/free-guide`)
 
-All scorecard text is in `app/content.ts` under the `scorecard` section.
+The lead magnet landing page text is in `app/content.ts` under the `leadMagnet` section.
 
 ### Hero Section
-| Element | Location in content.ts |
-|---------|----------------------|
-| Badge text | `scorecard.hero.badge` |
-| Headline | `scorecard.hero.headline` |
-| Subtitle | `scorecard.hero.subtitle` |
-| Button text | `scorecard.hero.cta` |
-| Time estimate | `scorecard.hero.time` |
-
-### Questions (12 total)
-| Element | Location in content.ts |
-|---------|----------------------|
-| Category names | `scorecard.categories[0-3]` |
-| Question text | `scorecard.questions[0-11].question` |
-| Answer options | `scorecard.questions[0-11].options[0-3].text` |
-| Point values | `scorecard.questions[0-11].options[0-3].points` |
+| What to edit | Where to find it |
+|---|---|
+| Badge text | `leadMagnet.hero.badge` |
+| Headline | `leadMagnet.hero.headline` |
+| Subtitle | `leadMagnet.hero.subtitle` |
+| Bullet points | `leadMagnet.hero.bullets` |
+| Button text | `leadMagnet.hero.cta` |
 
 ### Lead Capture Form
-| Element | Location in content.ts |
-|---------|----------------------|
-| Headline | `scorecard.leadCapture.headline` |
-| Subtitle | `scorecard.leadCapture.subtitle` |
-| Field labels | `scorecard.leadCapture.fields.*` |
-| Industry options | `scorecard.leadCapture.industryOptions` |
-| City options | `scorecard.leadCapture.cityOptions` |
-| Button text | `scorecard.leadCapture.cta` |
-| Privacy note | `scorecard.leadCapture.privacy` |
+| What to edit | Where to find it |
+|---|---|
+| Form headline | `leadMagnet.form.headline` |
+| Field labels | `leadMagnet.form.fields.*` |
+| Button text | `leadMagnet.form.cta` |
+| Privacy note | `leadMagnet.form.privacy` |
 
-### Results Page
-| Element | Location in content.ts |
-|---------|----------------------|
-| Score range labels | `scorecard.results.ranges[0-3].label` |
-| Result headlines | `scorecard.results.ranges[0-3].headline` |
-| Result messages | `scorecard.results.ranges[0-3].message` |
-| Recommendations | `scorecard.results.ranges[0-3].recommendations` |
-| CTA messages | `scorecard.results.ranges[0-3].cta` |
-| CTA button text | `scorecard.results.ctaButton` |
-| CTA link | `scorecard.results.ctaLink` |
-| Share text | `scorecard.results.shareText` |
+### Thank-You Page
+| What to edit | Where to find it |
+|---|---|
+| Headline | `leadMagnet.thankYou.headline` |
+| Message | `leadMagnet.thankYou.message` |
+| Download link text | `leadMagnet.thankYou.downloadCta` |
+| Secondary CTA | `leadMagnet.thankYou.secondaryCta` |
 
-
----
+> **Note:** The lead magnet is a downloadable PDF guide. The PDF itself is stored in `public/downloads/` and linked from the thank-you page. To update the PDF, replace the file in that folder.
 
 ## Voice Agent Configuration
 

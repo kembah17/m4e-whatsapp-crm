@@ -172,9 +172,6 @@ export default function PricingPage() {
                     <span className="font-heading text-5xl font-bold text-white">
                       {c.fullEngagement.price}
                     </span>
-                    <p className="text-[#D4940A] font-medium mt-2">
-                      {c.fullEngagement.retainer}
-                    </p>
                   </div>
 
                   <p className="text-white/60 leading-relaxed mb-8 max-w-md">
