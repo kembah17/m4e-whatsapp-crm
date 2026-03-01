@@ -1,41 +1,38 @@
 import Link from 'next/link'
-import { Mail, Phone, MapPin } from 'lucide-react'
 import { content } from '@/app/content'
 
 export default function Footer() {
-  const c = content.footer
+  const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative bg-[#0F0F1A] text-white overflow-hidden">
-      {/* Gradient accent line */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#4F46E5] to-transparent" />
+    <footer className="bg-neutral-900 text-neutral-400 relative overflow-hidden">
+      {/* Gradient top border */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary-500/50 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-16 pb-8">
+        {/* 4-column grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
           {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2 mb-6">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#D4940A] to-[#E8B931]" />
-              <span className="font-heading text-xl font-bold">
-                Marketing<span className="text-[#D4940A]">4</span>Effect
-              </span>
-            </Link>
-            <p className="text-white/50 text-sm leading-relaxed max-w-xs">
-              {c.tagline}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <h3 className="font-heading text-xl font-bold text-white mb-3">
+              {content.footer.brandName}
+            </h3>
+            <p className="text-sm leading-relaxed max-w-xs">
+              {content.footer.tagline}
             </p>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="font-heading text-sm font-semibold uppercase tracking-wider text-[#D4940A] mb-6">
-              {c.servicesHeading}
+            <h4 className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-5">
+              {content.footer.servicesHeading}
             </h4>
             <ul className="space-y-3">
-              {c.serviceLinks.map((link) => (
+              {content.footer.serviceLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/50 hover:text-white transition-colors duration-300"
+                    className="text-sm hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -46,15 +43,15 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="font-heading text-sm font-semibold uppercase tracking-wider text-[#D4940A] mb-6">
-              {c.companyHeading}
+            <h4 className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-5">
+              {content.footer.companyHeading}
             </h4>
             <ul className="space-y-3">
-              {c.companyLinks.map((link) => (
+              {content.footer.companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/50 hover:text-white transition-colors duration-300"
+                    className="text-sm hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -65,49 +62,44 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-heading text-sm font-semibold uppercase tracking-wider text-[#D4940A] mb-6">
-              {c.contactHeading}
+            <h4 className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-5">
+              {content.footer.contactHeading}
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-3">
               <li>
                 <a
-                  href={c.email.href}
-                  className="flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors duration-300"
+                  href={content.footer.email.href}
+                  className="text-sm hover:text-white transition-colors duration-200"
                 >
-                  <Mail size={16} className="text-[#4F46E5] flex-shrink-0" />
-                  {c.email.value}
+                  {content.footer.email.value}
                 </a>
               </li>
               <li>
                 <a
-                  href={c.phone.href}
-                  className="flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors duration-300"
+                  href={content.footer.phone.href}
+                  className="text-sm hover:text-white transition-colors duration-200"
                 >
-                  <Phone size={16} className="text-[#4F46E5] flex-shrink-0" />
-                  {c.phone.value}
+                  {content.footer.phone.value}
                 </a>
               </li>
               <li>
-                <div className="flex items-start gap-3 text-sm text-white/50">
-                  <MapPin size={16} className="text-[#4F46E5] flex-shrink-0 mt-0.5" />
-                  {c.location}
-                </div>
+                <span className="text-sm">{content.footer.location}</span>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/30">
-            &copy; {new Date().getFullYear()} {c.copyright}
+        <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-neutral-500">
+            &copy; {currentYear} {content.footer.copyright}
           </p>
           <div className="flex items-center gap-6">
-            {c.legalLinks.map((link) => (
+            {content.footer.legalLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-xs text-white/30 hover:text-white/60 transition-colors"
+                className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors duration-200"
               >
                 {link.label}
               </Link>
@@ -115,9 +107,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-
-      {/* Background decoration */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-t from-[#4F46E5]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
     </footer>
   )
 }

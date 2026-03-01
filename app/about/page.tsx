@@ -1,108 +1,78 @@
-"use client"
-
 import Image from 'next/image'
 import Link from 'next/link'
-import ScrollReveal from '@/components/ScrollReveal'
 import { content } from '@/app/content'
-import {
-  ArrowRight,
-  Sparkles,
-  Heart,
-  Eye,
-  Target,
-  Handshake,
-  BarChart3,
-  MessageCircle,
-} from 'lucide-react'
+import ScrollReveal from '@/components/ScrollReveal'
 
-const valueIcons = [Eye, BarChart3, Handshake, Heart]
+const c = content.about
 
 export default function AboutPage() {
-  const c = content.about
-
   return (
     <>
-      {/* ===== HERO ===== */}
-      <section className="relative py-20 lg:py-40 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 text-center">
+      {/* ================================================================ */}
+      {/* HERO — Dark, compact                                             */}
+      {/* ================================================================ */}
+      <section className="section-dark pt-32 pb-20">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-8">
-              <Sparkles size={14} className="text-[#D4940A]" />
-              <span className="text-sm font-medium text-[#D4940A]">
-                {c.hero.badge}
-              </span>
-            </div>
-
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              {c.hero.badge}
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
               {c.hero.headline}{' '}
-              <span className="gradient-text-light">
-                {c.hero.headlineHighlight}
-              </span>
+              <span className="gradient-text-light">{c.hero.headlineHighlight}</span>
             </h1>
-
-            <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
               {c.hero.description}
             </p>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ===== FOUNDER STORY ===== */}
-      <section className="section-light relative py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Avatar */}
-            <ScrollReveal>
-              <div className="flex justify-center lg:justify-start">
-                <div className="relative">
-                  {/* Decorative ring */}
-                  <div className="absolute -inset-4 rounded-full bg-gradient-to-br from-[#4F46E5]/20 via-[#9E46E5]/10 to-[#D4940A]/20 blur-xl" />
-                  <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden ring-4 ring-[#D4940A]/50 shadow-2xl transform -rotate-3">
-                    <Image
-                      src="/images/avatar.png"
-                      alt={c.founder.avatarAlt}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  {/* Floating badge */}
-                  <div className="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-premium px-4 py-3 flex items-center gap-2">
-                    <MessageCircle size={18} className="text-[#4F46E5]" />
-                    <span className="text-sm font-semibold text-neutral-900">
-                      {c.founder.floatingBadge}
-                    </span>
-                  </div>
+      {/* ================================================================ */}
+      {/* FOUNDER — Light, 60/40 split                                     */}
+      {/* ================================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+            {/* Left: Avatar (40%) */}
+            <ScrollReveal direction="left" className="lg:col-span-2">
+              <div className="relative">
+                <div className="relative w-full max-w-sm mx-auto aspect-square rounded-2xl overflow-hidden gold-ring">
+                  <Image
+                    src="/images/avatar.png"
+                    alt={c.founder.avatarAlt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 40vw"
+                  />
+                </div>
+                {/* Floating badge */}
+                <div className="absolute -bottom-4 -right-4 md:right-4 bg-accent-500 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg animate-float">
+                  {c.founder.floatingBadge}
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* Story */}
-            <ScrollReveal delay={200}>
+            {/* Right: Content (60%) */}
+            <ScrollReveal direction="right" className="lg:col-span-3">
               <div>
-                <span className="inline-block text-sm font-semibold uppercase tracking-wider text-[#4F46E5] mb-4">
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
                   {c.founder.sectionLabel}
                 </span>
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-neutral-900 mb-6">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-8">
                   {c.founder.headline}{' '}
                   <span className="gradient-text">{c.founder.headlineHighlight}</span>
                 </h2>
-
-                <div className="space-y-4 text-neutral-600 leading-relaxed max-w-xl">
-                  {c.founder.paragraphs.map((p, i) => (
-                    <p key={i}>{p}</p>
+                <div className="space-y-5">
+                  {c.founder.paragraphs.map((paragraph, i) => (
+                    <p key={i} className="text-base md:text-lg leading-relaxed text-neutral-600">
+                      {paragraph}
+                    </p>
                   ))}
                 </div>
-
                 <div className="mt-8">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 text-[#D4940A] font-semibold hover:gap-3 transition-all duration-300"
-                  >
+                  <Link href="/contact" className="btn-gold">
                     {c.founder.ctaText}
-                    <ArrowRight size={18} />
                   </Link>
                 </div>
               </div>
@@ -111,21 +81,43 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ===== MILESTONES ===== */}
-      <section className="section-dark relative py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/5 via-transparent to-[#9E46E5]/5" />
+      {/* Milestones section intentionally omitted */}
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {c.milestones.map((stat, i) => (
-              <ScrollReveal key={stat.label} delay={i * 100}>
-                <div className="text-center">
-                  <div className="font-heading text-4xl md:text-5xl font-bold gradient-text-light mb-2">
-                    {stat.number}
+      {/* ================================================================ */}
+      {/* VALUES — Light (cream)                                           */}
+      {/* ================================================================ */}
+      <section className="section-cream py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                {c.values.sectionLabel}
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                {c.values.headline}{' '}
+                <span className="gradient-text">{c.values.headlineHighlight}</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600">
+                {c.values.description}
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {c.values.items.map((item, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="card-premium bg-white h-full">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500/10 to-accent-500/10 flex items-center justify-center mb-6">
+                    <span className="text-xl font-bold gradient-text">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                  <div className="text-white/50 text-sm font-medium">
-                    {stat.label}
-                  </div>
+                  <h3 className="text-xl md:text-2xl font-semibold font-heading mb-3">
+                    {item.title}
+                  </h3>
+                  <p className="text-base leading-relaxed text-neutral-600">
+                    {item.description}
+                  </p>
                 </div>
               </ScrollReveal>
             ))}
@@ -133,123 +125,82 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ===== VALUES ===== */}
-      <section className="section-cream relative py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      {/* ================================================================ */}
+      {/* WHY US — Dark                                                    */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="inline-block text-sm font-semibold uppercase tracking-wider text-[#9E46E5] mb-4">
-                {c.values.sectionLabel}
+            <div className="max-w-3xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                {c.whyUs.sectionLabel}
               </span>
-              <h2 className="font-heading text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
-                {c.values.headline}{' '}
-                <span className="gradient-text">{c.values.headlineHighlight}</span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white mb-8">
+                {c.whyUs.headline}
               </h2>
-              <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-                {c.values.description}
-              </p>
+              {c.whyUs.paragraphs.map((paragraph, i) => (
+                <p key={i} className="text-base md:text-lg leading-relaxed text-neutral-400 mb-4">
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {c.values.items.map((value, i) => {
-              const Icon = valueIcons[i]
-              return (
-                <ScrollReveal key={value.title} delay={i * 100}>
-                  <div className="card-premium bg-white group cursor-default h-full">
-                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#4F46E5] to-[#9E46E5] mb-6 shadow-lg transition-transform duration-500 group-hover:scale-110">
-                      <Icon size={24} className="text-white" />
-                    </div>
-                    <h3 className="font-heading text-xl font-bold text-neutral-900 mb-3">
-                      {value.title}
-                    </h3>
-                    <p className="text-neutral-600 leading-relaxed">
-                      {value.description}
-                    </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {c.whyUs.differentiators.map((item, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="card-dark h-full">
+                  <div className="w-10 h-10 rounded-full bg-accent-500/10 flex items-center justify-center mb-5">
+                    <svg className="w-5 h-5 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
                   </div>
-                </ScrollReveal>
-              )
-            })}
+                  <h3 className="text-lg font-semibold font-heading text-white mb-3">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-neutral-400">
+                    {item.description}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ===== WHY US ===== */}
-      <section className="section-dark relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#D4940A]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+      {/* ================================================================ */}
+      {/* CTA — Gradient                                                   */}
+      {/* ================================================================ */}
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-900 via-[#0F0F1A] to-primary-900" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,148,10,0.08),transparent_70%)]" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <ScrollReveal>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+            {/* Avatar */}
+            <ScrollReveal direction="left">
+              <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden ring-4 ring-accent-500/30 flex-shrink-0">
+                <Image
+                  src="/images/avatar.png"
+                  alt={c.cta.avatarAlt}
+                  fill
+                  className="object-cover"
+                  sizes="128px"
+                />
+              </div>
+            </ScrollReveal>
+
+            {/* Content */}
+            <ScrollReveal direction="right">
               <div>
-                <span className="inline-block text-sm font-semibold uppercase tracking-wider text-[#D4940A] mb-4">
-                  {c.whyUs.sectionLabel}
-                </span>
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-6">
-                  {c.whyUs.headline}
-                </h2>
-                <div className="space-y-4 text-white/60 leading-relaxed max-w-xl">
-                  {c.whyUs.paragraphs.map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={200}>
-              <div className="space-y-6">
-                {c.whyUs.differentiators.map((item) => (
-                  <div
-                    key={item.title}
-                    className="card-dark"
-                  >
-                    <h3 className="font-heading text-lg font-bold text-white mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-white/50 text-sm leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== CTA ===== */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
-
-        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center gap-12">
-            {/* Small avatar */}
-            <ScrollReveal>
-              <div className="flex-shrink-0">
-                <div className="w-48 h-48 rounded-full overflow-hidden ring-4 ring-[#D4940A]/50 shadow-2xl transform -rotate-3">
-                  <Image
-                    src="/images/avatar.png"
-                    alt={c.cta.avatarAlt}
-                    width={192}
-                    height={192}
-                    className="object-cover w-full h-full"
-                  />
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={200}>
-              <div className="text-center lg:text-left">
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-4">
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading text-white mb-4">
                   {c.cta.headline}
                 </h2>
-                <p className="text-lg text-white/60 mb-8 max-w-lg">
+                <p className="text-base md:text-lg leading-relaxed text-neutral-400 mb-8 max-w-xl">
                   {c.cta.description}
                 </p>
-                <Link href="/contact" className="btn-gold text-lg">
+                <Link href="/contact" className="btn-gold">
                   {c.cta.ctaPrimary}
-                  <ArrowRight size={20} className="ml-2" />
                 </Link>
               </div>
             </ScrollReveal>

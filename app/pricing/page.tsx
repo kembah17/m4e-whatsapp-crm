@@ -1,317 +1,268 @@
-"use client"
-
 import Link from 'next/link'
-import ScrollReveal from '@/components/ScrollReveal'
 import { content } from '@/app/content'
-import {
-  CheckCircle2,
-  ArrowRight,
-  Sparkles,
-  Star,
-  Zap,
-  Crown,
-  Rocket,
-} from 'lucide-react'
+import ScrollReveal from '@/components/ScrollReveal'
 
-const tierIcons = [Star, Zap, Rocket]
-const tierColors = [
-  'from-[#4F46E5] to-[#6366f1]',
-  'from-[#9E46E5] to-[#a855f7]',
-  'from-[#D4940A] to-[#E8B931]',
-]
+const c = content.pricing
 
 export default function PricingPage() {
-  const c = content.pricing
-
   return (
     <>
-      {/* ===== HERO ===== */}
-      <section className="relative py-20 lg:py-40 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#9E46E5]/5 rounded-full blur-3xl" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 text-center">
+      {/* ================================================================ */}
+      {/* HERO — Dark, compact                                             */}
+      {/* ================================================================ */}
+      <section className="section-dark pt-32 pb-20">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-8">
-              <Sparkles size={14} className="text-[#D4940A]" />
-              <span className="text-sm font-medium text-[#D4940A]">
-                {c.hero.badge}
-              </span>
-            </div>
-
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              {c.hero.badge}
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
               {c.hero.headline}{' '}
               <span className="gradient-text-light">{c.hero.headlineHighlight}</span>
             </h1>
-
-            <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
               {c.hero.description}
             </p>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ===== PHASE PRICING ===== */}
-      <section className="section-light relative py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      {/* ================================================================ */}
+      {/* INDIVIDUAL PACKAGES — Light                                      */}
+      {/* ================================================================ */}
+      <section id="pricing-cards" className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
-            <div className="text-center mb-16">
-              <span className="inline-block text-sm font-semibold uppercase tracking-wider text-[#4F46E5] mb-4">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
                 {c.individualPhases.sectionLabel}
               </span>
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-neutral-900">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">
                 {c.individualPhases.headline}
               </h2>
             </div>
           </ScrollReveal>
 
-          <div id="pricing-cards" className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {c.individualPhases.tiers.map((tier, i) => {
-              const Icon = tierIcons[i]
-              const color = tierColors[i]
-              return (
-                <ScrollReveal key={tier.phase} delay={i * 120}>
-                  <div
-                    className={`relative rounded-2xl p-8 h-full flex flex-col transition-all duration-500 ease-out hover:-translate-y-2 ${
-                      tier.popular
-                        ? 'bg-white ring-2 ring-[#D4940A] shadow-[0_8px_30px_rgba(212,148,10,0.15)]'
-                        : 'bg-white card-premium'
-                    }`}
-                  >
-                    {tier.popular && tier.popularLabel && (
-                      <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#D4940A] to-[#E8B931] px-4 py-1.5 text-xs font-semibold text-white shadow-lg">
-                          <Crown size={12} />
-                          {tier.popularLabel}
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="mb-6">
-                      <div
-                        className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${color} shadow-lg mb-4`}
-                      >
-                        <Icon size={22} className="text-white" />
-                      </div>
-                      <p className="text-sm font-semibold text-[#4F46E5] uppercase tracking-wider">
-                        {tier.phase}
-                      </p>
-                      <h3 className="font-heading text-xl font-bold text-neutral-900 mt-1">
-                        {tier.title}
-                      </h3>
-                    </div>
-
-                    <div className="mb-6">
-                      <span className="font-heading text-4xl font-bold text-neutral-900">
-                        {tier.price}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {c.individualPhases.tiers.map((tier, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div
+                  className={`relative rounded-2xl p-8 h-full flex flex-col transition-all duration-500 ${
+                    tier.popular
+                      ? 'bg-white border-2 border-primary-500 shadow-xl shadow-primary-500/10 md:-translate-y-4'
+                      : 'bg-white border border-neutral-200/60 shadow-premium hover:-translate-y-1 hover:shadow-xl hover:border-primary-200'
+                  }`}
+                >
+                  {/* Popular badge */}
+                  {tier.popular && 'popularLabel' in tier && (
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                      <span className="inline-block px-4 py-1.5 rounded-full bg-primary-500 text-white text-xs font-semibold uppercase tracking-wider">
+                        {tier.popularLabel}
                       </span>
                     </div>
+                  )}
 
-                    <p className="text-neutral-600 text-sm leading-relaxed mb-8">
-                      {tier.description}
-                    </p>
+                  {/* Phase label */}
+                  <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-2 block">
+                    {tier.phase}
+                  </span>
 
-                    <ul className="space-y-3 mb-8 flex-1">
-                      {tier.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-3">
-                          <CheckCircle2
-                            size={16}
-                            className="text-[#4F46E5] flex-shrink-0 mt-0.5"
-                          />
-                          <span className="text-sm text-neutral-600">
-                            {feature}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                  {/* Title */}
+                  <h3 className="text-xl md:text-2xl font-semibold font-heading mb-4">
+                    {tier.title}
+                  </h3>
 
-                    <Link
-                      href="/contact"
-                      className={`w-full text-center rounded-full px-8 py-4 font-semibold transition-all duration-300 ${
-                        tier.popular
-                          ? 'btn-gold'
-                          : 'bg-neutral-900 text-white hover:bg-neutral-800'
-                      }`}
-                    >
-                      {tier.cta}
-                    </Link>
+                  {/* Price */}
+                  <div className="mb-4">
+                    <span className="text-3xl md:text-4xl font-bold font-heading text-neutral-900">
+                      {tier.price}
+                    </span>
                   </div>
-                </ScrollReveal>
-              )
-            })}
+
+                  {/* Description */}
+                  <p className="text-sm leading-relaxed text-neutral-600 mb-8">
+                    {tier.description}
+                  </p>
+
+                  {/* Features */}
+                  <ul className="space-y-3 mb-8 flex-1">
+                    {tier.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-3">
+                        <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        <span className="text-sm text-neutral-600">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA */}
+                  <Link
+                    href="/contact"
+                    className={`block w-full text-center rounded-full py-3.5 font-semibold text-sm transition-all duration-300 ${
+                      tier.popular
+                        ? 'btn-gold'
+                        : 'border border-neutral-300 text-neutral-700 hover:bg-neutral-100 hover:-translate-y-0.5'
+                    }`}
+                  >
+                    {tier.cta}
+                  </Link>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ===== FULL ENGAGEMENT ===== */}
-      <section className="section-dark relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#4F46E5]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-[#9E46E5]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 mx-auto max-w-5xl px-6 lg:px-8">
+      {/* ================================================================ */}
+      {/* FULL ENGAGEMENT — Dark                                           */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
-            <div className="rounded-2xl border border-[#D4940A]/20 bg-gradient-to-br from-white/5 to-white/[0.02] p-10 md:p-14">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div className="relative rounded-2xl p-8 md:p-12 border border-accent-500/30 bg-gradient-to-br from-accent-500/5 via-transparent to-primary-500/5">
+              {/* Glow effect */}
+              <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-accent-500/20 via-transparent to-primary-500/20 blur-sm -z-10" />
+
+              <div className="text-center mb-10">
+                <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                  {c.fullEngagement.badge}
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading text-white mb-2">
+                  {c.fullEngagement.title}
+                </h2>
+                <p className="text-lg text-neutral-400 mb-4">
+                  {c.fullEngagement.subtitle}
+                </p>
+                <div className="mb-4">
+                  <span className="text-4xl md:text-5xl font-bold font-heading text-white">
+                    {c.fullEngagement.price}
+                  </span>
+                </div>
+                <p className="text-base leading-relaxed text-neutral-400 max-w-2xl mx-auto">
+                  {c.fullEngagement.description}
+                </p>
+              </div>
+
+              <div className="mb-10">
+                <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-500 mb-6 text-center">
+                  {c.fullEngagement.featuresHeading}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {c.fullEngagement.features.map((feature, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      <span className="text-sm text-neutral-300">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="text-center">
+                <Link href="/contact" className="btn-gold text-lg">
+                  {c.fullEngagement.cta}
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* UNICORN PROGRAMME — Light with accent                            */}
+      {/* ================================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="rounded-2xl p-8 md:p-12 bg-white border border-neutral-200/60 shadow-premium">
+              <div className="text-center mb-10">
+                <span className="inline-block px-4 py-1.5 rounded-full bg-secondary-500/10 border border-secondary-500/20 text-secondary-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                  {c.unicorn.badge}
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-2">
+                  {c.unicorn.title}
+                </h2>
+                <p className="text-lg text-neutral-500 mb-4">
+                  {c.unicorn.subtitle}
+                </p>
+                <div className="mb-2">
+                  <span className="text-4xl md:text-5xl font-bold font-heading text-neutral-900">
+                    {c.unicorn.price}
+                  </span>
+                </div>
+                <p className="text-base font-medium text-secondary-500 mb-4">
+                  {c.unicorn.share}
+                </p>
+                <p className="text-base leading-relaxed text-neutral-600 max-w-2xl mx-auto">
+                  {c.unicorn.description}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
+                {/* What You Get */}
                 <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-6">
-                    <Crown size={14} className="text-[#D4940A]" />
-                    <span className="text-sm font-medium text-[#D4940A]">
-                      {c.fullEngagement.badge}
-                    </span>
-                  </div>
-
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-2">
-                    {c.fullEngagement.title}
-                  </h2>
-                  <p className="text-white/50 text-sm mb-6">
-                    {c.fullEngagement.subtitle}
-                  </p>
-
-                  <div className="mb-6">
-                    <span className="font-heading text-5xl font-bold text-white">
-                      {c.fullEngagement.price}
-                    </span>
-                  </div>
-
-                  <p className="text-white/60 leading-relaxed mb-8 max-w-md">
-                    {c.fullEngagement.description}
-                  </p>
-
-                  <Link href="/contact" className="btn-gold">
-                    {c.fullEngagement.cta}
-                    <ArrowRight size={18} className="ml-2" />
-                  </Link>
+                  <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-500 mb-6">
+                    {c.unicorn.whatYouGetHeading}
+                  </h3>
+                  <ul className="space-y-3">
+                    {c.unicorn.features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        <span className="text-sm text-neutral-600">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
+                {/* Who Qualifies */}
                 <div>
-                  <h3 className="font-heading text-lg font-bold text-white mb-6">
-                    {c.fullEngagement.featuresHeading}
+                  <h3 className="text-sm uppercase tracking-[3px] font-medium text-secondary-500 mb-6">
+                    {c.unicorn.whoQualifiesHeading}
                   </h3>
-                  <ul className="space-y-4">
-                    {c.fullEngagement.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3">
-                        <CheckCircle2
-                          size={18}
-                          className="text-[#D4940A] flex-shrink-0 mt-0.5"
-                        />
-                        <span className="text-white/70 text-sm">
-                          {feature}
-                        </span>
+                  <ul className="space-y-3">
+                    {c.unicorn.criteria.map((criterion, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <svg className="w-5 h-5 text-secondary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span className="text-sm text-neutral-600">{criterion}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
 
-      {/* ===== UNICORN PROGRAMME ===== */}
-      <section className="section-cream relative py-24 lg:py-32">
-        <div className="mx-auto max-w-5xl px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="rounded-2xl bg-white card-premium p-10 md:p-14">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <div>
-                  <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4F46E5]/10 to-[#9E46E5]/10 border border-[#4F46E5]/20 px-4 py-1.5 mb-6">
-                    <Sparkles size={14} className="text-[#9E46E5]" />
-                    <span className="text-sm font-medium text-[#9E46E5]">
-                      {c.unicorn.badge}
-                    </span>
-                  </div>
-
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-neutral-900 mb-2">
-                    {c.unicorn.title}
-                  </h2>
-                  <p className="text-neutral-500 text-sm mb-6">
-                    {c.unicorn.subtitle}
-                  </p>
-
-                  <div className="mb-6">
-                    <span className="font-heading text-5xl font-bold text-neutral-900">
-                      {c.unicorn.price}
-                    </span>
-                    <p className="text-[#9E46E5] font-medium mt-2">
-                      {c.unicorn.share}
-                    </p>
-                  </div>
-
-                  <p className="text-neutral-600 leading-relaxed mb-8 max-w-md">
-                    {c.unicorn.description}
-                  </p>
-
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center rounded-full px-8 py-4 font-semibold text-white transition-all duration-300 bg-gradient-to-r from-[#4F46E5] to-[#9E46E5] hover:shadow-[0_0_20px_rgba(79,70,229,0.4)]"
-                  >
-                    {c.unicorn.cta}
-                    <ArrowRight size={18} className="ml-2" />
-                  </Link>
-                </div>
-
-                <div>
-                  <div className="mb-8">
-                    <h3 className="font-heading text-lg font-bold text-neutral-900 mb-4">
-                      {c.unicorn.whatYouGetHeading}
-                    </h3>
-                    <ul className="space-y-3">
-                      {c.unicorn.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-3">
-                          <CheckCircle2
-                            size={16}
-                            className="text-[#4F46E5] flex-shrink-0 mt-0.5"
-                          />
-                          <span className="text-sm text-neutral-600">
-                            {feature}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-neutral-900 mb-4">
-                      {c.unicorn.whoQualifiesHeading}
-                    </h3>
-                    <ul className="space-y-3">
-                      {c.unicorn.criteria.map((item) => (
-                        <li key={item} className="flex items-start gap-3">
-                          <Star
-                            size={16}
-                            className="text-[#D4940A] flex-shrink-0 mt-0.5"
-                          />
-                          <span className="text-sm text-neutral-600">
-                            {item}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+              <div className="text-center">
+                <Link href="/contact" className="btn-gold">
+                  {c.unicorn.cta}
+                </Link>
               </div>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ===== FAQ / CTA ===== */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
+      {/* ================================================================ */}
+      {/* CTA — Dark                                                       */}
+      {/* ================================================================ */}
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.15),transparent_70%)]" />
 
-        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-8 text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
-            <h2 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white mb-6">
               {c.cta.headline}
             </h2>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto mb-10">
+            <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               {c.cta.description}
             </p>
-            <Link href="/contact" className="btn-gold text-lg animate-glow-pulse">
+            <Link href="/contact" className="btn-gold text-lg">
               {c.cta.ctaPrimary}
-              <ArrowRight size={20} className="ml-2" />
             </Link>
           </ScrollReveal>
         </div>

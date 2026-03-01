@@ -1,151 +1,160 @@
-"use client"
+'use client'
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
 import { content } from '@/app/content'
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
 
-  const navLinks = content.nav.links
-  const ctaText = content.nav.cta
-
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
-    setIsOpen(false)
+    setMobileOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => { document.body.style.overflow = '' }
+  }, [mobileOpen])
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? 'glass-nav shadow-lg shadow-black/10'
-          : 'bg-transparent'
+          ? 'glass-nav shadow-lg py-2'
+          : 'glass-nav py-4'
       }`}
     >
-      <nav className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
-          {/* Logo - using approved M4E logo image */}
-          <Link href="/" className="group flex items-center gap-3">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-2 ring-white/10 group-hover:ring-accent-500/50 transition-all duration-300">
             <Image
               src="/images/logo-m4e.jpg"
               alt={content.nav.logoAlt}
-              width={48}
-              height={48}
-              className="rounded-lg transition-transform duration-300 group-hover:scale-105"
+              fill
+              className="object-cover"
+              sizes="40px"
+              priority
             />
-            {/* Text beside logo matching reference: Marketing on top, Effect below, centered with large 4 */}
-            <div className="relative flex items-center">
-              <div className="flex flex-col items-start leading-none z-10">
-                <span className="font-heading text-[14px] font-semibold text-gray-300 tracking-[0.02em] group-hover:text-white transition-colors">
-                  {content.nav.logoLine1}
-                </span>
-                <span className="font-heading text-[14px] font-semibold text-gray-300 tracking-[0.02em] group-hover:text-white transition-colors mt-[2px]">
-                  {content.nav.logoLine2}
-                </span>
-              </div>
-              {/* Large golden 4 positioned behind/overlapping the text */}
-              <span
-                className="absolute -left-1 font-heading text-[48px] font-bold text-[#D4940A]/25 leading-none select-none z-0"
-                style={{ top: '50%', transform: 'translateY(-50%)' }}
-              >
-                {content.nav.logoNumber}
-              </span>
-            </div>
-          </Link>
-
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href.startsWith('/pricing') && pathname === '/pricing')
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
-                    isActive
-                      ? 'text-[#D4940A]'
-                      : 'text-white/70 hover:text-white'
-                  }`}
-                >
-                  {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-6 rounded-full bg-gradient-to-r from-[#D4940A] to-[#E8B931]" />
-                  )}
-                </Link>
-              )
-            })}
-            <Link
-              href="/contact"
-              className="ml-4 btn-gold text-sm !px-6 !py-2.5"
-            >
-              {ctaText}
-            </Link>
           </div>
+          <div className="relative leading-none">
+            <span className="block text-sm font-heading font-bold text-white tracking-wide">
+              {content.nav.logoLine1}
+            </span>
+            <span className="block text-sm font-heading font-bold text-white tracking-wide">
+              {content.nav.logoLine2}
+            </span>
+            <span className="absolute -left-1 top-1/2 -translate-y-1/2 text-2xl font-heading font-black text-accent-500/20 pointer-events-none">
+              {content.nav.logoNumber}
+            </span>
+          </div>
+        </Link>
 
-          {/* Mobile Toggle */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden relative z-50 p-2 text-white"
-            aria-label="Toggle menu"
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-8">
+          {content.nav.links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`text-sm font-medium transition-colors duration-200 ${
+                pathname === link.href
+                  ? 'text-accent-500'
+                  : 'text-neutral-300 hover:text-white'
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            href="/contact"
+            className="px-6 py-2.5 bg-accent-500 text-white rounded-full text-sm font-semibold hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-500/25 transition-all duration-300"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+            {content.nav.cta}
+          </Link>
+        </nav>
 
-        {/* Mobile Nav */}
-        <div
-          className={`md:hidden fixed inset-0 bg-[#0F0F1A]/98 backdrop-blur-xl transition-all duration-500 ${
-            isOpen
-              ? 'opacity-100 pointer-events-auto'
-              : 'opacity-0 pointer-events-none'
-          }`}
-          style={{ top: 0 }}
+        {/* Mobile Hamburger */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden relative w-10 h-10 flex items-center justify-center"
+          aria-label="Toggle menu"
         >
-          <div className="flex flex-col items-center justify-center h-full gap-6">
-            {navLinks.map((link, i) => {
-              const isActive = pathname === link.href || (link.href.startsWith('/pricing') && pathname === '/pricing')
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`text-2xl font-heading font-semibold transition-all duration-300 ${
-                    isActive ? 'text-[#D4940A]' : 'text-white/80 hover:text-white'
-                  }`}
-                  style={{
-                    transitionDelay: isOpen ? `${i * 75}ms` : '0ms',
-                    opacity: isOpen ? 1 : 0,
-                    transform: isOpen ? 'translateY(0)' : 'translateY(20px)',
-                  }}
-                >
-                  {link.label}
-                </Link>
-              )
-            })}
-            <Link
-              href="/contact"
-              className="btn-gold mt-4 text-lg"
-              style={{
-                transitionDelay: isOpen ? '450ms' : '0ms',
-                opacity: isOpen ? 1 : 0,
-                transform: isOpen ? 'translateY(0)' : 'translateY(20px)',
-              }}
-            >
-              {ctaText}
-            </Link>
+          <div className="flex flex-col gap-1.5">
+            <span
+              className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
+                mobileOpen ? 'rotate-45 translate-y-2' : ''
+              }`}
+            />
+            <span
+              className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
+                mobileOpen ? 'opacity-0' : ''
+              }`}
+            />
+            <span
+              className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
+                mobileOpen ? '-rotate-45 -translate-y-2' : ''
+              }`}
+            />
+          </div>
+        </button>
+      </div>
+
+      {/* Mobile Panel */}
+      <div
+        className={`md:hidden fixed inset-0 top-0 z-40 transition-all duration-300 ${
+          mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <div
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          onClick={() => setMobileOpen(false)}
+        />
+        <div
+          className={`absolute right-0 top-0 h-full w-72 bg-neutral-900 border-l border-white/10 shadow-2xl transition-transform duration-300 ${
+            mobileOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          <div className="pt-20 px-6 flex flex-col gap-2">
+            {content.nav.links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`block py-3 px-4 rounded-xl text-base font-medium transition-colors ${
+                  pathname === link.href
+                    ? 'text-accent-500 bg-accent-500/10'
+                    : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="mt-4 pt-4 border-t border-white/10">
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="block w-full text-center px-6 py-3 bg-accent-500 text-white rounded-full text-sm font-semibold hover:shadow-lg transition-all duration-300"
+              >
+                {content.nav.cta}
+              </Link>
+            </div>
           </div>
         </div>
-      </nav>
+      </div>
     </header>
   )
 }

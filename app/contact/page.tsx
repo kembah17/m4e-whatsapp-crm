@@ -1,354 +1,287 @@
-"use client"
+'use client'
 
-import { useState } from 'react'
-import ScrollReveal from '@/components/ScrollReveal'
+import { useState, FormEvent } from 'react'
+import Link from 'next/link'
 import { content } from '@/app/content'
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  Send,
-  Sparkles,
-  CheckCircle2,
-  MessageCircle,
-  ArrowRight,
-} from 'lucide-react'
+import ScrollReveal from '@/components/ScrollReveal'
 
-const contactIcons = [Mail, Phone, MapPin, Clock]
+const c = content.contact
 
 export default function ContactPage() {
-  const c = content.contact
-
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    budget: '',
-    message: '',
-  })
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    setLoading(true)
+    // Simulate submission
+    await new Promise((r) => setTimeout(r, 1000))
+    setLoading(false)
     setSubmitted(true)
-  }
-
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
-  ) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
   return (
     <>
-      {/* ===== HERO ===== */}
-      <section className="relative py-20 lg:py-40 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4940A]/5 rounded-full blur-3xl" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 text-center">
+      {/* ================================================================ */}
+      {/* HERO — Dark, compact                                             */}
+      {/* ================================================================ */}
+      <section className="section-dark pt-32 pb-20">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D4940A]/30 bg-[#D4940A]/10 px-4 py-1.5 mb-8">
-              <MessageCircle size={14} className="text-[#D4940A]" />
-              <span className="text-sm font-medium text-[#D4940A]">
-                {c.hero.badge}
-              </span>
-            </div>
-
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              {c.hero.badge}
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
               {c.hero.headline}{' '}
               <span className="gradient-text-light">{c.hero.headlineHighlight}</span>
             </h1>
-
-            <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
               {c.hero.description}
             </p>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ===== FORM + SIDEBAR ===== */}
-      <section className="section-light relative py-24 lg:py-32 pb-32 lg:pb-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
-            {/* Form */}
-            <div className="lg:col-span-2">
-              <ScrollReveal>
-                <div className="card-premium bg-white p-8 md:p-10">
-                  {submitted ? (
-                    <div className="text-center py-16">
-                      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#4F46E5] to-[#9E46E5] mb-6">
-                        <CheckCircle2 size={36} className="text-white" />
-                      </div>
-                      <h3 className="font-heading text-2xl font-bold text-neutral-900 mb-3">
-                        {c.form.successTitle}
-                      </h3>
-                      <p className="text-neutral-600 max-w-md mx-auto">
-                        {c.form.successMessage}
-                      </p>
+      {/* ================================================================ */}
+      {/* FORM + SIDEBAR — Light, 60/40 split                              */}
+      {/* ================================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
+            {/* Left: Form (60%) */}
+            <ScrollReveal direction="left" className="lg:col-span-3">
+              <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200/60 shadow-premium">
+                {submitted ? (
+                  <div className="text-center py-12">
+                    <div className="w-16 h-16 rounded-full bg-accent-500/10 flex items-center justify-center mx-auto mb-6">
+                      <svg className="w-8 h-8 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
                     </div>
-                  ) : (
-                    <>
-                      <div className="mb-8">
-                        <h2 className="font-heading text-2xl font-bold text-neutral-900 mb-2">
-                          {c.form.heading}
-                        </h2>
-                        <p className="text-neutral-500">
-                          {c.form.subheading}
-                        </p>
+                    <h3 className="text-2xl font-bold font-heading mb-3">
+                      {c.form.successTitle}
+                    </h3>
+                    <p className="text-base text-neutral-600 leading-relaxed max-w-md mx-auto">
+                      {c.form.successMessage}
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <h2 className="text-2xl md:text-3xl font-bold font-heading mb-2">
+                      {c.form.heading}
+                    </h2>
+                    <p className="text-base text-neutral-500 mb-8">
+                      {c.form.subheading}
+                    </p>
+
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Name */}
+                        <div>
+                          <label className="block text-sm font-medium text-neutral-700 mb-2">
+                            {c.form.nameLabel}
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder={c.form.namePlaceholder}
+                            className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
+                          />
+                        </div>
+                        {/* Email */}
+                        <div>
+                          <label className="block text-sm font-medium text-neutral-700 mb-2">
+                            {c.form.emailLabel}
+                          </label>
+                          <input
+                            type="email"
+                            required
+                            placeholder={c.form.emailPlaceholder}
+                            className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
+                          />
+                        </div>
                       </div>
 
-                      <form onSubmit={handleSubmit} className="space-y-6">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div>
-                            <label
-                              htmlFor="name"
-                              className="block text-sm font-medium text-neutral-700 mb-2"
-                            >
-                              {c.form.nameLabel}
-                            </label>
-                            <input
-                              type="text"
-                              id="name"
-                              name="name"
-                              required
-                              value={formData.name}
-                              onChange={handleChange}
-                              className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
-                              placeholder={c.form.namePlaceholder}
-                            />
-                          </div>
-                          <div>
-                            <label
-                              htmlFor="email"
-                              className="block text-sm font-medium text-neutral-700 mb-2"
-                            >
-                              {c.form.emailLabel}
-                            </label>
-                            <input
-                              type="email"
-                              id="email"
-                              name="email"
-                              required
-                              value={formData.email}
-                              onChange={handleChange}
-                              className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
-                              placeholder={c.form.emailPlaceholder}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div>
-                            <label
-                              htmlFor="phone"
-                              className="block text-sm font-medium text-neutral-700 mb-2"
-                            >
-                              {c.form.phoneLabel}
-                            </label>
-                            <input
-                              type="tel"
-                              id="phone"
-                              name="phone"
-                              value={formData.phone}
-                              onChange={handleChange}
-                              className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
-                              placeholder={c.form.phonePlaceholder}
-                            />
-                          </div>
-                          <div>
-                            <label
-                              htmlFor="company"
-                              className="block text-sm font-medium text-neutral-700 mb-2"
-                            >
-                              {c.form.companyLabel}
-                            </label>
-                            <input
-                              type="text"
-                              id="company"
-                              name="company"
-                              value={formData.company}
-                              onChange={handleChange}
-                              className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
-                              placeholder={c.form.companyPlaceholder}
-                            />
-                          </div>
-                        </div>
-
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Phone */}
                         <div>
-                          <label
-                            htmlFor="budget"
-                            className="block text-sm font-medium text-neutral-700 mb-2"
-                          >
-                            {c.form.budgetLabel}
+                          <label className="block text-sm font-medium text-neutral-700 mb-2">
+                            {c.form.phoneLabel}
                           </label>
-                          <select
-                            id="budget"
-                            name="budget"
-                            value={formData.budget}
-                            onChange={handleChange}
-                            className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300"
-                          >
-                            <option value="">{c.form.budgetDefault}</option>
-                            {c.form.budgetOptions.map((opt) => (
-                              <option key={opt.value} value={opt.value}>
-                                {opt.label}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="message"
-                            className="block text-sm font-medium text-neutral-700 mb-2"
-                          >
-                            {c.form.messageLabel}
-                          </label>
-                          <textarea
-                            id="message"
-                            name="message"
-                            required
-                            rows={5}
-                            value={formData.message}
-                            onChange={handleChange}
-                            className="w-full rounded-xl border border-neutral-200 bg-[#F8F7F4] px-4 py-3.5 text-neutral-900 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 focus:outline-none transition-all duration-300 resize-none"
-                            placeholder={c.form.messagePlaceholder}
+                          <input
+                            type="tel"
+                            placeholder={c.form.phonePlaceholder}
+                            className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
                           />
                         </div>
-
-                        <button
-                          type="submit"
-                          className="btn-gold w-full md:w-auto text-lg"
-                        >
-                          <Send size={18} className="mr-2" />
-                          {c.form.submitButton}
-                        </button>
-                      </form>
-                    </>
-                  )}
-                </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Sidebar */}
-            <div className="lg:col-span-1">
-              <ScrollReveal delay={200}>
-                <div className="space-y-8">
-                  {/* Contact Info Card */}
-                  <div className="rounded-2xl bg-[#0F0F1A] p-8">
-                    <h3 className="font-heading text-lg font-bold text-white mb-6">
-                      {c.sidebar.contactInfoHeading}
-                    </h3>
-                    <ul className="space-y-5">
-                      {c.sidebar.contactItems.map((item, idx) => {
-                        const Icon = contactIcons[idx]
-                        return (
-                          <li key={item.label}>
-                            {item.href ? (
-                              <a
-                                href={item.href}
-                                className="flex items-start gap-4 group"
-                              >
-                                <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 transition-colors duration-300 group-hover:border-[#D4940A]/30">
-                                  <Icon
-                                    size={18}
-                                    className="text-[#4F46E5]"
-                                  />
-                                </div>
-                                <div>
-                                  <p className="text-xs text-white/40 uppercase tracking-wider mb-1">
-                                    {item.label}
-                                  </p>
-                                  <p className="text-white/80 text-sm group-hover:text-white transition-colors">
-                                    {item.value}
-                                  </p>
-                                </div>
-                              </a>
-                            ) : (
-                              <div className="flex items-start gap-4">
-                                <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
-                                  <Icon
-                                    size={18}
-                                    className="text-[#4F46E5]"
-                                  />
-                                </div>
-                                <div>
-                                  <p className="text-xs text-white/40 uppercase tracking-wider mb-1">
-                                    {item.label}
-                                  </p>
-                                  <p className="text-white/80 text-sm">
-                                    {item.value}
-                                  </p>
-                                </div>
-                              </div>
-                            )}
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </div>
-
-                  {/* Why Reach Out Card */}
-                  <div className="rounded-2xl bg-gradient-to-br from-[#4F46E5]/5 to-[#9E46E5]/5 border border-[#4F46E5]/10 p-8">
-                    <h3 className="font-heading text-lg font-bold text-neutral-900 mb-4">
-                      {c.sidebar.whyReachOutHeading}
-                    </h3>
-                    <ul className="space-y-3">
-                      {c.sidebar.reasons.map((reason) => (
-                        <li
-                          key={reason}
-                          className="flex items-start gap-3"
-                        >
-                          <CheckCircle2
-                            size={16}
-                            className="text-[#D4940A] flex-shrink-0 mt-0.5"
+                        {/* Company */}
+                        <div>
+                          <label className="block text-sm font-medium text-neutral-700 mb-2">
+                            {c.form.companyLabel}
+                          </label>
+                          <input
+                            type="text"
+                            placeholder={c.form.companyPlaceholder}
+                            className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
                           />
-                          <span className="text-sm text-neutral-600">
-                            {reason}
+                        </div>
+                      </div>
+
+                      {/* Budget */}
+                      <div>
+                        <label className="block text-sm font-medium text-neutral-700 mb-2">
+                          {c.form.budgetLabel}
+                        </label>
+                        <select
+                          className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all appearance-none"
+                          defaultValue=""
+                        >
+                          <option value="" disabled>
+                            {c.form.budgetDefault}
+                          </option>
+                          {c.form.budgetOptions.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {/* Message */}
+                      <div>
+                        <label className="block text-sm font-medium text-neutral-700 mb-2">
+                          {c.form.messageLabel}
+                        </label>
+                        <textarea
+                          required
+                          rows={5}
+                          placeholder={c.form.messagePlaceholder}
+                          className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all resize-none"
+                        />
+                      </div>
+
+                      {/* Submit */}
+                      <button
+                        type="submit"
+                        disabled={loading}
+                        className="btn-gold w-full text-center disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {loading ? (
+                          <span className="flex items-center justify-center gap-2">
+                            <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
+                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                            </svg>
+                            Sending...
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                        ) : (
+                          c.form.submitButton
+                        )}
+                      </button>
+                    </form>
+                  </>
+                )}
+              </div>
+            </ScrollReveal>
+
+            {/* Right: Sidebar (40%) */}
+            <ScrollReveal direction="right" delay={150} className="lg:col-span-2">
+              <div className="space-y-8">
+                {/* Contact Info */}
+                <div className="bg-white rounded-2xl p-8 border border-neutral-200/60 shadow-premium">
+                  <h3 className="text-lg font-semibold font-heading mb-6">
+                    {c.sidebar.contactInfoHeading}
+                  </h3>
+                  <ul className="space-y-5">
+                    {c.sidebar.contactItems.map((item, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center flex-shrink-0">
+                          {i === 0 && (
+                            <svg className="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                            </svg>
+                          )}
+                          {i === 1 && (
+                            <svg className="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                            </svg>
+                          )}
+                          {i === 2 && (
+                            <svg className="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                            </svg>
+                          )}
+                          {i === 3 && (
+                            <svg className="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                          )}
+                        </div>
+                        <div>
+                          <span className="block text-xs uppercase tracking-wider text-neutral-400 mb-0.5">
+                            {item.label}
+                          </span>
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              className="text-sm font-medium text-neutral-800 hover:text-primary-500 transition-colors"
+                            >
+                              {item.value}
+                            </a>
+                          ) : (
+                            <span className="text-sm font-medium text-neutral-800">
+                              {item.value}
+                            </span>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </ScrollReveal>
-            </div>
+
+                {/* Why Reach Out */}
+                <div className="bg-white rounded-2xl p-8 border border-neutral-200/60 shadow-premium">
+                  <h3 className="text-lg font-semibold font-heading mb-6">
+                    {c.sidebar.whyReachOutHeading}
+                  </h3>
+                  <ul className="space-y-4">
+                    {c.sidebar.reasons.map((reason, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        <span className="text-sm text-neutral-600">{reason}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* ===== MAP / CTA ===== */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-[#1a1a2e] to-[#0F0F1A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/10 via-transparent to-[#9E46E5]/10" />
+      {/* ================================================================ */}
+      {/* CTA — Dark                                                       */}
+      {/* ================================================================ */}
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.15),transparent_70%)]" />
 
-        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-8 text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
-            <h2 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white mb-6">
               {c.cta.headline}
             </h2>
-            <p className="text-lg text-white/60 max-w-2xl mx-auto mb-10">
+            <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               {c.cta.description}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={c.cta.phoneHref}
-                className="btn-gold text-lg"
-              >
-                <Phone size={20} className="mr-2" />
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a href={c.cta.phoneHref} className="btn-gold">
                 {c.cta.ctaPrimary}
               </a>
-              <a
-                href={c.cta.emailHref}
-                className="btn-outline text-lg"
-              >
-                <Mail size={20} className="mr-2" />
+              <a href={c.cta.emailHref} className="btn-outline">
                 {c.cta.ctaSecondary}
               </a>
             </div>
