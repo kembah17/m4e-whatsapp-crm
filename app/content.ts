@@ -10,20 +10,20 @@ export const content = {
   // META / SEO
   // ===========================================================================
   meta: {
-    siteTitle: 'Marketing4Effect — We Make Businesses That Need You, Know You',
+    siteTitle: 'Marketing4Effect \u2014 Your Customers Are Already Looking For You',
     titleTemplate: '%s | Marketing4Effect',
     siteDescription:
-      'Marketing4Effect helps businesses get found by the right customers through clear strategy, strong online presence, and measurable results.',
+      'Marketing4Effect builds self-reinforcing marketing systems for Nigerian businesses. Your existing customers fund your next wave of growth.',
     keywords: [
-      'online marketing',
-      'digital marketing Nigeria',
-      'business growth',
-      'marketing agency',
+      'customer reactivation Nigeria',
+      'self-reinforcing marketing',
+      'digital marketing Lagos',
+      'digital marketing Abuja',
       'Marketing4Effect',
     ],
-    ogTitle: 'Marketing4Effect — We Make Businesses That Need You, Know You',
+    ogTitle: 'Marketing4Effect \u2014 Your Customers Are Already Looking For You',
     ogDescription:
-      'Clear strategy. Strong presence. Real customers. Measurable growth.',
+      'We build marketing systems where every satisfied customer funds the next one. No wasted spend. No guesswork.',
     ogLocale: 'en_NG',
   },
 
@@ -33,12 +33,12 @@ export const content = {
   nav: {
     links: [
       { href: '/', label: 'Home' },
-      { href: '/services', label: 'Services' },
-      { href: '/pricing#pricing-cards', label: 'Pricing' },
-      { href: '/about', label: 'About' },
-      { href: '/contact', label: 'Contact' },
+      { href: '/services', label: 'What We Build' },
+      { href: '/pricing#pricing-cards', label: 'Investment' },
+      { href: '/about', label: 'Our Thinking' },
+      { href: '/contact', label: 'Start Here' },
     ],
-    cta: 'Get Started',
+    cta: 'Book a Conversation',
     logoAlt: 'Marketing4Effect Logo',
     logoLine1: 'Marketing',
     logoLine2: 'Effect',
@@ -50,128 +50,128 @@ export const content = {
   // ===========================================================================
   home: {
     hero: {
-      headlineLine1: 'We Make Businesses',
-      headlineLine2: 'That Need You,',
-      headlineLine3: 'Know You',
-      subtitle: 'We help Nigerian businesses get found by their customers.',
-      subtitleLine2: 'Clear strategy. Strong online presence. Real customers.',
-      ctaPrimary: 'Start Growing Today',
-      ctaSecondary: 'See How It Works',
+      headlineLine1: 'Your Next Customer',
+      headlineLine2: 'Is Paid For By',
+      headlineLine3: 'Your Last One',
+      subtitle: 'We build marketing systems that compound.',
+      subtitleLine2: 'Every satisfied customer funds the next wave of growth \u2014 automatically.',
+      ctaPrimary: 'See How This Works',
+      ctaSecondary: 'Book a Conversation',
       imageAlt: 'African business professionals in modern office',
       trustIndicators: [
-        'Trusted by Nigerian businesses',
-        'AI-powered processes',
-        'Measurable results',
+        'Self-reinforcing systems',
+        'Zero wasted spend',
+        'Measurable from day one',
       ],
       badges: [
-        { label: 'AI-Powered Processes' },
-        { label: 'Value-Based Packages' },
-        { label: 'Outcome-Focused Pricing' },
-        { label: 'Measurable Results' },
+        { label: 'Self-Reinforcing Systems' },
+        { label: 'Revenue Before Ad Spend' },
+        { label: 'Compounding Returns' },
+        { label: 'Measurable Outcomes' },
       ],
     },
 
     features: {
-      sectionLabel: 'What We Do',
-      headline: 'Everything You Need To',
-      headlineHighlight: 'Get Found Online',
+      sectionLabel: 'The Problem We Solve',
+      headline: 'Most Marketing',
+      headlineHighlight: 'Leaks Money',
       description:
-        'From market research to fortified growth — we handle your entire online marketing so you can focus on running your business.',
+        'Traditional marketing treats every customer as a one-time transaction. You pay to find them, serve them, and then start from zero again. We build something different \u2014 a system where each customer naturally creates the conditions for the next.',
       cards: [
         {
-          title: 'Find Your Ideal Customers',
+          title: 'Your Existing Customers Are an Untapped Asset',
           description:
-            'We dig into your market to find out exactly who needs what you offer, where they spend time online, and what makes them choose.',
+            'Most businesses sit on thousands \u2014 sometimes millions \u2014 in dormant revenue. Past customers who already trust you, already know your quality, and would buy again if approached correctly. We start here.',
         },
         {
-          title: 'Build an Online Presence That Scales',
+          title: 'Satisfaction Creates Its Own Marketing',
           description:
-            'Your brand, Your website, your profiles, your content — all working together to make the right first impression and turn more visitors into customers.',
+            'When a customer is genuinely happy, that satisfaction has commercial value. Not as a favour you ask for \u2014 as a structured system that converts goodwill into visible proof that attracts new buyers.',
         },
         {
-          title: 'Bring In Real Customers',
+          title: 'Growth That Funds Itself',
           description:
-            'Informed, targeted campaigns that put your business in front of people who are already looking for what you do. No wasted spend.',
+            'Revenue from reactivated customers funds targeted campaigns. Those campaigns bring new customers who enter the same cycle. The system accelerates without proportionally increasing your spend.',
         },
         {
-          title: 'Persistent Monthly Growth',
+          title: 'Compounding, Not Linear',
           description:
-            "Agile, sustained support that tracks what works, fixes or replaces what doesn't, and focuses marketing effort with clear monthly reports.",
+            'Most marketing delivers linear returns \u2014 spend more, get proportionally more. Our approach delivers compounding returns. Each cycle strengthens the next. Month three outperforms month one without additional investment.',
         },
       ],
     },
 
     howItWorks: {
-      sectionLabel: 'Our Process',
-      headline: 'Four Packages To',
-      headlineHighlight: 'Real Growth',
+      sectionLabel: 'What We Build',
+      headline: 'A Self-Reinforcing',
+      headlineHighlight: 'Marketing System',
       description:
-        'A clear, step-by-step approach that takes you from unknown to unmissable in your market.',
+        'Three engagements that build on each other. Start where you need it most, or engage us to build the complete system.',
       phases: [
         {
           number: '01',
-          title: 'Know Your Market',
+          title: 'Market Intelligence and Brand Architecture',
           description:
-            'Deep research into your industry, competitors, and ideal customers. We find the gaps and opportunities many others miss.',
+            'Before spending a single naira, we map your market \u2014 who your ideal customers are, where your competitors fall short, and how to position your business as the obvious choice. You receive a complete brand identity and strategic blueprint.',
         },
         {
           number: '02',
-          title: 'Build Your Online Presence',
+          title: 'Digital Infrastructure and Conversion Systems',
           description:
-            'A functional website, polished profiles, and content that positions you as the clear choice in your market.',
+            'We build the digital assets that turn attention into action \u2014 a website engineered for conversion, lead capture systems, automated nurture sequences, and analytics that show you exactly what is working.',
         },
         {
           number: '03',
-          title: 'Get Qualified Customers',
+          title: 'The Self-Reinforcing Growth Engine',
           description:
-            'Informed and targeted advertising and outreach that brings qualified leads to your door — people ready to buy.',
+            'This is where the compounding begins. Self-discounting customer marketing, structured review collection, targeted campaigns funded by recovered revenue, and a referral programme \u2014 all connected into a single, self-sustaining loop.',
         },
         {
           number: '04',
-          title: 'Persistent Grow Measured Monthly',
+          title: 'Continuous Optimisation',
           description:
-            'Monthly reporting, enlightened campaign adjustments, and fresh content that keeps your growth steady and measurable.',
+            'Monthly measurement, adjustment, and refinement. We track what compounds, remove what stalls, and continuously tighten the system so each cycle outperforms the last.',
         },
       ],
-      cta: 'Explore Our Services',
+      cta: 'Explore What We Build',
     },
 
     testimonials: {
-      sectionLabel: 'Client Stories',
-      headline: 'Trusted By Businesses',
-      headlineHighlight: 'Across Nigeria',
+      sectionLabel: 'Our Approach',
+      headline: 'Built On A',
+      headlineHighlight: 'Different Premise',
       items: [
         {
-          name: 'Adebayo Ogunlesi',
-          role: 'CEO, TechBridge Solutions',
+          name: 'The Conventional Approach',
+          role: 'How Most Agencies Work',
           quote:
-            'Marketing4Effect transformed how we reach our customers. Within three months, our enquiries doubled and we could actually see where every naira was going.',
+            'Spend money on ads to find strangers. Convert some of them. Start from zero next month. Your cost per customer stays flat or rises. Growth requires proportionally more spend.',
+          rating: 2,
+        },
+        {
+          name: 'The Self-Reinforcing Approach',
+          role: 'How Marketing4Effect Works',
+          quote:
+            'Start with customers who already trust you. Let their satisfaction generate visible proof. Use that proof \u2014 funded by recovered revenue \u2014 to attract new customers who enter the same cycle. Your cost per customer decreases over time.',
           rating: 5,
         },
         {
-          name: 'Funke Adeyemi',
-          role: 'Founder, GreenLeaf Organics',
+          name: 'The Difference',
+          role: 'Why It Matters',
           quote:
-            "They didn't just build us a website — they built us a system that brings in new customers every week. The monthly reports make it easy to see the value.",
-          rating: 5,
-        },
-        {
-          name: 'Chukwuma Eze',
-          role: 'Director, Precision Engineering Ltd',
-          quote:
-            'Before Marketing4Effect, we relied entirely on word of mouth. Now we have a steady stream of qualified leads from our online presence.',
+            'One approach treats marketing as an expense. The other treats it as an investment that compounds. After three months, the gap between the two becomes difficult to close.',
           rating: 5,
         },
       ],
     },
 
     cta: {
-      badge: 'Ready to Grow?',
-      headline: "Let's Make Your Business",
-      headlineHighlight: 'Impossible To Ignore',
+      badge: 'Start With A Conversation',
+      headline: 'Curious How This Would Work',
+      headlineHighlight: 'For Your Business?',
       description:
-        "Book a free consultation and we'll show you exactly how we'd grow your business online. No pressure, no jargon — just a clear plan.",
-      ctaPrimary: 'Book Your Free Consultation',
+        'We will walk you through exactly how a self-reinforcing system would work in your specific market. No pitch deck. No pressure. Just a clear, honest assessment of what is possible.',
+      ctaPrimary: 'Book Your Conversation',
     },
   },
 
@@ -180,95 +180,78 @@ export const content = {
   // ===========================================================================
   services: {
     hero: {
-      badge: 'Our Services',
-      headline: 'A Clear Path From',
-      headlineHighlight: 'Unknown To Unmissable',
+      badge: 'What We Build',
+      headline: 'Marketing Systems That',
+      headlineHighlight: 'Compound Over Time',
       description:
-        'Four packages. One goal. Every package designed to bring you closer to the customers who need what you offer.',
+        'Three engagements. Each one valuable on its own. Together, they create a self-reinforcing growth engine where every satisfied customer funds the next.',
     },
 
     phases: [
       {
         number: '01',
-        title: 'Know Your Market',
-        subtitle: 'Research & Strategy',
+        title: 'Market Intelligence and Brand Architecture',
+        subtitle: 'Know Before You Spend',
         description:
-          'Before spending a single naira on marketing, we find out exactly who your ideal customers are, what they search for, and where your competitors fall short.',
+          'Before a single naira goes to marketing, we build the strategic foundation. Deep market intelligence, competitor gap analysis, and a complete brand identity that positions you as the clear choice in your market.',
         deliverables: [
           'Customer research and buyer profiles',
           'Competitor analysis with gap identification',
-          'Keyword and search demand mapping',
+          'Search demand and keyword mapping',
           'Market positioning strategy',
           'Content and channel recommendations',
-          'Complete brand identity package',
-          'Full strategy and brand report',
+          'Complete brand identity \u2014 colours, typography, voice, logo direction, brand guide',
+          'Comprehensive strategy report with actionable blueprint',
         ],
-        whatYouGet: 'What You Get',
-        pricingLink: 'See pricing for this package',
+        whatYouGet: 'What You Receive',
+        pricingLink: 'See investment for this engagement',
       },
       {
         number: '02',
-        title: 'Build Your Presence',
-        subtitle: 'Website & Brand',
+        title: 'Digital Infrastructure and Conversion Systems',
+        subtitle: 'Build What Converts',
         description:
-          'We create an effective online presence that will attract the right people. Your website, your profiles, your content — all designed to turn visitors into customers.',
+          'We create the digital infrastructure that turns attention into revenue \u2014 a website engineered for conversion, intelligent lead capture, automated nurture sequences, and measurement systems that show you exactly where every naira goes.',
         deliverables: [
-          'Professional website design and build',
-          'Mobile-friendly, fast-loading pages',
-          'Search engine and local listing setup',
-          'Lead capture system with forms',
-          'Lead magnet (free guide + landing page)',
-          'Email nurture sequence (5 emails)',
-          'Analytics and tracking setup',
-          'Content writing for all key pages',
+          'Conversion-engineered website design and build',
+          'Mobile-optimised, performance-tuned pages',
+          'Search engine and local listing configuration',
+          'Lead capture system with intelligent forms',
+          'High-value lead magnet \u2014 guide, tool, or resource',
+          'Automated email nurture sequence \u2014 5 messages',
+          'Analytics and conversion tracking \u2014 fully configured',
+          'Strategic content for all key pages',
         ],
-        whatYouGet: 'What You Get',
-        pricingLink: 'See pricing for this package',
+        whatYouGet: 'What You Receive',
+        pricingLink: 'See investment for this engagement',
       },
       {
         number: '03',
-        title: 'Get Customers And Grow',
-        subtitle: 'Campaigns & Outreach',
+        title: 'The Self-Reinforcing Growth Engine',
+        subtitle: 'Growth That Funds Itself',
         description:
-          'With your presence built, we drive the right people to your door. Targeted campaigns that reach people already looking for what you offer — no wasted budget.',
+          'This is where the compounding begins. We activate your existing customer base, build structured review and testimonial collection, launch targeted campaigns funded by recovered revenue, and connect everything into a self-reinforcing loop where each cycle strengthens the next.',
         deliverables: [
-          'LinkedIn profile optimization and content',
-          'Google Ads campaign setup and management',
-          'Campaign landing pages',
-          'Email outreach sequences (6 emails)',
-          'Lead tracking and performance reporting',
-          'Monthly campaign optimization',
-          'Quarterly strategy review',
-          'Ad spend budget guidance',
+          'Self-discounting customer marketing \u2014 revenue from your existing base at zero ad cost',
+          'Structured review and testimonial collection system',
+          'Targeted campaign development and management',
+          'Campaign-specific conversion pages',
+          'Strategic outreach sequences \u2014 6 messages',
+          'Referral programme design and activation',
+          'Monthly performance measurement and optimisation',
+          'Quarterly strategic review and system refinement',
         ],
-        whatYouGet: 'What You Get',
-        pricingLink: 'See pricing for this package',
-      },
-      {
-        number: '04',
-        title: 'Fortify Your Growth',
-        subtitle: 'Persistent Growth',
-        description:
-          'We have a scientific approach to marketing, where we challenge theory with empirical data. Our campaigns are therefore based on data-driven strategies aimed at well defined outcomes. We track results, adjust campaigns, and find better ways to grow your business.',
-        deliverables: [
-          'Monthly performance dashboard',
-          'Campaign adjustments based on data',
-          'Fresh content creation',
-          'Search ranking improvements',
-          'Conversion rate testing',
-          'Quarterly strategy reviews',
-        ],
-        whatYouGet: 'What You Get',
-        pricingLink: 'See pricing for this package',
+        whatYouGet: 'What You Receive',
+        pricingLink: 'See investment for this engagement',
       },
     ],
 
     cta: {
-      headline: 'Ready To Get Started?',
+      headline: 'Ready To Build Something That Compounds?',
       description:
-        "Book a free consultation and we'll walk you through exactly how each package would work for your business.",
-      ctaPrimary: 'Book Your Free Consultation',
-      ctaSecondary: 'View Pricing',
+        'Book a conversation and we will show you exactly how a self-reinforcing system would work for your specific business and market.',
+      ctaPrimary: 'Book Your Conversation',
+      ctaSecondary: 'View Investment',
     },
   },
 
@@ -277,130 +260,132 @@ export const content = {
   // ===========================================================================
   pricing: {
     hero: {
-      badge: 'Transparent Pricing',
-      headline: 'Invest In Growth That',
-      headlineHighlight: 'You Can Measure',
+      badge: 'Investment',
+      headline: 'An Investment That',
+      headlineHighlight: 'Pays For Itself',
       description:
-        'Choose individual packages or go all-in with a full engagement. Every naira tracked, every result reported.',
+        'Choose individual engagements or build the complete system. Every naira tracked. Every outcome measured. No hidden costs.',
     },
 
     individualPhases: {
-      sectionLabel: 'Individual Packages',
-      headline: 'Start Where You Need It Most',
+      sectionLabel: 'Individual Engagements',
+      headline: 'Start Where It Matters Most',
       tiers: [
         {
-          phase: 'Package 1',
-          title: 'Know Your Market',
-          price: '\u20A62,300,000',
+          phase: 'Engagement 1',
+          title: 'Market Intelligence and Brand Architecture',
+          price: '\u20A62,000,000',
           description:
-            'Deep market research, competitor analysis, complete brand identity, and a clear strategy for reaching your ideal customers.',
+            'Deep market intelligence, competitor gap analysis, complete brand identity, and a strategic blueprint for reaching your ideal customers. The foundation everything else builds on.',
           features: [
             'Customer research and buyer profiles',
             'Competitor analysis with gap identification',
-            'Keyword and search demand mapping',
+            'Search demand and keyword mapping',
             'Market positioning strategy',
             'Content and channel recommendations',
-            'Complete brand identity package',
-            'Full strategy and brand report',
+            'Complete brand identity \u2014 colours, typography, voice, logo, brand guide',
+            'Comprehensive strategy report with actionable blueprint',
           ],
           popular: false,
-          cta: 'Get Started',
+          cta: 'Begin Here',
         },
         {
-          phase: 'Package 2',
-          title: 'Build Your Online Presence',
-          price: '\u20A63,200,000',
+          phase: 'Engagement 2',
+          title: 'Digital Infrastructure and Conversion Systems',
+          price: '\u20A63,500,000',
           description:
-            'Professional website, lead capture systems, email sequences, and content that turns visitors into customers.',
+            'Conversion-engineered website, intelligent lead capture, automated nurture sequences, and full analytics \u2014 the digital infrastructure that turns attention into revenue.',
           features: [
-            'Professional website design and build',
-            'Mobile-friendly, fast-loading pages',
-            'Search engine and local listing setup',
-            'Lead capture system with forms',
-            'Lead magnet (free guide + landing page)',
-            'Email nurture sequence (5 emails)',
-            'Analytics and tracking setup',
-            'Content writing for all key pages',
+            'Conversion-engineered website design and build',
+            'Mobile-optimised, performance-tuned pages',
+            'Search engine and local listing configuration',
+            'Lead capture system with intelligent forms',
+            'High-value lead magnet \u2014 guide, tool, or resource',
+            'Automated email nurture sequence \u2014 5 messages',
+            'Analytics and conversion tracking \u2014 fully configured',
+            'Strategic content for all key pages',
           ],
           popular: true,
-          popularLabel: 'Most Popular',
-          cta: 'Start Building',
+          popularLabel: 'Most Requested',
+          cta: 'Build Your Infrastructure',
         },
         {
-          phase: 'Package 3',
-          title: 'Get Customers And Grow',
-          price: '\u20A64,500,000',
+          phase: 'Engagement 3',
+          title: 'The Self-Reinforcing Growth Engine',
+          price: '\u20A65,000,000',
           description:
-            'Targeted campaigns on Google and LinkedIn that bring qualified leads to your door — plus ongoing optimization and reporting. Ad spend is additional.',
+            'Self-discounting customer marketing, structured review collection, targeted campaigns, and a referral programme \u2014 connected into a self-reinforcing loop. Ad spend is a separate, transparently managed budget.',
           features: [
-            'LinkedIn profile optimization and content',
-            'Google Ads campaign setup and management',
-            'Campaign landing pages',
-            'Email outreach sequences (6 emails)',
-            'Lead tracking and performance reporting',
-            'Monthly campaign optimization',
-            'Quarterly strategy review',
-            'Ad spend budget guidance',
+            'Self-discounting customer marketing activation',
+            'Structured review and testimonial collection',
+            'Targeted campaign development and management',
+            'Campaign-specific conversion pages',
+            'Strategic outreach sequences \u2014 6 messages',
+            'Referral programme design and activation',
+            'Monthly performance measurement and optimisation',
+            'Quarterly strategic review and system refinement',
           ],
           popular: false,
-          cta: 'Start Growing',
+          cta: 'Activate Growth',
         },
       ],
     },
 
     fullEngagement: {
-      badge: 'Best Value',
-      title: '4-months Full Engagement',
-      subtitle: 'Packages 1\u20133 + Ongoing Growth',
-      price: '\u20A68,500,000',
+      badge: 'Complete System',
+      title: 'The Complete Programme',
+      subtitle: 'All Three Engagements + Continuous Optimisation',
+      price: '\u20A69,000,000',
       description:
-        'Everything in Packages 1, 2, and 3 delivered as one continuous 4-month engagement. Ad expenses are additional and managed transparently.',
+        'Everything in Engagements 1, 2, and 3 delivered as one continuous programme. The complete self-reinforcing marketing system, built and optimised over four months. Ad spend is a separate, transparently managed budget.',
       featuresHeading: 'Everything Included',
       features: [
-        'Everything in Packages 1, 2, and 3',
-        'Continuous 4-month engagement',
-        'Monthly campaign management',
-        'Ongoing content creation',
-        'Search ranking improvements',
-        'Conversion rate testing',
-        'Quarterly strategy reviews',
-        'Priority support',
+        'Complete market intelligence and brand architecture',
+        'Full digital infrastructure and conversion systems',
+        'Self-reinforcing growth engine \u2014 fully activated',
+        'Continuous four-month engagement',
+        'Monthly campaign management and optimisation',
+        'Ongoing strategic content creation',
+        'Search visibility improvements',
+        'Conversion rate testing and refinement',
+        'Quarterly strategic reviews',
+        'Direct founder communication throughout',
       ],
-      cta: 'Book a Consultation',
+      cta: 'Book a Conversation',
     },
 
     unicorn: {
-      badge: 'Limited Spots',
-      title: 'Unicorn Programme',
-      subtitle: 'For Qualified Businesses',
-      price: '\u20A63,500,000',
-      share: '+ 10\u201320% revenue share',
+      badge: 'By Application Only',
+      title: 'The Unicorn Programme',
+      subtitle: 'For Businesses We Believe In',
+      price: '\u20A63,000,000',
+      share: '+ 10\u201320% of growth we create together',
       description:
-        'We believe in your business enough to share the risk. One-time consultation fee plus a share of the growth we create together.',
-      whatYouGetHeading: 'What You Get',
+        'We invest our expertise alongside your business. A one-time engagement fee plus a share of the measurable growth we generate. We only accept businesses where we see genuine, significant potential.',
+      whatYouGetHeading: 'What You Receive',
       features: [
-        'Full marketing strategy and setup',
-        'Professional website and online presence',
-        'Initial advertising campaigns',
-        'Monthly growth management',
-        'Revenue-share model aligned with results',
+        'Complete market intelligence and strategic blueprint',
+        'Full digital infrastructure and conversion systems',
+        'Self-reinforcing growth engine \u2014 fully activated',
+        'Monthly growth management and optimisation',
+        'Revenue-aligned model \u2014 we grow when you grow',
         'Quarterly performance reviews',
       ],
-      whoQualifiesHeading: 'Who Qualifies',
+      whoQualifiesHeading: 'Who We Accept',
       criteria: [
-        'Demonstrated capacity for success',
+        'Demonstrated capacity for significant growth',
         'Willingness to share revenue data transparently',
-        '4-months minimum commitment',
-        'Other confidential criteria',
+        'Four-month minimum commitment',
+        'Additional criteria assessed during conversation',
       ],
-      cta: 'Apply for Unicorn Programme',
+      cta: 'Apply for the Unicorn Programme',
     },
 
     cta: {
-      headline: 'Not Sure Which Package To Start With?',
+      headline: 'Not Sure Where To Start?',
       description:
-        "Book a free consultation. We'll look at where your business stands today and recommend the best starting point — no pressure, no obligation.",
-      ctaPrimary: 'Book Your Free Consultation',
+        'Book a conversation. We will assess where your business stands today and recommend the engagement that would create the most immediate value \u2014 no obligation, no pressure.',
+      ctaPrimary: 'Book Your Conversation',
     },
   },
 
@@ -409,96 +394,97 @@ export const content = {
   // ===========================================================================
   about: {
     hero: {
-      badge: 'Our Story',
-      headline: 'Built On A Simple Belief:',
-      headlineHighlight: 'Great Businesses Deserve To Be Found',
+      badge: 'Our Thinking',
+      headline: 'Marketing Should',
+      headlineHighlight: 'Compound, Not Just Spend',
       description:
-        "We started Marketing4Effect because too many good businesses were invisible online. That didn't sit right with us.",
+        'We started Marketing4Effect because we saw an industry built on a broken premise \u2014 that growth requires ever-increasing spend. We build the alternative.',
     },
 
     founder: {
-      sectionLabel: 'The Founder',
+      sectionLabel: 'The Premise',
       avatarAlt: 'Founder of Marketing4Effect',
-      floatingBadge: "Let's talk growth",
-      headline: 'Marketing Should Be',
-      headlineHighlight: 'Simple And Effective',
+      floatingBadge: 'Let us think differently',
+      headline: 'What If Your Marketing',
+      headlineHighlight: 'Paid For Itself?',
       paragraphs: [
-        "I've spent years watching talented business owners struggle with one thing: getting found by the people who need them. They had great products, excellent service, and real expertise — but couldn't be found online.",
-        "This creates an yawning gap that needs to be filled. However, many business owners have seen too many industry jargon and over-praised tools thrown at them, and not enough plain talk about what actually works. This has left them confused and unconvinced about promoting their products online. They need something that is effective and easily understood. I started Marketing4Effect to change that.",
-        'Our approach is straightforward: understand your market, formulate a strategy, build a complementing identity and conduct informed campaigns that bring real customers. We continue to fine-tune the strategy for sustained growth. No mystery, no fluff — just effective marketing that you will "feel".',
+        'Most marketing operates on a simple, expensive assumption: to get customers, you must continuously pay to find strangers. Every month starts from zero. Every new customer costs as much as the last. Growth is linear \u2014 spend more, get proportionally more.',
+        'We asked a different question: what if every satisfied customer naturally created the conditions for the next one? What if the revenue from reactivated relationships funded the campaigns that attracted new ones? What if the system got stronger \u2014 not just bigger \u2014 with each cycle?',
+        'That question led us to build something we call a self-reinforcing marketing loop. It is not a theory. It is a structured system where satisfaction generates proof, proof attracts attention, attention converts to revenue, and revenue funds the next cycle. Each rotation strengthens the one that follows.',
       ],
       ctaText: 'Start a conversation',
     },
 
     milestones: [
-      { number: '50+', label: 'Businesses Served' },
-      { number: '3x', label: 'Average Lead Increase' },
-      { number: '98%', label: 'Client Retention' },
-      { number: '12', label: 'Industries Covered' },
+      { number: '4', label: 'Integrated System Components' },
+      { number: '52', label: 'Specialised Marketing Capabilities' },
+      { number: '60', label: 'Days to First Measurable Results' },
+      { number: '0', label: 'Naira Spent Before Strategy Is Set' },
     ],
 
     values: {
       sectionLabel: 'What We Stand For',
-      headline: 'Our Values Shape',
-      headlineHighlight: 'Everything We Do',
+      headline: 'Principles That Shape',
+      headlineHighlight: 'Everything We Build',
       description:
-        "We intend to help improve industry standards by keeping the promises we make to every client and the standards to which we hold ourselves.",
+        'These are not aspirations. They are constraints we impose on ourselves with every engagement.',
       items: [
         {
           title: 'Clarity Over Complexity',
           description:
-            'We explain everything in plain language. No jargon, no confusing reports. You always know what we\u2019re doing and why.',
+            'We explain everything in plain language. No jargon, no acronyms, no confusing dashboards. You always know what we are doing, why we are doing it, and whether it is working.',
         },
         {
-          title: 'Results You Can Measure',
+          title: 'Outcomes You Can Measure',
           description:
-            'Every naira you spend is tracked. Every campaign is measured. You see exactly what\u2019s working and what\u2019s not.',
+            'Every naira is tracked. Every campaign is measured against specific outcomes. You see exactly what is working, what is not, and what we are doing about it.',
         },
         {
-          title: 'Partnership, Not Dependency',
+          title: 'Systems, Not Dependency',
           description:
-            'We help to build your online marketing infrastructure into an organized, efficient and sustainable \u2019pipeline\u2019 for enduring growth within 4 months.',
+            'We build marketing infrastructure that your business owns. If you ever leave, everything goes with you \u2014 your website, your data, your systems, your accounts. We earn your continued business by delivering results, not by holding assets hostage.',
         },
         {
-          title: 'Efficient Service',
+          title: 'Precision Over Volume',
           description:
-            "We leverage on effective cutting-edge AI-powered technologies in our processes to deliver high value faster, better and more reliably.",
+            'We use advanced tools and methodologies to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive \u2014 because it produces better outcomes for your investment.',
         },
       ],
     },
 
     whyUs: {
       sectionLabel: 'Why Marketing4Effect',
-      headline: "Simple, Practical And Effective Marketing",
+      headline: 'A Different Kind Of',
+      headlineHighlight: 'Marketing Partner',
       paragraphs: [
-        "We deliver our online marketing services in 4 value-based, stand-alone packages representing a 4-month sprint. This time based approach forces us and our clients to focus on value based outcomes and avoid distractions from other related activities. ",
-        "In implementing our packages and unicorn programme, we study, plan, execute, measure, adjust and execute persistently.",
+        'We do not sell marketing services. We build self-reinforcing marketing systems. The distinction matters: services require continuous payment for continuous results. Systems compound \u2014 each cycle strengthens the next, and your cost per customer decreases over time.',
+        'Our engagements are structured as focused sprints with clear deliverables and measurable outcomes. We believe that if we cannot demonstrate value within a defined timeframe, we have not earned the right to ask for more of your time or money.',
       ],
       differentiators: [
         {
-          title: 'Plain Language Reports',
+          title: 'Reports You Actually Understand',
           description:
-            'Monthly reports you can actually understand, with clear relevant numbers and accurate interpretation.',
+            'Monthly reports written in plain language with clear numbers and honest interpretation. No vanity metrics. No jargon. Just what happened, what it means, and what we are doing next.',
         },
         {
           title: 'You Own Everything',
           description:
-            'Your website, your accounts, your data. If you ever leave, it all goes with you.',
+            'Your website, your accounts, your data, your systems. Everything we build belongs to you. If you ever leave, it all goes with you. No lock-in. No hostage-taking.',
         },
         {
-          title: 'No Long Contracts',
+          title: 'Earn Your Business Every Month',
           description:
-            "Time based marketing sprints ensure that we earn your business every month. Stay with us because it's working, not because you're locked in.",
+            'Focused engagements with clear outcomes. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
         },
       ],
     },
 
     cta: {
       avatarAlt: 'Founder of Marketing4Effect',
-      headline: 'Ready To Have A Conversation?',
+      headline: 'Curious Whether This Applies To Your Business?',
       description:
-        "No pitch, no pressure. Just an honest look at where your business stands online and what we'd do differently.",
-      ctaPrimary: 'Book Your Free Consultation',
+        'No pitch. No pressure. Just an honest conversation about where your business stands and whether a self-reinforcing approach would work in your market.',
+      ctaPrimary: 'Book Your Conversation',
     },
   },
 
@@ -507,15 +493,15 @@ export const content = {
   // ===========================================================================
   contact: {
     hero: {
-      badge: 'Get in Touch',
-      headline: "Let's Talk About",
-      headlineHighlight: 'Growing Your Business',
+      badge: 'Start Here',
+      headline: 'Let Us Explore What Is',
+      headlineHighlight: 'Possible For Your Business',
       description:
-        "Tell us about your business and what you're looking to achieve. We'll come back with a clear plan — no jargon, no pressure.",
+        'Tell us about your business and what you are looking to achieve. We will come back with an honest assessment \u2014 not a sales pitch.',
     },
 
     sidebar: {
-      contactInfoHeading: 'Contact Information',
+      contactInfoHeading: 'Reach Us Directly',
       contactItems: [
         {
           label: 'Email',
@@ -538,19 +524,19 @@ export const content = {
           href: null,
         },
       ],
-      whyReachOutHeading: 'Why reach out?',
+      whyReachOutHeading: 'What to expect',
       reasons: [
-        'Free consultation — no obligation',
-        'Clear plan tailored to your business',
-        'Transparent pricing, no hidden fees',
-        'Monthly reports you can understand',
+        'An honest assessment \u2014 not a sales pitch',
+        'A clear recommendation tailored to your situation',
+        'Transparent investment \u2014 no hidden costs',
+        'Plain language throughout \u2014 no jargon, ever',
       ],
     },
 
     form: {
       heading: 'Tell us about your business',
       subheading:
-        "Fill in the form below and we'll get back to you with a tailored plan.",
+        'Share what you are working on and we will come back with a clear, honest assessment.',
       nameLabel: 'Your Name *',
       namePlaceholder: 'John Doe',
       emailLabel: 'Email Address *',
@@ -559,28 +545,28 @@ export const content = {
       phonePlaceholder: '+234 800 000 0000',
       companyLabel: 'Company Name',
       companyPlaceholder: 'Your Company Ltd',
-      budgetLabel: 'Monthly Marketing Budget',
+      budgetLabel: 'Marketing Investment Range',
       budgetDefault: 'Select a range',
       budgetOptions: [
-        { value: 'under-500k', label: 'Under \u20A6500,000' },
-        { value: '500k-1m', label: '\u20A6500,000 \u2013 \u20A61,000,000' },
+        { value: 'under-1m', label: 'Under \u20A61,000,000' },
         { value: '1m-3m', label: '\u20A61,000,000 \u2013 \u20A63,000,000' },
         { value: '3m-5m', label: '\u20A63,000,000 \u2013 \u20A65,000,000' },
-        { value: 'above-5m', label: 'Above \u20A65,000,000' },
+        { value: '5m-10m', label: '\u20A65,000,000 \u2013 \u20A610,000,000' },
+        { value: 'above-10m', label: 'Above \u20A610,000,000' },
       ],
-      messageLabel: 'Tell us about your business and goals *',
+      messageLabel: 'Tell us about your business and what you are looking to achieve *',
       messagePlaceholder:
-        'What does your business do? What are you hoping to achieve with marketing?',
+        'What does your business do? What would meaningful growth look like for you?',
       submitButton: 'Send Message',
-      successTitle: 'Message Sent!',
+      successTitle: 'Message Received',
       successMessage:
-        "Thank you for reaching out. We'll review your message and get back to you within 24 hours with a clear next step.",
+        'Thank you. We will review what you have shared and come back within 24 hours with an honest assessment and clear next step.',
     },
 
     cta: {
-      headline: 'Prefer A Quick Call?',
+      headline: 'Prefer To Just Talk?',
       description:
-        "Sometimes it's easier to just talk. Call us directly or send a WhatsApp message and we'll respond within a few hours.",
+        'Sometimes a conversation is easier. Call us directly or send a WhatsApp message and we will respond within a few hours.',
       ctaPrimary: 'Call Us Now',
       ctaSecondary: 'Send an Email',
       phoneHref: 'tel:+2348000000000',
@@ -594,21 +580,20 @@ export const content = {
   footer: {
     brandName: 'Marketing4Effect',
     tagline:
-      'We make businesses that need you, know you. Clear strategy, strong presence, real customers.',
-    servicesHeading: 'Services',
+      'We build self-reinforcing marketing systems. Your satisfied customers fund your next wave of growth.',
+    servicesHeading: 'What We Build',
     serviceLinks: [
-      { label: 'Know Your Market', href: '/services#phase-1' },
-      { label: 'Build Your Presence', href: '/services#phase-2' },
-      { label: 'Get Customers', href: '/services#phase-3' },
-      { label: 'Persistent Growth', href: '/services#phase-4' },
+      { label: 'Market Intelligence', href: '/services#engagement-1' },
+      { label: 'Digital Infrastructure', href: '/services#engagement-2' },
+      { label: 'Growth Engine', href: '/services#engagement-3' },
     ],
     companyHeading: 'Company',
     companyLinks: [
-      { label: 'About Us', href: '/about' },
-      { label: 'Pricing', href: '/pricing' },
-      { label: 'Contact', href: '/contact' },
+      { label: 'Our Thinking', href: '/about' },
+      { label: 'Investment', href: '/pricing' },
+      { label: 'Start Here', href: '/contact' },
     ],
-    contactHeading: 'Get in Touch',
+    contactHeading: 'Reach Us',
     email: {
       value: 'hello@marketing4effect.com',
       href: 'mailto:hello@marketing4effect.com',
@@ -620,8 +605,8 @@ export const content = {
     location: 'Abuja, Nigeria',
     copyright: 'Marketing4Effect. All rights reserved.',
     legalLinks: [
-      { label: 'Privacy Policy', href: '/contact' },
-      { label: 'Terms of Service', href: '/contact' },
+      { label: 'Privacy Policy', href: '/privacy' },
+      { label: 'Terms of Service', href: '/terms' },
     ],
   },
 
@@ -629,8 +614,8 @@ export const content = {
   // VOICE WIDGET
   // ===========================================================================
   voice: {
-    panelTitle: 'Marketing4Effect Assistant',
-    greeting: 'Hello! I\'m the Marketing4Effect assistant. How can I help your business grow?',
+    panelTitle: 'Marketing4Effect',
+    greeting: 'Hello. How can we help your business grow?',
     placeholder: 'Type a message...',
     listening: 'Listening...',
     thinking: 'Thinking...',
