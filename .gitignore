@@ -8,3 +8,4 @@ next-env.d.ts
 
 # Block preview screenshots but allow public assets
 preview_*.png
+app/content_v2_demo.ts

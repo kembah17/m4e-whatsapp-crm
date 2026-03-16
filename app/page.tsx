@@ -49,21 +49,6 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-20 w-full">
           <div className="max-w-3xl">
-            {/* Trust indicators */}
-            <ScrollReveal>
-              <div className="flex flex-wrap items-center gap-3 mb-8">
-                {c.hero.trustIndicators.map((indicator, i) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[3px] font-medium text-accent-500/80"
-                  >
-                    {i > 0 && <span className="w-1 h-1 rounded-full bg-accent-500/40" />}
-                    {indicator}
-                  </span>
-                ))}
-              </div>
-            </ScrollReveal>
-
             {/* Headlines with progressive golden gradient */}
             <ScrollReveal delay={100}>
               <h1 className="font-heading font-bold tracking-tighter leading-none mb-6">

@@ -58,14 +58,11 @@ export const content = {
       ctaPrimary: 'See How This Works',
       ctaSecondary: 'Book a Conversation',
       imageAlt: 'African business professionals in modern office',
-      trustIndicators: [
-        'Self-reinforcing systems',
-        'Zero wasted spend',
-        'Measurable from day one',
-      ],
+      // trustIndicators removed per user request (golden text above hero title)
+      trustIndicators: [] as readonly string[],
       badges: [
-        { label: 'Self-Reinforcing Systems' },
         { label: 'Revenue Before Ad Spend' },
+        { label: 'Self-Reinforcing Systems' },
         { label: 'Compounding Returns' },
         { label: 'Measurable Outcomes' },
       ],
@@ -103,34 +100,28 @@ export const content = {
 
     howItWorks: {
       sectionLabel: 'What We Build',
-      headline: 'A Self-Reinforcing',
-      headlineHighlight: 'Marketing System',
+      headline: 'Three Packages That',
+      headlineHighlight: 'Build On Each Other',
       description:
-        'Three engagements that build on each other. Start where you need it most, or engage us to build the complete system.',
+        'Start with the one that makes the biggest immediate difference. Each package stands on its own \u2014 and each one makes the next more powerful.',
       phases: [
         {
           number: '01',
-          title: 'Market Intelligence and Brand Architecture',
+          title: 'Self-Reinforcing Marketing',
           description:
-            'Before spending a single naira, we map your market \u2014 who your ideal customers are, where your competitors fall short, and how to position your business as the obvious choice. You receive a complete brand identity and strategic blueprint.',
+            'We start with what you already have \u2014 your existing customers. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that turns every happy customer into your next introduction. Revenue starts before any advertising spend.',
         },
         {
           number: '02',
-          title: 'Digital Infrastructure and Conversion Systems',
+          title: 'Online Presence',
           description:
-            'We build the digital assets that turn attention into action \u2014 a website engineered for conversion, lead capture systems, automated nurture sequences, and analytics that show you exactly what is working.',
+            'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating \u2014 a website engineered for conversion, search visibility, lead capture, and automated nurture sequences.',
         },
         {
           number: '03',
-          title: 'The Self-Reinforcing Growth Engine',
+          title: 'Growth Engine',
           description:
-            'This is where the compounding begins. Self-discounting customer marketing, structured review collection, targeted campaigns funded by recovered revenue, and a referral programme \u2014 all connected into a single, self-sustaining loop.',
-        },
-        {
-          number: '04',
-          title: 'Continuous Optimisation',
-          description:
-            'Monthly measurement, adjustment, and refinement. We track what compounds, remove what stalls, and continuously tighten the system so each cycle outperforms the last.',
+            'Now we scale. Targeted campaigns powered by real testimonials, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated.',
         },
       ],
       cta: 'Explore What We Build',
@@ -184,65 +175,65 @@ export const content = {
       headline: 'Marketing Systems That',
       headlineHighlight: 'Compound Over Time',
       description:
-        'Three engagements. Each one valuable on its own. Together, they create a self-reinforcing growth engine where every satisfied customer funds the next.',
+        'Three packages. Each one valuable on its own. Together, they create a self-reinforcing growth system where every satisfied customer funds the next.',
     },
 
     phases: [
       {
         number: '01',
-        title: 'Market Intelligence and Brand Architecture',
-        subtitle: 'Know Before You Spend',
+        title: 'Self-Reinforcing Marketing',
+        subtitle: 'Revenue Before Ad Spend',
         description:
-          'Before a single naira goes to marketing, we build the strategic foundation. Deep market intelligence, competitor gap analysis, and a complete brand identity that positions you as the clear choice in your market.',
+          'Most businesses sit on a database of past customers who already trust them \u2014 and never contact them again. We change that. We reactivate dormant relationships, build a structured system that turns satisfaction into visible proof, and create a referral programme that makes every happy customer your best salesperson. The revenue this generates funds everything that follows.',
         deliverables: [
-          'Customer research and buyer profiles',
-          'Competitor analysis with gap identification',
-          'Search demand and keyword mapping',
-          'Market positioning strategy',
-          'Content and channel recommendations',
-          'Complete brand identity \u2014 colours, typography, voice, logo direction, brand guide',
-          'Comprehensive strategy report with actionable blueprint',
+          'Customer database audit and consolidation',
+          'Dormant customer reactivation \u2014 revenue at zero ad cost',
+          'Satisfaction screening before review requests',
+          'Structured review and testimonial collection',
+          'Referral programme design and activation',
+          'WhatsApp and email outreach sequences',
+          'Monthly performance measurement and reporting',
         ],
         whatYouGet: 'What You Receive',
-        pricingLink: 'See investment for this engagement',
+        pricingLink: 'See investment for this package',
       },
       {
         number: '02',
-        title: 'Digital Infrastructure and Conversion Systems',
+        title: 'Online Presence',
         subtitle: 'Build What Converts',
         description:
-          'We create the digital infrastructure that turns attention into revenue \u2014 a website engineered for conversion, intelligent lead capture, automated nurture sequences, and measurement systems that show you exactly where every naira goes.',
+          'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating. Deep market intelligence, a complete brand identity, a website engineered for conversion, and automated systems that turn visitors into customers while you sleep.',
         deliverables: [
+          'Customer research and buyer profiles',
+          'Competitor analysis with gap identification',
+          'Complete brand identity \u2014 colours, typography, voice, logo direction, brand guide',
           'Conversion-engineered website design and build',
-          'Mobile-optimised, performance-tuned pages',
           'Search engine and local listing configuration',
           'Lead capture system with intelligent forms',
-          'High-value lead magnet \u2014 guide, tool, or resource',
-          'Automated email nurture sequence \u2014 5 messages',
+          'Automated email nurture sequence',
           'Analytics and conversion tracking \u2014 fully configured',
-          'Strategic content for all key pages',
         ],
         whatYouGet: 'What You Receive',
-        pricingLink: 'See investment for this engagement',
+        pricingLink: 'See investment for this package',
       },
       {
         number: '03',
-        title: 'The Self-Reinforcing Growth Engine',
-        subtitle: 'Growth That Funds Itself',
+        title: 'Growth Engine',
+        subtitle: 'Scale What Works',
         description:
-          'This is where the compounding begins. We activate your existing customer base, build structured review and testimonial collection, launch targeted campaigns funded by recovered revenue, and connect everything into a self-reinforcing loop where each cycle strengthens the next.',
+          'Now we scale. Targeted campaigns powered by real testimonials from your reactivated customers, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated. The system gets stronger with each cycle.',
         deliverables: [
-          'Self-discounting customer marketing \u2014 revenue from your existing base at zero ad cost',
-          'Structured review and testimonial collection system',
           'Targeted campaign development and management',
+          'Ad creative production \u2014 scripts, visuals, video',
           'Campaign-specific conversion pages',
-          'Strategic outreach sequences \u2014 6 messages',
-          'Referral programme design and activation',
+          'Strategic content creation and distribution',
+          'Search visibility improvements',
+          'Conversion rate testing and refinement',
           'Monthly performance measurement and optimisation',
           'Quarterly strategic review and system refinement',
         ],
         whatYouGet: 'What You Receive',
-        pricingLink: 'See investment for this engagement',
+        pricingLink: 'See investment for this package',
       },
     ],
 
@@ -264,69 +255,69 @@ export const content = {
       headline: 'An Investment That',
       headlineHighlight: 'Pays For Itself',
       description:
-        'Choose individual engagements or build the complete system. Every naira tracked. Every outcome measured. No hidden costs.',
+        'Start with the package that makes the biggest immediate difference. Every naira tracked. Every outcome measured. No hidden costs.',
     },
 
     individualPhases: {
-      sectionLabel: 'Individual Engagements',
+      sectionLabel: 'Individual Packages',
       headline: 'Start Where It Matters Most',
       tiers: [
         {
-          phase: 'Engagement 1',
-          title: 'Market Intelligence and Brand Architecture',
+          phase: 'Package 1',
+          title: 'Self-Reinforcing Marketing',
           price: '\u20A62,000,000',
           description:
-            'Deep market intelligence, competitor gap analysis, complete brand identity, and a strategic blueprint for reaching your ideal customers. The foundation everything else builds on.',
+            'Turn your existing customer database into immediate revenue \u2014 at zero ad cost. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. This is where most businesses should start.',
+          features: [
+            'Customer database audit and consolidation',
+            'Dormant customer reactivation sequences',
+            'Satisfaction screening before review requests',
+            'Structured review and testimonial collection',
+            'Referral programme design and activation',
+            'WhatsApp and email outreach sequences',
+            'Monthly performance measurement and reporting',
+          ],
+          popular: true,
+          popularLabel: 'Start Here',
+          cta: 'Start With This',
+        },
+        {
+          phase: 'Package 2',
+          title: 'Online Presence',
+          price: '\u20A63,500,000',
+          description:
+            'Market intelligence, complete brand identity, and a conversion-engineered website with lead capture, nurture sequences, and full analytics. The digital infrastructure that turns attention into revenue.',
           features: [
             'Customer research and buyer profiles',
             'Competitor analysis with gap identification',
-            'Search demand and keyword mapping',
-            'Market positioning strategy',
-            'Content and channel recommendations',
             'Complete brand identity \u2014 colours, typography, voice, logo, brand guide',
-            'Comprehensive strategy report with actionable blueprint',
-          ],
-          popular: false,
-          cta: 'Begin Here',
-        },
-        {
-          phase: 'Engagement 2',
-          title: 'Digital Infrastructure and Conversion Systems',
-          price: '\u20A63,500,000',
-          description:
-            'Conversion-engineered website, intelligent lead capture, automated nurture sequences, and full analytics \u2014 the digital infrastructure that turns attention into revenue.',
-          features: [
             'Conversion-engineered website design and build',
-            'Mobile-optimised, performance-tuned pages',
             'Search engine and local listing configuration',
             'Lead capture system with intelligent forms',
-            'High-value lead magnet \u2014 guide, tool, or resource',
-            'Automated email nurture sequence \u2014 5 messages',
+            'Automated email nurture sequence',
             'Analytics and conversion tracking \u2014 fully configured',
-            'Strategic content for all key pages',
           ],
-          popular: true,
-          popularLabel: 'Most Requested',
-          cta: 'Build Your Infrastructure',
+          popular: false,
+          cta: 'Build Your Presence',
         },
         {
-          phase: 'Engagement 3',
-          title: 'The Self-Reinforcing Growth Engine',
+          phase: 'Package 3',
+          title: 'Growth Engine',
           price: '\u20A65,000,000',
           description:
-            'Self-discounting customer marketing, structured review collection, targeted campaigns, and a referral programme \u2014 connected into a self-reinforcing loop. Ad spend is a separate, transparently managed budget.',
+            'Targeted campaigns, ad creative production, conversion pages, and continuous optimisation \u2014 all powered by the proof and revenue generated by the first two packages. Ad spend is a separate, transparently managed budget.',
           features: [
-            'Self-discounting customer marketing activation',
-            'Structured review and testimonial collection',
             'Targeted campaign development and management',
+            'Ad creative production \u2014 scripts, visuals, video',
             'Campaign-specific conversion pages',
-            'Strategic outreach sequences \u2014 6 messages',
-            'Referral programme design and activation',
+            'Strategic content creation and distribution',
+            'Search visibility improvements',
+            'Conversion rate testing and refinement',
             'Monthly performance measurement and optimisation',
             'Quarterly strategic review and system refinement',
           ],
           popular: false,
-          cta: 'Activate Growth',
+          cta: 'Scale Your Growth',
         },
       ],
     },
@@ -334,15 +325,16 @@ export const content = {
     fullEngagement: {
       badge: 'Complete System',
       title: 'The Complete Programme',
-      subtitle: 'All Three Engagements + Continuous Optimisation',
+      subtitle: 'All Three Packages + Continuous Optimisation',
       price: '\u20A69,000,000',
       description:
-        'Everything in Engagements 1, 2, and 3 delivered as one continuous programme. The complete self-reinforcing marketing system, built and optimised over four months. Ad spend is a separate, transparently managed budget.',
+        'Everything in Packages 1, 2, and 3 delivered as one continuous programme. The complete self-reinforcing marketing system, built and optimised over four months. Ad spend is a separate, transparently managed budget.',
       featuresHeading: 'Everything Included',
       features: [
+        'Self-reinforcing marketing \u2014 fully activated from day one',
         'Complete market intelligence and brand architecture',
         'Full digital infrastructure and conversion systems',
-        'Self-reinforcing growth engine \u2014 fully activated',
+        'Growth engine \u2014 campaigns, creative, and scaling',
         'Continuous four-month engagement',
         'Monthly campaign management and optimisation',
         'Ongoing strategic content creation',
@@ -364,9 +356,9 @@ export const content = {
         'We invest our expertise alongside your business. A one-time engagement fee plus a share of the measurable growth we generate. We only accept businesses where we see genuine, significant potential.',
       whatYouGetHeading: 'What You Receive',
       features: [
-        'Complete market intelligence and strategic blueprint',
+        'Complete self-reinforcing marketing activation',
         'Full digital infrastructure and conversion systems',
-        'Self-reinforcing growth engine \u2014 fully activated',
+        'Growth engine \u2014 campaigns, creative, and scaling',
         'Monthly growth management and optimisation',
         'Revenue-aligned model \u2014 we grow when you grow',
         'Quarterly performance reviews',
@@ -384,7 +376,7 @@ export const content = {
     cta: {
       headline: 'Not Sure Where To Start?',
       description:
-        'Book a conversation. We will assess where your business stands today and recommend the engagement that would create the most immediate value \u2014 no obligation, no pressure.',
+        'Book a conversation. We will assess where your business stands today and recommend the package that would create the most immediate value \u2014 no obligation, no pressure.',
       ctaPrimary: 'Book Your Conversation',
     },
   },
@@ -458,7 +450,7 @@ export const content = {
       headlineHighlight: 'Marketing Partner',
       paragraphs: [
         'We do not sell marketing services. We build self-reinforcing marketing systems. The distinction matters: services require continuous payment for continuous results. Systems compound \u2014 each cycle strengthens the next, and your cost per customer decreases over time.',
-        'Our engagements are structured as focused sprints with clear deliverables and measurable outcomes. We believe that if we cannot demonstrate value within a defined timeframe, we have not earned the right to ask for more of your time or money.',
+        'Our packages are structured as focused sprints with clear deliverables and measurable outcomes. We believe that if we cannot demonstrate value within a defined timeframe, we have not earned the right to ask for more of your time or money.',
       ],
       differentiators: [
         {
@@ -474,7 +466,7 @@ export const content = {
         {
           title: 'Earn Your Business Every Month',
           description:
-            'Focused engagements with clear outcomes. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
+            'Focused packages with clear outcomes. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
         },
       ],
     },
@@ -583,9 +575,9 @@ export const content = {
       'We build self-reinforcing marketing systems. Your satisfied customers fund your next wave of growth.',
     servicesHeading: 'What We Build',
     serviceLinks: [
-      { label: 'Market Intelligence', href: '/services#engagement-1' },
-      { label: 'Digital Infrastructure', href: '/services#engagement-2' },
-      { label: 'Growth Engine', href: '/services#engagement-3' },
+      { label: 'Self-Reinforcing Marketing', href: '/services#phase-1' },
+      { label: 'Online Presence', href: '/services#phase-2' },
+      { label: 'Growth Engine', href: '/services#phase-3' },
     ],
     companyHeading: 'Company',
     companyLinks: [
