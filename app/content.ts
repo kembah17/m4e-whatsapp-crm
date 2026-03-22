@@ -330,7 +330,7 @@ export const content = {
       subtitle: 'All Three Packages + Continuous Optimisation',
       price: '\u20A69,000,000',
       description:
-        'Everything in Packages 1, 2, and 3 delivered as one continuous programme. The complete self-reinforcing marketing system, built and optimised over four months. Ad spend is a separate, transparently managed budget.',
+        'Everything in Packages 1, 2, and 3 delivered as one continuous programme over four months. The complete self-reinforcing marketing system, built and optimised from day one. After delivery, transition seamlessly into a monthly retainer to keep compounding results. Ad spend is a separate, transparently managed budget.',
       featuresHeading: 'Everything Included',
       features: [
         'Self-reinforcing marketing \u2014 fully activated from day one',
@@ -373,6 +373,39 @@ export const content = {
         'Additional criteria assessed during conversation',
       ],
       cta: 'Apply for the Unicorn Programme',
+    },
+
+    retainer: {
+      badge: 'After Your Package',
+      title: 'Monthly Retainer',
+      subtitle: 'Keep the System Running and Growing',
+      description:
+        'Once your package is delivered and results are proven, continue with monthly optimisation. We manage your campaigns, refresh creative, collect new reviews, and compound your results month after month.',
+      tiers: [
+        {
+          name: 'Maintain',
+          price: '\u20A6150,000',
+          period: '/month',
+          description: 'Keep your marketing system running smoothly with monitoring, reporting, and quarterly strategy reviews.',
+          bestFor: 'Package 1 clients',
+        },
+        {
+          name: 'Grow',
+          price: '\u20A6350,000',
+          period: '/month',
+          description: 'Active campaign optimisation, new ad creative, conversion testing, and monthly strategy sessions.',
+          bestFor: 'Package 2-3 clients',
+        },
+        {
+          name: 'Scale',
+          price: '\u20A6750,000',
+          period: '/month',
+          description: 'Full campaign management, weekly creative refresh, A/B testing, competitor monitoring, and a dedicated account manager.',
+          bestFor: 'Full Programme clients',
+        },
+      ],
+      note: 'Retainer pricing begins after package delivery. Minimum 3-month commitment.',
+      cta: 'Discuss After Package Delivery',
     },
 
     cta: {

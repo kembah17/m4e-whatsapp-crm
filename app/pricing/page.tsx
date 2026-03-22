@@ -247,6 +247,71 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
+      {/* MONTHLY RETAINER — Light with accent                             */}
+      {/* ================================================================ */}
+      <section className="section-light py-20 md:py-28 border-t border-neutral-100">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                {c.retainer.badge}
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-4">
+                {c.retainer.title}
+              </h2>
+              <p className="text-lg text-neutral-500 mb-2">
+                {c.retainer.subtitle}
+              </p>
+              <p className="text-base leading-relaxed text-neutral-600 max-w-2xl mx-auto">
+                {c.retainer.description}
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-10">
+            {c.retainer.tiers.map((tier, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="relative rounded-2xl p-8 h-full flex flex-col bg-white border border-neutral-200/60 shadow-premium hover:-translate-y-1 hover:shadow-xl hover:border-primary-200 transition-all duration-500">
+                  {/* Tier name */}
+                  <h3 className="text-xl md:text-2xl font-semibold font-heading mb-4">
+                    {tier.name}
+                  </h3>
+
+                  {/* Price */}
+                  <div className="mb-4">
+                    <span className="text-3xl md:text-4xl font-bold font-heading text-neutral-900">
+                      {tier.price}
+                    </span>
+                    <span className="text-base text-neutral-500 ml-1">
+                      {tier.period}
+                    </span>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-sm leading-relaxed text-neutral-600 mb-6 flex-1">
+                    {tier.description}
+                  </p>
+
+                  {/* Best for tag */}
+                  <div className="mt-auto pt-4 border-t border-neutral-100">
+                    <span className="text-xs uppercase tracking-[2px] font-medium text-accent-500">
+                      Best for: {tier.bestFor}
+                    </span>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal>
+            <p className="text-center text-sm text-neutral-500">
+              {c.retainer.note}
+            </p>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
       {/* CTA — Dark                                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
