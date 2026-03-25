@@ -53,7 +53,7 @@ export const content = {
       headlineLine1: 'We Make Businesses',
       headlineLine2: 'that Need You,',
       headlineLine3: 'Know You',
-      subtitle: 'Marketing services with compounding effect.',
+      subtitle: 'AI-Powered marketing with compounding effect.',
       subtitleLine2: 'Satisfied customers drive the next wave of growth - automatically!',
       ctaPrimary: 'See How This Works',
       ctaSecondary: 'Book a Call',
