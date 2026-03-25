@@ -41,7 +41,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-2 ring-white/10 group-hover:ring-accent-500/50 transition-all duration-300">
+          <div className="relative w-10 h-10 overflow-hidden transition-all duration-300">
             <Image
               src="/images/logo-m4e.jpg"
               alt={content.nav.logoAlt}

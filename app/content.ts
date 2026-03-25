@@ -33,12 +33,12 @@ export const content = {
   nav: {
     links: [
       { href: '/', label: 'Home' },
-      { href: '/services', label: 'What We Build' },
-      { href: '/pricing#pricing-cards', label: 'Investment' },
-      { href: '/about', label: 'Our Thinking' },
-      { href: '/contact', label: 'Start Here' },
+      { href: '/services', label: 'Services' },
+      { href: '/pricing#pricing-cards', label: 'Pricing' },
+      { href: '/about', label: 'About' },
+      { href: '/contact', label: 'Contact Us' },
     ],
-    cta: 'Book a Conversation',
+    cta: 'Book a Call',
     logoAlt: 'Marketing4Effect Logo',
     logoLine1: 'Marketing',
     logoLine2: 'Effect',
@@ -50,13 +50,13 @@ export const content = {
   // ===========================================================================
   home: {
     hero: {
-      headlineLine1: 'Your Next Customer',
-      headlineLine2: 'Is Paid For By',
-      headlineLine3: 'Your Last One',
-      subtitle: 'We build marketing systems that compound.',
-      subtitleLine2: 'Every satisfied customer funds the next wave of growth \u2014 automatically.',
+      headlineLine1: 'We Make Businesses',
+      headlineLine2: 'that Need You,',
+      headlineLine3: 'Know You',
+      subtitle: 'Marketing services with compounding effect.',
+      subtitleLine2: 'Satisfied customers drive the next wave of growth - automatically!',
       ctaPrimary: 'See How This Works',
-      ctaSecondary: 'Book a Conversation',
+      ctaSecondary: 'Book a Call',
       imageAlt: 'African business professionals in modern office',
       // trustIndicators removed per user request (golden text above hero title)
       trustIndicators: [] as readonly string[],
@@ -70,8 +70,8 @@ export const content = {
 
     features: {
       sectionLabel: 'The Problem We Solve',
-      headline: 'Most Marketing',
-      headlineHighlight: 'Leaks Money',
+      headline: 'Marketing can be',
+      headlineHighlight: 'Expensive!',
       description:
         'Traditional marketing treats every customer as a one-time transaction. You pay to find them, serve them, and then start from zero again. We build something different \u2014 a system where each customer naturally creates the conditions for the next.',
       cards: [
@@ -99,15 +99,15 @@ export const content = {
     },
 
     howItWorks: {
-      sectionLabel: 'What We Build',
+      sectionLabel: 'How we Help',
       headline: 'Three Packages That',
       headlineHighlight: 'Build On Each Other',
       description:
-        'Start with the one that makes the biggest immediate difference. Each package stands on its own \u2014 and each one makes the next more powerful.',
+        'Start with the one that makes the biggest immediate difference. Each package stands on its own \u2014 and each makes the next more powerful.',
       phases: [
         {
           number: '01',
-          title: 'Self-Reinforcing Marketing',
+          title: 'Customer Reactivation',
           description:
             'We start with what you already have \u2014 your existing customers. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that turns every happy customer into your next introduction. Revenue starts before any advertising spend.',
         },
@@ -124,7 +124,7 @@ export const content = {
             'Now we scale. Targeted campaigns powered by real testimonials, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated.',
         },
       ],
-      cta: 'Explore What We Build',
+      cta: 'Explore Our Services',
     },
 
     testimonials: {
@@ -157,12 +157,12 @@ export const content = {
     },
 
     cta: {
-      badge: 'Start With A Conversation',
+      badge: 'Start With A Call',
       headline: 'Curious How This Would Work',
       headlineHighlight: 'For Your Business?',
       description:
         'We will walk you through exactly how a self-reinforcing system would work in your specific market. No pitch deck. No pressure. Just a clear, honest assessment of what is possible.',
-      ctaPrimary: 'Book Your Conversation',
+      ctaPrimary: 'Book a Call',
     },
   },
 
@@ -171,7 +171,7 @@ export const content = {
   // ===========================================================================
   services: {
     hero: {
-      badge: 'What We Build',
+      badge: 'Our Services',
       headline: 'Marketing Systems That',
       headlineHighlight: 'Compound Over Time',
       description:
@@ -181,7 +181,7 @@ export const content = {
     phases: [
       {
         number: '01',
-        title: 'Self-Reinforcing Marketing',
+        title: 'Customer Reactivation',
         subtitle: 'Revenue Before Ad Spend',
         description:
           'Most businesses sit on a database of past customers who already trust them \u2014 and never contact them again. We change that. We reactivate dormant relationships, build a structured system that turns satisfaction into visible proof, and create a referral programme that makes every happy customer your best salesperson. The revenue this generates funds everything that follows.',
@@ -195,7 +195,7 @@ export const content = {
           'Monthly performance measurement and reporting',
         ],
         whatYouGet: 'What You Receive',
-        pricingLink: 'See investment for this package',
+        pricingLink: 'See pricing for this package',
       },
       {
         number: '02',
@@ -214,7 +214,7 @@ export const content = {
           'Analytics and conversion tracking \u2014 fully configured',
         ],
         whatYouGet: 'What You Receive',
-        pricingLink: 'See investment for this package',
+        pricingLink: 'See pricing for this package',
       },
       {
         number: '03',
@@ -233,16 +233,16 @@ export const content = {
           'Quarterly strategic review and system refinement',
         ],
         whatYouGet: 'What You Receive',
-        pricingLink: 'See investment for this package',
+        pricingLink: 'See pricing for this package',
       },
     ],
 
     cta: {
       headline: 'Ready To Build Something That Compounds?',
       description:
-        'Book a conversation and we will show you exactly how a self-reinforcing system would work for your specific business and market.',
-      ctaPrimary: 'Book Your Conversation',
-      ctaSecondary: 'View Investment',
+        'Book a call and we will show you exactly how a self-reinforcing system would work for your specific business and market.',
+      ctaPrimary: 'Book a Call',
+      ctaSecondary: 'View Pricing',
     },
   },
 
@@ -251,7 +251,7 @@ export const content = {
   // ===========================================================================
   pricing: {
     hero: {
-      badge: 'Investment',
+      badge: 'Pricing',
       headline: 'An Investment That',
       headlineHighlight: 'Pays For Itself',
       description:
@@ -264,7 +264,7 @@ export const content = {
       tiers: [
         {
           phase: 'Package 1',
-          title: 'Self-Reinforcing Marketing',
+          title: 'Customer Reactivation',
           price: '\u20A62,000,000',
           description:
             'Turn your existing customer database into immediate revenue \u2014 at zero ad cost. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. This is where most businesses should start.',
@@ -278,9 +278,8 @@ export const content = {
             'WhatsApp and email outreach sequences',
             'Monthly performance measurement and reporting',
           ],
-          popular: true,
-          popularLabel: 'Start Here',
-          cta: 'Start With This',
+          popular: false,
+          cta: 'Start Here',
         },
         {
           phase: 'Package 2',
@@ -298,7 +297,8 @@ export const content = {
             'Automated email nurture sequence',
             'Analytics and conversion tracking \u2014 fully configured',
           ],
-          popular: false,
+          popular: true,
+          popularLabel: 'Most Popular',
           cta: 'Build Your Presence',
         },
         {
@@ -333,7 +333,7 @@ export const content = {
         'Everything in Packages 1, 2, and 3 delivered as one continuous programme over four months. The complete self-reinforcing marketing system, built and optimised from day one. After delivery, transition seamlessly into a monthly retainer to keep compounding results. Ad spend is a separate, transparently managed budget.',
       featuresHeading: 'Everything Included',
       features: [
-        'Self-reinforcing marketing \u2014 fully activated from day one',
+        'Customer reactivation \u2014 fully activated from day one',
         'Complete market intelligence and brand architecture',
         'Full digital infrastructure and conversion systems',
         'Growth engine \u2014 campaigns, creative, and scaling',
@@ -345,7 +345,7 @@ export const content = {
         'Quarterly strategic reviews',
         'Direct founder communication throughout',
       ],
-      cta: 'Book a Conversation',
+      cta: 'Book a Call',
     },
 
     unicorn: {
@@ -412,7 +412,7 @@ export const content = {
       headline: 'Not Sure Where To Start?',
       description:
         'Book a conversation. We will assess where your business stands today and recommend the package that would create the most immediate value \u2014 no obligation, no pressure.',
-      ctaPrimary: 'Book Your Conversation',
+      ctaPrimary: 'Book a Call',
     },
   },
 
@@ -421,7 +421,7 @@ export const content = {
   // ===========================================================================
   about: {
     hero: {
-      badge: 'Our Thinking',
+      badge: 'About',
       headline: 'Marketing Should',
       headlineHighlight: 'Compound, Not Just Spend',
       description:
@@ -439,7 +439,7 @@ export const content = {
         'We asked a different question: what if every satisfied customer naturally created the conditions for the next one? What if the revenue from reactivated relationships funded the campaigns that attracted new ones? What if the system got stronger \u2014 not just bigger \u2014 with each cycle?',
         'That question led us to build something we call a self-reinforcing marketing loop. It is not a theory. It is a structured system where satisfaction generates proof, proof attracts attention, attention converts to revenue, and revenue funds the next cycle. Each rotation strengthens the one that follows.',
       ],
-      ctaText: 'Start a conversation',
+      ctaText: 'Start a call',
     },
 
     milestones: [
@@ -511,7 +511,7 @@ export const content = {
       headline: 'Curious Whether This Applies To Your Business?',
       description:
         'No pitch. No pressure. Just an honest conversation about where your business stands and whether a self-reinforcing approach would work in your market.',
-      ctaPrimary: 'Book Your Conversation',
+      ctaPrimary: 'Book a Call',
     },
   },
 
@@ -608,17 +608,17 @@ export const content = {
     brandName: 'Marketing4Effect',
     tagline:
       'We build self-reinforcing marketing systems. Your satisfied customers fund your next wave of growth.',
-    servicesHeading: 'What We Build',
+    servicesHeading: 'Our Services',
     serviceLinks: [
-      { label: 'Self-Reinforcing Marketing', href: '/services#phase-1' },
+      { label: 'Customer Reactivation', href: '/services#phase-1' },
       { label: 'Online Presence', href: '/services#phase-2' },
       { label: 'Growth Engine', href: '/services#phase-3' },
     ],
     companyHeading: 'Company',
     companyLinks: [
-      { label: 'Our Thinking', href: '/about' },
-      { label: 'Investment', href: '/pricing' },
-      { label: 'Start Here', href: '/contact' },
+      { label: 'About', href: '/about' },
+      { label: 'Pricing', href: '/pricing' },
+      { label: 'Contact Us', href: '/contact' },
     ],
     contactHeading: 'Reach Us',
     email: {
