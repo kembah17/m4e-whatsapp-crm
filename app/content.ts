@@ -421,23 +421,24 @@ export const content = {
   // ===========================================================================
   about: {
     hero: {
-      badge: 'About',
-      headline: 'Marketing Should',
-      headlineHighlight: 'Compound, Not Just Spend',
+      badge: 'About Us',
+      headline: 'The Effective',
+      headlineHighlight: 'Marketing Strategy',
       description:
-        'We started Marketing4Effect because we saw an industry built on a broken premise \u2014 that growth requires ever-increasing spend. We build the alternative.',
+        'Since retiring from the Navy as a marine engineer in December 2021, my passion for ICT and helping people succeed guided me to digital marketing. I found a niche when I discovered the large amounts of ineffective technical jargon and over-hyped buzz-words in the industry that easily frustrate business owners when selecting digital marketing services.',
     },
 
     founder: {
-      sectionLabel: 'The Premise',
+      sectionLabel: 'Our Story',
       avatarAlt: 'Founder of Marketing4Effect',
-      floatingBadge: 'Let us think differently',
-      headline: 'What If Your Marketing',
-      headlineHighlight: 'Paid For Itself?',
+      floatingBadge: 'Marketing for Effect',
+      headline: 'Services That',
+      headlineHighlight: 'Make Sense',
       paragraphs: [
-        'Most marketing operates on a simple, expensive assumption: to get customers, you must continuously pay to find strangers. Every month starts from zero. Every new customer costs as much as the last. Growth is linear \u2014 spend more, get proportionally more.',
-        'We asked a different question: what if every satisfied customer naturally created the conditions for the next one? What if the revenue from reactivated relationships funded the campaigns that attracted new ones? What if the system got stronger \u2014 not just bigger \u2014 with each cycle?',
-        'That question led us to build something we call a self-reinforcing marketing loop. It is not a theory. It is a structured system where satisfaction generates proof, proof attracts attention, attention converts to revenue, and revenue funds the next cycle. Each rotation strengthens the one that follows.',
+        'There was a need to clarify and present services that are more relatable to business owners. We therefore crafted our services into packages that solve some core marketing needs which include customer retention, online presence and maximizing sales. Our packages cover critical marketing needs that help achieve your business goals in a logical, measurable and effective manner. Welcome to Marketing for Effect.',
+        'Most marketing operations make the simple, but expensive assumption that you must continuously pay to find new customers and each one costs as much as the last, implying linear growth \u2014 spend more, get proportionally more.',
+        'What if every satisfied customer naturally created the conditions for the next one? What if the revenue from reactivated relationships fund the campaigns that attract new ones? What if the system got stronger \u2014 not just bigger \u2014 with each cycle?',
+        'Our packages complement each other to build something we call the \u201cself-reinforcing marketing loop\u201d. The marketing loop is a structured system where satisfaction generates proof, which attracts more customer attention and revenue. The revenue helps to fund paid marketing that generates more satisfied customers to reinforce the next cycle.',
       ],
       ctaText: 'Start a call',
     },
@@ -532,8 +533,8 @@ export const content = {
       contactItems: [
         {
           label: 'Email',
-          value: 'hello@marketing4effect.com',
-          href: 'mailto:hello@marketing4effect.com',
+          value: 'info@marketing4effect.com',
+          href: 'mailto:info@marketing4effect.com',
         },
         {
           label: 'Phone',
@@ -597,7 +598,7 @@ export const content = {
       ctaPrimary: 'Call Us Now',
       ctaSecondary: 'Send an Email',
       phoneHref: 'tel:+2348000000000',
-      emailHref: 'mailto:hello@marketing4effect.com',
+      emailHref: 'mailto:info@marketing4effect.com',
     },
   },
 
@@ -622,8 +623,8 @@ export const content = {
     ],
     contactHeading: 'Reach Us',
     email: {
-      value: 'hello@marketing4effect.com',
-      href: 'mailto:hello@marketing4effect.com',
+      value: 'info@marketing4effect.com',
+      href: 'mailto:info@marketing4effect.com',
     },
     phone: {
       value: '+234 800 000 0000',
