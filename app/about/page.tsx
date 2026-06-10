@@ -9,30 +9,24 @@ export default function AboutPage() {
   return (
     <>
       {/* ================================================================ */}
-      {/* HERO — Dark, compact                                             */}
+      {/* HERO — All text + avatar in one unified section                  */}
       {/* ================================================================ */}
-      <section className="section-dark pt-32 pb-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-          <ScrollReveal>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
-              {c.hero.badge}
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
-              {c.hero.headline}{' '}
-              <span className="gradient-text-light">{c.hero.headlineHighlight}</span>
-            </h1>
-            <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
-              {c.hero.description}
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* FOUNDER — Light, 60/40 split                                     */}
-      {/* ================================================================ */}
-      <section className="section-light py-20 md:py-28">
+      <section className="section-dark pt-32 pb-20 md:pb-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          {/* Top: Badge + Headline centered */}
+          <ScrollReveal>
+            <div className="text-center mb-12 md:mb-16">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                {c.hero.badge}
+              </span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-4">
+                {c.hero.headline}{' '}
+                <span className="gradient-text-light">{c.hero.headlineHighlight}</span>
+              </h1>
+            </div>
+          </ScrollReveal>
+
+          {/* Content: Avatar + All paragraphs side by side */}
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start">
             {/* Left: Avatar (40%) */}
             <ScrollReveal direction="left" className="lg:col-span-2">
@@ -53,21 +47,30 @@ export default function AboutPage() {
               </div>
             </ScrollReveal>
 
-            {/* Right: Content (60%) */}
+            {/* Right: All text content (60%) */}
             <ScrollReveal direction="right" className="lg:col-span-3">
               <div>
                 <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
                   {c.founder.sectionLabel}
                 </span>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-8">
-                  {c.founder.headline}{' '}
-                  <span className="gradient-text">{c.founder.headlineHighlight}</span>
-                </h2>
+                {c.founder.headline && (
+                  <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-tight font-heading text-white mb-6">
+                    {c.founder.headline}{' '}
+                    <span className="gradient-text-light">{c.founder.headlineHighlight}</span>
+                  </h2>
+                )}
+                {/* Hero description as first paragraph */}
+                <p className="text-base md:text-lg leading-relaxed text-neutral-300 mb-5">
+                  {c.hero.description}
+                </p>
+                {/* Founder paragraphs */}
                 <div className="space-y-5">
                   {c.founder.paragraphs.map((paragraph, i) => (
-                    <p key={i} className="text-base md:text-lg leading-relaxed text-neutral-600">
-                      {paragraph}
-                    </p>
+                    <p
+                      key={i}
+                      className="text-base md:text-lg leading-relaxed text-neutral-300"
+                      dangerouslySetInnerHTML={{ __html: paragraph }}
+                    />
                   ))}
                 </div>
                 <div className="mt-8">

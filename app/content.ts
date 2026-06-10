@@ -422,23 +422,23 @@ export const content = {
   about: {
     hero: {
       badge: 'About Us',
-      headline: 'The Effective',
+      headline: 'Forging an Effective',
       headlineHighlight: 'Marketing Strategy',
       description:
-        'Since retiring from the Navy as a marine engineer in December 2021, my passion for ICT and helping people succeed guided me to digital marketing. I found a niche when I discovered the large amounts of ineffective technical jargon and over-hyped buzz-words in the industry that easily frustrate business owners when selecting digital marketing services.',
+        'Since retiring from the Navy as a marine engineer in December 2022, my passion for ICT and helping others succeed guided me to digital marketing. I quickly discovered that technical jargon and over-hyped buzz-words easily frustrate business managers when shopping for digital marketing services. In a harsh and competitive economic environment, we identified the need to clarify and present marketing services in a more relatable manner, that is curated to the specific needs of our target market. We therefore crafted our services into sequentially supporting packages to solve some of the core marketing needs which include retaining customers, viral online presence and maximizing sales. Our packages cover critical marketing needs that help businesses achieve their goals in a logical, measurable and effective manner. Welcome to Marketing for Effect!',
     },
 
     founder: {
       sectionLabel: 'Our Story',
       avatarAlt: 'Founder of Marketing4Effect',
       floatingBadge: 'Marketing for Effect',
-      headline: 'Services That',
-      headlineHighlight: 'Make Sense',
+      headline: '',
+      headlineHighlight: '',
       paragraphs: [
-        'There was a need to clarify and present services that are more relatable to business owners. We therefore crafted our services into packages that solve some core marketing needs which include customer retention, online presence and maximizing sales. Our packages cover critical marketing needs that help achieve your business goals in a logical, measurable and effective manner. Welcome to Marketing for Effect.',
         'Most marketing operations make the simple, but expensive assumption that you must continuously pay to find new customers and each one costs as much as the last, implying linear growth \u2014 spend more, get proportionally more.',
-        'What if every satisfied customer naturally created the conditions for the next one? What if the revenue from reactivated relationships fund the campaigns that attract new ones? What if the system got stronger \u2014 not just bigger \u2014 with each cycle?',
-        'Our packages complement each other to build something we call the \u201cself-reinforcing marketing loop\u201d. The marketing loop is a structured system where satisfaction generates proof, which attracts more customer attention and revenue. The revenue helps to fund paid marketing that generates more satisfied customers to reinforce the next cycle.',
+        '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It therefore starts with continually turning existing customers into satisfied customers, implying minimal advertising cost and more sales. Revenue saved from reactivated relationships helps fund the campaigns that attract new customers. The newer customers are themselves, turned into satisfied customers. The system gets stronger \u2014 and bigger \u2014 with each cycle!',
+        'Our 3 packages (which can be used exclusively) complement each other to build what we call the \u201cself-reinforcing marketing loop\u201d. The marketing loop is a system where satisfaction attracts more customer attention and revenue. The revenue helps to fund paid marketing that generates more customers, reinforcing the next cycle which can lead to EXPONENTIAL growth! Our Unicorn Programme, which is specially designed for "promising start-ups" is essentially a fine-tuned derivative of this strategy.',
+        'We are eager to help your business along the path of exponential growth!',
       ],
       ctaText: 'Start a call',
     },
