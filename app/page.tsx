@@ -270,7 +270,7 @@ export default function HomePage() {
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               {c.cta.description}
             </p>
-            <Link href="/contact" className="btn-gold text-lg">
+            <Link href="/book" className="btn-gold text-lg">
               {c.cta.ctaPrimary}
             </Link>
           </ScrollReveal>

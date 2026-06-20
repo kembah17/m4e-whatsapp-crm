@@ -127,7 +127,7 @@ export default function ServicesPage() {
               {c.cta.description}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/contact" className="btn-gold">
+              <Link href="/book" className="btn-gold">
                 {c.cta.ctaPrimary}
               </Link>
               <Link href="/pricing" className="btn-outline">

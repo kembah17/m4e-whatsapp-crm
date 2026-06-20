@@ -80,7 +80,7 @@ export default function Header() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href="/book"
             className="px-6 py-2.5 bg-accent-500 text-white rounded-full text-sm font-semibold hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-500/25 transition-all duration-300"
           >
             {content.nav.cta}
@@ -145,7 +145,7 @@ export default function Header() {
             ))}
             <div className="mt-4 pt-4 border-t border-white/10">
               <Link
-                href="/contact"
+                href="/book"
                 onClick={() => setMobileOpen(false)}
                 className="block w-full text-center px-6 py-3 bg-accent-500 text-white rounded-full text-sm font-semibold hover:shadow-lg transition-all duration-300"
               >

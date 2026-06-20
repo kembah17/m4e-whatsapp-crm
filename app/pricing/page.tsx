@@ -98,7 +98,7 @@ export default function PricingPage() {
 
                   {/* CTA */}
                   <Link
-                    href="/contact"
+                    href="/book"
                     className={`block w-full text-center rounded-full py-3.5 font-semibold text-sm transition-all duration-300 ${
                       tier.popular
                         ? 'btn-gold'
@@ -161,7 +161,7 @@ export default function PricingPage() {
               </div>
 
               <div className="text-center">
-                <Link href="/contact" className="btn-gold text-lg">
+                <Link href="/book" className="btn-gold text-lg">
                   {c.fullEngagement.cta}
                 </Link>
               </div>
@@ -237,7 +237,7 @@ export default function PricingPage() {
               </div>
 
               <div className="text-center">
-                <Link href="/contact" className="btn-gold">
+                <Link href="/book" className="btn-gold">
                   {c.unicorn.cta}
                 </Link>
               </div>
@@ -326,7 +326,7 @@ export default function PricingPage() {
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               {c.cta.description}
             </p>
-            <Link href="/contact" className="btn-gold text-lg">
+            <Link href="/book" className="btn-gold text-lg">
               {c.cta.ctaPrimary}
             </Link>
           </ScrollReveal>

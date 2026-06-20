@@ -1,4 +1,4 @@
-'use client'
+"use client"
 
 import { useState, FormEvent } from 'react'
 import Link from 'next/link'
@@ -10,20 +10,50 @@ const c = content.contact
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setLoading(true)
-    // Simulate submission
-    await new Promise((r) => setTimeout(r, 1000))
-    setLoading(false)
-    setSubmitted(true)
+    setError('')
+
+    const form = e.currentTarget
+    const formData = new FormData(form)
+
+    const payload = {
+      name: formData.get('name') as string,
+      email: formData.get('email') as string,
+      phone: formData.get('phone') as string,
+      company: formData.get('company') as string,
+      budget: formData.get('budget') as string,
+      message: formData.get('message') as string,
+    }
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Something went wrong. Please try again.')
+      }
+
+      setSubmitted(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <>
       {/* ================================================================ */}
-      {/* HERO — Dark, compact                                             */}
+      {/* HERO \u2014 Dark, compact                                             */}
       {/* ================================================================ */}
       <section className="section-dark pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
@@ -43,7 +73,7 @@ export default function ContactPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* FORM + SIDEBAR — Light, 60/40 split                              */}
+      {/* FORM + SIDEBAR \u2014 Light, 60/40 split                              */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -74,6 +104,12 @@ export default function ContactPage() {
                       {c.form.subheading}
                     </p>
 
+                    {error && (
+                      <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+                        {error}
+                      </div>
+                    )}
+
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {/* Name */}
@@ -83,6 +119,7 @@ export default function ContactPage() {
                           </label>
                           <input
                             type="text"
+                            name="name"
                             required
                             placeholder={c.form.namePlaceholder}
                             className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
@@ -95,6 +132,7 @@ export default function ContactPage() {
                           </label>
                           <input
                             type="email"
+                            name="email"
                             required
                             placeholder={c.form.emailPlaceholder}
                             className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
@@ -110,6 +148,7 @@ export default function ContactPage() {
                           </label>
                           <input
                             type="tel"
+                            name="phone"
                             placeholder={c.form.phonePlaceholder}
                             className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
                           />
@@ -121,6 +160,7 @@ export default function ContactPage() {
                           </label>
                           <input
                             type="text"
+                            name="company"
                             placeholder={c.form.companyPlaceholder}
                             className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
                           />
@@ -133,6 +173,7 @@ export default function ContactPage() {
                           {c.form.budgetLabel}
                         </label>
                         <select
+                          name="budget"
                           className="w-full px-4 py-3 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all appearance-none"
                           defaultValue=""
                         >
@@ -153,6 +194,7 @@ export default function ContactPage() {
                           {c.form.messageLabel}
                         </label>
                         <textarea
+                          name="message"
                           required
                           rows={5}
                           placeholder={c.form.messagePlaceholder}
@@ -263,7 +305,7 @@ export default function ContactPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* CTA — Dark                                                       */}
+      {/* CTA \u2014 Dark                                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />

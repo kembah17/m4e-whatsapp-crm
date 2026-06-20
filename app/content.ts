@@ -538,8 +538,8 @@ export const content = {
         },
         {
           label: 'Phone',
-          value: '+234 800 000 0000',
-          href: 'tel:+2348000000000',
+          value: '+234 815 716 7093',
+          href: 'tel:+2348157167093',
         },
         {
           label: 'Location',
@@ -570,7 +570,7 @@ export const content = {
       emailLabel: 'Email Address *',
       emailPlaceholder: 'john@company.com',
       phoneLabel: 'Phone Number',
-      phonePlaceholder: '+234 800 000 0000',
+      phonePlaceholder: '+234 815 716 7093',
       companyLabel: 'Company Name',
       companyPlaceholder: 'Your Company Ltd',
       budgetLabel: 'Marketing Investment Range',
@@ -597,7 +597,7 @@ export const content = {
         'Sometimes a conversation is easier. Call us directly or send a WhatsApp message and we will respond within a few hours.',
       ctaPrimary: 'Call Us Now',
       ctaSecondary: 'Send an Email',
-      phoneHref: 'tel:+2348000000000',
+      phoneHref: 'tel:+2348157167093',
       emailHref: 'mailto:info@marketing4effect.com',
     },
   },
@@ -627,8 +627,8 @@ export const content = {
       href: 'mailto:info@marketing4effect.com',
     },
     phone: {
-      value: '+234 800 000 0000',
-      href: 'tel:+2348000000000',
+      value: '+234 815 716 7093',
+      href: 'tel:+2348157167093',
     },
     location: 'Abuja, Nigeria',
     copyright: 'Marketing4Effect. All rights reserved.',
@@ -636,6 +636,26 @@ export const content = {
       { label: 'Privacy Policy', href: '/privacy' },
       { label: 'Terms of Service', href: '/terms' },
     ],
+  },
+
+
+  // ===========================================================================
+  // BOOK A CALL PAGE
+  // ===========================================================================
+  book: {
+    hero: {
+      badge: 'Schedule a Call',
+      headline: 'Book Your',
+      headlineHighlight: 'Discovery Call',
+      description:
+        'Pick a time that works for you. We\u2019ll discuss how a self-reinforcing marketing system would work for your specific business.',
+    },
+    calendlyUrl: 'https://calendly.com/marketing4effect-info',
+    fallback: {
+      text: 'Prefer to send a message instead?',
+      linkText: 'Use our contact form',
+      linkHref: '/contact',
+    },
   },
 
   // ===========================================================================
