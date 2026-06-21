@@ -644,13 +644,65 @@ export const content = {
   // ===========================================================================
   book: {
     hero: {
-      badge: 'Schedule a Call',
-      headline: 'Book Your',
-      headlineHighlight: 'Discovery Call',
+      badge: 'Free Strategy Session',
+      headline: "Let's Build Your",
+      headlineHighlight: 'Growth Engine',
       description:
-        'Pick a time that works for you. We\u2019ll discuss how a self-reinforcing marketing system would work for your specific business.',
+        'A 30-minute discovery call to map out how a self-reinforcing marketing system would work for your specific business. No pitch. No pressure. Just strategy.',
+      trustBadges: ['✓ No obligation', '✓ 100% free'],
+    },
+    whatToExpect: {
+      sectionLabel: 'What To Expect',
+      headline: 'Your 30 Minutes,',
+      headlineHighlight: 'Fully Mapped Out',
+      cards: [
+        {
+          icon: '🔍',
+          title: 'Business Deep-Dive',
+          description:
+            "We'll understand your current situation, challenges, and goals",
+        },
+        {
+          icon: '🗺️',
+          title: 'Custom Strategy Map',
+          description:
+            "You'll get a tailored roadmap showing exactly how to reactivate dormant customers",
+        },
+        {
+          icon: '💰',
+          title: 'ROI Projection',
+          description:
+            "We'll estimate the revenue hiding in your existing customer database",
+        },
+      ],
     },
     calendlyUrl: 'https://calendly.com/marketing4effect-info',
+    cantFindTime: {
+      headline: "Can't find a time that works?",
+      options: [
+        {
+          label: 'Message us on WhatsApp',
+          href: 'https://wa.me/2348157167093',
+          type: 'whatsapp',
+        },
+        {
+          label: 'Send us an email',
+          href: 'mailto:info@marketing4effect.com',
+          type: 'email',
+        },
+      ],
+      contactFormText: 'Or use our',
+      contactFormLink: 'contact form',
+      contactFormHref: '/contact',
+    },
+    trustStrip: {
+      headline: 'Trusted by Nigerian businesses ready to grow',
+      stats: [
+        { value: '30min', label: 'Call Duration' },
+        { value: '₦0', label: 'Cost to You' },
+        { value: '100%', label: 'Actionable Insights' },
+      ],
+    },
     fallback: {
       text: 'Prefer to send a message instead?',
       linkText: 'Use our contact form',
