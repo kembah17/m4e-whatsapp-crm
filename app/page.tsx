@@ -80,7 +80,7 @@ export default function HomePage() {
                 <Link href="/contact" className="btn-gold">
                   {c.hero.ctaPrimary}
                 </Link>
-                <Link href="/services" className="btn-outline">
+                <Link href="/packages" className="btn-outline">
                   {c.hero.ctaSecondary}
                 </Link>
               </div>
@@ -193,7 +193,7 @@ export default function HomePage() {
 
           <ScrollReveal delay={400}>
             <div className="text-center mt-12">
-              <Link href="/services" className="btn-gold">
+              <Link href="/packages" className="btn-gold">
                 {c.howItWorks.cta}
               </Link>
             </div>

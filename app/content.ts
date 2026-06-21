@@ -33,7 +33,7 @@ export const content = {
   nav: {
     links: [
       { href: '/', label: 'Home' },
-      { href: '/services', label: 'Services' },
+      { href: '/packages', label: 'Packages' },
       { href: '/pricing#pricing-cards', label: 'Pricing' },
       { href: '/about', label: 'About' },
       { href: '/contact', label: 'Contact Us' },
@@ -124,7 +124,7 @@ export const content = {
             'Now we scale. Targeted campaigns powered by real testimonials, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated.',
         },
       ],
-      cta: 'Explore Our Services',
+      cta: 'Explore Our Packages',
     },
 
     testimonials: {
@@ -167,11 +167,11 @@ export const content = {
   },
 
   // ===========================================================================
-  // SERVICES PAGE
+  // PACKAGES PAGE
   // ===========================================================================
-  services: {
+  packages: {
     hero: {
-      badge: 'Our Services',
+      badge: 'Our Packages',
       headline: 'Marketing Systems That',
       headlineHighlight: 'Compound Over Time',
       description:
@@ -603,17 +603,271 @@ export const content = {
   },
 
   // ===========================================================================
+  // INDIVIDUAL PACKAGE PAGES
+  // ===========================================================================
+  packagePages: {
+    'customer-reactivation': {
+      meta: {
+        title: 'Customer Reactivation',
+        description: 'Turn your dormant customers into immediate revenue. Zero ad spend required.',
+      },
+      hero: {
+        badge: 'Package 1',
+        headline: 'Turn Your Dormant Customers Into',
+        headlineHighlight: 'Immediate Revenue',
+        description: 'Your existing customer database is your most valuable — and most neglected — marketing asset. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. Revenue starts before any advertising spend.',
+        ctaPrimary: 'Book a Call',
+        ctaSecondary: 'View Pricing',
+      },
+      problem: {
+        sectionLabel: 'The Problem',
+        headline: 'Your Best Customers Are',
+        headlineHighlight: 'Already Forgotten',
+        description: 'Most Nigerian businesses sit on thousands — sometimes millions — in dormant revenue. Past customers who already trust you, already know your quality, and would buy again if approached correctly.',
+        cards: [
+          { title: 'Silent Databases', description: 'Customer records collecting dust in spreadsheets, POS systems, and phone contacts. No systematic way to reach them.' },
+          { title: 'Zero Social Proof', description: 'Happy customers exist but their satisfaction is invisible. No reviews, no testimonials, no referrals — just silence.' },
+          { title: 'Starting From Zero', description: 'Every month you spend money finding new customers instead of reactivating the ones who already trust you. The most expensive customer is always the first one.' },
+        ],
+      },
+      process: {
+        sectionLabel: 'Our Process',
+        headline: 'A Proven System That',
+        headlineHighlight: 'Delivers Revenue Fast',
+        steps: [
+          { number: '01', title: 'Database Audit & Consolidation', description: 'We gather your customer data from every source — POS, spreadsheets, phone contacts, social media — and build a clean, unified database.' },
+          { number: '02', title: 'Intelligent Segmentation', description: 'We categorise customers by recency, frequency, and value. Each segment gets a tailored reactivation strategy.' },
+          { number: '03', title: 'Personalised Outreach', description: 'Multi-channel campaigns via WhatsApp and email with personalised messages that feel human, not automated.' },
+          { number: '04', title: 'Satisfaction Screening', description: 'Before asking for reviews, we check if customers are actually happy. Unhappy customers get service recovery. Happy ones enter the proof collection system.' },
+          { number: '05', title: 'Proof & Referral Engine', description: 'Structured review collection, testimonial gathering, and a gamified referral programme that turns every satisfied customer into your best salesperson.' },
+        ],
+      },
+      deliverables: {
+        sectionLabel: 'What You Receive',
+        headline: 'Complete Reactivation',
+        headlineHighlight: 'Infrastructure',
+        items: [
+          'Customer database audit and consolidation from all sources',
+          'RFM segmentation with tailored strategies per segment',
+          'Dormant customer reactivation sequences (WhatsApp + Email)',
+          'Satisfaction screening system — route unhappy customers to recovery',
+          'Structured Google review and testimonial collection',
+          'Gamified referral programme with raffle incentives',
+          'Custom WhatsApp chatbot for automated customer interactions',
+          'Monthly performance reports with clear, plain-language insights',
+          'Dedicated CRM dashboard for real-time campaign tracking',
+        ],
+      },
+      results: {
+        sectionLabel: 'Expected Results',
+        headline: 'What Our Clients',
+        headlineHighlight: 'Typically See',
+        stats: [
+          { value: '25-35%', label: 'Dormant Customer Win-Back Rate' },
+          { value: '₦0', label: 'Advertising Spend Required' },
+          { value: '60 Days', label: 'To First Measurable Results' },
+          { value: '390%+', label: 'Average ROI on Investment' },
+        ],
+      },
+      faq: {
+        sectionLabel: 'Common Questions',
+        headline: 'Frequently Asked',
+        headlineHighlight: 'Questions',
+        items: [
+          { question: 'What if my customer data is messy or incomplete?', answer: 'That is completely normal. Our audit process is designed to work with imperfect data. We consolidate records from multiple sources, clean duplicates, and build a usable database even from scattered spreadsheets and phone contacts.' },
+          { question: 'How do you contact my customers without annoying them?', answer: 'Every message is personalised and value-driven — not spammy. We use satisfaction screening to ensure we only ask happy customers for reviews. Unhappy customers receive service recovery instead. The tone is always professional and respectful.' },
+          { question: 'What industries does this work for?', answer: 'Any business with past customers. We have templates optimised for retail, beauty and wellness, restaurants, healthcare, and professional services. The system adapts to your specific industry and customer behaviour.' },
+          { question: 'Do I need any technical setup?', answer: 'No. We handle everything — from data collection to CRM setup to campaign execution. You provide access to your customer data and we do the rest. You will have a dashboard to monitor progress in real time.' },
+          { question: 'What happens after the reactivation campaign ends?', answer: 'The system keeps working. Your referral programme continues generating introductions, your review collection stays active, and your CRM retains all customer data. You can continue with our monthly retainer or manage independently.' },
+        ],
+      },
+      cta: {
+        headline: 'Ready To Unlock Revenue From Your',
+        headlineHighlight: 'Existing Customers?',
+        description: 'Book a call and we will estimate the revenue hiding in your customer database. No obligation. No pressure.',
+        ctaPrimary: 'Book a Call',
+      },
+    },
+
+    'online-presence': {
+      meta: {
+        title: 'Online Presence',
+        description: 'Build a digital presence that converts visitors into customers.',
+      },
+      hero: {
+        badge: 'Package 2',
+        headline: 'Build A Digital Presence That',
+        headlineHighlight: 'Converts Visitors Into Customers',
+        description: 'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating. Deep market intelligence, a complete brand identity, and a website engineered for conversion.',
+        ctaPrimary: 'Book a Call',
+        ctaSecondary: 'View Pricing',
+      },
+      problem: {
+        sectionLabel: 'The Problem',
+        headline: 'Your Online Presence Is',
+        headlineHighlight: 'Costing You Customers',
+        description: 'In Nigeria\'s digital economy, your online presence is often the first — and sometimes only — impression potential customers get. Most businesses either have no website, or one that actively drives customers away.',
+        cards: [
+          { title: 'Invisible Online', description: 'No website, outdated website, or a website that does not appear in search results. Potential customers cannot find you when they are ready to buy.' },
+          { title: 'No Brand Identity', description: 'Inconsistent colours, fonts, and messaging across platforms. Your business looks different on Instagram, WhatsApp, and your website — if you have one.' },
+          { title: 'Leaking Leads', description: 'Visitors arrive but leave without taking action. No lead capture, no follow-up sequences, no way to convert interest into revenue.' },
+        ],
+      },
+      process: {
+        sectionLabel: 'Our Process',
+        headline: 'From Research To',
+        headlineHighlight: 'Revenue-Ready Infrastructure',
+        steps: [
+          { number: '01', title: 'Market Intelligence', description: 'Deep research into your customers, competitors, and market. We build detailed buyer profiles and identify gaps your competitors are missing.' },
+          { number: '02', title: 'Brand Architecture', description: 'Complete brand identity — colours, typography, voice, logo direction, and a comprehensive brand guide that ensures consistency everywhere.' },
+          { number: '03', title: 'Conversion-Engineered Website', description: 'A website built not just to look good, but to convert visitors into leads and customers. Every element is designed with a purpose.' },
+          { number: '04', title: 'Lead Capture & Nurture', description: 'Intelligent forms, automated email sequences, and follow-up systems that convert interest into revenue while you sleep.' },
+          { number: '05', title: 'Search & Analytics', description: 'SEO configuration, local listing setup, and full analytics tracking so you know exactly where your customers come from and what they do.' },
+        ],
+      },
+      deliverables: {
+        sectionLabel: 'What You Receive',
+        headline: 'Complete Digital',
+        headlineHighlight: 'Infrastructure',
+        items: [
+          'Customer research and detailed buyer profiles',
+          'Competitor analysis with gap identification',
+          'Complete brand identity — colours, typography, voice, logo direction, brand guide',
+          'Conversion-engineered website design and build',
+          'Mobile-responsive design optimised for Nigerian internet speeds',
+          'Search engine optimisation and local listing configuration',
+          'Lead capture system with intelligent forms',
+          'Automated email nurture sequences',
+          'Analytics and conversion tracking — fully configured',
+          'Social media profile optimisation and consistency',
+        ],
+      },
+      results: {
+        sectionLabel: 'Expected Results',
+        headline: 'What Our Clients',
+        headlineHighlight: 'Typically See',
+        stats: [
+          { value: '3-5x', label: 'Increase in Online Enquiries' },
+          { value: '40%+', label: 'Lead Capture Rate' },
+          { value: '24/7', label: 'Automated Lead Nurturing' },
+          { value: 'Page 1', label: 'Local Search Visibility' },
+        ],
+      },
+      faq: {
+        sectionLabel: 'Common Questions',
+        headline: 'Frequently Asked',
+        headlineHighlight: 'Questions',
+        items: [
+          { question: 'I already have a website. Do I need a new one?', answer: 'Not necessarily. We audit your existing site first. If it can be optimised for conversions, we work with what you have. If it is fundamentally limiting your growth, we recommend a rebuild — but that decision is always yours.' },
+          { question: 'How long does the full package take?', answer: 'Typically 6-8 weeks from research to launch. The research and brand phases take 2-3 weeks, website build takes 3-4 weeks, and final configuration and testing takes 1 week.' },
+          { question: 'Will I own everything you build?', answer: 'Absolutely. Your website, your domain, your brand assets, your analytics accounts — everything belongs to you. If you ever leave, it all goes with you. We earn your continued business by delivering results, not by holding assets hostage.' },
+          { question: 'Do I need Package 1 first?', answer: 'No — each package stands on its own. However, starting with Customer Reactivation means you have real revenue and genuine customer testimonials to power your online presence. The packages are designed to build on each other.' },
+        ],
+      },
+      cta: {
+        headline: 'Ready To Build A Digital Presence That',
+        headlineHighlight: 'Actually Converts?',
+        description: 'Book a call and we will assess your current online presence and show you exactly what a conversion-engineered digital infrastructure would look like for your business.',
+        ctaPrimary: 'Book a Call',
+      },
+    },
+
+    'growth-engine': {
+      meta: {
+        title: 'Growth Engine',
+        description: 'Scale your business with campaigns that compound over time.',
+      },
+      hero: {
+        badge: 'Package 3',
+        headline: 'Scale Your Business With',
+        headlineHighlight: 'Campaigns That Compound',
+        description: 'Targeted campaigns powered by real testimonials from your reactivated customers, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated.',
+        ctaPrimary: 'Book a Call',
+        ctaSecondary: 'View Pricing',
+      },
+      problem: {
+        sectionLabel: 'The Problem',
+        headline: 'Paid Advertising Without',
+        headlineHighlight: 'Strategy Burns Money',
+        description: 'Most Nigerian businesses jump straight to paid ads without the foundation to make them work. The result? Wasted budget, disappointing returns, and the belief that digital marketing does not work.',
+        cards: [
+          { title: 'No Social Proof', description: 'Running ads without testimonials or reviews. Potential customers see your ad but find no evidence that anyone else trusts you.' },
+          { title: 'No Conversion Infrastructure', description: 'Sending paid traffic to a homepage or WhatsApp number. No landing pages, no lead capture, no follow-up — just hope.' },
+          { title: 'No Optimisation Loop', description: 'Set-and-forget campaigns that never improve. No A/B testing, no creative refresh, no data-driven decisions. The same underperforming ads run month after month.' },
+        ],
+      },
+      process: {
+        sectionLabel: 'Our Process',
+        headline: 'Campaigns Built On',
+        headlineHighlight: 'Proven Foundations',
+        steps: [
+          { number: '01', title: 'Campaign Strategy', description: 'We design campaigns around your real customer data, genuine testimonials, and proven messaging — not guesswork.' },
+          { number: '02', title: 'Creative Production', description: 'Ad scripts, visual creatives, and video content produced at scale. Every piece is built on direct response frameworks and tested psychology.' },
+          { number: '03', title: 'Conversion Pages', description: 'Campaign-specific landing pages engineered to convert. Each campaign gets its own optimised destination — not a generic homepage.' },
+          { number: '04', title: 'Launch & Monitor', description: 'Campaigns go live with real-time monitoring. We track every naira spent and every result generated.' },
+          { number: '05', title: 'Optimise & Scale', description: 'Continuous A/B testing, creative refresh, audience refinement, and budget reallocation. The system gets stronger every month.' },
+        ],
+      },
+      deliverables: {
+        sectionLabel: 'What You Receive',
+        headline: 'Complete Growth',
+        headlineHighlight: 'Engine',
+        items: [
+          'Targeted campaign development and management',
+          'Ad creative production — scripts, visuals, video',
+          'Campaign-specific conversion landing pages',
+          'Strategic content creation and distribution',
+          'Customer success stories turned into campaign content',
+          'Search visibility improvements and SEO content',
+          'Conversion rate testing and refinement (A/B testing)',
+          'Monthly performance measurement and optimisation',
+          'Quarterly strategic review and system refinement',
+          'Transparent ad spend reporting — every naira tracked',
+        ],
+      },
+      results: {
+        sectionLabel: 'Expected Results',
+        headline: 'What Our Clients',
+        headlineHighlight: 'Typically See',
+        stats: [
+          { value: '3-7x', label: 'Return on Ad Spend (ROAS)' },
+          { value: '40-60%', label: 'Lower Cost Per Acquisition' },
+          { value: 'Monthly', label: 'Creative Refresh Cycle' },
+          { value: '∞', label: 'Compounding Returns Over Time' },
+        ],
+      },
+      faq: {
+        sectionLabel: 'Common Questions',
+        headline: 'Frequently Asked',
+        headlineHighlight: 'Questions',
+        items: [
+          { question: 'How much should I budget for ad spend?', answer: 'Ad spend is separate from our package fee and is transparently managed. We typically recommend starting with ₦200,000-500,000/month and scaling based on results. Every naira is tracked and reported.' },
+          { question: 'Which platforms do you advertise on?', answer: 'We focus on where your customers actually are — typically Meta (Facebook/Instagram) and Google for Nigerian businesses. We can also run LinkedIn, Twitter/X, and TikTok campaigns depending on your audience.' },
+          { question: 'Do I need Packages 1 and 2 first?', answer: 'Not strictly, but they make Package 3 dramatically more effective. Real testimonials from Package 1 and a conversion-engineered website from Package 2 mean your ad spend works harder from day one.' },
+          { question: 'How quickly will I see results?', answer: 'Initial campaign data comes within the first week. Meaningful optimisation happens over 4-6 weeks as we gather enough data to make statistically significant improvements. By month 3, the system is typically compounding.' },
+        ],
+      },
+      cta: {
+        headline: 'Ready To Scale With Campaigns That',
+        headlineHighlight: 'Actually Compound?',
+        description: 'Book a call and we will show you how a properly-founded growth engine would work for your specific business and market.',
+        ctaPrimary: 'Book a Call',
+      },
+    },
+  },
+
+  // ===========================================================================
   // FOOTER
   // ===========================================================================
   footer: {
     brandName: 'Marketing4Effect',
     tagline:
       'We build self-reinforcing marketing systems. Your satisfied customers fund your next wave of growth.',
-    servicesHeading: 'Our Services',
+    servicesHeading: 'Our Packages',
     serviceLinks: [
-      { label: 'Customer Reactivation', href: '/services#phase-1' },
-      { label: 'Online Presence', href: '/services#phase-2' },
-      { label: 'Growth Engine', href: '/services#phase-3' },
+      { label: 'Customer Reactivation', href: '/packages/customer-reactivation' },
+      { label: 'Online Presence', href: '/packages/online-presence' },
+      { label: 'Growth Engine', href: '/packages/growth-engine' },
     ],
     companyHeading: 'Company',
     companyLinks: [

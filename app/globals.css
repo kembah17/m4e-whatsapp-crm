@@ -196,3 +196,22 @@
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #6366f1, #a855f7);
 }
+
+/* Form input styles */
+.form-input {
+  @apply w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-neutral-500 text-base transition-all duration-200 focus:outline-none focus:border-accent-500/50 focus:ring-1 focus:ring-accent-500/30;
+}
+.form-input option {
+  @apply bg-neutral-900 text-white;
+}
+select.form-input {
+  @apply appearance-none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.25em 1.25em;
+  padding-right: 2.5rem;
+}
+textarea.form-input {
+  @apply resize-y;
+}
