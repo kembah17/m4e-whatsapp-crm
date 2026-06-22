@@ -322,6 +322,7 @@ export const content = {
           cta: 'Scale Your Growth',
         },
       ],
+      footnote: 'WhatsApp Business API messaging costs are billed separately at Meta\'s standard rates. We manage the integration — you only pay for messages sent.',
     },
 
     fullEngagement: {
@@ -386,21 +387,21 @@ export const content = {
           name: 'Maintain',
           price: '\u20A6150,000',
           period: '/month',
-          description: 'Keep your marketing system running smoothly with monitoring, reporting, and quarterly strategy reviews.',
+          description: 'Keep your reactivation system running smoothly — CRM dashboard access, automated outreach monitoring, satisfaction tracking, monthly performance reports, and quarterly strategy reviews.',
           bestFor: 'Package 1 clients',
         },
         {
           name: 'Grow',
           price: '\u20A6350,000',
           period: '/month',
-          description: 'Active campaign optimisation, new ad creative, conversion testing, and monthly strategy sessions.',
+          description: 'Active campaign optimisation, chatbot flow updates, new ad creative, conversion testing, automated follow-up refinement, and monthly strategy sessions.',
           bestFor: 'Package 2-3 clients',
         },
         {
           name: 'Scale',
           price: '\u20A6750,000',
           period: '/month',
-          description: 'Full campaign management, weekly creative refresh, A/B testing, competitor monitoring, and a dedicated account manager.',
+          description: 'Full campaign management, advanced chatbot customisation, weekly creative refresh, A/B testing, competitor monitoring, priority support, and a dedicated account manager.',
           bestFor: 'Full Programme clients',
         },
       ],
@@ -656,6 +657,18 @@ export const content = {
           'Custom WhatsApp chatbot for automated customer interactions',
           'Monthly performance reports with clear, plain-language insights',
           'Dedicated CRM dashboard for real-time campaign tracking',
+        ],
+      },
+      technology: {
+        sectionLabel: 'AI-Powered Campaign',
+        headline: 'Intelligent Systems Working',
+        headlineHighlight: 'Behind The Scenes',
+        description: 'Your reactivation campaign is powered by purpose-built AI systems that automate outreach, personalise messages, track satisfaction, and generate actionable insights — so every customer interaction is strategic, not random.',
+        capabilities: [
+          { title: 'Smart Outreach Engine', description: 'AI-personalised WhatsApp and email sequences that adapt messaging based on customer segment, purchase history, and response patterns.' },
+          { title: 'Satisfaction Intelligence', description: 'Automated satisfaction screening before review requests. Unhappy customers get service recovery. Happy ones enter the proof collection system.' },
+          { title: 'Real-Time Campaign Dashboard', description: 'Live CRM dashboard tracking every contact, message, response, and conversion. You see exactly what is happening, when.' },
+          { title: 'Automated Follow-Up Logic', description: 'Time-based and behaviour-triggered follow-ups that ensure no customer falls through the cracks. The system never forgets.' },
         ],
       },
       results: {

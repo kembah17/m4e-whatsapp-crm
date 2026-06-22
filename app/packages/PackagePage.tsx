@@ -30,6 +30,13 @@ interface PackagePageData {
     headlineHighlight: string
     items: readonly string[]
   }
+  technology?: {
+    sectionLabel: string
+    headline: string
+    headlineHighlight: string
+    description: string
+    capabilities: readonly { title: string; description: string }[]
+  }
   results: {
     sectionLabel: string
     headline: string
@@ -195,6 +202,45 @@ export default function PackagePage({ data }: { data: PackagePageData }) {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* ================================================================ */}
+      {/* TECHNOLOGY — Dark (conditional)                                  */}
+      {/* ================================================================ */}
+      {d.technology && (
+        <section className="section-dark py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <ScrollReveal>
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                  {d.technology.sectionLabel}
+                </span>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white mb-6">
+                  {d.technology.headline}{' '}
+                  <span className="gradient-text-light">{d.technology.headlineHighlight}</span>
+                </h2>
+                <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                  {d.technology.description}
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {d.technology.capabilities.map((cap, i) => (
+                <ScrollReveal key={i} delay={i * 100}>
+                  <div className="rounded-2xl p-8 border border-white/10 bg-white/5 hover:border-accent-500/30 transition-all duration-500">
+                    <h3 className="text-lg md:text-xl font-semibold font-heading text-white mb-3">
+                      {cap.title}
+                    </h3>
+                    <p className="text-base leading-relaxed text-neutral-400">
+                      {cap.description}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ================================================================ */}
       {/* RESULTS — Dark                                                   */}
