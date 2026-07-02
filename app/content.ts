@@ -964,7 +964,7 @@ export const content = {
         },
       ],
     },
-    calendlyUrl: 'https://calendly.com/marketing4effect-info',
+    calcomUsername: 'marketing4effect',
     cantFindTime: {
       headline: "Can't find a time that works?",
       options: [

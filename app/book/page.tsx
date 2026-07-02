@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { content } from '@/app/content'
 import ScrollReveal from '@/components/ScrollReveal'
@@ -8,13 +8,45 @@ import ScrollReveal from '@/components/ScrollReveal'
 const c = content.book
 
 export default function BookPage() {
+  const calInitialized = useRef(false)
+
   useEffect(() => {
+    if (calInitialized.current) return
+    calInitialized.current = true
+
+    // Load Cal.com embed script
     const script = document.createElement('script')
-    script.src = 'https://assets.calendly.com/assets/external/widget.js'
+    script.src = 'https://app.cal.com/embed/embed.js'
     script.async = true
-    document.body.appendChild(script)
+    script.onload = () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const CalGlobal = (window as any).Cal
+      if (typeof CalGlobal !== 'undefined') {
+        CalGlobal('init', { origin: 'https://cal.com' })
+        CalGlobal('inline', {
+          elementOrSelector: '#cal-booking-embed',
+          calLink: c.calcomUsername,
+          layout: 'month_view',
+          config: {
+            theme: 'light',
+          },
+        })
+        CalGlobal('ui', {
+          theme: 'light',
+          styles: {
+            branding: { brandColor: '#1e1b4b' },
+          },
+          hideEventTypeDetails: false,
+          layout: 'month_view',
+        })
+      }
+    }
+    document.head.appendChild(script)
+
     return () => {
-      document.body.removeChild(script)
+      if (script.parentNode) {
+        script.parentNode.removeChild(script)
+      }
     }
   }, [])
 
@@ -78,7 +110,6 @@ export default function BookPage() {
                   <p className="text-sm leading-relaxed text-neutral-500">
                     {card.description}
                   </p>
-                  {/* Subtle accent line at bottom */}
                   <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-accent-500 transition-all duration-300 group-hover:w-1/2 rounded-full" />
                 </div>
               </ScrollReveal>
@@ -88,16 +119,15 @@ export default function BookPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* 3. CALENDLY EMBED — Light (continued)                            */}
+      {/* 3. CAL.COM BOOKING EMBED — Light (continued)                     */}
       {/* ================================================================ */}
       <section className="section-light pb-16 md:pb-20">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="bg-white rounded-2xl border border-neutral-200/60 shadow-premium overflow-hidden">
               <div
-                className="calendly-inline-widget"
-                data-url={c.calendlyUrl}
-                style={{ minWidth: '320px', height: '700px' }}
+                id="cal-booking-embed"
+                style={{ width: '100%', minHeight: '700px', overflow: 'auto' }}
               />
             </div>
           </ScrollReveal>
