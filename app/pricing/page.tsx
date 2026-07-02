@@ -2,14 +2,188 @@ import Link from 'next/link'
 import { content } from '@/app/content'
 import ScrollReveal from '@/components/ScrollReveal'
 import PricingCard from '@/components/PricingCard'
+import FAQAccordion from '@/app/packages/FAQAccordion'
 
 const c = content.pricing
+
+/* ------------------------------------------------------------------ */
+/* JSON-LD Schema Data                                                 */
+/* ------------------------------------------------------------------ */
+const pricingSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does Marketing4Effect cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Marketing4Effect offers packages starting from \u20a62,000,000 for Customer Reactivation, \u20a63,500,000 for Online Presence, \u20a65,000,000 for Growth Engine, and \u20a69,000,000 for the Complete Programme. The Unicorn Programme is \u20a63,000,000 plus 10-20% revenue share."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is included in Marketing4Effect's pricing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every package includes strategy development, implementation, ongoing management, and monthly reporting. There are no hidden fees for our core services. Ad spend for the Growth Engine package and WhatsApp Business API costs are separate and clearly communicated upfront."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly will I see ROI from Marketing4Effect?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Customer Reactivation package typically pays for itself within 60-90 days through reactivated revenue from your existing customer database. Online Presence and Growth Engine packages build compounding returns over 3-6 months as your digital infrastructure matures."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the payment terms for Marketing4Effect packages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We offer flexible payment terms: 50% upfront to begin work, 50% at project midpoint. For the Complete Programme, we can arrange milestone-based payments across the engagement. Monthly retainers are billed at the start of each month with a minimum 3-month commitment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Marketing4Effect package should I start with?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you have an existing customer database, start with the Customer Reactivation package (\u20a62,000,000) \u2014 it delivers the fastest ROI by turning dormant customers into immediate revenue. If you need a professional online presence first, the Online Presence package (\u20a63,500,000) builds your digital foundation. Book a free strategy call and we will recommend the right starting point."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Marketing4Effect charge for ad spend separately?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, ad spend is separate from our service fees and only applies to the Growth Engine package (Package 3) and the Complete Programme. We recommend a minimum monthly ad budget of \u20a6500,000 for effective campaigns. You control the ad budget directly and can adjust it based on performance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Marketing4Effect Unicorn Programme?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Unicorn Programme (\u20a63,000,000 + 10-20% revenue share) is for high-potential businesses ready for aggressive growth. It includes everything in the Complete Programme plus dedicated strategic partnership, priority support, and performance-based pricing that aligns our incentives with your success."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I upgrade my Marketing4Effect package later?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. Our packages are designed to build on each other. Many clients start with Customer Reactivation, see results, then add Online Presence and Growth Engine. When you upgrade, previous work carries forward \u2014 nothing is wasted. We credit your existing investment toward the Complete Programme price."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "Marketing4Effect",
+      "url": "https://marketing4effect.vercel.app"
+    },
+    "name": "Marketing4Effect Digital Marketing Services",
+    "description": "Self-reinforcing marketing systems for Nigerian businesses. Packages include customer reactivation, brand architecture, digital infrastructure, and growth campaigns.",
+    "areaServed": { "@type": "Country", "name": "Nigeria" },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Marketing Packages",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Customer Reactivation",
+          "price": "2000000",
+          "priceCurrency": "NGN",
+          "description": "Turn your existing customer database into immediate revenue through targeted reactivation campaigns across email, SMS, and WhatsApp."
+        },
+        {
+          "@type": "Offer",
+          "name": "Online Presence",
+          "price": "3500000",
+          "priceCurrency": "NGN",
+          "description": "Build a professional digital foundation with brand identity, website, and content strategy that positions your business for growth."
+        },
+        {
+          "@type": "Offer",
+          "name": "Growth Engine",
+          "price": "5000000",
+          "priceCurrency": "NGN",
+          "description": "Launch targeted advertising campaigns with conversion-optimised funnels, retargeting, and performance tracking to acquire new customers."
+        },
+        {
+          "@type": "Offer",
+          "name": "Complete Programme",
+          "price": "9000000",
+          "priceCurrency": "NGN",
+          "description": "The full Marketing4Effect system combining customer reactivation, online presence, and growth engine into one integrated programme with priority support."
+        },
+        {
+          "@type": "Offer",
+          "name": "Unicorn Programme",
+          "price": "3000000",
+          "priceCurrency": "NGN",
+          "description": "Strategic partnership for high-potential businesses. Includes everything in the Complete Programme plus 10-20% revenue share alignment."
+        }
+      ]
+    }
+  }
+]
+
+/* ------------------------------------------------------------------ */
+/* Pricing FAQ Data                                                    */
+/* ------------------------------------------------------------------ */
+const pricingFAQs = [
+  {
+    question: 'How quickly will I see results?',
+    answer: 'The Customer Reactivation package typically delivers measurable revenue within 60\u201390 days. Online Presence builds your digital foundation over 6\u20138 weeks. Growth Engine campaigns start generating leads within the first month, with compounding returns over 3\u20136 months.'
+  },
+  {
+    question: 'What if I\'m not sure which package to choose?',
+    answer: 'Book a free 30-minute strategy call. We\'ll review your business, existing assets, and goals, then recommend the right starting point. If you have an existing customer database, we almost always recommend starting with Customer Reactivation \u2014 it delivers the fastest ROI.'
+  },
+  {
+    question: 'Are there any hidden costs?',
+    answer: 'No. Our package prices cover strategy, implementation, management, and reporting. The only separate costs are ad spend (for Growth Engine and Complete Programme) and WhatsApp Business API fees if applicable. Both are clearly communicated before you commit.'
+  },
+  {
+    question: 'What are the payment terms?',
+    answer: '50% upfront to begin work, 50% at project midpoint. For the Complete Programme, we offer milestone-based payments. Monthly retainers are billed at the start of each month with a minimum 3-month commitment.'
+  },
+  {
+    question: 'Can I start with one package and add more later?',
+    answer: 'Absolutely. Our packages are designed to build on each other. Many clients start with Customer Reactivation, see results, then add Online Presence and Growth Engine. Previous work carries forward \u2014 nothing is wasted.'
+  },
+  {
+    question: 'How does the Unicorn Programme revenue share work?',
+    answer: 'The Unicorn Programme combines a \u20a63,000,000 base fee with 10\u201320% of the incremental revenue we generate. This aligns our incentives directly with your growth. We only earn more when you earn more. The exact percentage is agreed during the strategy consultation.'
+  },
+  {
+    question: 'What happens after the initial package is delivered?',
+    answer: 'After delivery, you can continue with a monthly retainer for ongoing management, optimisation, and growth. Retainer tiers range from \u20a6350,000 to \u20a6850,000 per month depending on scope. There\'s no obligation to continue \u2014 everything we build is yours to keep.'
+  },
+  {
+    question: 'Do you offer refunds?',
+    answer: 'We don\'t offer blanket refunds, but we do guarantee our work. If a deliverable doesn\'t meet the agreed specification, we\'ll revise it until it does. Our strategy call ensures we\'re aligned before any money changes hands.'
+  }
+] as const
 
 export default function PricingPage() {
   return (
     <>
+      {/* JSON-LD Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema) }}
+      />
+
       {/* ================================================================ */}
-      {/* HERO — Dark, compact                                             */}
+      {/* HERO \u2014 Dark, compact                                             */}
       {/* ================================================================ */}
       <section className="section-dark pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
@@ -29,7 +203,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* INDIVIDUAL PACKAGES — Light                                      */}
+      {/* INDIVIDUAL PACKAGES \u2014 Light                                      */}
       {/* ================================================================ */}
       <section id="pricing-cards" className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -62,7 +236,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* FULL ENGAGEMENT — Dark                                           */}
+      {/* FULL ENGAGEMENT \u2014 Dark                                           */}
       {/* ================================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
@@ -118,7 +292,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* UNICORN PROGRAMME — Light with accent                            */}
+      {/* UNICORN PROGRAMME \u2014 Light with accent                            */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
@@ -194,7 +368,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* MONTHLY RETAINER — Light with accent                             */}
+      {/* MONTHLY RETAINER \u2014 Light with accent                             */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28 border-t border-neutral-100">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -259,7 +433,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* CTA — Dark                                                       */}
+      {/* CTA \u2014 Dark                                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
@@ -276,6 +450,354 @@ export default function PricingPage() {
             <Link href="/book" className="btn-gold text-lg">
               {c.cta.ctaPrimary}
             </Link>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* PRICING GUIDE \u2014 Understanding Your Investment (Light)            */}
+      {/* ================================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                Investment Guide
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">
+                Understanding{' '}
+                <span className="gradient-text">Your Investment</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600 mt-6">
+                Every business is different. Here\u2019s what shapes your investment and what you can expect at each level.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          {/* What Drives Costs */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            <ScrollReveal>
+              <div className="rounded-2xl p-8 bg-white border border-neutral-200/60 shadow-premium h-full">
+                <h3 className="text-xl md:text-2xl font-semibold font-heading mb-6">
+                  What Shapes Your Investment
+                </h3>
+                <div className="space-y-5">
+                  {[
+                    { title: 'Customer Database Size', desc: 'Larger databases require more segmentation, personalised messaging, and multi-wave campaigns to maximise reactivation rates.' },
+                    { title: 'Number of Channels', desc: 'Email-only campaigns cost less than multi-channel approaches combining email, SMS, WhatsApp, and retargeting ads.' },
+                    { title: 'Creative Complexity', desc: 'Custom brand identity, professional photography, and video production add depth to your marketing but require more investment.' },
+                    { title: 'Market Competition', desc: 'Highly competitive industries need more sophisticated targeting, higher ad budgets, and more frequent optimisation cycles.' },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-4">
+                      <div className="w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="text-sm font-bold text-primary-500">{i + 1}</span>
+                      </div>
+                      <div>
+                        <h4 className="text-base font-semibold text-neutral-900 mb-1">{item.title}</h4>
+                        <p className="text-sm leading-relaxed text-neutral-600">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={100}>
+              <div className="rounded-2xl p-8 bg-white border border-neutral-200/60 shadow-premium h-full">
+                <h3 className="text-xl md:text-2xl font-semibold font-heading mb-6">
+                  ROI Expectations by Package
+                </h3>
+                <div className="space-y-6">
+                  {[
+                    { name: 'Customer Reactivation', price: '\u20a62M', roi: 'Typically pays for itself within 60\u201390 days through reactivated revenue. Average 3\u20135x return on dormant customer databases.', color: 'accent' },
+                    { name: 'Online Presence', price: '\u20a63.5M', roi: 'Builds your digital foundation over 6\u20138 weeks. Returns compound as your professional presence attracts higher-quality leads.', color: 'primary' },
+                    { name: 'Growth Engine', price: '\u20a65M', roi: 'Active lead generation starts within 30 days. Expect 2\u20134x return on combined investment within 6 months as campaigns optimise.', color: 'secondary' },
+                  ].map((item, i) => (
+                    <div key={i} className={`rounded-xl p-5 border ${
+                      item.color === 'accent' ? 'bg-accent-500/5 border-accent-500/20' :
+                      item.color === 'primary' ? 'bg-primary-500/5 border-primary-500/20' :
+                      'bg-secondary-500/5 border-secondary-500/20'
+                    }`}>
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="text-base font-semibold text-neutral-900">{item.name}</h4>
+                        <span className={`text-sm font-bold ${
+                          item.color === 'accent' ? 'text-accent-500' :
+                          item.color === 'primary' ? 'text-primary-500' :
+                          'text-secondary-500'
+                        }`}>{item.price}</span>
+                      </div>
+                      <p className="text-sm leading-relaxed text-neutral-600">{item.roi}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* BUDGET VS PREMIUM \u2014 Choosing the Right Level (Dark)             */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                Choosing Your Package
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
+                Choosing the{' '}
+                <span className="gradient-text-light">Right Level</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-400 mt-6">
+                Honest guidance to help you invest wisely. Not every business needs every package.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12">
+            {[
+              {
+                title: 'Start Here If\u2026',
+                subtitle: 'You have an existing customer database',
+                recommendation: 'Customer Reactivation (\u20a62M)',
+                points: [
+                  'You\'ve been in business 2+ years',
+                  'You have customer records (even in spreadsheets)',
+                  'You want the fastest possible ROI',
+                  'You need to prove marketing works before investing more',
+                ],
+                highlight: 'Best first step for most businesses',
+                color: 'accent',
+              },
+              {
+                title: 'Level Up When\u2026',
+                subtitle: 'You need a professional digital presence',
+                recommendation: 'Online Presence (\u20a63.5M)',
+                points: [
+                  'Your website is outdated or non-existent',
+                  'You\'re losing credibility to competitors online',
+                  'You need consistent branding across channels',
+                  'You want to attract higher-value clients',
+                ],
+                highlight: 'Essential for businesses going digital',
+                color: 'primary',
+              },
+              {
+                title: 'Go All-In When\u2026',
+                subtitle: 'You\'re ready for aggressive growth',
+                recommendation: 'Complete Programme (\u20a69M)',
+                points: [
+                  'You\'ve validated your market and product',
+                  'You have budget for ongoing ad spend',
+                  'You want an integrated system, not piecemeal tactics',
+                  'You\'re targeting significant revenue growth this year',
+                ],
+                highlight: 'Maximum impact, maximum efficiency',
+                color: 'secondary',
+              },
+            ].map((card, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="rounded-2xl p-8 h-full flex flex-col bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-500">
+                  <div className={`text-xs uppercase tracking-[2px] font-medium mb-4 ${
+                    card.color === 'accent' ? 'text-accent-500' :
+                    card.color === 'primary' ? 'text-primary-400' :
+                    'text-secondary-400'
+                  }`}>
+                    {card.title}
+                  </div>
+                  <h3 className="text-lg md:text-xl font-semibold font-heading text-white mb-2">
+                    {card.subtitle}
+                  </h3>
+                  <p className={`text-sm font-bold mb-6 ${
+                    card.color === 'accent' ? 'text-accent-500' :
+                    card.color === 'primary' ? 'text-primary-400' :
+                    'text-secondary-400'
+                  }`}>
+                    \u2192 {card.recommendation}
+                  </p>
+                  <ul className="space-y-3 mb-6 flex-1">
+                    {card.points.map((point, j) => (
+                      <li key={j} className="flex items-start gap-3">
+                        <svg className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
+                          card.color === 'accent' ? 'text-accent-500' :
+                          card.color === 'primary' ? 'text-primary-400' :
+                          'text-secondary-400'
+                        }`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        <span className="text-sm text-neutral-300">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-4 border-t border-white/10">
+                    <span className={`text-xs uppercase tracking-[2px] font-medium ${
+                      card.color === 'accent' ? 'text-accent-500' :
+                      card.color === 'primary' ? 'text-primary-400' :
+                      'text-secondary-400'
+                    }`}>
+                      {card.highlight}
+                    </span>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal>
+            <div className="text-center">
+              <p className="text-base text-neutral-400 mb-6">
+                Not sure where to start? We\u2019ll help you decide during a free strategy call.
+              </p>
+              <Link href="/book" className="btn-outline">
+                Book a Free Strategy Call
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* COST TRANSPARENCY \u2014 No Hidden Costs (Light)                     */}
+      {/* ================================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                Full Transparency
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">
+                No Hidden{' '}
+                <span className="gradient-text">Costs</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600 mt-6">
+                We believe in complete pricing transparency. Here\u2019s exactly what\u2019s included and what\u2019s separate.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12">
+            {/* Included */}
+            <ScrollReveal>
+              <div className="rounded-2xl p-8 h-full bg-white border border-neutral-200/60 shadow-premium">
+                <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center mb-6">
+                  <svg className="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold font-heading mb-4 text-neutral-900">
+                  Included in Every Package
+                </h3>
+                <ul className="space-y-3">
+                  {[
+                    'Strategy development & planning',
+                    'Full implementation & setup',
+                    'Ongoing campaign management',
+                    'Monthly performance reporting',
+                    'Direct access to your strategist',
+                    'All creative assets produced',
+                    'Technical setup & integrations',
+                    'Post-delivery handover & training',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <svg className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      <span className="text-sm text-neutral-600">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
+
+            {/* Separate Costs */}
+            <ScrollReveal delay={100}>
+              <div className="rounded-2xl p-8 h-full bg-white border border-neutral-200/60 shadow-premium">
+                <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center mb-6">
+                  <svg className="w-6 h-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold font-heading mb-4 text-neutral-900">
+                  Separate Costs
+                </h3>
+                <ul className="space-y-4">
+                  {[
+                    { item: 'Advertising spend', detail: 'Applies to Growth Engine & Complete Programme. You control the budget directly. We recommend minimum \u20a6500,000/month.' },
+                    { item: 'WhatsApp Business API', detail: 'Per-conversation fees charged by Meta. Typically \u20a615\u201345 per conversation depending on type.' },
+                    { item: 'Premium stock assets', detail: 'Only if your project requires licensed premium photography or video beyond what we produce.' },
+                  ].map((cost, i) => (
+                    <li key={i}>
+                      <span className="text-sm font-semibold text-neutral-900 block mb-1">{cost.item}</span>
+                      <span className="text-sm leading-relaxed text-neutral-600">{cost.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
+
+            {/* Payment Terms */}
+            <ScrollReveal delay={200}>
+              <div className="rounded-2xl p-8 h-full bg-white border border-neutral-200/60 shadow-premium">
+                <div className="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center mb-6">
+                  <svg className="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold font-heading mb-4 text-neutral-900">
+                  Payment Terms
+                </h3>
+                <div className="space-y-5">
+                  {[
+                    { term: 'Individual Packages', detail: '50% upfront to begin work, 50% at project midpoint.' },
+                    { term: 'Complete Programme', detail: 'Milestone-based payments spread across the engagement timeline.' },
+                    { term: 'Monthly Retainers', detail: 'Billed at the start of each month. Minimum 3-month commitment.' },
+                    { term: 'Unicorn Programme', detail: '\u20a63M base fee upfront, revenue share calculated and invoiced monthly.' },
+                  ].map((payment, i) => (
+                    <div key={i}>
+                      <span className="text-sm font-semibold text-neutral-900 block mb-1">{payment.term}</span>
+                      <span className="text-sm leading-relaxed text-neutral-600">{payment.detail}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* PRICING FAQ \u2014 Dark                                               */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                Common Questions
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
+                Pricing{' '}
+                <span className="gradient-text-light">FAQ</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <FAQAccordion items={pricingFAQs} isDark={true} />
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <div className="text-center mt-12">
+              <p className="text-base text-neutral-400 mb-6">
+                Still have questions? Let\u2019s talk through your specific situation.
+              </p>
+              <Link href="/book" className="btn-gold">
+                Book a Free Strategy Call
+              </Link>
+            </div>
           </ScrollReveal>
         </div>
       </section>
