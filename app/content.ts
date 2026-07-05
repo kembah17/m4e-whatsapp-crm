@@ -283,6 +283,7 @@ export const content = {
             'RFM segmentation with tailored strategies per customer segment',
             'Custom WhatsApp chatbot for automated customer interactions',
             'Dedicated CRM dashboard for real-time campaign tracking',
+          'Easy contact import via WhatsApp, file upload, photo OCR, or Google Sheets — up to 100,000 contacts per day',
             'Satisfaction-gated review system — only happy customers are asked for reviews',
             'Automated follow-up sequences with time-based and behaviour triggers',
           ],
@@ -709,11 +710,12 @@ export const content = {
         headline: 'Frequently Asked',
         headlineHighlight: 'Questions',
         items: [
-          { question: 'What if my customer data is messy or incomplete?', answer: 'That is completely normal. Our audit process is designed to work with imperfect data. We consolidate records from multiple sources, clean duplicates, and build a usable database even from scattered spreadsheets and phone contacts.' },
+          { question: 'What if my customer data is messy or incomplete?', answer: 'That is completely normal. Our audit process is designed to work with imperfect data. We consolidate records from multiple sources, clean duplicates, and build a usable database even from scattered spreadsheets and phone contacts. Our CRM makes importing easy — you can send contacts via WhatsApp (up to 10,000 per session), upload CSV or Excel files, take a photo of your customer notebook (AI reads it automatically), or paste a Google Sheets link. No technical skills needed.' },
           { question: 'How do you contact my customers without annoying them?', answer: 'Every message is personalised and value-driven — not spammy. We use satisfaction screening to ensure we only ask happy customers for reviews. Unhappy customers receive service recovery instead. The tone is always professional and respectful.' },
           { question: 'What industries does this work for?', answer: 'Any business with past customers. We have templates optimised for retail, beauty and wellness, restaurants, healthcare, and professional services. The system adapts to your specific industry and customer behaviour.' },
           { question: 'Do I need any technical setup?', answer: 'No. We handle everything — from data collection to CRM setup to campaign execution. You provide access to your customer data and we do the rest. You will have a dashboard to monitor progress in real time.' },
           { question: 'What happens after the reactivation campaign ends?', answer: 'The system keeps working. Your referral programme continues generating introductions, your review collection stays active, and your CRM retains all customer data. You can continue with our monthly retainer or manage independently.' },
+          { question: 'How do I get my customer data into the CRM?', answer: 'We make it incredibly easy. You can send contacts directly via WhatsApp — just forward contact cards, send a photo of your customer list, or share a spreadsheet. Our AI reads handwritten lists automatically. You can also upload CSV, Excel, or vCard files through the web dashboard, or paste a Google Sheets link. Each method supports thousands of contacts at once, and you can import up to 100,000 contacts per day across multiple sessions.' },
         ],
       },
       cta: {

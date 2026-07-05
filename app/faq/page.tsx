@@ -90,6 +90,11 @@ const processFAQs = [
     answer:
       'For Package 1, we need access to your customer database (CRM, spreadsheets, phone contacts, or WhatsApp lists), your business story and key differentiators, and any existing marketing materials. For Package 2, add your brand preferences and competitor information. We guide you through everything during onboarding \u2014 most clients have everything we need within their existing business records.',
   },
+  {
+    question: 'How do I get my customer data into the CRM?',
+    answer:
+      'We make it incredibly easy \u2014 no technical skills needed. You can send contacts directly via WhatsApp: forward contact cards, send a photo of your customer notebook (our AI reads handwriting automatically), or share a spreadsheet. You can also upload CSV, Excel, or vCard files through the web dashboard, or paste a Google Sheets link. Each method supports thousands of contacts at once \u2014 up to 10,000 per file \u2014 and you can import up to 100,000 contacts per day across multiple sessions.',
+  },
 ] as const
 
 const resultsFAQs = [
