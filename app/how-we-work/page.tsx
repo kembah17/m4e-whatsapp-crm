@@ -35,8 +35,8 @@ const howWeWorkSchema = [
       {
         '@type': 'HowToStep',
         position: 3,
-        name: 'Launch Growth Campaigns',
-        text: 'With proof, infrastructure, and revenue in place, launch targeted campaigns. Customer success stories become ad creative. The system feeds itself.',
+        name: 'Install Your Revenue System',
+        text: 'With proof, infrastructure, and revenue in place, we install a 5-stage automated funnel that attracts new prospects, captures them into WhatsApp, nurtures with AI-powered messages, closes sales, and turns buyers into referrers. The system runs automatically and gets stronger every month.',
       },
     ],
   },
@@ -114,7 +114,7 @@ const steps = [
     number: '03',
     title: 'Grow',
     description:
-      'With proof, infrastructure, and revenue in place, we launch targeted campaigns. Customer success stories become ad creative. Reviews build trust. Referrals reduce acquisition costs. The system feeds itself.',
+      'With proof, infrastructure, and revenue in place, we install a 5-stage automated revenue system. It attracts new prospects through targeted ads, captures them into your WhatsApp CRM, nurtures them with AI-powered messages, closes sales automatically, and turns happy buyers into referrers who bring you more business.',
   },
 ]
 

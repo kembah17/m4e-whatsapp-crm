@@ -115,6 +115,59 @@ const resultsFAQs = [
   },
 ] as const
 
+const funnelFAQs = [
+  {
+    question: 'What is the M4E Growth Funnel Engine?',
+    answer:
+      'The M4E Growth Funnel Engine is a 5-stage automated system that finds new customers, starts conversations on WhatsApp, builds trust through personalised messages, closes sales, and turns happy buyers into people who recommend you. It runs largely on autopilot once set up.',
+  },
+  {
+    question: 'How does the funnel system work?',
+    answer:
+      'The system works in five automatic stages: paid ads and social media attract prospects, WhatsApp captures them as contacts, AI-powered messages nurture their interest, automated campaigns close the sale, and post-purchase messages turn them into reviewers and referrers who bring you more business.',
+  },
+  {
+    question: 'What industries does the funnel system support?',
+    answer:
+      'The system includes ready-made setups for Restaurant, Retail and E-commerce, Real Estate, Professional Services, and Healthcare businesses. If your industry is different, our Custom Industry tool asks six simple questions about how you sell and creates a tailored configuration.',
+  },
+  {
+    question: 'How long does it take to set up the funnel?',
+    answer:
+      'A complete funnel setup takes about 10 working hours over 5 days — roughly 75% faster than traditional campaign-based marketing which can take 80+ hours. You start seeing the system work within the first week.',
+  },
+  {
+    question: 'What is a customer lookalike audience?',
+    answer:
+      'A lookalike audience is a group of people who share characteristics with your existing customers. We take your best buyers from the CRM, share their anonymous profile with Meta (Facebook/Instagram), and Meta finds similar people to show your ads to. It is like finding more people who are already likely to buy from you.',
+  },
+  {
+    question: 'How often will I receive performance reports?',
+    answer:
+      'Report frequency depends on your industry — weekly for fast-moving businesses like restaurants, every two weeks for retail and healthcare, and monthly for real estate and professional services. You can also customise the schedule. Reports arrive directly on your WhatsApp.',
+  },
+  {
+    question: 'Can the funnel system work for my specific industry?',
+    answer:
+      'Yes. If your industry is not in our preset list, the Custom Industry tool asks six diagnostic questions about your sales cycle, typical transaction value, customer communication channels, and buying patterns to generate a tailored funnel configuration that fits how your business actually works.',
+  },
+  {
+    question: 'What makes this different from regular digital marketing?',
+    answer:
+      'Traditional digital marketing sells activities — running ads, creating content, building pages. The M4E Growth Funnel Engine installs a system that runs automatically, monitors itself, learns from data, and gets stronger every month. You are buying a machine, not a service.',
+  },
+  {
+    question: 'How does the AI chatbot learn about my business?',
+    answer:
+      'You upload your business knowledge — FAQs, product info, pricing, policies — via WhatsApp messages, file upload, or our web interface. The AI chatbot uses this information to answer customer questions accurately around the clock. You can update it anytime by sending new information.',
+  },
+  {
+    question: 'What happens after the initial 12-week setup?',
+    answer:
+      'After 12 weeks, the funnel system runs largely on autopilot with 6–8 hours per week of M4E oversight. You transition to a monthly retainer for ongoing fine-tuning, content production, and strategic reviews. The system keeps working and improving even between our check-ins.',
+  },
+] as const
+
 /* ------------------------------------------------------------------ */
 /* JSON-LD Schema                                                      */
 /* ------------------------------------------------------------------ */
@@ -124,6 +177,7 @@ const allFAQs = [
   ...pricingFAQs,
   ...processFAQs,
   ...resultsFAQs,
+  ...funnelFAQs,
 ]
 
 const faqSchema = {
@@ -279,6 +333,29 @@ export default function FAQPage() {
 
           <ScrollReveal>
             <FAQAccordion items={resultsFAQs} isDark={true} />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* GROWTH FUNNEL ENGINE FAQs                                    */}
+      {/* ============================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Growth Funnel Engine
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
+                Your Automated{' '}
+                <span className="gradient-text">Revenue System</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <FAQAccordion items={funnelFAQs} isDark={false} />
           </ScrollReveal>
         </div>
       </section>

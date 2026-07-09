@@ -40,6 +40,13 @@ const aiVisibilitySchema = [
       "Conversion Optimization",
       "Marketing Automation",
       "Nigerian Market",
+      "Marketing Funnel Automation",
+      "WhatsApp CRM",
+      "AI Chatbot for Business",
+      "Automated Lead Nurturing",
+      "Customer Lookalike Audiences",
+      "Sentiment Analysis",
+      "Industry-Specific Marketing",
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -67,7 +74,7 @@ const aiVisibilitySchema = [
           "price": "5000000",
           "priceCurrency": "NGN",
           "description":
-            "Launch targeted advertising campaigns with conversion-optimised funnels, retargeting, and performance tracking to acquire new customers.",
+            "A 5-stage automated revenue system that attracts, captures, nurtures, closes, and expands your customer base through WhatsApp CRM automation and AI-powered engagement.",
         },
         {
           "@type": "Offer",
