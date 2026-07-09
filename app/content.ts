@@ -449,7 +449,7 @@ export const content = {
       headline: 'Forging an Effective',
       headlineHighlight: 'Marketing Strategy',
       description:
-        'Since retiring from the Navy as a marine engineer in December 2022, my passion for ICT and helping others succeed guided me to digital marketing. I quickly discovered that technical jargon and over-hyped buzz-words easily frustrate business managers when shopping for digital marketing services. In a harsh and competitive economic environment, we identified the need to clarify and present marketing services in a more relatable manner, that is curated to the specific needs of our target market. We therefore crafted our services into sequentially supporting packages to solve some of the core marketing needs which include retaining customers, viral online presence and maximizing sales. Our packages cover critical marketing needs that help businesses achieve their goals in a logical, measurable and effective manner. Welcome to Marketing for Effect!',
+        'After retiring from the Navy as a marine engineer in December 2022, my passion for technology and helping others succeed led me to digital marketing. I quickly discovered that technical jargon and over-hyped buzzwords frustrate business owners when shopping for marketing services. In a harsh and competitive economic environment, we saw the need to present marketing in a more relatable way — curated to the specific needs of Nigerian businesses. We crafted our services into three sequentially supporting packages that solve core marketing needs: retaining existing customers, building a compelling online presence, and maximising sales through automated systems. Each package builds on the last, creating a logical, measurable path to growth. Welcome to Marketing for Effect!',
     },
 
     founder: {
@@ -459,9 +459,9 @@ export const content = {
       headline: '',
       headlineHighlight: '',
       paragraphs: [
-        'Most marketing operations make the simple, but expensive assumption that you must continuously pay to find new customers and each one costs as much as the last, implying linear growth — spend more, get proportionally more.',
-        '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It therefore starts with continually turning existing customers into satisfied customers, implying minimal advertising cost and more sales. Revenue saved from reactivated relationships helps fund the campaigns that attract new customers. The newer customers are themselves, turned into satisfied customers. The system gets stronger — and bigger — with each cycle!',
-        'Our 3 packages (which can be used exclusively) complement each other to build what we call the “self-reinforcing marketing loop”. The marketing loop is a system where satisfaction attracts more customer attention and revenue. The revenue helps to fund paid marketing that generates more customers, reinforcing the next cycle which can lead to EXPONENTIAL growth! Our Unicorn Programme, which is specially designed for "promising start-ups" is essentially a fine-tuned derivative of this strategy.',
+        'Most marketing operations make a simple but expensive assumption: you must continuously pay to find new customers, and each one costs as much as the last. That is linear growth — spend more, get proportionally more.',
+        '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It starts with reactivating existing customers — generating revenue at minimal advertising cost. That revenue funds the campaigns that attract new customers. Those newer customers are themselves turned into satisfied customers, feeding the next cycle. The system gets stronger — and bigger — with each turn.',
+        'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “self-reinforcing marketing loop”. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to exponential growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
         'We are eager to help your business along the path of exponential growth!',
       ],
       ctaText: 'Start a call',
@@ -505,11 +505,11 @@ export const content = {
     },
 
     whyUs: {
-      sectionLabel: 'Why Marketing4Effect',
-      headline: 'A Different Kind Of',
+      sectionLabel: 'Why Choose Marketing4Effect',
+      headline: 'A Different Kind of',
       headlineHighlight: 'Marketing Partner',
       paragraphs: [
-        'We do not sell marketing services. We build self-reinforcing marketing systems. The distinction matters: services require continuous payment for continuous results. Systems compound — each cycle strengthens the next, and your cost per customer decreases over time.',
+        'We do not sell marketing services. We build self-reinforcing marketing systems. The distinction matters: services require continuous payment for continuous results. Systems compound — each cycle strengthens the next, your cost per customer decreases over time, and automated tools keep the engine running even when you are not watching.',
         'Our packages are structured as focused sprints with clear deliverables and measurable outcomes. We believe that if we cannot demonstrate value within a defined timeframe, we have not earned the right to ask for more of your time or money.',
       ],
       differentiators: [
@@ -526,7 +526,7 @@ export const content = {
         {
           title: 'Earn Your Business Every Month',
           description:
-            'Focused packages with clear outcomes. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
+            'Focused packages with clear outcomes and automated systems that keep working for you. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
         },
       ],
     },
