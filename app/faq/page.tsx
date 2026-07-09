@@ -4,7 +4,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 import FAQAccordion from '@/app/packages/FAQAccordion'
 
 export const metadata: Metadata = {
-  title: 'FAQ \u2014 Frequently Asked Questions About Marketing4Effect',
+  title: 'FAQ — Frequently Asked Questions About Marketing4Effect',
   description:
     'Answers to common questions about Marketing4Effect services, pricing, process, and results. Learn how our self-reinforcing marketing systems work for Nigerian businesses.',
 }
@@ -22,17 +22,17 @@ const gettingStartedFAQs = [
   {
     question: 'How do I know which package to start with?',
     answer:
-      'If you have an existing customer database (even a basic phone list or WhatsApp contacts), start with Package 1: Customer Reactivation. It generates revenue from day one with zero advertising spend. If you\u2019re a newer business without an existing customer base, Package 2: Online Presence gives you the digital foundation to start attracting customers. Book a free 30-minute strategy call and we\u2019ll recommend the right starting point for your specific situation.',
+      'If you have an existing customer database (even a basic phone list or WhatsApp contacts), start with Package 1: Customer Reactivation. It generates revenue from day one with zero advertising spend. If you’re a newer business without an existing customer base, Package 2: Online Presence gives you the digital foundation to start attracting customers. Book a free 30-minute strategy call and we’ll recommend the right starting point for your specific situation.',
   },
   {
     question: 'Do I need to buy all three packages?',
     answer:
-      'No. Each package delivers standalone value. Package 1 alone typically pays for itself within 60-90 days. However, the packages are designed to compound \u2014 results from Package 1 fund Package 2, and both feed into Package 3. The Complete Programme (all three) delivers the strongest results because the system reinforces itself from day one.',
+      'No. Each package delivers standalone value. Package 1 alone typically pays for itself within 60-90 days. However, the packages are designed to compound — results from Package 1 fund Package 2, and both feed into Package 3. The Complete Programme (all three) delivers the strongest results because the system reinforces itself from day one.',
   },
   {
     question: 'What industries do you work with?',
     answer:
-      'We work with established Nigerian businesses across retail, FMCG, healthcare, real estate, B2B services, and hospitality. Our methodology works for any business that has existing customers and wants to grow systematically. The common thread is businesses with \u20a650M+ annual revenue that are ready to invest in sustainable growth rather than one-off campaigns.',
+      'We work with established Nigerian businesses across retail, FMCG, healthcare, real estate, B2B services, and hospitality. Our methodology works for any business that has existing customers and wants to grow systematically. The common thread is businesses with ₦50M+ annual revenue that are ready to invest in sustainable growth rather than one-off campaigns.',
   },
   {
     question: 'How long before I see results?',
@@ -45,27 +45,27 @@ const pricingFAQs = [
   {
     question: 'How much does Marketing4Effect cost?',
     answer:
-      'Our packages range from \u20a62,000,000 for Customer Reactivation to \u20a69,000,000 for the Complete Programme. The Unicorn Programme is \u20a63,000,000 plus 10-20% of measurable growth we generate together. Monthly retainers after package delivery start from \u20a6150,000/month. Every package includes strategy, implementation, management, and reporting \u2014 no hidden costs.',
+      'Our packages range from ₦2,000,000 for Customer Reactivation to ₦9,000,000 for the Complete Programme. The Unicorn Programme is ₦3,000,000 plus 10-20% of measurable growth we generate together. Monthly retainers after package delivery start from ₦150,000/month. Every package includes strategy, implementation, management, and reporting — no hidden costs.',
   },
   {
     question: 'Is there a payment plan?',
     answer:
-      'Yes. Package 1 is typically paid in two instalments. Packages 2 and 3 can be structured across three payments aligned with delivery milestones. The Complete Programme is paid in four monthly instalments. We\u2019re flexible and will discuss terms that work for your cash flow during our strategy call.',
+      'Yes. Package 1 is typically paid in two instalments. Packages 2 and 3 can be structured across three payments aligned with delivery milestones. The Complete Programme is paid in four monthly instalments. We’re flexible and will discuss terms that work for your cash flow during our strategy call.',
   },
   {
-    question: 'What\u2019s the ROI I can expect?',
+    question: 'What’s the ROI I can expect?',
     answer:
       'Package 1 clients typically recover their full investment within 60-90 days through reactivated customer revenue. The Complete Programme clients see 3-5x return within the first six months. We track every naira and provide monthly performance reports so you always know exactly what your investment is generating.',
   },
   {
     question: 'Are there any hidden costs?',
     answer:
-      'No. Our package prices include strategy, implementation, management, and monthly reporting. The only separate costs are: advertising spend for Package 3 campaigns (we recommend starting at \u20a6200,000-500,000/month, transparently managed), WhatsApp Business API messaging costs (billed by Meta at standard rates), and premium stock photography if needed (we use your real business photos wherever possible).',
+      'No. Our package prices include strategy, implementation, management, and monthly reporting. The only separate costs are: advertising spend for Package 3 campaigns (we recommend starting at ₦200,000-500,000/month, transparently managed), WhatsApp Business API messaging costs (billed by Meta at standard rates), and premium stock photography if needed (we use your real business photos wherever possible).',
   },
   {
-    question: 'What if it doesn\u2019t work?',
+    question: 'What if it doesn’t work?',
     answer:
-      'We\u2019ve designed our system to minimise risk. Package 1 starts with your existing customers \u2014 people who already know and trust your business \u2014 so response rates are significantly higher than cold outreach. We provide monthly performance reports and quarterly strategic reviews. If something isn\u2019t working, we adjust the approach. Our Unicorn Programme even aligns our compensation with your results \u2014 we only earn more when you do.',
+      'We’ve designed our system to minimise risk. Package 1 starts with your existing customers — people who already know and trust your business — so response rates are significantly higher than cold outreach. We provide monthly performance reports and quarterly strategic reviews. If something isn’t working, we adjust the approach. Our Unicorn Programme even aligns our compensation with your results — we only earn more when you do.',
   },
 ] as const
 
@@ -73,27 +73,27 @@ const processFAQs = [
   {
     question: 'What happens during the free strategy call?',
     answer:
-      'It\u2019s a focused 30-minute conversation where we understand your business, current marketing situation, and growth goals. We\u2019ll assess whether our approach is right for your business and, if so, recommend which package to start with. You\u2019ll leave with actionable insights regardless of whether you engage us. No pitch. No pressure. Book at marketing4effect.vercel.app/book.',
+      'It’s a focused 30-minute conversation where we understand your business, current marketing situation, and growth goals. We’ll assess whether our approach is right for your business and, if so, recommend which package to start with. You’ll leave with actionable insights regardless of whether you engage us. No pitch. No pressure. Book at marketing4effect.vercel.app/book.',
   },
   {
     question: 'How much of my time will this require?',
     answer:
-      'We handle the heavy lifting. During onboarding (week 1), we\u2019ll need 2-3 hours of your time for business discovery and access setup. After that, expect 1-2 hours per month for review meetings and approvals. We communicate primarily via WhatsApp and email, and you\u2019ll have direct access to the founder throughout.',
+      'We handle the heavy lifting. During onboarding (week 1), we’ll need 2-3 hours of your time for business discovery and access setup. After that, expect 1-2 hours per month for review meetings and approvals. We communicate primarily via WhatsApp and email, and you’ll have direct access to the founder throughout.',
   },
   {
     question: 'Do you work with businesses outside Abuja?',
     answer:
-      'Yes. While we\u2019re based in Abuja, we serve businesses across Nigeria. Our process is designed to work remotely \u2014 strategy calls via video, communication via WhatsApp and email, and all deliverables shared digitally. We\u2019ve worked with businesses in Lagos, Port Harcourt, and other major cities.',
+      'Yes. While we’re based in Abuja, we serve businesses across Nigeria. Our process is designed to work remotely — strategy calls via video, communication via WhatsApp and email, and all deliverables shared digitally. We’ve worked with businesses in Lagos, Port Harcourt, and other major cities.',
   },
   {
     question: 'What do I need to provide to get started?',
     answer:
-      'For Package 1, we need access to your customer database (CRM, spreadsheets, phone contacts, or WhatsApp lists), your business story and key differentiators, and any existing marketing materials. For Package 2, add your brand preferences and competitor information. We guide you through everything during onboarding \u2014 most clients have everything we need within their existing business records.',
+      'For Package 1, we need access to your customer database (CRM, spreadsheets, phone contacts, or WhatsApp lists), your business story and key differentiators, and any existing marketing materials. For Package 2, add your brand preferences and competitor information. We guide you through everything during onboarding — most clients have everything we need within their existing business records.',
   },
   {
     question: 'How do I get my customer data into the CRM?',
     answer:
-      'We make it incredibly easy \u2014 no technical skills needed. You can send contacts directly via WhatsApp: forward contact cards, send a photo of your customer notebook (our AI reads handwriting automatically), or share a spreadsheet. You can also upload CSV, Excel, or vCard files through the web dashboard, or paste a Google Sheets link. Each method supports thousands of contacts at once \u2014 up to 10,000 per file \u2014 and you can import up to 100,000 contacts per day across multiple sessions.',
+      'We make it incredibly easy — no technical skills needed. You can send contacts directly via WhatsApp: forward contact cards, send a photo of your customer notebook (our AI reads handwriting automatically), or share a spreadsheet. You can also upload CSV, Excel, or vCard files through the web dashboard, or paste a Google Sheets link. Each method supports thousands of contacts at once — up to 10,000 per file — and you can import up to 100,000 contacts per day across multiple sessions.',
   },
 ] as const
 
@@ -106,12 +106,12 @@ const resultsFAQs = [
   {
     question: 'Can you guarantee results?',
     answer:
-      'We don\u2019t make guarantees because every business is different. What we can tell you is that our methodology is proven: reactivating existing customers consistently delivers the highest ROI of any marketing activity because these people already know and trust your business. We\u2019re transparent about what\u2019s working and what needs adjustment, and we optimise continuously based on data.',
+      'We don’t make guarantees because every business is different. What we can tell you is that our methodology is proven: reactivating existing customers consistently delivers the highest ROI of any marketing activity because these people already know and trust your business. We’re transparent about what’s working and what needs adjustment, and we optimise continuously based on data.',
   },
   {
     question: 'What makes you different from other marketing agencies?',
     answer:
-      'Three things. First, we start with your existing customers rather than immediately spending on ads \u2014 this generates revenue from day one. Second, our system is self-reinforcing: satisfied customers generate reviews, referrals, and content that attract new customers, who then do the same. Third, we\u2019re transparent about everything \u2014 pricing, process, results, and what\u2019s working or not. No vanity metrics. No smoke and mirrors.',
+      'Three things. First, we start with your existing customers rather than immediately spending on ads — this generates revenue from day one. Second, our system is self-reinforcing: satisfied customers generate reviews, referrals, and content that attract new customers, who then do the same. Third, we’re transparent about everything — pricing, process, results, and what’s working or not. No vanity metrics. No smoke and mirrors.',
   },
 ] as const
 
@@ -294,7 +294,7 @@ export default function FAQPage() {
               <span className="gradient-text-light">Questions?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free 30-minute strategy call. We\u2019ll answer every question
+              Book a free 30-minute strategy call. We’ll answer every question
               and help you understand exactly how our approach would work for
               your business.
             </p>

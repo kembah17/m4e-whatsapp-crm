@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'How We Work \u2014 The Self-Reinforcing Marketing Methodology',
+  title: 'How We Work — The Self-Reinforcing Marketing Methodology',
   description:
     'Learn how Marketing4Effect builds self-reinforcing marketing systems for Nigerian businesses. Three connected engagements that compound results over time.',
 }
@@ -78,7 +78,7 @@ const problems = [
   {
     title: 'The Campaign Treadmill',
     description:
-      'Traditional agencies run campaign after campaign. When the budget stops, the leads stop. There\u2019s no compounding effect.',
+      'Traditional agencies run campaign after campaign. When the budget stops, the leads stop. There’s no compounding effect.',
     icon: (
       <svg className="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" />
@@ -121,19 +121,19 @@ const steps = [
 const packages = [
   {
     name: 'Package 1: Customer Reactivation',
-    price: '\u20a62,000,000',
+    price: '₦2,000,000',
     description: 'Turn your existing database into immediate revenue. Zero ad spend required.',
     href: '/packages/customer-reactivation',
   },
   {
     name: 'Package 2: Online Presence',
-    price: '\u20a63,500,000',
+    price: '₦3,500,000',
     description: 'Complete brand identity and conversion-engineered digital infrastructure.',
     href: '/packages/online-presence',
   },
   {
     name: 'Package 3: Growth Engine',
-    price: '\u20a65,000,000',
+    price: '₦5,000,000',
     description: 'Targeted campaigns powered by proof and revenue from Packages 1 and 2.',
     href: '/packages/growth-engine',
   },
@@ -168,7 +168,7 @@ const principles = [
     ),
   },
   {
-    title: 'Compound, Don\u2019t Campaign',
+    title: 'Compound, Don’t Campaign',
     description: 'Each cycle of the loop makes the next one stronger. More proof, more referrals, lower acquisition costs.',
     icon: (
       <svg className="w-6 h-6 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -206,7 +206,7 @@ export default function HowWeWorkPage() {
             <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto">
               Most marketing agencies run campaigns. We build self-reinforcing
               systems where every satisfied customer funds the acquisition of the
-              next one. Here\u2019s exactly how it works.
+              next one. Here’s exactly how it works.
             </p>
           </ScrollReveal>
         </div>
@@ -307,7 +307,7 @@ export default function HowWeWorkPage() {
             <div className="mt-16 rounded-2xl p-8 bg-white/5 border border-white/10 text-center">
               <p className="text-lg md:text-xl leading-relaxed text-neutral-200">
                 <span className="font-semibold text-white">And then it loops.</span>{' '}
-                New customers from Step 3 enter Step 1\u2019s reactivation and referral
+                New customers from Step 3 enter Step 1’s reactivation and referral
                 system, generating more proof and revenue that funds more growth.
               </p>
             </div>
@@ -363,7 +363,7 @@ export default function HowWeWorkPage() {
               <p className="text-lg text-neutral-600 mb-6">
                 Or get everything in the{' '}
                 <Link href="/pricing" className="font-semibold text-primary-500 hover:text-primary-600 underline underline-offset-4">
-                  Complete Programme for \u20a69,000,000
+                  Complete Programme for ₦9,000,000
                 </Link>
               </p>
             </div>
@@ -419,7 +419,7 @@ export default function HowWeWorkPage() {
               <span className="gradient-text-light">Growth System?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free 30-minute strategy call. We\u2019ll map out exactly how the
+              Book a free 30-minute strategy call. We’ll map out exactly how the
               self-reinforcing loop would work for your specific business.
             </p>
             <Link href="/book" className="btn-gold">

@@ -19,7 +19,7 @@ const pricingSchema = [
         "name": "How much does Marketing4Effect cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Marketing4Effect offers packages starting from \u20a62,000,000 for Customer Reactivation, \u20a63,500,000 for Online Presence, \u20a65,000,000 for Growth Engine, and \u20a69,000,000 for the Complete Programme. The Unicorn Programme is \u20a63,000,000 plus 10-20% revenue share."
+          "text": "Marketing4Effect offers packages starting from ₦2,000,000 for Customer Reactivation, ₦3,500,000 for Online Presence, ₦5,000,000 for Growth Engine, and ₦9,000,000 for the Complete Programme. The Unicorn Programme is ₦3,000,000 plus 10-20% revenue share."
         }
       },
       {
@@ -51,7 +51,7 @@ const pricingSchema = [
         "name": "Which Marketing4Effect package should I start with?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If you have an existing customer database, start with the Customer Reactivation package (\u20a62,000,000) \u2014 it delivers the fastest ROI by turning dormant customers into immediate revenue. If you need a professional online presence first, the Online Presence package (\u20a63,500,000) builds your digital foundation. Book a free strategy call and we will recommend the right starting point."
+          "text": "If you have an existing customer database, start with the Customer Reactivation package (₦2,000,000) — it delivers the fastest ROI by turning dormant customers into immediate revenue. If you need a professional online presence first, the Online Presence package (₦3,500,000) builds your digital foundation. Book a free strategy call and we will recommend the right starting point."
         }
       },
       {
@@ -59,7 +59,7 @@ const pricingSchema = [
         "name": "Does Marketing4Effect charge for ad spend separately?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, ad spend is separate from our service fees and only applies to the Growth Engine package (Package 3) and the Complete Programme. We recommend a minimum monthly ad budget of \u20a6500,000 for effective campaigns. You control the ad budget directly and can adjust it based on performance."
+          "text": "Yes, ad spend is separate from our service fees and only applies to the Growth Engine package (Package 3) and the Complete Programme. We recommend a minimum monthly ad budget of ₦500,000 for effective campaigns. You control the ad budget directly and can adjust it based on performance."
         }
       },
       {
@@ -67,7 +67,7 @@ const pricingSchema = [
         "name": "What is the Marketing4Effect Unicorn Programme?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Unicorn Programme (\u20a63,000,000 + 10-20% revenue share) is for high-potential businesses ready for aggressive growth. It includes everything in the Complete Programme plus dedicated strategic partnership, priority support, and performance-based pricing that aligns our incentives with your success."
+          "text": "The Unicorn Programme (₦3,000,000 + 10-20% revenue share) is for high-potential businesses ready for aggressive growth. It includes everything in the Complete Programme plus dedicated strategic partnership, priority support, and performance-based pricing that aligns our incentives with your success."
         }
       },
       {
@@ -75,7 +75,7 @@ const pricingSchema = [
         "name": "Can I upgrade my Marketing4Effect package later?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. Our packages are designed to build on each other. Many clients start with Customer Reactivation, see results, then add Online Presence and Growth Engine. When you upgrade, previous work carries forward \u2014 nothing is wasted. We credit your existing investment toward the Complete Programme price."
+          "text": "Absolutely. Our packages are designed to build on each other. Many clients start with Customer Reactivation, see results, then add Online Presence and Growth Engine. When you upgrade, previous work carries forward — nothing is wasted. We credit your existing investment toward the Complete Programme price."
         }
       }
     ]
@@ -141,11 +141,11 @@ const pricingSchema = [
 const pricingFAQs = [
   {
     question: 'How quickly will I see results?',
-    answer: 'The Customer Reactivation package typically delivers measurable revenue within 60\u201390 days. Online Presence builds your digital foundation over 6\u20138 weeks. Growth Engine campaigns start generating leads within the first month, with compounding returns over 3\u20136 months.'
+    answer: 'The Customer Reactivation package typically delivers measurable revenue within 60–90 days. Online Presence builds your digital foundation over 6–8 weeks. Growth Engine campaigns start generating leads within the first month, with compounding returns over 3–6 months.'
   },
   {
     question: 'What if I\'m not sure which package to choose?',
-    answer: 'Book a free 30-minute strategy call. We\'ll review your business, existing assets, and goals, then recommend the right starting point. If you have an existing customer database, we almost always recommend starting with Customer Reactivation \u2014 it delivers the fastest ROI.'
+    answer: 'Book a free 30-minute strategy call. We\'ll review your business, existing assets, and goals, then recommend the right starting point. If you have an existing customer database, we almost always recommend starting with Customer Reactivation — it delivers the fastest ROI.'
   },
   {
     question: 'Are there any hidden costs?',
@@ -157,15 +157,15 @@ const pricingFAQs = [
   },
   {
     question: 'Can I start with one package and add more later?',
-    answer: 'Absolutely. Our packages are designed to build on each other. Many clients start with Customer Reactivation, see results, then add Online Presence and Growth Engine. Previous work carries forward \u2014 nothing is wasted.'
+    answer: 'Absolutely. Our packages are designed to build on each other. Many clients start with Customer Reactivation, see results, then add Online Presence and Growth Engine. Previous work carries forward — nothing is wasted.'
   },
   {
     question: 'How does the Unicorn Programme revenue share work?',
-    answer: 'The Unicorn Programme combines a \u20a63,000,000 base fee with 10\u201320% of the incremental revenue we generate. This aligns our incentives directly with your growth. We only earn more when you earn more. The exact percentage is agreed during the strategy consultation.'
+    answer: 'The Unicorn Programme combines a ₦3,000,000 base fee with 10–20% of the incremental revenue we generate. This aligns our incentives directly with your growth. We only earn more when you earn more. The exact percentage is agreed during the strategy consultation.'
   },
   {
     question: 'What happens after the initial package is delivered?',
-    answer: 'After delivery, you can continue with a monthly retainer for ongoing management, optimisation, and growth. Retainer tiers range from \u20a6350,000 to \u20a6850,000 per month depending on scope. There\'s no obligation to continue \u2014 everything we build is yours to keep.'
+    answer: 'After delivery, you can continue with a monthly retainer for ongoing management, optimisation, and growth. Retainer tiers range from ₦350,000 to ₦850,000 per month depending on scope. There\'s no obligation to continue — everything we build is yours to keep.'
   },
   {
     question: 'Do you offer refunds?',
@@ -183,7 +183,7 @@ export default function PricingPage() {
       />
 
       {/* ================================================================ */}
-      {/* HERO \u2014 Dark, compact                                             */}
+      {/* HERO — Dark, compact                                             */}
       {/* ================================================================ */}
       <section className="section-dark pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
@@ -203,7 +203,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* INDIVIDUAL PACKAGES \u2014 Light                                      */}
+      {/* INDIVIDUAL PACKAGES — Light                                      */}
       {/* ================================================================ */}
       <section id="pricing-cards" className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -236,7 +236,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* FULL ENGAGEMENT \u2014 Dark                                           */}
+      {/* FULL ENGAGEMENT — Dark                                           */}
       {/* ================================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
@@ -292,7 +292,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* UNICORN PROGRAMME \u2014 Light with accent                            */}
+      {/* UNICORN PROGRAMME — Light with accent                            */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
@@ -368,7 +368,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* MONTHLY RETAINER \u2014 Light with accent                             */}
+      {/* MONTHLY RETAINER — Light with accent                             */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28 border-t border-neutral-100">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -433,7 +433,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* CTA \u2014 Dark                                                       */}
+      {/* CTA — Dark                                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
@@ -455,7 +455,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* PRICING GUIDE \u2014 Understanding Your Investment (Light)            */}
+      {/* PRICING GUIDE — Understanding Your Investment (Light)            */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -469,7 +469,7 @@ export default function PricingPage() {
                 <span className="gradient-text">Your Investment</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-600 mt-6">
-                Every business is different. Here\u2019s what shapes your investment and what you can expect at each level.
+                Every business is different. Here’s what shapes your investment and what you can expect at each level.
               </p>
             </div>
           </ScrollReveal>
@@ -509,9 +509,9 @@ export default function PricingPage() {
                 </h3>
                 <div className="space-y-6">
                   {[
-                    { name: 'Customer Reactivation', price: '\u20a62M', roi: 'Typically pays for itself within 60\u201390 days through reactivated revenue. Average 3\u20135x return on dormant customer databases.', color: 'accent' },
-                    { name: 'Online Presence', price: '\u20a63.5M', roi: 'Builds your digital foundation over 6\u20138 weeks. Returns compound as your professional presence attracts higher-quality leads.', color: 'primary' },
-                    { name: 'Growth Engine', price: '\u20a65M', roi: 'Active lead generation starts within 30 days. Expect 2\u20134x return on combined investment within 6 months as campaigns optimise.', color: 'secondary' },
+                    { name: 'Customer Reactivation', price: '₦2M', roi: 'Typically pays for itself within 60–90 days through reactivated revenue. Average 3–5x return on dormant customer databases.', color: 'accent' },
+                    { name: 'Online Presence', price: '₦3.5M', roi: 'Builds your digital foundation over 6–8 weeks. Returns compound as your professional presence attracts higher-quality leads.', color: 'primary' },
+                    { name: 'Growth Engine', price: '₦5M', roi: 'Active lead generation starts within 30 days. Expect 2–4x return on combined investment within 6 months as campaigns optimise.', color: 'secondary' },
                   ].map((item, i) => (
                     <div key={i} className={`rounded-xl p-5 border ${
                       item.color === 'accent' ? 'bg-accent-500/5 border-accent-500/20' :
@@ -537,7 +537,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* BUDGET VS PREMIUM \u2014 Choosing the Right Level (Dark)             */}
+      {/* BUDGET VS PREMIUM — Choosing the Right Level (Dark)             */}
       {/* ================================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -559,9 +559,9 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12">
             {[
               {
-                title: 'Start Here If\u2026',
+                title: 'Start Here If…',
                 subtitle: 'You have an existing customer database',
-                recommendation: 'Customer Reactivation (\u20a62M)',
+                recommendation: 'Customer Reactivation (₦2M)',
                 points: [
                   'You\'ve been in business 2+ years',
                   'You have customer records (even in spreadsheets)',
@@ -572,9 +572,9 @@ export default function PricingPage() {
                 color: 'accent',
               },
               {
-                title: 'Level Up When\u2026',
+                title: 'Level Up When…',
                 subtitle: 'You need a professional digital presence',
-                recommendation: 'Online Presence (\u20a63.5M)',
+                recommendation: 'Online Presence (₦3.5M)',
                 points: [
                   'Your website is outdated or non-existent',
                   'You\'re losing credibility to competitors online',
@@ -585,9 +585,9 @@ export default function PricingPage() {
                 color: 'primary',
               },
               {
-                title: 'Go All-In When\u2026',
+                title: 'Go All-In When…',
                 subtitle: 'You\'re ready for aggressive growth',
-                recommendation: 'Complete Programme (\u20a69M)',
+                recommendation: 'Complete Programme (₦9M)',
                 points: [
                   'You\'ve validated your market and product',
                   'You have budget for ongoing ad spend',
@@ -615,7 +615,7 @@ export default function PricingPage() {
                     card.color === 'primary' ? 'text-primary-400' :
                     'text-secondary-400'
                   }`}>
-                    \u2192 {card.recommendation}
+                    → {card.recommendation}
                   </p>
                   <ul className="space-y-3 mb-6 flex-1">
                     {card.points.map((point, j) => (
@@ -648,7 +648,7 @@ export default function PricingPage() {
           <ScrollReveal>
             <div className="text-center">
               <p className="text-base text-neutral-400 mb-6">
-                Not sure where to start? We\u2019ll help you decide during a free strategy call.
+                Not sure where to start? We’ll help you decide during a free strategy call.
               </p>
               <Link href="/book" className="btn-outline">
                 Book a Free Strategy Call
@@ -659,7 +659,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* COST TRANSPARENCY \u2014 No Hidden Costs (Light)                     */}
+      {/* COST TRANSPARENCY — No Hidden Costs (Light)                     */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -673,7 +673,7 @@ export default function PricingPage() {
                 <span className="gradient-text">Costs</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-600 mt-6">
-                We believe in complete pricing transparency. Here\u2019s exactly what\u2019s included and what\u2019s separate.
+                We believe in complete pricing transparency. Here’s exactly what’s included and what’s separate.
               </p>
             </div>
           </ScrollReveal>
@@ -725,8 +725,8 @@ export default function PricingPage() {
                 </h3>
                 <ul className="space-y-4">
                   {[
-                    { item: 'Advertising spend', detail: 'Applies to Growth Engine & Complete Programme. You control the budget directly. We recommend minimum \u20a6500,000/month.' },
-                    { item: 'WhatsApp Business API', detail: 'Per-conversation fees charged by Meta. Typically \u20a615\u201345 per conversation depending on type.' },
+                    { item: 'Advertising spend', detail: 'Applies to Growth Engine & Complete Programme. You control the budget directly. We recommend minimum ₦500,000/month.' },
+                    { item: 'WhatsApp Business API', detail: 'Per-conversation fees charged by Meta. Typically ₦15–45 per conversation depending on type.' },
                     { item: 'Premium stock assets', detail: 'Only if your project requires licensed premium photography or video beyond what we produce.' },
                   ].map((cost, i) => (
                     <li key={i}>
@@ -754,7 +754,7 @@ export default function PricingPage() {
                     { term: 'Individual Packages', detail: '50% upfront to begin work, 50% at project midpoint.' },
                     { term: 'Complete Programme', detail: 'Milestone-based payments spread across the engagement timeline.' },
                     { term: 'Monthly Retainers', detail: 'Billed at the start of each month. Minimum 3-month commitment.' },
-                    { term: 'Unicorn Programme', detail: '\u20a63M base fee upfront, revenue share calculated and invoiced monthly.' },
+                    { term: 'Unicorn Programme', detail: '₦3M base fee upfront, revenue share calculated and invoiced monthly.' },
                   ].map((payment, i) => (
                     <div key={i}>
                       <span className="text-sm font-semibold text-neutral-900 block mb-1">{payment.term}</span>
@@ -769,7 +769,7 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* PRICING FAQ \u2014 Dark                                               */}
+      {/* PRICING FAQ — Dark                                               */}
       {/* ================================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
@@ -792,7 +792,7 @@ export default function PricingPage() {
           <ScrollReveal>
             <div className="text-center mt-12">
               <p className="text-base text-neutral-400 mb-6">
-                Still have questions? Let\u2019s talk through your specific situation.
+                Still have questions? Let’s talk through your specific situation.
               </p>
               <Link href="/book" className="btn-gold">
                 Book a Free Strategy Call

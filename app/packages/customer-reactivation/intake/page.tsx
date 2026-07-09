@@ -349,7 +349,7 @@ export default function IntakePage() {
 
                 <Field label="Average Transaction Value">
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">{"\u20A6"}</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">{"₦"}</span>
                     <input type="text" value={form.avgTransactionValue} onChange={e => set('avgTransactionValue', e.target.value)}
                       className="form-input pl-8" placeholder="e.g. 15,000" />
                   </div>

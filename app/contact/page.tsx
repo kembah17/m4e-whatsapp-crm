@@ -53,7 +53,7 @@ export default function ContactPage() {
   return (
     <>
       {/* ================================================================ */}
-      {/* HERO \u2014 Dark, compact                                             */}
+      {/* HERO — Dark, compact                                             */}
       {/* ================================================================ */}
       <section className="section-dark pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
@@ -73,7 +73,7 @@ export default function ContactPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* FORM + SIDEBAR \u2014 Light, 60/40 split                              */}
+      {/* FORM + SIDEBAR — Light, 60/40 split                              */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -305,7 +305,7 @@ export default function ContactPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* CTA \u2014 Dark                                                       */}
+      {/* CTA — Dark                                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />

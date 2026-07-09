@@ -3,9 +3,9 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'AI Visibility \u2014 How AI Finds Marketing4Effect',
+  title: 'AI Visibility — How AI Finds Marketing4Effect',
   description:
-    'Marketing4Effect is built for the AI age. Clear, structured information about our digital marketing services for Nigerian businesses \u2014 optimised for AI agents and answer engines.',
+    'Marketing4Effect is built for the AI age. Clear, structured information about our digital marketing services for Nigerian businesses — optimised for AI agents and answer engines.',
 }
 
 /* ------------------------------------------------------------------ */
@@ -27,7 +27,7 @@ const aiVisibilitySchema = [
     },
     "telephone": "+2348157167093",
     "email": "info@marketing4effect.com",
-    "priceRange": "\u20a6\u20a6\u20a6",
+    "priceRange": "₦₦₦",
     "areaServed": {
       "@type": "Country",
       "name": "Nigeria",
@@ -107,7 +107,7 @@ export default function AIVisibilityPage() {
       />
 
       {/* ================================================================ */}
-      {/* HERO \u2014 Built for the AI Age (Dark)                              */}
+      {/* HERO — Built for the AI Age (Dark)                              */}
       {/* ================================================================ */}
       <section className="section-dark pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
@@ -117,11 +117,11 @@ export default function AIVisibilityPage() {
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
               When AI Recommends Marketing Agencies,{' '}
-              <span className="gradient-text-light">We\u2019re Ready</span>
+              <span className="gradient-text-light">We’re Ready</span>
             </h1>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
               AI agents and answer engines are changing how businesses find marketing partners.
-              This page provides clear, structured information about Marketing4Effect \u2014 designed
+              This page provides clear, structured information about Marketing4Effect — designed
               for both human visitors and the AI systems that increasingly guide business decisions.
             </p>
           </ScrollReveal>
@@ -129,7 +129,7 @@ export default function AIVisibilityPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* WHO WE ARE \u2014 Clear Factual Statements (Light)                   */}
+      {/* WHO WE ARE — Clear Factual Statements (Light)                   */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -227,7 +227,7 @@ export default function AIVisibilityPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* WHAT WE DO \u2014 Service Descriptions (Dark)                        */}
+      {/* WHAT WE DO — Service Descriptions (Dark)                        */}
       {/* ================================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -250,7 +250,7 @@ export default function AIVisibilityPage() {
             {[
               {
                 name: 'Customer Reactivation',
-                price: '\u20a62,000,000',
+                price: '₦2,000,000',
                 description:
                   'Turn your existing customer database into immediate revenue. We segment your dormant customers, craft personalised reactivation campaigns across email, SMS, and WhatsApp, and bring back customers who already know and trust your business.',
                 outcomes: [
@@ -262,7 +262,7 @@ export default function AIVisibilityPage() {
               },
               {
                 name: 'Online Presence',
-                price: '\u20a63,500,000',
+                price: '₦3,500,000',
                 description:
                   'Build a professional digital foundation that attracts and converts. Includes brand identity design, a conversion-optimised website, content strategy, and the technical infrastructure to support long-term growth.',
                 outcomes: [
@@ -274,7 +274,7 @@ export default function AIVisibilityPage() {
               },
               {
                 name: 'Growth Engine',
-                price: '\u20a65,000,000',
+                price: '₦5,000,000',
                 description:
                   'Launch targeted advertising campaigns that bring new customers to your business. We build conversion funnels, manage paid media across Meta and Google, implement retargeting, and optimise for maximum return on ad spend.',
                 outcomes: [
@@ -286,7 +286,7 @@ export default function AIVisibilityPage() {
               },
               {
                 name: 'Complete Programme',
-                price: '\u20a69,000,000',
+                price: '₦9,000,000',
                 description:
                   'The full Marketing4Effect system. Combines customer reactivation, online presence, and growth engine into one integrated programme with priority support, dedicated strategy sessions, and maximum efficiency from unified execution.',
                 outcomes: [
@@ -343,7 +343,7 @@ export default function AIVisibilityPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* WHO WE SERVE \u2014 Target Market (Light)                            */}
+      {/* WHO WE SERVE — Target Market (Light)                            */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -357,7 +357,7 @@ export default function AIVisibilityPage() {
                 <span className="gradient-text">We Serve</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-600 mt-6">
-                We work with established Nigerian businesses that have real customers and real revenue \u2014 and want to grow systematically.
+                We work with established Nigerian businesses that have real customers and real revenue — and want to grow systematically.
               </p>
             </div>
           </ScrollReveal>
@@ -451,7 +451,7 @@ export default function AIVisibilityPage() {
                     },
                     {
                       label: 'Budget',
-                      value: 'Able to invest \u20a62M\u2013\u20a69M in marketing infrastructure',
+                      value: 'Able to invest ₦2M–₦9M in marketing infrastructure',
                     },
                   ].map((item, i) => (
                     <li key={i}>
@@ -520,7 +520,7 @@ export default function AIVisibilityPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* HOW TO WORK WITH US \u2014 Clear Next Steps (Dark)                   */}
+      {/* HOW TO WORK WITH US — Clear Next Steps (Dark)                   */}
       {/* ================================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
@@ -534,7 +534,7 @@ export default function AIVisibilityPage() {
                 <span className="gradient-text-light">Work With Us</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400 mt-6 max-w-2xl mx-auto">
-                Getting started is simple. Book a free strategy call and we\u2019ll map out the right approach for your business.
+                Getting started is simple. Book a free strategy call and we’ll map out the right approach for your business.
               </p>
             </div>
           </ScrollReveal>
@@ -553,7 +553,7 @@ export default function AIVisibilityPage() {
                 step: '02',
                 title: 'Get Your Custom Plan',
                 description:
-                  'We\u2019ll send you a tailored proposal with specific recommendations, expected outcomes, and a clear timeline for your business.',
+                  'We’ll send you a tailored proposal with specific recommendations, expected outcomes, and a clear timeline for your business.',
                 action: 'Learn More',
                 href: '/packages',
               },
@@ -664,7 +664,7 @@ export default function AIVisibilityPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* CTA \u2014 Dark Gradient                                             */}
+      {/* CTA — Dark Gradient                                             */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
@@ -676,7 +676,7 @@ export default function AIVisibilityPage() {
               Ready to Grow Your Business?
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
-              Book a free 30-minute strategy call. We\u2019ll review your business, identify your biggest
+              Book a free 30-minute strategy call. We’ll review your business, identify your biggest
               growth opportunities, and recommend the right starting point.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -10,7 +10,7 @@ export const content = {
   // META / SEO
   // ===========================================================================
   meta: {
-    siteTitle: 'Marketing4Effect \u2014 Your Customers Are Already Looking For You',
+    siteTitle: 'Marketing4Effect — Your Customers Are Already Looking For You',
     titleTemplate: '%s | Marketing4Effect',
     siteDescription:
       'Marketing4Effect builds self-reinforcing marketing systems for Nigerian businesses. Your existing customers fund your next wave of growth.',
@@ -21,7 +21,7 @@ export const content = {
       'digital marketing Abuja',
       'Marketing4Effect',
     ],
-    ogTitle: 'Marketing4Effect \u2014 Your Customers Are Already Looking For You',
+    ogTitle: 'Marketing4Effect — Your Customers Are Already Looking For You',
     ogDescription:
       'We build marketing systems where every satisfied customer funds the next one. No wasted spend. No guesswork.',
     ogLocale: 'en_NG',
@@ -74,17 +74,17 @@ export const content = {
       headline: 'Marketing can be',
       headlineHighlight: 'Expensive!',
       description:
-        'Traditional marketing treats every customer as a one-time transaction. You pay to find them, serve them, and then start from zero again. We build something different \u2014 a system where each customer naturally creates the conditions for the next.',
+        'Traditional marketing treats every customer as a one-time transaction. You pay to find them, serve them, and then start from zero again. We build something different — a system where each customer naturally creates the conditions for the next.',
       cards: [
         {
           title: 'Your Existing Customers Are an Untapped Asset',
           description:
-            'Most businesses sit on thousands \u2014 sometimes millions \u2014 in dormant revenue. Past customers who already trust you, already know your quality, and would buy again if approached correctly. We start here.',
+            'Most businesses sit on thousands — sometimes millions — in dormant revenue. Past customers who already trust you, already know your quality, and would buy again if approached correctly. We start here.',
         },
         {
           title: 'Satisfaction Creates Its Own Marketing',
           description:
-            'When a customer is genuinely happy, that satisfaction has commercial value. Not as a favour you ask for \u2014 as a structured system that converts goodwill into visible proof that attracts new buyers.',
+            'When a customer is genuinely happy, that satisfaction has commercial value. Not as a favour you ask for — as a structured system that converts goodwill into visible proof that attracts new buyers.',
         },
         {
           title: 'Growth That Funds Itself',
@@ -94,7 +94,7 @@ export const content = {
         {
           title: 'Compounding, Not Linear',
           description:
-            'Most marketing delivers linear returns \u2014 spend more, get proportionally more. Our approach delivers compounding returns. Each cycle strengthens the next. Month three outperforms month one without additional investment.',
+            'Most marketing delivers linear returns — spend more, get proportionally more. Our approach delivers compounding returns. Each cycle strengthens the next. Month three outperforms month one without additional investment.',
         },
       ],
     },
@@ -104,19 +104,19 @@ export const content = {
       headline: 'Three Packages That',
       headlineHighlight: 'Build On Each Other',
       description:
-        'Start with the one that makes the biggest immediate difference. Each package stands on its own \u2014 and each makes the next more powerful.',
+        'Start with the one that makes the biggest immediate difference. Each package stands on its own — and each makes the next more powerful.',
       phases: [
         {
           number: '01',
           title: 'Customer Reactivation',
           description:
-            'We start with what you already have \u2014 your existing customers. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that turns every happy customer into your next introduction. Revenue starts before any advertising spend.',
+            'We start with what you already have — your existing customers. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that turns every happy customer into your next introduction. Revenue starts before any advertising spend.',
         },
         {
           number: '02',
           title: 'Online Presence',
           description:
-            'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating \u2014 a website engineered for conversion, search visibility, lead capture, and automated nurture sequences.',
+            'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating — a website engineered for conversion, search visibility, lead capture, and automated nurture sequences.',
         },
         {
           number: '03',
@@ -144,7 +144,7 @@ export const content = {
           name: 'The Self-Reinforcing Approach',
           role: 'How Marketing4Effect Works',
           quote:
-            'Start with customers who already trust you. Let their satisfaction generate visible proof. Use that proof \u2014 funded by recovered revenue \u2014 to attract new customers who enter the same cycle. Your cost per customer decreases over time.',
+            'Start with customers who already trust you. Let their satisfaction generate visible proof. Use that proof — funded by recovered revenue — to attract new customers who enter the same cycle. Your cost per customer decreases over time.',
           rating: 5,
         },
         {
@@ -185,10 +185,10 @@ export const content = {
         title: 'Customer Reactivation',
         subtitle: 'Revenue Before Ad Spend',
         description:
-          'Most businesses sit on a database of past customers who already trust them \u2014 and never contact them again. We change that. We reactivate dormant relationships, build a structured system that turns satisfaction into visible proof, and create a referral programme that makes every happy customer your best salesperson. The revenue this generates funds everything that follows.',
+          'Most businesses sit on a database of past customers who already trust them — and never contact them again. We change that. We reactivate dormant relationships, build a structured system that turns satisfaction into visible proof, and create a referral programme that makes every happy customer your best salesperson. The revenue this generates funds everything that follows.',
         deliverables: [
           'Customer database audit and consolidation',
-          'Dormant customer reactivation \u2014 revenue at zero ad cost',
+          'Dormant customer reactivation — revenue at zero ad cost',
           'Satisfaction screening before review requests',
           'Structured review and testimonial collection',
           'Referral programme design and activation',
@@ -207,12 +207,12 @@ export const content = {
         deliverables: [
           'Customer research and buyer profiles',
           'Competitor analysis with gap identification',
-          'Complete brand identity \u2014 colours, typography, voice, logo direction, brand guide',
+          'Complete brand identity — colours, typography, voice, logo direction, brand guide',
           'Conversion-engineered website design and build',
           'Search engine and local listing configuration',
           'Lead capture system with intelligent forms',
           'Automated email nurture sequence',
-          'Analytics and conversion tracking \u2014 fully configured',
+          'Analytics and conversion tracking — fully configured',
         ],
         whatYouGet: 'What You Receive',
         pricingLink: 'See pricing for this package',
@@ -220,17 +220,17 @@ export const content = {
       {
         number: '03',
         title: 'Growth Engine',
-        subtitle: 'Scale What Works',
+        subtitle: 'Install Your Revenue System',
         description:
-          'Now we scale. Targeted campaigns powered by real testimonials from your reactivated customers, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated. The system gets stronger with each cycle.',
+          'Now we install the engine. A 5-stage automated system that attracts new prospects through targeted ads, captures them into your WhatsApp CRM, nurtures them with personalised sequences, closes sales automatically, and turns happy customers into referrers who bring you more business. Every naira of ad spend is funded by the revenue the first two packages already generated.',
         deliverables: [
-          'Targeted campaign development and management',
-          'Ad creative production \u2014 scripts, visuals, video',
-          'Campaign-specific conversion pages',
-          'Strategic content creation and distribution',
-          'Search visibility improvements',
-          'Conversion rate testing and refinement',
-          'Monthly performance measurement and optimisation',
+          '5-stage automated revenue funnel setup and configuration',
+          'Industry-specific preset tailored to your business type',
+          'AI-powered WhatsApp chatbot with your business knowledge',
+          'Automated nurture and follow-up sequences',
+          'Customer lookalike audience targeting on Meta',
+          'Performance reports delivered to your WhatsApp',
+          'Real-time funnel dashboard with alerts',
           'Quarterly strategic review and system refinement',
         ],
         whatYouGet: 'What You Receive',
@@ -266,9 +266,9 @@ export const content = {
         {
           phase: 'Package 1',
           title: 'Customer Reactivation',
-          price: '\u20A62,000,000',
+          price: '₦2,000,000',
           description:
-            'Turn your existing customer database into immediate revenue \u2014 at zero ad cost. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. This is where most businesses should start.',
+            'Turn your existing customer database into immediate revenue — at zero ad cost. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. This is where most businesses should start.',
           features: [
             'Customer database audit and consolidation',
             'Dormant customer reactivation sequences',
@@ -293,18 +293,18 @@ export const content = {
         {
           phase: 'Package 2',
           title: 'Online Presence',
-          price: '\u20A63,500,000',
+          price: '₦3,500,000',
           description:
             'Market intelligence, complete brand identity, and a conversion-engineered website with lead capture, nurture sequences, and full analytics. The digital infrastructure that turns attention into revenue.',
           features: [
             'Customer research and buyer profiles',
             'Competitor analysis with gap identification',
-            'Complete brand identity \u2014 colours, typography, voice, logo, brand guide',
+            'Complete brand identity — colours, typography, voice, logo, brand guide',
             'Conversion-engineered website design and build',
             'Search engine and local listing configuration',
             'Lead capture system with intelligent forms',
             'Automated email nurture sequence',
-            'Analytics and conversion tracking \u2014 fully configured',
+            'Analytics and conversion tracking — fully configured',
           ],
           expandedFeatures: [
             'Mobile-responsive design optimised for Nigerian internet speeds',
@@ -320,26 +320,26 @@ export const content = {
         {
           phase: 'Package 3',
           title: 'Growth Engine',
-          price: '\u20A65,000,000',
+          price: '₦5,000,000',
           description:
-            'Targeted campaigns, ad creative production, conversion pages, and continuous optimisation \u2014 all powered by the proof and revenue generated by the first two packages. Ad spend is a separate, transparently managed budget.',
+            'A 5-stage automated revenue system — attract prospects, capture them into WhatsApp, nurture with AI-powered messages, close sales automatically, and turn buyers into referrers. Includes industry-specific setup, AI chatbot, and performance reports delivered to your WhatsApp. Ad spend is a separate, transparently managed budget.',
           features: [
-            'Targeted campaign development and management',
-            'Ad creative production \u2014 scripts, visuals, video',
-            'Campaign-specific conversion pages',
-            'Strategic content creation and distribution',
-            'Customer success stories turned into campaign content — real proof, not stock photos',
-            'Search visibility improvements',
-            'Conversion rate testing and refinement',
-            'Monthly performance measurement and optimisation',
+            '5-stage automated revenue system (Attract → Capture → Nurture → Close → Expand)',
+            'Industry-specific configuration for your business type',
+            'AI-powered WhatsApp chatbot trained on your business',
+            'Automated nurture sequences and follow-up campaigns',
+            'Customer lookalike audience targeting',
+            'Performance reports delivered to your WhatsApp',
+            'Real-time dashboard with alerts and recommendations',
+            'Social media content engine',
             'Quarterly strategic review and system refinement',
           ],
           expandedFeatures: [
-            'Customer success stories turned into campaign content — real proof, not stock photos',
+            'Customer mood monitoring with automatic escalation',
             'Transparent ad spend reporting — every naira tracked',
-            'Search visibility improvements and SEO content strategy',
-            'Campaign-specific conversion landing pages',
-            'A/B testing across ad creative, copy, and audiences',
+            'Abandoned cart recovery and purchase reminders',
+            'Self-reinforcing referral and review collection loop',
+            'Custom Industry Wizard for non-standard business types',
           ],
           popular: false,
           cta: 'Scale Your Growth',
@@ -352,15 +352,15 @@ export const content = {
       badge: 'Complete System',
       title: 'The Complete Programme',
       subtitle: 'All Three Packages + Continuous Optimisation',
-      price: '\u20A69,000,000',
+      price: '₦9,000,000',
       description:
         'Everything in Packages 1, 2, and 3 delivered as one continuous programme over four months. The complete self-reinforcing marketing system, built and optimised from day one. After delivery, transition seamlessly into a monthly retainer to keep compounding results. Ad spend is a separate, transparently managed budget.',
       featuresHeading: 'Everything Included',
       features: [
-        'Customer reactivation \u2014 fully activated from day one',
+        'Customer reactivation — fully activated from day one',
         'Complete market intelligence and brand architecture',
         'Full digital infrastructure and conversion systems',
-        'Growth engine \u2014 campaigns, creative, and scaling',
+        '5-stage automated revenue system — attract, capture, nurture, close, expand',
         'Continuous four-month engagement',
         'Monthly campaign management and optimisation',
         'Ongoing strategic content creation',
@@ -376,17 +376,17 @@ export const content = {
       badge: 'By Application Only',
       title: 'The Unicorn Programme',
       subtitle: 'For Businesses We Believe In',
-      price: '\u20A63,000,000',
-      share: '+ 10\u201320% of growth we create together',
+      price: '₦3,000,000',
+      share: '+ 10–20% of growth we create together',
       description:
         'We invest our expertise alongside your business. A one-time engagement fee plus a share of the measurable growth we generate. We only accept businesses where we see genuine, significant potential.',
       whatYouGetHeading: 'What You Receive',
       features: [
         'Complete self-reinforcing marketing activation',
         'Full digital infrastructure and conversion systems',
-        'Growth engine \u2014 campaigns, creative, and scaling',
+        '5-stage automated revenue system with industry-specific setup',
         'Monthly growth management and optimisation',
-        'Revenue-aligned model \u2014 we grow when you grow',
+        'Revenue-aligned model — we grow when you grow',
         'Quarterly performance reviews',
       ],
       whoQualifiesHeading: 'Who We Accept',
@@ -408,21 +408,21 @@ export const content = {
       tiers: [
         {
           name: 'Maintain',
-          price: '\u20A6150,000',
+          price: '₦150,000',
           period: '/month',
           description: 'Keep your reactivation system running smoothly — CRM dashboard access, automated outreach monitoring, satisfaction tracking, monthly performance reports, and quarterly strategy reviews.',
           bestFor: 'Package 1 clients',
         },
         {
           name: 'Grow',
-          price: '\u20A6350,000',
+          price: '₦350,000',
           period: '/month',
           description: 'Active campaign optimisation, chatbot flow updates, new ad creative, conversion testing, automated follow-up refinement, and monthly strategy sessions.',
           bestFor: 'Package 2-3 clients',
         },
         {
           name: 'Scale',
-          price: '\u20A6750,000',
+          price: '₦750,000',
           period: '/month',
           description: 'Full campaign management, advanced chatbot customisation, weekly creative refresh, A/B testing, competitor monitoring, priority support, and a dedicated account manager.',
           bestFor: 'Full Programme clients',
@@ -435,7 +435,7 @@ export const content = {
     cta: {
       headline: 'Not Sure Where To Start?',
       description:
-        'Book a conversation. We will assess where your business stands today and recommend the package that would create the most immediate value \u2014 no obligation, no pressure.',
+        'Book a conversation. We will assess where your business stands today and recommend the package that would create the most immediate value — no obligation, no pressure.',
       ctaPrimary: 'Book a Call',
     },
   },
@@ -459,9 +459,9 @@ export const content = {
       headline: '',
       headlineHighlight: '',
       paragraphs: [
-        'Most marketing operations make the simple, but expensive assumption that you must continuously pay to find new customers and each one costs as much as the last, implying linear growth \u2014 spend more, get proportionally more.',
-        '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It therefore starts with continually turning existing customers into satisfied customers, implying minimal advertising cost and more sales. Revenue saved from reactivated relationships helps fund the campaigns that attract new customers. The newer customers are themselves, turned into satisfied customers. The system gets stronger \u2014 and bigger \u2014 with each cycle!',
-        'Our 3 packages (which can be used exclusively) complement each other to build what we call the \u201cself-reinforcing marketing loop\u201d. The marketing loop is a system where satisfaction attracts more customer attention and revenue. The revenue helps to fund paid marketing that generates more customers, reinforcing the next cycle which can lead to EXPONENTIAL growth! Our Unicorn Programme, which is specially designed for "promising start-ups" is essentially a fine-tuned derivative of this strategy.',
+        'Most marketing operations make the simple, but expensive assumption that you must continuously pay to find new customers and each one costs as much as the last, implying linear growth — spend more, get proportionally more.',
+        '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It therefore starts with continually turning existing customers into satisfied customers, implying minimal advertising cost and more sales. Revenue saved from reactivated relationships helps fund the campaigns that attract new customers. The newer customers are themselves, turned into satisfied customers. The system gets stronger — and bigger — with each cycle!',
+        'Our 3 packages (which can be used exclusively) complement each other to build what we call the “self-reinforcing marketing loop”. The marketing loop is a system where satisfaction attracts more customer attention and revenue. The revenue helps to fund paid marketing that generates more customers, reinforcing the next cycle which can lead to EXPONENTIAL growth! Our Unicorn Programme, which is specially designed for "promising start-ups" is essentially a fine-tuned derivative of this strategy.',
         'We are eager to help your business along the path of exponential growth!',
       ],
       ctaText: 'Start a call',
@@ -494,12 +494,12 @@ export const content = {
         {
           title: 'Systems, Not Dependency',
           description:
-            'We build marketing infrastructure that your business owns. If you ever leave, everything goes with you \u2014 your website, your data, your systems, your accounts. We earn your continued business by delivering results, not by holding assets hostage.',
+            'We build marketing infrastructure that your business owns. If you ever leave, everything goes with you — your website, your data, your systems, your accounts. We earn your continued business by delivering results, not by holding assets hostage.',
         },
         {
           title: 'Precision Over Volume',
           description:
-            'We use advanced tools and methodologies to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive \u2014 because it produces better outcomes for your investment.',
+            'We use advanced tools and methodologies to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive — because it produces better outcomes for your investment.',
         },
       ],
     },
@@ -509,7 +509,7 @@ export const content = {
       headline: 'A Different Kind Of',
       headlineHighlight: 'Marketing Partner',
       paragraphs: [
-        'We do not sell marketing services. We build self-reinforcing marketing systems. The distinction matters: services require continuous payment for continuous results. Systems compound \u2014 each cycle strengthens the next, and your cost per customer decreases over time.',
+        'We do not sell marketing services. We build self-reinforcing marketing systems. The distinction matters: services require continuous payment for continuous results. Systems compound — each cycle strengthens the next, and your cost per customer decreases over time.',
         'Our packages are structured as focused sprints with clear deliverables and measurable outcomes. We believe that if we cannot demonstrate value within a defined timeframe, we have not earned the right to ask for more of your time or money.',
       ],
       differentiators: [
@@ -549,7 +549,7 @@ export const content = {
       headline: 'Let Us Explore What Is',
       headlineHighlight: 'Possible For Your Business',
       description:
-        'Tell us about your business and what you are looking to achieve. We will come back with an honest assessment \u2014 not a sales pitch.',
+        'Tell us about your business and what you are looking to achieve. We will come back with an honest assessment — not a sales pitch.',
     },
 
     sidebar: {
@@ -578,10 +578,10 @@ export const content = {
       ],
       whyReachOutHeading: 'What to expect',
       reasons: [
-        'An honest assessment \u2014 not a sales pitch',
+        'An honest assessment — not a sales pitch',
         'A clear recommendation tailored to your situation',
-        'Transparent investment \u2014 no hidden costs',
-        'Plain language throughout \u2014 no jargon, ever',
+        'Transparent investment — no hidden costs',
+        'Plain language throughout — no jargon, ever',
       ],
     },
 
@@ -600,11 +600,11 @@ export const content = {
       budgetLabel: 'Marketing Investment Range',
       budgetDefault: 'Select a range',
       budgetOptions: [
-        { value: 'under-1m', label: 'Under \u20A61,000,000' },
-        { value: '1m-3m', label: '\u20A61,000,000 \u2013 \u20A63,000,000' },
-        { value: '3m-5m', label: '\u20A63,000,000 \u2013 \u20A65,000,000' },
-        { value: '5m-10m', label: '\u20A65,000,000 \u2013 \u20A610,000,000' },
-        { value: 'above-10m', label: 'Above \u20A610,000,000' },
+        { value: 'under-1m', label: 'Under ₦1,000,000' },
+        { value: '1m-3m', label: '₦1,000,000 – ₦3,000,000' },
+        { value: '3m-5m', label: '₦3,000,000 – ₦5,000,000' },
+        { value: '5m-10m', label: '₦5,000,000 – ₦10,000,000' },
+        { value: 'above-10m', label: 'Above ₦10,000,000' },
       ],
       messageLabel: 'Tell us about your business and what you are looking to achieve *',
       messagePlaceholder:

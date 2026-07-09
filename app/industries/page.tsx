@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Industries We Serve \u2014 Marketing for Nigerian Businesses',
+  title: 'Industries We Serve — Marketing for Nigerian Businesses',
   description:
     'Marketing4Effect serves Nigerian businesses in retail, FMCG, healthcare, real estate, B2B services, and hospitality with self-reinforcing marketing systems.',
 }
@@ -62,7 +62,7 @@ const industries = [
     icon: '\ud83d\udecd\ufe0f',
     title: 'Retail & E-Commerce',
     description:
-      'From fashion boutiques to electronics stores, we help retailers reactivate past buyers, build online presence, and drive repeat purchases. Nigerian retail thrives on relationships \u2014 our system strengthens every one.',
+      'From fashion boutiques to electronics stores, we help retailers reactivate past buyers, build online presence, and drive repeat purchases. Nigerian retail thrives on relationships — our system strengthens every one.',
   },
   {
     icon: '\ud83d\udce6',
@@ -74,7 +74,7 @@ const industries = [
     icon: '\ud83c\udfe5',
     title: 'Healthcare & Wellness',
     description:
-      'Clinics, pharmacies, and wellness brands benefit enormously from patient reactivation and review collection. Trust is everything in healthcare \u2014 our system builds it systematically.',
+      'Clinics, pharmacies, and wellness brands benefit enormously from patient reactivation and review collection. Trust is everything in healthcare — our system builds it systematically.',
   },
   {
     icon: '\ud83c\udfd7\ufe0f',
@@ -97,10 +97,10 @@ const industries = [
 ]
 
 const criteria = [
-  '\u20a650M+ annual revenue \u2014 established businesses ready to scale',
-  'Existing customer database \u2014 even a basic contact list is a starting point',
-  'Commitment to quality \u2014 businesses that genuinely serve their customers well',
-  'Growth mindset \u2014 ready to invest in systems, not just campaigns',
+  '₦50M+ annual revenue — established businesses ready to scale',
+  'Existing customer database — even a basic contact list is a starting point',
+  'Commitment to quality — businesses that genuinely serve their customers well',
+  'Growth mindset — ready to invest in systems, not just campaigns',
 ]
 
 const stats = [
@@ -225,7 +225,7 @@ export default function IndustriesPage() {
 
           <ScrollReveal>
             <p className="text-base text-neutral-400 mt-10 text-center">
-              Don\u2019t meet all criteria? Let\u2019s talk anyway. We evaluate every
+              Don’t meet all criteria? Let’s talk anyway. We evaluate every
               business individually.
             </p>
           </ScrollReveal>
@@ -277,7 +277,7 @@ export default function IndustriesPage() {
               <span className="gradient-text-light">Business?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free strategy call. We\u2019ll assess whether our methodology is
+              Book a free strategy call. We’ll assess whether our methodology is
               right for your industry and business stage.
             </p>
             <Link href="/book" className="btn-gold">
