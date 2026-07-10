@@ -33,6 +33,7 @@ export const content = {
   nav: {
     links: [
       { href: '/', label: 'Home' },
+      { href: '/platform', label: 'Platform' },
       { href: '/packages', label: 'Packages' },
       { href: '/pricing#pricing-cards', label: 'Pricing' },
       { href: '/how-we-work', label: 'How We Work' },
@@ -66,7 +67,45 @@ export const content = {
         { label: 'Self-Reinforcing Systems' },
         { label: 'Compounding Returns' },
         { label: 'Measurable Outcomes' },
+        { label: 'Powered by Our Own Technology' },
       ],
+    },
+
+
+    poweredBy: {
+      sectionLabel: 'Our Technology',
+      headline: 'Built on Technology',
+      headlineHighlight: 'We Created',
+      description:
+        'We don\'t rent tools — we built our own. The Customer Reactivation Manager powers every campaign, every automation, and every client interaction.',
+      cards: [
+        {
+          title: 'WhatsApp Inbox',
+          description:
+            'A unified inbox for all your WhatsApp conversations. Manage customer messages, send quick replies, and collaborate with your team — all in one place.',
+          href: '/platform/features/whatsapp-inbox',
+        },
+        {
+          title: 'Campaign Templates',
+          description:
+            '14 ready-made campaign templates for win-back, birthday, abandoned cart, and more. One-click setup with full customisation.',
+          href: '/platform/features/campaign-templates',
+        },
+        {
+          title: 'AI-Powered Chatbot',
+          description:
+            'An intelligent chatbot that understands Nigerian Pidgin English, handles enquiries around the clock, and escalates to your team when needed.',
+          href: '/platform/features/ai-chatbot',
+        },
+        {
+          title: 'Real-Time Analytics',
+          description:
+            'Track campaign performance, customer engagement, and revenue attribution with a dashboard that shows you exactly what is working.',
+          href: '/platform/features/analytics',
+        },
+      ],
+      cta: 'Explore the Platform',
+      ctaHref: '/platform',
     },
 
     features: {
@@ -462,6 +501,7 @@ export const content = {
         'Most marketing operations make a simple but expensive assumption: you must continuously pay to find new customers, and each one costs as much as the last. That is linear growth — spend more, get proportionally more.',
         '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It starts with reactivating existing customers — generating revenue at minimal advertising cost. That revenue funds the campaigns that attract new customers. Those newer customers are themselves turned into satisfied customers, feeding the next cycle. The system gets stronger — and bigger — with each turn.',
         'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “self-reinforcing marketing loop”. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to exponential growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
+        'To deliver on this vision, we built our own technology — the Customer Reactivation Manager. A WhatsApp-first Customer Relationship Management platform with Artificial Intelligence-powered automation, built specifically for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
         'We are eager to help your business along the path of exponential growth!',
       ],
       ctaText: 'Start a call',
@@ -499,7 +539,7 @@ export const content = {
         {
           title: 'Precision Over Volume',
           description:
-            'We use advanced tools and methodologies to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive — because it produces better outcomes for your investment.',
+            'We built our own Customer Reactivation Manager — a WhatsApp-first platform with Artificial Intelligence automation — to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive — because it produces better outcomes for your investment.',
         },
       ],
     },
@@ -527,6 +567,11 @@ export const content = {
           title: 'Earn Your Business Every Month',
           description:
             'Focused packages with clear outcomes and automated systems that keep working for you. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
+        },
+        {
+          title: 'Proprietary Technology',
+          description:
+            'We built the tools we use. Our Customer Reactivation Manager is not rented from a third party — it is a WhatsApp-first Customer Relationship Management platform designed specifically for Nigerian businesses, with Artificial Intelligence automation and local payment integration.',
         },
       ],
     },
@@ -905,6 +950,7 @@ export const content = {
       { label: 'Customer Reactivation', href: '/packages/customer-reactivation' },
       { label: 'Online Presence', href: '/packages/online-presence' },
       { label: 'Growth Engine', href: '/packages/growth-engine' },
+      { label: 'CRM Platform', href: '/platform' },
       { label: 'Industries We Serve', href: '/industries' },
     ],
     companyHeading: 'Company',
@@ -912,6 +958,7 @@ export const content = {
       { label: 'About', href: '/about' },
       { label: 'How We Work', href: '/how-we-work' },
       { label: 'Pricing', href: '/pricing' },
+      { label: 'Our Technology', href: '/platform' },
       { label: 'FAQ', href: '/faq' },
       { label: 'AI Visibility', href: '/ai-visibility' },
       { label: 'Contact Us', href: '/contact' },

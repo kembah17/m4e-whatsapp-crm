@@ -1,0 +1,699 @@
+import Link from 'next/link'
+import { Metadata } from 'next'
+import ScrollReveal from '@/components/ScrollReveal'
+
+export const metadata: Metadata = {
+  title: 'Customer Reactivation Manager — CRM Platform | Marketing4Effect',
+  description:
+    'A WhatsApp-first Customer Relationship Management platform built by Marketing4Effect for Nigerian businesses. AI-powered automation, 14 campaign templates, and ban protection.',
+  openGraph: {
+    title: 'Customer Reactivation Manager — Built for Nigerian Businesses',
+    description:
+      'We did not rent a CRM — we built one. WhatsApp-first, AI-powered, with 14 ready-made campaign templates and built-in ban protection.',
+  },
+}
+
+/* ------------------------------------------------------------------ */
+/*  Feature cards data                                                 */
+/* ------------------------------------------------------------------ */
+const features = [
+  {
+    title: 'WhatsApp Inbox & Messaging',
+    description:
+      'A unified inbox for every WhatsApp conversation. Quick replies, message templates, media sharing, and team collaboration — all in one place.',
+    href: '/platform/features/whatsapp-inbox',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+      </svg>
+    ),
+  },
+  {
+    title: '14 Ready-Made Campaign Templates',
+    description:
+      'Win-back campaigns, birthday messages, abandoned cart recovery, and more. Each template is pre-built with proven messaging — just customise and launch.',
+    href: '/platform/features/campaign-templates',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'AI-Powered Chatbot',
+    description:
+      'An intelligent chatbot that understands Nigerian Pidgin English, handles customer enquiries around the clock, and escalates to your team when needed.',
+    href: '/platform/features/ai-chatbot',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Smart Contact Import',
+    description:
+      'Send contacts via WhatsApp, take a photo of your customer notebook, upload a spreadsheet, or paste a Google Sheets link. Our AI handles the rest.',
+    href: '/platform/features/contact-import',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Real-Time Analytics Dashboard',
+    description:
+      'Track campaign performance, customer engagement, and revenue attribution. See exactly what is working — and what needs attention — at a glance.',
+    href: '/platform/features/analytics',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'WhatsApp Ban Protection',
+    description:
+      'Automatic message rate limiting, quality score monitoring, warm-up sequences, and template compliance checking. Seven built-in safety rules protect your number.',
+    href: '/platform/features/ban-protection',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+      </svg>
+    ),
+  },
+]
+
+/* ------------------------------------------------------------------ */
+/*  CRM-only pricing tiers                                             */
+/* ------------------------------------------------------------------ */
+const crmTiers = [
+  {
+    name: 'Starter',
+    price: '\u20A650,000',
+    period: '/month',
+    description: 'Perfect for small businesses getting started with WhatsApp marketing.',
+    features: [
+      'Up to 1,000 contacts',
+      '5 active campaigns',
+      'Basic analytics dashboard',
+      'Email support',
+      'WhatsApp inbox',
+      '3 campaign templates',
+    ],
+    popular: false,
+  },
+  {
+    name: 'Professional',
+    price: '\u20A6120,000',
+    period: '/month',
+    description: 'For growing businesses that need automation and AI-powered engagement.',
+    features: [
+      'Up to 10,000 contacts',
+      'Unlimited campaigns',
+      'AI-powered chatbot',
+      'All 14 campaign templates',
+      'Advanced analytics with RFM scoring',
+      'Priority support',
+      'Smart contact import (all methods)',
+    ],
+    popular: true,
+  },
+  {
+    name: 'Business',
+    price: '\u20A6250,000',
+    period: '/month',
+    description: 'For established businesses that need the full platform with dedicated support.',
+    features: [
+      'Unlimited contacts',
+      'All features included',
+      'Dedicated account manager',
+      'Custom integrations',
+      'Multi-branch support',
+      'Custom chatbot training',
+      'API access',
+    ],
+    popular: false,
+  },
+]
+
+/* ------------------------------------------------------------------ */
+/*  Competitor comparison data                                         */
+/* ------------------------------------------------------------------ */
+const comparisonRows = [
+  { feature: 'Built for Nigerian businesses', m4e: true, siteti: true, respondio: false, wati: false, trengo: false },
+  { feature: 'Nigerian Pidgin AI chatbot', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'WhatsApp contact import bridge', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Photo import (AI reads handwritten lists)', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Built-in ban protection engine', m4e: true, siteti: false, respondio: false, wati: true, trengo: false },
+  { feature: '14 ready-made campaign templates', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Satisfaction-gated review collection', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Gamified referral programme', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'RFM customer scoring', m4e: true, siteti: false, respondio: true, wati: false, trengo: false },
+  { feature: 'Multi-channel (WhatsApp + Email + SMS)', m4e: true, siteti: true, respondio: true, wati: true, trengo: true },
+  { feature: 'Starting price (monthly)', m4e: '\u20A650k', siteti: '\u20A615k', respondio: '$79', wati: '$49', trengo: '\u20AC99' },
+]
+
+/* ------------------------------------------------------------------ */
+/*  FAQ data                                                           */
+/* ------------------------------------------------------------------ */
+const faqs = [
+  {
+    q: 'What is the Customer Reactivation Manager?',
+    a: 'The Customer Reactivation Manager is a WhatsApp-first Customer Relationship Management (CRM) platform built by Marketing4Effect. It helps Nigerian businesses re-engage dormant customers, automate WhatsApp marketing campaigns, and grow revenue — all from one dashboard.',
+  },
+  {
+    q: 'How is it different from Siteti, Respond.io, or WATI?',
+    a: 'Unlike global platforms, the Customer Reactivation Manager was built specifically for Nigerian businesses. It understands Nigerian Pidgin English, includes a WhatsApp contact import bridge (send contacts via WhatsApp instead of uploading files), has built-in ban protection, and comes with 14 ready-made campaign templates designed for Nigerian market conditions.',
+  },
+  {
+    q: 'Can I use it without buying a marketing package?',
+    a: 'Yes. The Customer Reactivation Manager is available as a standalone product starting at \u20A650,000 per month. You do not need to purchase any of our marketing service packages to use it. However, every M4E service package includes full CRM access at no extra cost.',
+  },
+  {
+    q: 'Does it work with my existing WhatsApp Business number?',
+    a: 'Yes. The platform connects to your existing WhatsApp Business number through the official Meta Cloud API (Application Programming Interface). Your customers continue messaging the same number they already know.',
+  },
+  {
+    q: 'How do I import my customer data?',
+    a: 'We made this as easy as possible. You can send contacts directly via WhatsApp (just forward contact cards), take a photo of your handwritten customer notebook (our Artificial Intelligence reads it automatically), upload CSV or Excel files, import vCard files, or paste a Google Sheets link. You can import up to 100,000 contacts per day.',
+  },
+  {
+    q: 'Is it suitable for small businesses?',
+    a: 'Absolutely. The Starter plan supports up to 1,000 contacts at \u20A650,000 per month — designed specifically for small businesses. As you grow, you can upgrade to Professional or Business plans without losing any data.',
+  },
+  {
+    q: 'What happens to my data if I cancel?',
+    a: 'Your data belongs to you. If you cancel, we provide a full export of all your contacts, conversation history, and campaign data in standard formats (CSV, JSON). We retain your data for 30 days after cancellation in case you change your mind, then permanently delete it.',
+  },
+  {
+    q: 'Does it support multiple branches?',
+    a: 'Yes. The Business plan includes multi-branch support, allowing you to manage separate locations with their own contact lists, campaigns, and team members — all from one central dashboard.',
+  },
+  {
+    q: 'What does RFM scoring mean?',
+    a: 'RFM stands for Recency, Frequency, and Monetary value. It is a method of categorising your customers based on how recently they bought from you, how often they buy, and how much they spend. The platform uses this scoring automatically to help you identify your best customers, at-risk customers, and dormant customers — so you can send the right message to the right person.',
+  },
+]
+
+/* ================================================================== */
+/*  PAGE COMPONENT                                                     */
+/* ================================================================== */
+export default function PlatformPage() {
+  return (
+    <>
+      {/* -------------------------------------------------------------- */}
+      {/* HERO                                                            */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-dark pt-32 pb-20 md:pt-40 md:pb-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-4xl mx-auto">
+              <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-6">
+                Built In-House &middot; 14 Campaign Templates &middot; AI Powered
+              </span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight font-heading mb-6">
+                The Customer{' '}
+                <span className="gradient-text-light">Reactivation Manager</span>
+              </h1>
+              <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-3xl mx-auto mb-10">
+                Built by Marketing4Effect. Powered by Artificial Intelligence. Made for Nigerian businesses.
+              </p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <Link href="/book" className="btn-gold">
+                  Start Free Trial
+                </Link>
+                <Link href="#crm-pricing" className="btn-outline">
+                  See Pricing
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* ORIGIN STORY                                                    */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <ScrollReveal>
+              <div>
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                  Why We Built It
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-6">
+                  We Built It Ourselves —{' '}
+                  <span className="gradient-text">Because Nigerian Businesses Deserve Better Tools</span>
+                </h2>
+                <div className="space-y-4 text-base leading-relaxed text-neutral-600">
+                  <p>
+                    When we started delivering marketing services for Nigerian businesses, we quickly discovered that the available tools were not designed for this market. Global platforms assumed customers use email as their primary channel. They did not understand Nigerian Pidgin. They had no concept of importing contacts from a handwritten exercise book.
+                  </p>
+                  <p>
+                    So we built our own. The Customer Reactivation Manager is a WhatsApp-first Customer Relationship Management (CRM) platform with Artificial Intelligence (AI) automation, designed from the ground up for how Nigerian businesses actually operate.
+                  </p>
+                  <p className="font-semibold text-neutral-800">
+                    We did not buy or rent a CRM. We built one because the market needs more effective tools for Nigerian businesses to thrive.
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={200}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { label: 'Pidgin-Aware AI', desc: 'Our chatbot understands Nigerian Pidgin English — not just formal English.' },
+                  { label: 'WhatsApp-First', desc: 'Built around WhatsApp because that is where Nigerian customers actually are.' },
+                  { label: 'Nigerian Payments', desc: 'Integrated with local payment systems — no dollar-denominated pricing walls.' },
+                  { label: 'Offline-Friendly Import', desc: 'Photo import reads handwritten customer lists. No spreadsheet skills needed.' },
+                ].map((item, i) => (
+                  <div key={i} className="card-premium bg-white">
+                    <h3 className="text-sm font-semibold text-neutral-900 mb-2">{item.label}</h3>
+                    <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* FEATURE OVERVIEW GRID                                           */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Platform Features
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                Everything You Need to{' '}
+                <span className="gradient-text-light">Reactivate and Grow</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                Six core capabilities designed to help Nigerian businesses turn dormant customers into active revenue — and keep them coming back.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {features.map((f, i) => (
+              <ScrollReveal key={i} delay={i * 80}>
+                <Link href={f.href} className="block h-full">
+                  <div className="card-dark h-full group hover:border-accent-500/30 transition-all duration-300">
+                    <div className="w-12 h-12 rounded-xl bg-accent-500/10 flex items-center justify-center text-accent-500 mb-5 group-hover:bg-accent-500/20 transition-colors">
+                      {f.icon}
+                    </div>
+                    <h3 className="text-lg font-semibold font-heading text-white mb-3">
+                      {f.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-neutral-400 mb-4">
+                      {f.description}
+                    </p>
+                    <span className="text-xs font-medium text-accent-500 group-hover:text-accent-400 transition-colors">
+                      Learn more &rarr;
+                    </span>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* HOW IT POWERS M4E SERVICES                                      */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                The Engine Behind Every Package
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                One Platform Powers{' '}
+                <span className="gradient-text">All Three Packages</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600">
+                Every Marketing4Effect client gets full access to the Customer Reactivation Manager as part of their service package — at no extra cost.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                number: '01',
+                title: 'Customer Reactivation',
+                desc: 'The CRM powers your reactivation campaigns — automated WhatsApp outreach, satisfaction screening, review collection, and referral tracking.',
+                href: '/packages/customer-reactivation',
+              },
+              {
+                number: '02',
+                title: 'Online Presence',
+                desc: 'Lead capture forms feed directly into the CRM. Automated email nurture sequences keep prospects engaged while you focus on your business.',
+                href: '/packages/online-presence',
+              },
+              {
+                number: '03',
+                title: 'Growth Engine',
+                desc: 'The 5-stage automated funnel runs entirely on the CRM — from ad-driven lead capture through AI chatbot nurturing to automated close and referral.',
+                href: '/packages/growth-engine',
+              },
+            ].map((pkg, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <Link href={pkg.href} className="block h-full">
+                  <div className="card-premium bg-white h-full group">
+                    <span className="text-5xl font-heading font-bold text-neutral-100 block mb-4">
+                      {pkg.number}
+                    </span>
+                    <h3 className="text-xl font-semibold font-heading mb-3">{pkg.title}</h3>
+                    <p className="text-sm leading-relaxed text-neutral-600 mb-4">{pkg.desc}</p>
+                    <span className="text-xs font-medium text-accent-500 group-hover:text-accent-600 transition-colors">
+                      View package &rarr;
+                    </span>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal delay={400}>
+            <div className="mt-10 text-center">
+              <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary-500/5 border border-primary-500/10">
+                <svg className="w-5 h-5 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="text-sm font-medium text-neutral-700">
+                  Full CRM access included free with every M4E service package
+                </span>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* CRM-ONLY PRICING                                                */}
+      {/* -------------------------------------------------------------- */}
+      <section id="crm-pricing" className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Standalone Pricing
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                Just Need the{' '}
+                <span className="gradient-text-light">CRM?</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                Use the Customer Reactivation Manager on its own — no marketing package required. Or get it free with any M4E service package.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {crmTiers.map((tier, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div
+                  className={`relative rounded-2xl p-8 h-full flex flex-col transition-all duration-500 ${
+                    tier.popular
+                      ? 'bg-white border-2 border-primary-500 shadow-xl shadow-primary-500/10 md:-translate-y-4'
+                      : 'bg-white/5 border border-white/10 hover:-translate-y-1 hover:border-accent-500/30'
+                  }`}
+                >
+                  {tier.popular && (
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                      <span className="inline-block px-4 py-1.5 rounded-full bg-primary-500 text-white text-xs font-semibold uppercase tracking-wider">
+                        Most Popular
+                      </span>
+                    </div>
+                  )}
+
+                  <h3 className={`text-xl font-semibold font-heading mb-2 ${tier.popular ? 'text-neutral-900' : 'text-white'}`}>
+                    {tier.name}
+                  </h3>
+
+                  <div className="mb-4">
+                    <span className={`text-3xl md:text-4xl font-bold font-heading ${tier.popular ? 'text-neutral-900' : 'text-white'}`}>
+                      {tier.price}
+                    </span>
+                    <span className={`text-sm ${tier.popular ? 'text-neutral-500' : 'text-neutral-400'}`}>
+                      {tier.period}
+                    </span>
+                  </div>
+
+                  <p className={`text-sm leading-relaxed mb-8 ${tier.popular ? 'text-neutral-600' : 'text-neutral-400'}`}>
+                    {tier.description}
+                  </p>
+
+                  <ul className="space-y-3 mb-8 flex-1">
+                    {tier.features.map((feat, j) => (
+                      <li key={j} className="flex items-start gap-3">
+                        <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        <span className={`text-sm ${tier.popular ? 'text-neutral-600' : 'text-neutral-300'}`}>
+                          {feat}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    href="/book"
+                    className={`block w-full text-center rounded-full py-3.5 font-semibold text-sm transition-all duration-300 mt-auto ${
+                      tier.popular
+                        ? 'btn-gold'
+                        : 'border border-white/20 text-white hover:bg-white/10 hover:-translate-y-0.5'
+                    }`}
+                  >
+                    Get Started
+                  </Link>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal delay={400}>
+            <div className="mt-10 text-center space-y-3">
+              <p className="text-sm text-neutral-400">
+                Save 20% with annual billing. WhatsApp Business API messaging costs billed separately at Meta&apos;s standard rates.
+              </p>
+              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-500/10 border border-accent-500/20">
+                <svg className="w-4 h-4 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                </svg>
+                <span className="text-sm font-medium text-accent-500">
+                  Included free with all M4E service packages
+                </span>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* COMPETITOR COMPARISON                                           */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                How We Compare
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                Built for Nigeria,{' '}
+                <span className="gradient-text">Not Adapted From Abroad</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600">
+                Most WhatsApp marketing tools are built for global markets and retrofitted for Africa. We started with Nigerian businesses and built outward.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={100}>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[700px] text-sm">
+                <thead>
+                  <tr className="border-b-2 border-neutral-200">
+                    <th className="text-left py-4 pr-4 font-semibold text-neutral-900">Feature</th>
+                    <th className="text-center py-4 px-3 font-semibold text-accent-600 bg-accent-50/50 rounded-t-lg">M4E CRM</th>
+                    <th className="text-center py-4 px-3 font-semibold text-neutral-600">Siteti</th>
+                    <th className="text-center py-4 px-3 font-semibold text-neutral-600">Respond.io</th>
+                    <th className="text-center py-4 px-3 font-semibold text-neutral-600">WATI</th>
+                    <th className="text-center py-4 px-3 font-semibold text-neutral-600">Trengo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonRows.map((row, i) => (
+                    <tr key={i} className="border-b border-neutral-100">
+                      <td className="py-3.5 pr-4 text-neutral-700">{row.feature}</td>
+                      {(['m4e', 'siteti', 'respondio', 'wati', 'trengo'] as const).map((col) => (
+                        <td
+                          key={col}
+                          className={`text-center py-3.5 px-3 ${col === 'm4e' ? 'bg-accent-50/50 font-medium' : ''}`}
+                        >
+                          {typeof row[col] === 'boolean' ? (
+                            row[col] ? (
+                              <span className="text-green-600">&#10003;</span>
+                            ) : (
+                              <span className="text-neutral-300">&mdash;</span>
+                            )
+                          ) : (
+                            <span className={col === 'm4e' ? 'text-accent-600 font-semibold' : 'text-neutral-600'}>
+                              {row[col]}
+                            </span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* FAQ                                                             */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Common Questions
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                Frequently Asked{' '}
+                <span className="gradient-text-light">Questions</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <div className="space-y-4">
+            {faqs.map((faq, i) => (
+              <ScrollReveal key={i} delay={i * 60}>
+                <details className="group card-dark">
+                  <summary className="flex items-center justify-between cursor-pointer list-none">
+                    <span className="text-base font-semibold text-white pr-4">{faq.q}</span>
+                    <svg
+                      className="w-5 h-5 text-accent-500 flex-shrink-0 transition-transform duration-300 group-open:rotate-45"
+                      fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                  </summary>
+                  <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+                    {faq.a}
+                  </p>
+                </details>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* FINAL CTA                                                       */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+          <ScrollReveal>
+            <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              Get Started
+            </span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+              Ready to Reactivate Your{' '}
+              <span className="gradient-text">Dormant Customers?</span>
+            </h2>
+            <p className="text-base md:text-lg leading-relaxed text-neutral-600 max-w-2xl mx-auto mb-10">
+              Book a call and we will show you exactly how the Customer Reactivation Manager can work for your business. No obligation. No pressure.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link href="/book" className="btn-gold">
+                Start Free Trial
+              </Link>
+              <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neutral-300 text-neutral-700 font-semibold text-sm hover:bg-neutral-100 hover:-translate-y-0.5 transition-all duration-300">
+                Talk to Us First
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* JSON-LD SCHEMA                                                  */}
+      {/* -------------------------------------------------------------- */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              name: 'Customer Reactivation Manager',
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'Web',
+              description:
+                'A WhatsApp-first Customer Relationship Management platform built by Marketing4Effect for Nigerian businesses. Features AI-powered chatbot, 14 campaign templates, smart contact import, and ban protection.',
+              offers: [
+                {
+                  '@type': 'Offer',
+                  name: 'Starter',
+                  price: '50000',
+                  priceCurrency: 'NGN',
+                  priceValidUntil: '2027-12-31',
+                  description: 'Up to 1,000 contacts, 5 campaigns, basic analytics',
+                },
+                {
+                  '@type': 'Offer',
+                  name: 'Professional',
+                  price: '120000',
+                  priceCurrency: 'NGN',
+                  priceValidUntil: '2027-12-31',
+                  description: 'Up to 10,000 contacts, unlimited campaigns, AI chatbot',
+                },
+                {
+                  '@type': 'Offer',
+                  name: 'Business',
+                  price: '250000',
+                  priceCurrency: 'NGN',
+                  priceValidUntil: '2027-12-31',
+                  description: 'Unlimited contacts, all features, dedicated account manager',
+                },
+              ],
+              creator: {
+                '@type': 'Organization',
+                name: 'Marketing4Effect',
+                url: 'https://marketing4effect.vercel.app',
+              },
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.a,
+                },
+              })),
+            },
+          ]),
+        }}
+      />
+    </>
+  )
+}

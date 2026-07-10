@@ -374,6 +374,87 @@ export default function HowWeWorkPage() {
       {/* ============================================================ */}
       {/* WHAT MAKES IT WORK                                           */}
       {/* ============================================================ */}
+      {/* TECHNOLOGY BEHIND IT — Our CRM Platform (Light)                */}
+      {/* ============================================================ */}
+      <section className="section-light py-20 md:py-28 border-t border-neutral-100">
+        <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                The Technology Behind It
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
+                Powered by the{' '}
+                <span className="gradient-text">Customer Reactivation Manager</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600 max-w-2xl mx-auto mt-6">
+                We did not rent a CRM (Customer Relationship Management) platform — we built one.
+                The Customer Reactivation Manager is a WhatsApp-first platform with Artificial Intelligence
+                automation, designed specifically for how Nigerian businesses actually operate.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                title: 'WhatsApp-First Design',
+                description:
+                  'Every feature is built around WhatsApp — the channel Nigerian customers actually use. Unified inbox, quick replies, media sharing, and team collaboration.',
+              },
+              {
+                title: 'AI That Understands Pidgin',
+                description:
+                  'Our chatbot speaks the language your customers use — including Nigerian Pidgin English. It handles enquiries around the clock and escalates to your team when needed.',
+              },
+              {
+                title: '14 Campaign Templates',
+                description:
+                  'Win-back campaigns, birthday messages, abandoned cart recovery, and more. Each template is pre-built with proven messaging — just customise and launch.',
+              },
+              {
+                title: 'Smart Contact Import',
+                description:
+                  'Send contacts via WhatsApp, take a photo of your customer notebook, upload a spreadsheet, or paste a Google Sheets link. Import up to 100,000 contacts per day.',
+              },
+              {
+                title: 'Ban Protection Engine',
+                description:
+                  'Automatic message rate limiting, quality score monitoring, and warm-up sequences keep your WhatsApp number safe with 7 built-in safety rules.',
+              },
+              {
+                title: 'Real-Time Analytics',
+                description:
+                  'Track campaign performance, customer engagement, and revenue attribution. RFM (Recency, Frequency, Monetary) scoring helps you focus on your best customers.',
+              },
+            ].map((feature, i) => (
+              <ScrollReveal key={i} delay={i * 80}>
+                <div className="rounded-2xl p-6 h-full bg-white border border-neutral-200/60 shadow-premium hover:-translate-y-1 transition-all duration-300">
+                  <h3 className="text-lg font-semibold font-heading text-neutral-900 mb-3">
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-neutral-600">
+                    {feature.description}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal>
+            <div className="text-center mt-10">
+              <p className="text-sm text-neutral-500 mb-4">
+                Every M4E client gets full CRM access as part of their package.
+              </p>
+              <Link href="/platform" className="btn-gold">
+                Explore the Platform
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>

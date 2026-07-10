@@ -671,6 +671,98 @@ export default function AIVisibilityPage() {
       </section>
 
       {/* ================================================================ */}
+      {/* OUR TECHNOLOGY — Proprietary CRM Platform (Light)                */}
+      {/* ================================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                Proprietary Technology
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">
+                Built on Technology{' '}
+                <span className="gradient-text">We Created</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600 mt-6">
+                Marketing4Effect does not rent tools from third parties — we built our own.
+                The Customer Reactivation Manager is a WhatsApp-first CRM (Customer Relationship
+                Management) platform with AI (Artificial Intelligence) automation, designed
+                specifically for Nigerian businesses.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+            {[
+              {
+                label: 'Platform',
+                value: 'Customer Reactivation Manager',
+                detail: 'WhatsApp-first CRM with AI-powered automation, built in-house by Marketing4Effect',
+              },
+              {
+                label: 'AI Capabilities',
+                value: 'Pidgin-Aware Chatbot',
+                detail: 'Understands Nigerian Pidgin English, handles customer enquiries 24/7, and escalates to human agents when needed',
+              },
+              {
+                label: 'Campaign Engine',
+                value: '14 Ready-Made Templates',
+                detail: 'Win-back campaigns, birthday messages, abandoned cart recovery, and more — pre-built with proven messaging for Nigerian buying patterns',
+              },
+              {
+                label: 'Data Import',
+                value: 'WhatsApp Import Bridge',
+                detail: 'Send contacts via WhatsApp, photograph handwritten customer lists, upload spreadsheets, or paste Google Sheets links',
+              },
+              {
+                label: 'Protection',
+                value: 'Ban Protection Engine',
+                detail: 'Automatic message rate limiting, quality score monitoring, and warm-up sequences with 7 built-in safety rules',
+              },
+              {
+                label: 'Analytics',
+                value: 'Real-Time Dashboard',
+                detail: 'Campaign performance tracking, customer engagement metrics, revenue attribution, and RFM (Recency, Frequency, Monetary) scoring',
+              },
+            ].map((item, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="rounded-2xl p-8 bg-white border border-neutral-200/60 shadow-premium h-full">
+                  <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 block mb-3">
+                    {item.label}
+                  </span>
+                  <h3 className="text-xl md:text-2xl font-semibold font-heading text-neutral-900 mb-2">
+                    {item.value}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-neutral-600">{item.detail}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal>
+            <div className="mt-12 max-w-3xl mx-auto">
+              <div className="rounded-2xl p-8 bg-white border border-neutral-200/60 shadow-premium text-center">
+                <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-500 mb-4">
+                  Why We Built Our Own
+                </h3>
+                <p className="text-base leading-relaxed text-neutral-700 mb-4">
+                  Off-the-shelf tools were not designed for Nigerian businesses. They do not
+                  understand Pidgin English, they do not integrate with Nigerian payment systems,
+                  and they are priced in dollars. We built the Customer Reactivation Manager
+                  because the market needs more effective tools for Nigerian businesses to thrive.
+                </p>
+                <Link href="/platform" className="btn-gold">
+                  Explore the Platform
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+
+      {/* ================================================================ */}
       {/* CTA — Dark Gradient                                             */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">

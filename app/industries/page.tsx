@@ -62,37 +62,37 @@ const industries = [
     icon: '\ud83d\udecd\ufe0f',
     title: 'Retail & E-Commerce',
     description:
-      'From fashion boutiques to electronics stores, we help retailers reactivate past buyers, build online presence, and drive repeat purchases. Nigerian retail thrives on relationships — our system strengthens every one. Includes a ready-made funnel setup optimised for product launches, seasonal promotions, and cart recovery.',
+      'From fashion boutiques to electronics stores, we help retailers reactivate past buyers, build online presence, and drive repeat purchases. Nigerian retail thrives on relationships — our system strengthens every one. Powered by the Customer Reactivation Manager — our WhatsApp-first CRM (Customer Relationship Management) platform with ready-made campaign templates for product launches, seasonal promotions, and cart recovery.',
   },
   {
     icon: '\ud83d\udce6',
     title: 'FMCG & Consumer Goods',
     description:
-      'Fast-moving consumer goods brands need consistent visibility and distribution partner engagement. We build systems that keep your brand top-of-mind with both consumers and channel partners. Includes a ready-made funnel setup optimised for repeat purchase reminders, loyalty rewards, and distributor engagement.',
+      'Fast-moving consumer goods brands need consistent visibility and distribution partner engagement. We build systems that keep your brand top-of-mind with both consumers and channel partners. Powered by the Customer Reactivation Manager with ready-made campaign templates for repeat purchase reminders, loyalty rewards, and distributor engagement.',
   },
   {
     icon: '\ud83c\udfe5',
     title: 'Healthcare & Wellness',
     description:
-      'Clinics, pharmacies, and wellness brands benefit enormously from patient reactivation and review collection. Trust is everything in healthcare — our system builds it systematically. Includes a ready-made funnel setup optimised for appointment reminders, health tips, and patient follow-up.',
+      'Clinics, pharmacies, and wellness brands benefit enormously from patient reactivation and review collection. Trust is everything in healthcare — our system builds it systematically. Powered by the Customer Reactivation Manager with ready-made campaign templates for appointment reminders, health tips, and patient follow-up.',
   },
   {
     icon: '\ud83c\udfd7\ufe0f',
     title: 'Real Estate & Property',
     description:
-      'Property developers and agents have high-value, long-cycle sales. Our approach nurtures leads over time, builds credibility through client testimonials, and generates referrals from satisfied buyers. Includes a ready-made funnel setup optimised for property alerts, viewing scheduling, and long-cycle nurturing.',
+      'Property developers and agents have high-value, long-cycle sales. Our approach nurtures leads over time, builds credibility through client testimonials, and generates referrals from satisfied buyers. Powered by the Customer Reactivation Manager with ready-made campaign templates for property alerts, viewing scheduling, and long-cycle nurturing.',
   },
   {
     icon: '\ud83d\udcbc',
     title: 'B2B Services',
     description:
-      'Professional services firms, consultancies, and B2B providers need thought leadership and relationship nurturing. We build systems that position you as the obvious choice when prospects are ready to buy. Includes a ready-made funnel setup optimised for consultation booking, proposal follow-up, and relationship building.',
+      'Professional services firms, consultancies, and B2B providers need thought leadership and relationship nurturing. We build systems that position you as the obvious choice when prospects are ready to buy. Powered by the Customer Reactivation Manager with ready-made campaign templates for consultation booking, proposal follow-up, and relationship building.',
   },
   {
     icon: '\ud83c\udfe8',
     title: 'Hospitality & Events',
     description:
-      'Hotels, restaurants, and event venues thrive on repeat visits and word-of-mouth. Our reactivation and referral systems turn one-time guests into loyal advocates who bring their networks. Includes a ready-made funnel setup optimised for booking confirmations, guest experience, and loyalty rewards.',
+      'Hotels, restaurants, and event venues thrive on repeat visits and word-of-mouth. Our reactivation and referral systems turn one-time guests into loyal advocates who bring their networks. Powered by the Customer Reactivation Manager with ready-made campaign templates for booking confirmations, guest experience, and loyalty rewards.',
   },
 ]
 
@@ -178,6 +178,96 @@ export default function IndustriesPage() {
           </div>
         </div>
       </section>
+
+      {/* ============================================================ */}
+      {/* INDUSTRY DISCLAIMER                                          */}
+      {/* ============================================================ */}
+      <section className="section-light py-12 border-t border-neutral-100">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="rounded-2xl p-8 bg-amber-50 border border-amber-200/60">
+              <div className="flex items-start gap-4">
+                <div className="flex-shrink-0 text-2xl">⚠️</div>
+                <div>
+                  <h3 className="text-lg font-semibold font-heading text-neutral-900 mb-3">
+                    A Note on Heavy Industry &amp; Manufacturing
+                  </h3>
+                  <p className="text-base leading-relaxed text-neutral-700 mb-3">
+                    Our marketing systems and the Customer Reactivation Manager are designed for
+                    businesses that sell directly to consumers or other businesses through
+                    relationship-driven channels — retail, services, hospitality, healthcare,
+                    and similar industries.
+                  </p>
+                  <p className="text-base leading-relaxed text-neutral-700 mb-3">
+                    If your business operates in heavy-duty manufacturing, industrial equipment,
+                    oil and gas, large-scale construction, or similar sectors where sales cycles
+                    are driven primarily by tenders, procurement processes, or government contracts,
+                    our approach may not be the best fit.
+                  </p>
+                  <p className="text-sm leading-relaxed text-neutral-600">
+                    Not sure if we are right for your industry?{' '}
+                    <Link href="/book" className="text-accent-600 font-medium hover:underline">
+                      Book a free strategy call
+                    </Link>{' '}
+                    and we will give you an honest assessment.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* POWERED BY OUR TECHNOLOGY                                    */}
+      {/* ============================================================ */}
+      <section className="section-light py-20 md:py-28 border-t border-neutral-100">
+        <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Our Technology
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
+                Every Industry Powered by the{' '}
+                <span className="gradient-text">Customer Reactivation Manager</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600 max-w-2xl mx-auto mt-6">
+                We did not rent a CRM — we built one. The Customer Reactivation Manager is the
+                engine behind every M4E campaign, with features designed specifically for Nigerian
+                businesses across all industries.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-3xl mx-auto">
+            {[
+              { icon: '📱', label: 'WhatsApp-First Inbox' },
+              { icon: '🤖', label: 'Pidgin-Aware AI Chatbot' },
+              { icon: '📊', label: 'Real-Time Analytics' },
+              { icon: '📨', label: '14 Campaign Templates' },
+              { icon: '🛡️', label: 'Ban Protection Engine' },
+              { icon: '📷', label: 'Photo Contact Import' },
+            ].map((feature, i) => (
+              <ScrollReveal key={i} delay={i * 80}>
+                <div className="rounded-xl p-4 md:p-6 text-center bg-white border border-neutral-200/60 shadow-premium hover:-translate-y-1 transition-all duration-300">
+                  <div className="text-2xl md:text-3xl mb-3">{feature.icon}</div>
+                  <p className="text-sm font-medium text-neutral-700">{feature.label}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal>
+            <div className="text-center mt-10">
+              <Link href="/platform" className="btn-gold">
+                Explore the Platform
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
 
       {/* ============================================================ */}
       {/* WHAT WE LOOK FOR                                             */}

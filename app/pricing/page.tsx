@@ -433,6 +433,169 @@ export default function PricingPage() {
       </section>
 
       {/* ================================================================ */}
+      {/* CRM-ONLY PRICING — Just Need the Platform? (Dark)               */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+                Standalone Platform
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
+                Just Need the{' '}
+                <span className="gradient-text-light">CRM Platform?</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mt-6">
+                Use the Customer Reactivation Manager on its own — without a full marketing package.
+                All the tools your business needs to manage WhatsApp conversations, run campaigns, and grow customer relationships.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-medium mx-auto mb-12 w-fit">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Included free with all M4E service packages
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {[
+              {
+                name: 'Starter',
+                price: '₦50,000',
+                period: '/month',
+                description: 'Perfect for small businesses getting started with WhatsApp marketing and customer management.',
+                features: [
+                  'Up to 1,000 contacts',
+                  '5 campaigns per month',
+                  'WhatsApp inbox & messaging',
+                  'Basic campaign templates',
+                  'Contact import (CSV, Excel)',
+                  'Basic analytics dashboard',
+                  'Email support',
+                ],
+                popular: false,
+              },
+              {
+                name: 'Professional',
+                price: '₦120,000',
+                period: '/month',
+                description: 'For growing businesses that need Artificial Intelligence automation and unlimited campaign power.',
+                features: [
+                  'Up to 10,000 contacts',
+                  'Unlimited campaigns',
+                  'Everything in Starter, plus:',
+                  'AI-powered chatbot',
+                  'All 14 campaign templates',
+                  'WhatsApp Import Bridge',
+                  'Photo import (AI reads handwritten lists)',
+                  'Advanced analytics & RFM scoring',
+                  'Ban protection engine',
+                  'Priority support',
+                ],
+                popular: true,
+              },
+              {
+                name: 'Business',
+                price: '₦250,000',
+                period: '/month',
+                description: 'For established businesses that need unlimited scale, dedicated support, and custom integrations.',
+                features: [
+                  'Unlimited contacts',
+                  'Everything in Professional, plus:',
+                  'Dedicated account manager',
+                  'Custom integrations',
+                  'Multi-branch support',
+                  'Custom chatbot training',
+                  'White-label options',
+                  'Phone & WhatsApp support',
+                  'Quarterly strategy reviews',
+                ],
+                popular: false,
+              },
+            ].map((tier, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div
+                  className={`rounded-2xl p-8 h-full flex flex-col ${
+                    tier.popular
+                      ? 'bg-gradient-to-b from-accent-500/10 to-transparent border-2 border-accent-500/30 relative'
+                      : 'bg-white/5 border border-white/10'
+                  }`}
+                >
+                  {tier.popular && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-accent-500 text-primary-900 text-xs font-bold uppercase tracking-wider">
+                      Most Popular
+                    </span>
+                  )}
+                  <h3 className="text-xl font-semibold font-heading text-white mb-2">
+                    {tier.name}
+                  </h3>
+                  <div className="flex items-baseline gap-1 mb-4">
+                    <span className="text-3xl font-bold font-heading text-accent-500">
+                      {tier.price}
+                    </span>
+                    <span className="text-sm text-neutral-400">{tier.period}</span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-neutral-400 mb-6">
+                    {tier.description}
+                  </p>
+                  <ul className="space-y-3 mb-8 flex-grow">
+                    {tier.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-3 text-sm text-neutral-300">
+                        <svg
+                          className="w-4 h-4 text-accent-500 flex-shrink-0 mt-0.5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M4.5 12.75l6 6 9-13.5"
+                          />
+                        </svg>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/book"
+                    className={`block text-center py-3 px-6 rounded-lg font-medium transition-all ${
+                      tier.popular
+                        ? 'btn-gold'
+                        : 'border border-white/20 text-white hover:bg-white/10'
+                    }`}
+                  >
+                    Start Free Trial
+                  </Link>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <ScrollReveal>
+            <div className="text-center mt-10">
+              <p className="text-sm text-neutral-400">
+                Save 20% with annual billing. All plans include a 14-day free trial.
+                WhatsApp Business API messaging costs are billed separately at Meta&apos;s standard rates.
+              </p>
+              <p className="text-sm text-accent-500 mt-3 font-medium">
+                Or get full CRM access included free with any{' '}
+                <Link href="#pricing-cards" className="underline hover:text-accent-400">
+                  M4E service package
+                </Link>
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
       {/* CTA — Dark                                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">

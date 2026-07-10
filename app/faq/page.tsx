@@ -168,6 +168,50 @@ const funnelFAQs = [
   },
 ] as const
 
+const platformFAQs = [
+  {
+    question: 'What is the Customer Reactivation Manager?',
+    answer:
+      'The Customer Reactivation Manager is a WhatsApp-first CRM (Customer Relationship Management) platform built by Marketing4Effect. It helps Nigerian businesses manage customer conversations, run reactivation campaigns, and automate follow-ups — all through WhatsApp, the channel your customers already use every day. Think of it as your business command centre for customer relationships.',
+  },
+  {
+    question: 'Can I use the CRM without buying a marketing package?',
+    answer:
+      'Yes. The Customer Reactivation Manager is available as a standalone product with three plans: Starter at ₦50,000 per month (up to 1,000 contacts), Professional at ₦120,000 per month (up to 10,000 contacts with AI chatbot), and Business at ₦250,000 per month (unlimited contacts with dedicated support). However, if you purchase any M4E service package, full CRM access is included at no extra cost.',
+  },
+  {
+    question: 'How is the Customer Reactivation Manager different from Siteti, Respond.io, or WATI?',
+    answer:
+      'Three key differences. First, it was built specifically for Nigerian businesses — it understands Nigerian Pidgin English, integrates with Nigerian payment systems, and is priced in Naira. Second, it includes 14 ready-made campaign templates designed for Nigerian buying patterns, so you can launch a win-back or birthday campaign in minutes. Third, it has a unique WhatsApp Import Bridge that lets you send your customer contacts directly via WhatsApp — no spreadsheets or technical skills needed.',
+  },
+  {
+    question: 'Does the CRM work with my existing WhatsApp Business number?',
+    answer:
+      'Yes. The Customer Reactivation Manager connects to your existing WhatsApp Business number through the official WhatsApp Business API (Application Programming Interface). This means you keep your current number and all your existing conversations. The setup process takes about 24 to 48 hours, and our team handles the technical configuration for you.',
+  },
+  {
+    question: 'How do I import my existing customer data into the platform?',
+    answer:
+      'We have made importing as easy as possible with five different methods. You can send contacts directly via WhatsApp (our Import Bridge), take a photo of your handwritten customer notebook (our AI reads it automatically), upload a CSV or Excel spreadsheet, import vCard files, or paste a Google Sheets link. Each method supports thousands of contacts at once, and you can import up to 100,000 contacts per day.',
+  },
+  {
+    question: 'What happens to my data if I cancel my subscription?',
+    answer:
+      'Your data belongs to you. If you cancel, you have 30 days to export all your contacts, conversation history, and campaign data. We provide easy export tools for CSV, Excel, and vCard formats. After 30 days, your data is permanently deleted from our servers in accordance with Nigerian Data Protection Regulation (NDPR) requirements.',
+  },
+  {
+    question: 'Does the platform support multiple branches or locations?',
+    answer:
+      'Yes. The Business plan includes multi-branch support, allowing you to manage separate WhatsApp numbers and contact lists for each location while viewing consolidated analytics across all branches. Each branch can have its own team members, campaigns, and chatbot configuration, while head office maintains oversight of everything.',
+  },
+  {
+    question: 'Is the CRM suitable for small businesses?',
+    answer:
+      'Absolutely. The Starter plan at ₦50,000 per month is designed specifically for small businesses with up to 1,000 contacts. It includes the WhatsApp inbox, basic campaign templates, and contact import tools — everything you need to start managing customer relationships professionally. Many of our users are small business owners who previously managed everything through personal WhatsApp.',
+  },
+] as const
+
+
 /* ------------------------------------------------------------------ */
 /* JSON-LD Schema                                                      */
 /* ------------------------------------------------------------------ */
@@ -178,6 +222,7 @@ const allFAQs = [
   ...processFAQs,
   ...resultsFAQs,
   ...funnelFAQs,
+  ...platformFAQs,
 ]
 
 const faqSchema = {
@@ -356,6 +401,29 @@ export default function FAQPage() {
 
           <ScrollReveal>
             <FAQAccordion items={funnelFAQs} isDark={false} />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* CRM PLATFORM FAQs                                            */}
+      {/* ============================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                CRM Platform
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
+                The Customer{' '}
+                <span className="gradient-text-light">Reactivation Manager</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <FAQAccordion items={platformFAQs} isDark={true} />
           </ScrollReveal>
         </div>
       </section>
