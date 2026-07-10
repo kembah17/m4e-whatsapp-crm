@@ -37,6 +37,7 @@ export const content = {
       { href: '/packages', label: 'Packages' },
       { href: '/pricing#pricing-cards', label: 'Pricing' },
       { href: '/how-we-work', label: 'How We Work' },
+      { href: '/getting-started', label: 'Getting Started' },
       { href: '/about', label: 'About' },
       { href: '/contact', label: 'Contact Us' },
     ],

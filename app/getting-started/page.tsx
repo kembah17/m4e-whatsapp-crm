@@ -1,0 +1,515 @@
+import { Metadata } from 'next'
+import Link from 'next/link'
+import ScrollReveal from '@/components/ScrollReveal'
+
+export const metadata: Metadata = {
+  title: 'Getting Started — What You Need to Begin | Marketing4Effect',
+  description:
+    'Everything you need to start your customer reactivation journey with Marketing4Effect. Requirements checklist, onboarding timeline, and what to expect in your first 10 days.',
+  openGraph: {
+    title: 'Getting Started with Marketing4Effect',
+    description:
+      'Ready to bring back your customers? Here is exactly what you need and what to expect during onboarding.',
+  },
+}
+
+/* ------------------------------------------------------------------ */
+/* JSON-LD Schema                                                      */
+/* ------------------------------------------------------------------ */
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://marketing4effect.vercel.app',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Getting Started',
+      item: 'https://marketing4effect.vercel.app/getting-started',
+    },
+  ],
+}
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Get Started with Marketing4Effect',
+  description:
+    'A 10-day onboarding process to launch your first customer reactivation campaign with Marketing4Effect.',
+  totalTime: 'P10D',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Welcome & Discovery',
+      text: 'Day 1-2: Strategy call, business discovery, access setup, and onboarding kickoff.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Data & Configuration',
+      text: 'Day 3-5: Customer database import, CRM setup, WhatsApp Business API configuration, and campaign template selection.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Testing & Refinement',
+      text: 'Day 6-8: Test messages, chatbot training, campaign flow review, and final adjustments.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 4,
+      name: 'Launch',
+      text: 'Day 9-10: First campaign goes live, real-time monitoring, and performance tracking begins.',
+    },
+  ],
+}
+
+/* ------------------------------------------------------------------ */
+/* Data                                                                */
+/* ------------------------------------------------------------------ */
+
+const requirements = [
+  {
+    title: 'CAC Certificate',
+    description: 'Your Corporate Affairs Commission registration certificate. Required for Meta Business Verification.',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Business Logo',
+    description: 'A high-resolution version of your business logo for WhatsApp profile and campaign materials.',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Phone Number',
+    description: 'A dedicated business phone number for WhatsApp Business API. You can use your existing number or we provision one.',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Customer Database',
+    description: 'Your existing customer contacts in any format — spreadsheet, phone contacts, WhatsApp list, or even a photo of your customer notebook.',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Product / Service List',
+    description: 'A list of your products or services with pricing. This powers your AI chatbot and campaign personalisation.',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Business Email',
+    description: 'An active business email address for Meta Business Verification and campaign notifications.',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+      </svg>
+    ),
+  },
+]
+
+const timelineSteps = [
+  {
+    days: 'Day 1–2',
+    title: 'Welcome & Discovery',
+    description: 'Strategy call, business deep-dive, access setup, and onboarding kickoff. We learn your business inside out.',
+    color: 'from-primary-500 to-primary-600',
+  },
+  {
+    days: 'Day 3–5',
+    title: 'Data & Configuration',
+    description: 'Customer database import, CRM setup, WhatsApp Business API configuration, and campaign template selection.',
+    color: 'from-secondary-500 to-primary-500',
+  },
+  {
+    days: 'Day 6–8',
+    title: 'Testing & Refinement',
+    description: 'Test messages sent, chatbot trained on your business, campaign flows reviewed, and final adjustments made.',
+    color: 'from-accent-500 to-secondary-500',
+  },
+  {
+    days: 'Day 9–10',
+    title: 'Launch',
+    description: 'Your first reactivation campaign goes live. Real-time monitoring begins. Performance tracking dashboard activated.',
+    color: 'from-green-500 to-accent-500',
+  },
+]
+
+const m4eHandles = [
+  'Meta Business Verification',
+  'WhatsApp Business API setup',
+  'CRM configuration & branding',
+  'Campaign template design',
+  'AI chatbot training',
+  'Database import & cleaning',
+  'Message template approval',
+  'Ongoing campaign management',
+]
+
+const youProvide = [
+  'CAC Certificate',
+  'Business logo (high-res)',
+  'Phone number for WhatsApp',
+  'Customer database (any format)',
+  'Product/service list with pricing',
+  'Business email address',
+  'Brand preferences & tone guidance',
+  'Approval on campaign messages',
+]
+
+/* ------------------------------------------------------------------ */
+/* Page Component                                                      */
+/* ------------------------------------------------------------------ */
+
+export default function GettingStartedPage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, howToSchema]) }}
+      />
+
+      {/* ============================================================ */}
+      {/* HERO                                                         */}
+      {/* ============================================================ */}
+      <section className="section-dark pt-32 pb-20 md:pb-28">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+          <ScrollReveal>
+            <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              Getting Started
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
+              Ready to Bring Back Your Customers?{' '}
+              <span className="gradient-text-light">Here&apos;s What You Need.</span>
+            </h1>
+            <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto mb-8">
+              Getting started with Marketing4Effect is straightforward. We handle the
+              technical complexity — you just need a few essentials and 10 business days.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/book" className="btn-gold">
+                Book a Free Consultation
+              </Link>
+              <Link href="/faq" className="btn-outline">
+                Read the FAQ
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* REQUIREMENTS CHECKLIST                                       */}
+      {/* ============================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Requirements Checklist
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
+                Six Things You&apos;ll{' '}
+                <span className="gradient-text">Need Ready</span>
+              </h2>
+              <p className="text-lg text-neutral-600 mt-4 max-w-2xl mx-auto">
+                Don&apos;t worry if you don&apos;t have everything polished — we help you
+                prepare each item during onboarding.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {requirements.map((req, i) => (
+              <ScrollReveal key={i}>
+                <div className="bg-white border border-neutral-200/60 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 h-full">
+                  <div className="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-500 mb-4">
+                    {req.icon}
+                  </div>
+                  <h3 className="text-lg font-bold text-neutral-900 mb-2 font-heading">
+                    {req.title}
+                  </h3>
+                  <p className="text-neutral-600 text-sm leading-relaxed">
+                    {req.description}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* ONBOARDING PATHS                                             */}
+      {/* ============================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                WhatsApp Number Options
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
+                Two Paths to{' '}
+                <span className="gradient-text-light">Get Connected</span>
+              </h2>
+              <p className="text-lg text-neutral-300 mt-4 max-w-2xl mx-auto">
+                Choose the option that works best for your business. Both deliver
+                the same powerful WhatsApp Business API capabilities.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <ScrollReveal>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-8 hover:border-white/20 transition-all duration-300 h-full">
+                <div className="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center text-primary-400 mb-6">
+                  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3 font-heading">
+                  Use Your Own Number
+                </h3>
+                <p className="text-neutral-400 mb-6 leading-relaxed">
+                  Keep your existing business phone number. Your customers already know it,
+                  and all your WhatsApp history stays intact with Meta&apos;s Coexistence feature.
+                </p>
+                <ul className="space-y-3">
+                  {[
+                    'Customers recognise your number instantly',
+                    'Existing WhatsApp Business App keeps working',
+                    'Seamless transition — no disruption',
+                    'We handle the API migration for you',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-sm text-neutral-300">
+                      <svg className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 pt-6 border-t border-white/10">
+                  <span className="inline-block px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-medium">
+                    Recommended for most businesses
+                  </span>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-8 hover:border-white/20 transition-all duration-300 h-full">
+                <div className="w-12 h-12 rounded-xl bg-accent-500/20 flex items-center justify-center text-accent-400 mb-6">
+                  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3 font-heading">
+                  M4E Provisioned Number
+                </h3>
+                <p className="text-neutral-400 mb-6 leading-relaxed">
+                  We set up a brand-new dedicated business number for your WhatsApp campaigns.
+                  Ideal if you want to keep personal and business messaging completely separate.
+                </p>
+                <ul className="space-y-3">
+                  {[
+                    'Clean, dedicated business line',
+                    'No impact on personal WhatsApp',
+                    'Professional from day one',
+                    'Full setup handled by M4E team',
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-sm text-neutral-300">
+                      <svg className="w-5 h-5 text-accent-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 pt-6 border-t border-white/10">
+                  <span className="inline-block px-3 py-1 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-400 text-xs font-medium">
+                    Great for new businesses
+                  </span>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 10-DAY TIMELINE                                              */}
+      {/* ============================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Onboarding Timeline
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
+                From Signup to{' '}
+                <span className="gradient-text">First Campaign</span> in 10 Days
+              </h2>
+              <p className="text-lg text-neutral-600 mt-4 max-w-2xl mx-auto">
+                Our streamlined onboarding process gets you from zero to your first
+                live reactivation campaign in just 10 business days.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="relative">
+            {/* Vertical line */}
+            <div className="absolute left-6 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 via-accent-500 to-green-500 hidden md:block" />
+
+            <div className="space-y-8">
+              {timelineSteps.map((step, i) => (
+                <ScrollReveal key={i}>
+                  <div className="flex gap-6 md:gap-8 items-start">
+                    <div className="flex-shrink-0 relative z-10">
+                      <div className={`w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center shadow-lg`}>
+                        <span className="text-white font-bold text-sm md:text-base">{i + 1}</span>
+                      </div>
+                    </div>
+                    <div className="bg-white border border-neutral-200/60 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex-1">
+                      <span className="text-xs uppercase tracking-[2px] font-medium text-accent-500 mb-1 block">
+                        {step.days}
+                      </span>
+                      <h3 className="text-xl font-bold text-neutral-900 mb-2 font-heading">
+                        {step.title}
+                      </h3>
+                      <p className="text-neutral-600 leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* WHAT M4E HANDLES vs WHAT YOU PROVIDE                         */}
+      {/* ============================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Division of Labour
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
+                What <span className="gradient-text-light">We Handle</span> vs What{' '}
+                <span className="gradient-text-light">You Provide</span>
+              </h2>
+              <p className="text-lg text-neutral-300 mt-4 max-w-2xl mx-auto">
+                We do the heavy lifting. You provide the essentials only you have.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <ScrollReveal>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-10 h-10 rounded-xl bg-primary-500/20 flex items-center justify-center">
+                    <svg className="w-6 h-6 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-white font-heading">M4E Handles</h3>
+                </div>
+                <ul className="space-y-3">
+                  {m4eHandles.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-neutral-300">
+                      <svg className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-10 h-10 rounded-xl bg-accent-500/20 flex items-center justify-center">
+                    <svg className="w-6 h-6 text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-white font-heading">You Provide</h3>
+                </div>
+                <ul className="space-y-3">
+                  {youProvide.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-neutral-300">
+                      <svg className="w-5 h-5 text-accent-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* CTA                                                          */}
+      {/* ============================================================ */}
+      <section className="section-dark py-20 md:py-28 bg-gradient-to-b from-indigo-950 to-neutral-950">
+        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+          <ScrollReveal>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white mb-6">
+              Ready to{' '}
+              <span className="gradient-text-light">Get Started?</span>
+            </h2>
+            <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
+              Book a free 30-minute consultation. We&apos;ll assess your readiness,
+              answer your questions, and map out your personalised onboarding plan.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/book" className="btn-gold">
+                Book a Free Consultation
+              </Link>
+              <Link href="/contact" className="btn-outline">
+                Or send us a message
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+    </>
+  )
+}

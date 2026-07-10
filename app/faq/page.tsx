@@ -211,6 +211,38 @@ const platformFAQs = [
   },
 ] as const
 
+const requirementsFAQs = [
+  {
+    question: 'What do I need before signing up?',
+    answer:
+      'You need six things to get started: your CAC (Corporate Affairs Commission) certificate for Meta Business Verification, a dedicated business phone number for WhatsApp, your existing customer database in any format, a high-resolution business logo, a product or service list with pricing, and an active business email address. Don\u2019t worry if some items aren\u2019t polished \u2014 we help you prepare everything during onboarding.',
+  },
+  {
+    question: 'How does Meta Business Verification work?',
+    answer:
+      'Meta requires every business using the WhatsApp Business API to be verified. M4E handles the entire process for you. We submit your CAC certificate, business details, and Facebook Business Page to Meta for review. Verification typically takes 24 to 72 hours. You\u2019ll need an active Facebook Business Page and your CAC registration \u2014 we take care of the rest.',
+  },
+  {
+    question: 'How long does onboarding take?',
+    answer:
+      'From your first strategy call to your first live reactivation campaign takes 10 business days. Days 1\u20132 cover welcome and discovery, Days 3\u20135 handle data import and CRM configuration, Days 6\u20138 are for testing and refinement, and Days 9\u201310 are launch day. Most of your time commitment is in the first two days \u2014 after that, we handle the heavy lifting.',
+  },
+  {
+    question: 'What are WhatsApp API messaging costs?',
+    answer:
+      'WhatsApp Business API uses per-conversation pricing set by Meta (not by M4E). In Nigeria, Marketing conversations (promotions, offers) cost approximately \u20A645\u2013\u20A675 per conversation, Utility conversations (order updates, reminders) cost approximately \u20A620\u2013\u20A635, and Service conversations (customer-initiated support) are free for the first 1,000 per month. Each conversation covers a 24-hour messaging window. M4E does not add any markup to these costs.',
+  },
+  {
+    question: 'Can I keep using my WhatsApp Business App?',
+    answer:
+      'Yes. Meta\u2019s Coexistence feature allows you to use both the WhatsApp Business App and the WhatsApp Business API simultaneously on the same phone number. This means your team can continue handling day-to-day conversations in the app while the CRM manages automated campaigns, chatbot responses, and bulk messaging through the API. There is no disruption to your existing workflow.',
+  },
+  {
+    question: 'What formats can I send my customer database in?',
+    answer:
+      'Literally any format. You can send contact cards directly via WhatsApp, upload a CSV or Excel spreadsheet, share a Google Sheets link, import vCard files, or even take a photo of your handwritten customer notebook \u2014 our AI reads it automatically. Each method supports thousands of contacts at once (up to 10,000 per file), and you can import up to 100,000 contacts per day across multiple sessions.',
+  },
+] as const
 
 /* ------------------------------------------------------------------ */
 /* JSON-LD Schema                                                      */
@@ -220,6 +252,7 @@ const allFAQs = [
   ...gettingStartedFAQs,
   ...pricingFAQs,
   ...processFAQs,
+  ...requirementsFAQs,
   ...resultsFAQs,
   ...funnelFAQs,
   ...platformFAQs,
@@ -360,24 +393,47 @@ export default function FAQPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* RESULTS & ROI FAQs                                           */}
+      {/* GETTING STARTED & REQUIREMENTS FAQs                          */}
       {/* ============================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-12">
               <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
-                Results & ROI
+                Getting Started & Requirements
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
-                Measuring{' '}
-                <span className="gradient-text-light">Success</span>
+                Before You{' '}
+                <span className="gradient-text-light">Sign Up</span>
               </h2>
             </div>
           </ScrollReveal>
 
           <ScrollReveal>
-            <FAQAccordion items={resultsFAQs} isDark={true} />
+            <FAQAccordion items={requirementsFAQs} isDark={true} />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* RESULTS & ROI FAQs                                           */}
+      {/* ============================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Results & ROI
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
+                Measuring{' '}
+                <span className="gradient-text">Success</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <FAQAccordion items={resultsFAQs} isDark={false} />
           </ScrollReveal>
         </div>
       </section>
@@ -385,22 +441,22 @@ export default function FAQPage() {
       {/* ============================================================ */}
       {/* GROWTH FUNNEL ENGINE FAQs                                    */}
       {/* ============================================================ */}
-      <section className="section-light py-20 md:py-28">
+      <section className="section-dark py-20 md:py-28">
         <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-12">
               <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
                 Growth Funnel Engine
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
                 Your Automated{' '}
-                <span className="gradient-text">Revenue System</span>
+                <span className="gradient-text-light">Revenue System</span>
               </h2>
             </div>
           </ScrollReveal>
 
           <ScrollReveal>
-            <FAQAccordion items={funnelFAQs} isDark={false} />
+            <FAQAccordion items={funnelFAQs} isDark={true} />
           </ScrollReveal>
         </div>
       </section>
@@ -408,22 +464,22 @@ export default function FAQPage() {
       {/* ============================================================ */}
       {/* CRM PLATFORM FAQs                                            */}
       {/* ============================================================ */}
-      <section className="section-dark py-20 md:py-28">
+      <section className="section-light py-20 md:py-28">
         <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-12">
               <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
                 CRM Platform
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
                 The Customer{' '}
-                <span className="gradient-text-light">Reactivation Manager</span>
+                <span className="gradient-text">Reactivation Manager</span>
               </h2>
             </div>
           </ScrollReveal>
 
           <ScrollReveal>
-            <FAQAccordion items={platformFAQs} isDark={true} />
+            <FAQAccordion items={platformFAQs} isDark={false} />
           </ScrollReveal>
         </div>
       </section>
