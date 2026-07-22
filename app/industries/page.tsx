@@ -62,37 +62,37 @@ const industries = [
     icon: '\ud83d\udecd\ufe0f',
     title: 'Retail & E-Commerce',
     description:
-      'From fashion boutiques to electronics stores, we help retailers reactivate past buyers, build online presence, and drive repeat purchases. Nigerian retail thrives on relationships — our system strengthens every one. Powered by the Customer Reactivation Manager — our WhatsApp-first CRM (Customer Relationship Management) platform with ready-made campaign templates for product launches, seasonal promotions, and cart recovery.',
+      'From fashion boutiques to electronics stores, we help retailers reactivate past buyers, build online presence, and drive repeat purchases. Nigerian retail thrives on relationships — our system strengthens every one. Powered by the Customer Reactivation Manager — our WhatsApp-first Business Growth Engine with a built-in debt book for credit customers, real-time inventory tracking, a loyalty programme that rewards repeat buyers, and ready-made campaign templates for product launches, seasonal promotions, and cart recovery.',
   },
   {
     icon: '\ud83d\udce6',
     title: 'FMCG & Consumer Goods',
     description:
-      'Fast-moving consumer goods brands need consistent visibility and distribution partner engagement. We build systems that keep your brand top-of-mind with both consumers and channel partners. Powered by the Customer Reactivation Manager with ready-made campaign templates for repeat purchase reminders, loyalty rewards, and distributor engagement.',
+      'Fast-moving consumer goods brands need consistent visibility and distribution partner engagement. We build systems that keep your brand top-of-mind with both consumers and channel partners. Powered by the Customer Reactivation Manager — our Business Growth Engine with inventory alerts that prevent stockouts, installment plans for distributors, customer trust scores that identify your most reliable partners, and ready-made campaign templates for repeat purchase reminders, loyalty rewards, and distributor engagement.',
   },
   {
     icon: '\ud83c\udfe5',
     title: 'Healthcare & Wellness',
     description:
-      'Clinics, pharmacies, and wellness brands benefit enormously from patient reactivation and review collection. Trust is everything in healthcare — our system builds it systematically. Powered by the Customer Reactivation Manager with ready-made campaign templates for appointment reminders, health tips, and patient follow-up.',
+      'Clinics, pharmacies, and wellness brands benefit enormously from patient reactivation and review collection. Trust is everything in healthcare — our system builds it systematically. Powered by the Customer Reactivation Manager — our Business Growth Engine with a professional invoice system for patient billing, installment plans for treatment payments, pharmacy inventory tracking with expiry alerts, and ready-made campaign templates for appointment reminders, health tips, and patient follow-up.',
   },
   {
     icon: '\ud83c\udfd7\ufe0f',
     title: 'Real Estate & Property',
     description:
-      'Property developers and agents have high-value, long-cycle sales. Our approach nurtures leads over time, builds credibility through client testimonials, and generates referrals from satisfied buyers. Powered by the Customer Reactivation Manager with ready-made campaign templates for property alerts, viewing scheduling, and long-cycle nurturing.',
+      'Property developers and agents have high-value, long-cycle sales. Our approach nurtures leads over time, builds credibility through client testimonials, and generates referrals from satisfied buyers. Powered by the Customer Reactivation Manager — our Business Growth Engine with installment plans for property payments, a debt book for tracking deposits and balances, customer trust scores that identify serious buyers, and ready-made campaign templates for property alerts, viewing scheduling, and long-cycle nurturing.',
   },
   {
     icon: '\ud83d\udcbc',
     title: 'B2B Services',
     description:
-      'Professional services firms, consultancies, and B2B providers need thought leadership and relationship nurturing. We build systems that position you as the obvious choice when prospects are ready to buy. Powered by the Customer Reactivation Manager with ready-made campaign templates for consultation booking, proposal follow-up, and relationship building.',
+      'Professional services firms, consultancies, and B2B providers need thought leadership and relationship nurturing. We build systems that position you as the obvious choice when prospects are ready to buy. Powered by the Customer Reactivation Manager — our Business Growth Engine with a professional invoice and quotation system, a debt book for tracking retainers and outstanding payments, a referral programme that rewards client introductions, and ready-made campaign templates for consultation booking, proposal follow-up, and relationship building.',
   },
   {
     icon: '\ud83c\udfe8',
     title: 'Hospitality & Events',
     description:
-      'Hotels, restaurants, and event venues thrive on repeat visits and word-of-mouth. Our reactivation and referral systems turn one-time guests into loyal advocates who bring their networks. Powered by the Customer Reactivation Manager with ready-made campaign templates for booking confirmations, guest experience, and loyalty rewards.',
+      'Hotels, restaurants, and event venues thrive on repeat visits and word-of-mouth. Our reactivation and referral systems turn one-time guests into loyal advocates who bring their networks. Powered by the Customer Reactivation Manager — our Business Growth Engine with a loyalty programme that rewards repeat visits, inventory tracking for supplies and consumables, a receipt scanner for expense management, and ready-made campaign templates for booking confirmations, guest experience, and loyalty rewards.',
   },
 ]
 

@@ -211,6 +211,49 @@ const platformFAQs = [
   },
 ] as const
 
+const businessToolsFAQs = [
+  {
+    question: 'What is the Debt & Credit Book?',
+    answer: 'The Debt & Credit Book tracks who owes you and who you owe. Record credit sales, loans, and advance payments. Set automatic WhatsApp reminders for overdue balances. Accept partial payments and see your total outstanding balance at a glance. Available on the Professional plan and above.',
+  },
+  {
+    question: 'Can I create invoices from the CRM?',
+    answer: 'Yes. Create professional invoices, quotations, proforma invoices, receipts, and credit notes directly from the platform. Send them to customers via WhatsApp with one click. The system tracks payment status automatically and links payments to your debt book.',
+  },
+  {
+    question: 'How does inventory tracking work?',
+    answer: 'Add stock quantities to your products. The system tracks every sale, restock, adjustment, return, and transfer. You get WhatsApp alerts when stock drops below your set minimum. You can also set alerts for items approaching their expiry date.',
+  },
+  {
+    question: 'What is the Customer Trust Score?',
+    answer: 'A score from 0 to 100 based on payment history, order frequency, spending, communication responsiveness, referrals, and return history. The score updates automatically as you interact with customers. It helps you decide who gets credit, who needs follow-up, and who your most valuable customers are.',
+  },
+  {
+    question: 'How does the Loyalty Programme work?',
+    answer: 'Customers earn points for purchases, referrals, and reviews. Four tiers \u2014 Bronze, Silver, Gold, and Platinum \u2014 unlock increasing discounts and benefits. You configure the rules: how many points per naira spent, what rewards are available, and when points expire. Everything runs automatically.',
+  },
+  {
+    question: 'What is the Referral Programme?',
+    answer: 'Give customers a unique referral code. When their referral makes a purchase, both the referrer and the new customer get rewarded \u2014 with points, discounts, or cashback. Track everything automatically on a leaderboard.',
+  },
+  {
+    question: 'Can the CRM read my voice notes?',
+    answer: 'Yes. When customers send WhatsApp voice notes, our Artificial Intelligence transcribes them to text and extracts action items like orders, complaints, or questions. Nothing falls through the cracks, even when you are busy.',
+  },
+  {
+    question: 'What is the Receipt Scanner?',
+    answer: 'Take a photo of a payment receipt. Our Artificial Intelligence reads the amount, date, and reference, then matches it to the correct debt, invoice, or installment \u2014 saving you manual data entry.',
+  },
+  {
+    question: 'What are AI Business Insights?',
+    answer: 'The system analyses your sales, customers, inventory, and payment data to spot trends, risks, and opportunities. It tells you things like "Your Tuesday sales dropped 30% this month" or "Customer X has not ordered in 45 days" or "Stock of Product Y will run out in 5 days". Think of it as a business analyst that never sleeps.',
+  },
+  {
+    question: 'Can I set up installment payment plans?',
+    answer: 'Yes. Create weekly, biweekly, or monthly payment plans for any sale. Set grace periods and late fees if needed. The system generates the payment schedule, tracks each payment, and sends automatic WhatsApp reminders for upcoming or overdue installments.',
+  },
+]
+
 const requirementsFAQs = [
   {
     question: 'What do I need before signing up?',
@@ -256,6 +299,7 @@ const allFAQs = [
   ...resultsFAQs,
   ...funnelFAQs,
   ...platformFAQs,
+  ...businessToolsFAQs,
 ]
 
 const faqSchema = {
@@ -472,14 +516,37 @@ export default function FAQPage() {
                 CRM Platform
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
-                The Customer{' '}
-                <span className="gradient-text">Reactivation Manager</span>
+                The Business{' '}
+                <span className="gradient-text">Growth Engine</span>
               </h2>
             </div>
           </ScrollReveal>
 
           <ScrollReveal>
             <FAQAccordion items={platformFAQs} isDark={false} />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* BUSINESS OPERATIONS FAQs                                     */}
+      {/* ============================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                Business Operations
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
+                Financial Tools &{' '}
+                <span className="gradient-text-light">Business Intelligence</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <FAQAccordion items={businessToolsFAQs} isDark={true} />
           </ScrollReveal>
         </div>
       </section>

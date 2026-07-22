@@ -78,7 +78,7 @@ export const content = {
       headline: 'Built on Technology',
       headlineHighlight: 'We Created',
       description:
-        'We don\'t rent tools — we built our own. The Customer Reactivation Manager powers every campaign, every automation, and every client interaction.',
+        'We don\'t rent tools — we built our own. The Customer Reactivation Manager — our Business Growth Engine — powers every campaign, every automation, and every client interaction.',
       cards: [
         {
           title: 'WhatsApp Inbox',
@@ -502,7 +502,7 @@ export const content = {
         'Most marketing operations make a simple but expensive assumption: you must continuously pay to find new customers, and each one costs as much as the last. That is linear growth — spend more, get proportionally more.',
         '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It starts with reactivating existing customers — generating revenue at minimal advertising cost. That revenue funds the campaigns that attract new customers. Those newer customers are themselves turned into satisfied customers, feeding the next cycle. The system gets stronger — and bigger — with each turn.',
         'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “self-reinforcing marketing loop”. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to exponential growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
-        'To deliver on this vision, we built our own technology — the Customer Reactivation Manager. A WhatsApp-first Customer Relationship Management platform with Artificial Intelligence-powered automation, built specifically for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
+        'To deliver on this vision, we built our own technology — the Customer Reactivation Manager, now evolved into a complete Business Growth Engine. A WhatsApp-first platform that goes beyond marketing: it manages your finances with a built-in debt book and invoice system, tracks inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
         'We are eager to help your business along the path of exponential growth!',
       ],
       ctaText: 'Start a call',
@@ -540,7 +540,7 @@ export const content = {
         {
           title: 'Precision Over Volume',
           description:
-            'We built our own Customer Reactivation Manager — a WhatsApp-first platform with Artificial Intelligence automation — to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive — because it produces better outcomes for your investment.',
+            'We built our own Customer Reactivation Manager — a WhatsApp-first Business Growth Engine with Artificial Intelligence automation, financial tools, inventory tracking, and customer intelligence — to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive — because it produces better outcomes for your investment.',
         },
       ],
     },
@@ -572,7 +572,7 @@ export const content = {
         {
           title: 'Proprietary Technology',
           description:
-            'We built the tools we use. Our Customer Reactivation Manager is not rented from a third party — it is a WhatsApp-first Customer Relationship Management platform designed specifically for Nigerian businesses, with Artificial Intelligence automation and local payment integration.',
+            'We built the tools we use. Our Customer Reactivation Manager is not rented from a third party — it is a WhatsApp-first Business Growth Engine designed specifically for Nigerian businesses, with Artificial Intelligence automation, financial management, inventory tracking, customer trust scoring, loyalty programmes, and local payment integration.',
         },
       ],
     },
@@ -952,6 +952,9 @@ export const content = {
       { label: 'Online Presence', href: '/packages/online-presence' },
       { label: 'Growth Engine', href: '/packages/growth-engine' },
       { label: 'CRM Platform', href: '/platform' },
+      { label: 'Financial Tools', href: '/platform/features/financial-tools' },
+      { label: 'Intelligence Suite', href: '/platform/features/intelligence-suite' },
+      { label: 'Growth Tools', href: '/platform/features/growth-tools' },
       { label: 'Industries We Serve', href: '/industries' },
     ],
     companyHeading: 'Company',

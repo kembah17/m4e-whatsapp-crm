@@ -3,13 +3,13 @@ import { Metadata } from 'next'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Customer Reactivation Manager — CRM Platform | Marketing4Effect',
+  title: 'Business Growth Engine — CRM Platform | Marketing4Effect',
   description:
-    'A WhatsApp-first Customer Relationship Management platform built by Marketing4Effect for Nigerian businesses. AI-powered automation, 14 campaign templates, and ban protection.',
+    'A WhatsApp-first Business Growth Engine built by Marketing4Effect for Nigerian businesses. Manage finances, inventory, customer trust, loyalty programmes, and AI-powered insights — all from WhatsApp.',
   openGraph: {
-    title: 'Customer Reactivation Manager — Built for Nigerian Businesses',
+    title: 'Business Growth Engine — Built for Nigerian Businesses',
     description:
-      'We did not rent a CRM — we built one. WhatsApp-first, AI-powered, with 14 ready-made campaign templates and built-in ban protection.',
+      'We did not rent a CRM — we built a Business Growth Engine. WhatsApp-first, AI-powered, with financial tools, inventory tracking, loyalty programmes, and 14 campaign templates.',
   },
 }
 
@@ -83,6 +83,83 @@ const features = [
       </svg>
     ),
   },
+  {
+    title: 'Debt & Credit Book',
+    description:
+      'Track who owes you and who you owe. Record credit sales, set payment reminders, accept partial payments, and see your outstanding balance at a glance \u2014 all from WhatsApp.',
+    href: '/platform/features/financial-tools',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Invoice & Quotation System',
+    description:
+      'Create professional invoices, quotations, proforma invoices, receipts, and credit notes. Send them directly via WhatsApp. Track payment status automatically.',
+    href: '/platform/features/financial-tools',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Inventory Tracking',
+    description:
+      'Know exactly what you have in stock. Get alerts when items run low, track stock movements, and connect inventory to your sales \u2014 so you never oversell or run out.',
+    href: '/platform/features/financial-tools',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Customer Trust Score',
+    description:
+      'Every customer gets a trust score based on payment history, order frequency, and communication. Know instantly who your most reliable customers are \u2014 and who needs attention.',
+    href: '/platform/features/intelligence-suite',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'AI Business Insights',
+    description:
+      'Your CRM watches your business data and tells you what matters \u2014 sales trends, at-risk customers, seasonal patterns, and opportunities you might miss. Like having a business analyst on your team.',
+    href: '/platform/features/intelligence-suite',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Loyalty & Referral Programme',
+    description:
+      'Reward your best customers automatically. Points for purchases, referrals, and reviews. Four loyalty tiers with increasing benefits. Your customers earn while you grow.',
+    href: '/platform/features/growth-tools',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Voice Note Intelligence',
+    description:
+      'Customers send voice notes? Our AI transcribes them to text, extracts action items, and logs everything \u2014 so nothing falls through the cracks, even when you are busy.',
+    href: '/platform/features/intelligence-suite',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+      </svg>
+    ),
+  },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -93,14 +170,17 @@ const crmTiers = [
     name: 'Starter',
     price: '\u20A650,000',
     period: '/month',
-    description: 'Perfect for small businesses getting started with WhatsApp marketing.',
+    description: 'Everything you need to start managing customers on WhatsApp.',
     features: [
       'Up to 1,000 contacts',
       '5 active campaigns',
+      'WhatsApp inbox & quick replies',
+      'Contact management with Nigerian fields',
+      'Product catalogue',
+      'Sales pipeline',
       'Basic analytics dashboard',
+      'Broadcast messaging',
       'Email support',
-      'WhatsApp inbox',
-      '3 campaign templates',
     ],
     popular: false,
   },
@@ -108,15 +188,23 @@ const crmTiers = [
     name: 'Professional',
     price: '\u20A6120,000',
     period: '/month',
-    description: 'For growing businesses that need automation and AI-powered engagement.',
+    description: 'Run your entire business from WhatsApp \u2014 finances, inventory, and intelligence included.',
     features: [
       'Up to 10,000 contacts',
       'Unlimited campaigns',
+      'Everything in Starter, plus:',
+      'Debt & credit book',
+      'Invoice & quotation system',
+      'Inventory tracking with alerts',
+      'Installment plan management',
+      'Customer trust scores',
+      'Voice note transcription',
+      'Receipt scanner (AI-powered)',
+      'Price negotiation tracking',
       'AI-powered chatbot',
       'All 14 campaign templates',
       'Advanced analytics with RFM scoring',
       'Priority support',
-      'Smart contact import (all methods)',
     ],
     popular: true,
   },
@@ -124,15 +212,20 @@ const crmTiers = [
     name: 'Business',
     price: '\u20A6250,000',
     period: '/month',
-    description: 'For established businesses that need the full platform with dedicated support.',
+    description: 'The complete Business Growth Engine with loyalty, referrals, AI insights, and dedicated support.',
     features: [
       'Unlimited contacts',
-      'All features included',
+      'Everything in Professional, plus:',
+      'Loyalty programme (4 tiers)',
+      'Referral programme with rewards',
+      'AI business insights & recommendations',
+      'Growth funnel engine',
+      'E-commerce integrations (Shopify, WooCommerce)',
       'Dedicated account manager',
       'Custom integrations',
       'Multi-branch support',
-      'Custom chatbot training',
-      'API access',
+      'WhatsApp ban protection',
+      'Quarterly strategy reviews',
     ],
     popular: false,
   },
@@ -152,6 +245,14 @@ const comparisonRows = [
   { feature: 'Gamified referral programme', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
   { feature: 'RFM customer scoring', m4e: true, siteti: false, respondio: true, wati: false, trengo: false },
   { feature: 'Multi-channel (WhatsApp + Email + SMS)', m4e: true, siteti: true, respondio: true, wati: true, trengo: true },
+  { feature: 'Built-in debt & credit book', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Invoice & quotation generation', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Inventory tracking with alerts', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Customer trust scoring', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'AI business insights', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Loyalty & referral programme', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Voice note transcription', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
+  { feature: 'Receipt scanning (AI-powered)', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
   { feature: 'Starting price (monthly)', m4e: '\u20A650k', siteti: '\u20A615k', respondio: '$79', wati: '$49', trengo: '\u20AC99' },
 ]
 
@@ -195,6 +296,26 @@ const faqs = [
     q: 'What does RFM scoring mean?',
     a: 'RFM stands for Recency, Frequency, and Monetary value. It is a method of categorising your customers based on how recently they bought from you, how often they buy, and how much they spend. The platform uses this scoring automatically to help you identify your best customers, at-risk customers, and dormant customers — so you can send the right message to the right person.',
   },
+  {
+    q: 'What is the Debt & Credit Book?',
+    a: 'The Debt & Credit Book tracks who owes you and who you owe. Record credit sales, loans, and advance payments. Set automatic WhatsApp reminders for overdue balances. Accept partial payments and see your total outstanding balance at a glance. Available on the Professional plan and above.',
+  },
+  {
+    q: 'Can I create invoices from the CRM?',
+    a: 'Yes. Create professional invoices, quotations, proforma invoices, receipts, and credit notes directly from the platform. Send them to customers via WhatsApp with one click. The system tracks payment status automatically and links payments to your debt book.',
+  },
+  {
+    q: 'How does the Customer Trust Score work?',
+    a: 'Every customer receives a score from 0 to 100 based on payment speed, order frequency, spending, communication responsiveness, referrals, and return history. The score updates automatically as you interact with customers. It helps you decide who gets credit, who needs follow-up, and who your most valuable customers are.',
+  },
+  {
+    q: 'What are AI Business Insights?',
+    a: 'The system analyses your sales, customers, inventory, and payment data to spot trends, risks, and opportunities. It tells you things like \"Your Tuesday sales dropped 30% this month\" or \"Customer X has not ordered in 45 days\" or \"Stock of Product Y will run out in 5 days\". Think of it as a business analyst that never sleeps.',
+  },
+  {
+    q: 'How does the Loyalty Programme work?',
+    a: 'Customers earn points for purchases, referrals, and reviews. Four tiers \u2014 Bronze, Silver, Gold, and Platinum \u2014 unlock increasing discounts and benefits. You configure the rules: how many points per naira spent, what rewards are available, and when points expire. Everything runs automatically.',
+  },
 ]
 
 /* ================================================================== */
@@ -211,7 +332,7 @@ export default function PlatformPage() {
           <ScrollReveal>
             <div className="text-center max-w-4xl mx-auto">
               <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-6">
-                Built In-House &middot; 14 Campaign Templates &middot; AI Powered
+                Built In-House &middot; Business Growth Engine &middot; AI Powered
               </span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight font-heading mb-6">
                 The Customer{' '}
@@ -253,10 +374,10 @@ export default function PlatformPage() {
                     When we started delivering marketing services for Nigerian businesses, we quickly discovered that the available tools were not designed for this market. Global platforms assumed customers use email as their primary channel. They did not understand Nigerian Pidgin. They had no concept of importing contacts from a handwritten exercise book.
                   </p>
                   <p>
-                    So we built our own. The Customer Reactivation Manager is a WhatsApp-first Customer Relationship Management (CRM) platform with Artificial Intelligence (AI) automation, designed from the ground up for how Nigerian businesses actually operate.
+                    So we built our own. The Customer Reactivation Manager started as a WhatsApp-first CRM — and has evolved into a complete Business Growth Engine. Beyond marketing, it now manages your finances with a built-in debt book and invoice system, tracks your inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate.
                   </p>
                   <p className="font-semibold text-neutral-800">
-                    We did not buy or rent a CRM. We built one because the market needs more effective tools for Nigerian businesses to thrive.
+                    We did not buy or rent a CRM. We built a complete Business Growth Engine because Nigerian businesses deserve tools that do more than just send messages.
                   </p>
                 </div>
               </div>
@@ -293,10 +414,10 @@ export default function PlatformPage() {
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
                 Everything You Need to{' '}
-                <span className="gradient-text-light">Reactivate and Grow</span>
+                <span className="gradient-text-light">Run and Grow Your Business</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                Six core capabilities designed to help Nigerian businesses turn dormant customers into active revenue — and keep them coming back.
+                Thirteen powerful capabilities designed to help Nigerian businesses turn dormant customers into active revenue — and keep them coming back.
               </p>
             </div>
           </ScrollReveal>
@@ -642,11 +763,11 @@ export default function PlatformPage() {
             {
               '@context': 'https://schema.org',
               '@type': 'SoftwareApplication',
-              name: 'Customer Reactivation Manager',
+              name: 'Business Growth Engine \u2014 Customer Reactivation Manager',
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Web',
               description:
-                'A WhatsApp-first Customer Relationship Management platform built by Marketing4Effect for Nigerian businesses. Features AI-powered chatbot, 14 campaign templates, smart contact import, and ban protection.',
+                'A WhatsApp-first Business Growth Engine built by Marketing4Effect for Nigerian businesses. Features financial tools (debt book, invoicing), inventory tracking, customer trust scoring, loyalty programmes, AI business insights, voice note transcription, 14 campaign templates, and ban protection.',
               offers: [
                 {
                   '@type': 'Offer',
