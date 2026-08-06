@@ -53,21 +53,21 @@ export const content = {
   // ===========================================================================
   home: {
     hero: {
-      headlineLine1: 'We Make Businesses',
+      headlineLine1: 'We Make Customers',
       headlineLine2: 'that Need You,',
       headlineLine3: 'Know You',
-      subtitle: 'AI-Powered marketing with compounding effect.',
-      subtitleLine2: 'Satisfied customers drive the next wave of growth - automatically!',
+      subtitle: 'We are a digital marketing agency that helps Nigerian businesses find more customers — and make every satisfied customer tell others about you.',
+      subtitleLine2: 'We bring back your old customers, build your online presence, and set up systems that keep your business growing — bigger and faster, every month.',
       ctaPrimary: 'See How This Works',
       ctaSecondary: 'Book a Call',
       imageAlt: 'African business professionals in modern office',
       // trustIndicators removed per user request (golden text above hero title)
       trustIndicators: [] as readonly string[],
       badges: [
-        { label: 'Revenue Before Ad Spend' },
-        { label: 'Self-Reinforcing Systems' },
-        { label: 'Compounding Returns' },
-        { label: 'Measurable Outcomes' },
+        { label: 'Earn Before You Spend on Ads' },
+        { label: 'Growth That Keeps Multiplying' },
+        { label: 'Bigger Returns Every Month' },
+        { label: 'Results You Can See and Measure' },
         { label: 'Powered by Our Own Technology' },
       ],
     },
@@ -78,7 +78,7 @@ export const content = {
       headline: 'Built on Technology',
       headlineHighlight: 'We Created',
       description:
-        'We don\'t rent tools — we built our own. The Customer Reactivation Manager — our Business Growth Engine — powers every campaign, every automation, and every client interaction.',
+        'We don\'t rent tools — we built our own. The M4E Business Growth Engine powers every campaign, every automation, and every client interaction.',
       cards: [
         {
           title: 'WhatsApp Inbox',
@@ -502,7 +502,7 @@ export const content = {
         'Most marketing operations make a simple but expensive assumption: you must continuously pay to find new customers, and each one costs as much as the last. That is linear growth — spend more, get proportionally more.',
         '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It starts with reactivating existing customers — generating revenue at minimal advertising cost. That revenue funds the campaigns that attract new customers. Those newer customers are themselves turned into satisfied customers, feeding the next cycle. The system gets stronger — and bigger — with each turn.',
         'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “self-reinforcing marketing loop”. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to exponential growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
-        'To deliver on this vision, we built our own technology — the Customer Reactivation Manager, now evolved into a complete Business Growth Engine. A WhatsApp-first platform that goes beyond marketing: it manages your finances with a built-in debt book and invoice system, tracks inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
+        'To deliver on this vision, we built our own technology — the M4E Business Growth Engine. A WhatsApp-first platform that goes beyond marketing: it manages your finances with a built-in debt book and invoice system, tracks inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
         'We are eager to help your business along the path of exponential growth!',
       ],
       ctaText: 'Start a call',
@@ -540,7 +540,7 @@ export const content = {
         {
           title: 'Precision Over Volume',
           description:
-            'We built our own Customer Reactivation Manager — a WhatsApp-first Business Growth Engine with Artificial Intelligence automation, financial tools, inventory tracking, and customer intelligence — to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive — because it produces better outcomes for your investment.',
+            'We built our own M4E Business Growth Engine — a WhatsApp-first platform with Artificial Intelligence automation, financial tools, inventory tracking, and customer intelligence — to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive — because it produces better outcomes for your investment.',
         },
       ],
     },
@@ -572,7 +572,7 @@ export const content = {
         {
           title: 'Proprietary Technology',
           description:
-            'We built the tools we use. Our Customer Reactivation Manager is not rented from a third party — it is a WhatsApp-first Business Growth Engine designed specifically for Nigerian businesses, with Artificial Intelligence automation, financial management, inventory tracking, customer trust scoring, loyalty programmes, and local payment integration.',
+            'We built the tools we use. Our Business Growth Engine is not rented from a third party — it is a WhatsApp-first Business Growth Engine designed specifically for Nigerian businesses, with Artificial Intelligence automation, financial management, inventory tracking, customer trust scoring, loyalty programmes, and local payment integration.',
         },
       ],
     },

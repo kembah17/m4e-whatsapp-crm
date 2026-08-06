@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'WhatsApp Inbox & Messaging | Customer Reactivation Manager | Marketing4Effect',
+  title: 'WhatsApp Inbox & Messaging | Business Growth Engine | Marketing4Effect',
   description: 'A unified WhatsApp inbox for all your business conversations. Quick replies, message templates, media sharing, and team collaboration — built for Nigerian businesses.',
 }
 
@@ -298,7 +298,7 @@ export default function FeaturePage() {
           <ScrollReveal>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-6">
               Ready to Try the 
-              <span className="gradient-text-light">Customer Reactivation Manager?</span>
+              <span className="gradient-text-light">Business Growth Engine?</span>
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               Start your free trial today or book a call to see how it works for your business.

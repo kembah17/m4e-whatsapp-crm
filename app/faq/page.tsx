@@ -170,24 +170,24 @@ const funnelFAQs = [
 
 const platformFAQs = [
   {
-    question: 'What is the Customer Reactivation Manager?',
+    question: 'What is the Business Growth Engine?',
     answer:
-      'The Customer Reactivation Manager is a WhatsApp-first CRM (Customer Relationship Management) platform built by Marketing4Effect. It helps Nigerian businesses manage customer conversations, run reactivation campaigns, and automate follow-ups — all through WhatsApp, the channel your customers already use every day. Think of it as your business command centre for customer relationships.',
+      'The Business Growth Engine is a WhatsApp-first CRM (Customer Relationship Management) platform built by Marketing4Effect. It helps Nigerian businesses manage customer conversations, run reactivation campaigns, and automate follow-ups — all through WhatsApp, the channel your customers already use every day. Think of it as your business command centre for customer relationships.',
   },
   {
     question: 'Can I use the CRM without buying a marketing package?',
     answer:
-      'Yes. The Customer Reactivation Manager is available as a standalone product with three plans: Starter at ₦50,000 per month (up to 1,000 contacts), Professional at ₦120,000 per month (up to 10,000 contacts with AI chatbot), and Business at ₦250,000 per month (unlimited contacts with dedicated support). However, if you purchase any M4E service package, full CRM access is included at no extra cost.',
+      'Yes. The Business Growth Engine is available as a standalone product with three plans: Starter at ₦50,000 per month (up to 1,000 contacts), Professional at ₦120,000 per month (up to 10,000 contacts with AI chatbot), and Business at ₦250,000 per month (unlimited contacts with dedicated support). However, if you purchase any M4E service package, full CRM access is included at no extra cost.',
   },
   {
-    question: 'How is the Customer Reactivation Manager different from Siteti, Respond.io, or WATI?',
+    question: 'How is the Business Growth Engine different from Siteti, Respond.io, or WATI?',
     answer:
       'Three key differences. First, it was built specifically for Nigerian businesses — it understands Nigerian Pidgin English, integrates with Nigerian payment systems, and is priced in Naira. Second, it includes 14 ready-made campaign templates designed for Nigerian buying patterns, so you can launch a win-back or birthday campaign in minutes. Third, it has a unique WhatsApp Import Bridge that lets you send your customer contacts directly via WhatsApp — no spreadsheets or technical skills needed.',
   },
   {
     question: 'Does the CRM work with my existing WhatsApp Business number?',
     answer:
-      'Yes. The Customer Reactivation Manager connects to your existing WhatsApp Business number through the official WhatsApp Business API (Application Programming Interface). This means you keep your current number and all your existing conversations. The setup process takes about 24 to 48 hours, and our team handles the technical configuration for you.',
+      'Yes. The Business Growth Engine connects to your existing WhatsApp Business number through the official WhatsApp Business API (Application Programming Interface). This means you keep your current number and all your existing conversations. The setup process takes about 24 to 48 hours, and our team handles the technical configuration for you.',
   },
   {
     question: 'How do I import my existing customer data into the platform?',

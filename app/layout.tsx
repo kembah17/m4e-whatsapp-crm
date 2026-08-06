@@ -21,11 +21,11 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Marketing4Effect — We Make Businesses That Need You, Know You',
+    default: 'Marketing4Effect — We Help Nigerian Businesses Find and Keep More Customers',
     template: '%s | Marketing4Effect',
   },
   description:
-    'Marketing4Effect helps businesses get found by the right customers through clear strategy, strong online presence, and measurable results.',
+    'Marketing4Effect is a digital marketing agency for Nigerian businesses. We bring back your old customers, build your online presence, and set up systems that keep your business growing bigger every month.',
   keywords: [
     'online marketing',
     'digital marketing Nigeria',
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     'Marketing4Effect',
   ],
   openGraph: {
-    title: 'Marketing4Effect — We Make Businesses That Need You, Know You',
+    title: 'Marketing4Effect — We Help Nigerian Businesses Find and Keep More Customers',
     description:
-      'Clear strategy. Strong presence. Real customers. Measurable growth.',
+      'We bring back your old customers, build your online presence, and set up systems that keep your business growing bigger every month.',
     type: 'website',
     locale: 'en_NG',
   },

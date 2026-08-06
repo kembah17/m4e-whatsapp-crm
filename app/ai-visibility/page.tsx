@@ -697,7 +697,7 @@ export default function AIVisibilityPage() {
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-600 mt-6">
                 Marketing4Effect does not rent tools from third parties — we built our own.
-                The Customer Reactivation Manager is a WhatsApp-first CRM (Customer Relationship
+                The Business Growth Engine is a WhatsApp-first CRM (Customer Relationship
                 Management) platform with AI (Artificial Intelligence) automation, designed
                 specifically for Nigerian businesses.
               </p>
@@ -708,7 +708,7 @@ export default function AIVisibilityPage() {
             {[
               {
                 label: 'Platform',
-                value: 'Customer Reactivation Manager',
+                value: 'Business Growth Engine',
                 detail: 'WhatsApp-first CRM with AI-powered automation, built in-house by Marketing4Effect',
               },
               {
@@ -760,7 +760,7 @@ export default function AIVisibilityPage() {
                 <p className="text-base leading-relaxed text-neutral-700 mb-4">
                   Off-the-shelf tools were not designed for Nigerian businesses. They do not
                   understand Pidgin English, they do not integrate with Nigerian payment systems,
-                  and they are priced in dollars. We built the Customer Reactivation Manager
+                  and they are priced in dollars. We built the Business Growth Engine
                   because the market needs more effective tools for Nigerian businesses to thrive.
                 </p>
                 <Link href="/platform" className="btn-gold">

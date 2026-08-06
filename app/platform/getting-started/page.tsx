@@ -3,11 +3,11 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Get Started with the Customer Reactivation Manager | Marketing4Effect',
+  title: 'Get Started with the Business Growth Engine | Marketing4Effect',
   description:
     'Set up your WhatsApp-first CRM platform. Learn about Meta Business Verification, WhatsApp API setup, and CRM pricing plans. Start managing customer relationships today.',
   openGraph: {
-    title: 'Get Started with the Customer Reactivation Manager',
+    title: 'Get Started with the Business Growth Engine',
     description:
       'Everything you need to set up your WhatsApp-first CRM. Meta verification, API setup, and pricing — all explained.',
   },
@@ -107,7 +107,7 @@ const apiSetupSteps = [
   {
     step: '04',
     title: 'CRM Configuration & Testing',
-    description: 'Your Customer Reactivation Manager is configured with your branding, chatbot knowledge base, and campaign templates. We run test messages before going live.',
+    description: 'Your Business Growth Engine is configured with your branding, chatbot knowledge base, and campaign templates. We run test messages before going live.',
     duration: '1\u20132 days',
   },
 ]
@@ -183,7 +183,7 @@ export default function PlatformGettingStartedPage() {
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
               Get Started with the{' '}
-              <span className="gradient-text-light">Customer Reactivation Manager</span>
+              <span className="gradient-text-light">Business Growth Engine</span>
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto mb-8">
               Your WhatsApp-first CRM platform, purpose-built for Nigerian businesses.
@@ -451,7 +451,7 @@ export default function PlatformGettingStartedPage() {
               <span className="gradient-text-light">CRM?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Talk to our team about getting your Customer Reactivation Manager
+              Talk to our team about getting your Business Growth Engine
               configured and connected. We\u2019ll guide you through every step.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

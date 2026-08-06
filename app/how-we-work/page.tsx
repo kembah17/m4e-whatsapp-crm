@@ -385,11 +385,11 @@ export default function HowWeWorkPage() {
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
                 Powered by the{' '}
-                <span className="gradient-text">Customer Reactivation Manager</span>
+                <span className="gradient-text">Business Growth Engine</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-600 max-w-2xl mx-auto mt-6">
                 We did not rent a CRM (Customer Relationship Management) platform — we built one.
-                The Customer Reactivation Manager is a WhatsApp-first platform with Artificial Intelligence
+                The Business Growth Engine is a WhatsApp-first platform with Artificial Intelligence
                 automation, designed specifically for how Nigerian businesses actually operate.
               </p>
             </div>

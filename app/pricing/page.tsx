@@ -447,7 +447,7 @@ export default function PricingPage() {
                 <span className="gradient-text-light">CRM Platform?</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mt-6">
-                Use the Customer Reactivation Manager on its own — without a full marketing package.
+                Use the Business Growth Engine on its own — without a full marketing package.
                 All the tools your business needs to manage WhatsApp conversations, run campaigns, and grow customer relationships.
               </p>
             </div>

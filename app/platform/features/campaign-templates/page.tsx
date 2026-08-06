@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: '14 Ready-Made Campaign Templates | Customer Reactivation Manager | Marketing4Effect',
+  title: '14 Ready-Made Campaign Templates | Business Growth Engine | Marketing4Effect',
   description: '14 pre-built WhatsApp campaign templates for Nigerian businesses. Win-back, birthday, abandoned cart, seasonal promotions, and more — just customise and launch.',
 }
 
@@ -314,7 +314,7 @@ export default function FeaturePage() {
           <ScrollReveal>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-6">
               Ready to Try the 
-              <span className="gradient-text-light">Customer Reactivation Manager?</span>
+              <span className="gradient-text-light">Business Growth Engine?</span>
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               Start your free trial today or book a call to see how it works for your business.

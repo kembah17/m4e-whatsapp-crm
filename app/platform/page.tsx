@@ -235,25 +235,29 @@ const crmTiers = [
 /*  Competitor comparison data                                         */
 /* ------------------------------------------------------------------ */
 const comparisonRows = [
-  { feature: 'Built for Nigerian businesses', m4e: true, siteti: true, respondio: false, wati: false, trengo: false },
-  { feature: 'Nigerian Pidgin AI chatbot', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'WhatsApp contact import bridge', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Photo import (AI reads handwritten lists)', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Built-in ban protection engine', m4e: true, siteti: false, respondio: false, wati: true, trengo: false },
-  { feature: '14 ready-made campaign templates', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Satisfaction-gated review collection', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Gamified referral programme', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'RFM customer scoring', m4e: true, siteti: false, respondio: true, wati: false, trengo: false },
-  { feature: 'Multi-channel (WhatsApp + Email + SMS)', m4e: true, siteti: true, respondio: true, wati: true, trengo: true },
-  { feature: 'Built-in debt & credit book', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Invoice & quotation generation', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Inventory tracking with alerts', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Customer trust scoring', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'AI business insights', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Loyalty & referral programme', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Voice note transcription', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Receipt scanning (AI-powered)', m4e: true, siteti: false, respondio: false, wati: false, trengo: false },
-  { feature: 'Starting price (monthly)', m4e: '\u20A650k', siteti: '\u20A615k', respondio: '$79', wati: '$49', trengo: '\u20AC99' },
+  { feature: 'Built for Nigerian businesses', m4e: true, go4whatsup: true, siteti: true, respondio: false, wati: false },
+  { feature: 'Nigerian Pidgin AI chatbot', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'WhatsApp contact import bridge', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Photo import (AI reads handwritten lists)', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Built-in ban protection engine', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: true },
+  { feature: '14 ready-made campaign templates', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Satisfaction-gated review collection', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Gamified referral programme', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'RFM customer scoring', m4e: true, go4whatsup: false, siteti: false, respondio: true, wati: false },
+  { feature: 'Multi-channel (WhatsApp + Email + SMS)', m4e: true, go4whatsup: true, siteti: true, respondio: true, wati: true },
+  { feature: 'Built-in debt & credit book', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Invoice & quotation generation', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Inventory tracking with alerts', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Customer trust scoring', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'AI business insights', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Loyalty & referral programme', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Voice note transcription', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Receipt scanning (AI-powered)', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Offline payment tracking (bank transfer, POS, cash)', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Deal pipeline with physical stage support', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Support desk with SLA tracking', m4e: true, go4whatsup: false, siteti: false, respondio: false, wati: false },
+  { feature: 'Two-factor authentication (2FA)', m4e: true, go4whatsup: false, siteti: false, respondio: true, wati: true },
+  { feature: 'Starting price (monthly)', m4e: '₦50k', go4whatsup: '₦15k', siteti: '₦15k', respondio: '$79', wati: '$49' },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -261,16 +265,16 @@ const comparisonRows = [
 /* ------------------------------------------------------------------ */
 const faqs = [
   {
-    q: 'What is the Customer Reactivation Manager?',
-    a: 'The Customer Reactivation Manager is a WhatsApp-first Customer Relationship Management (CRM) platform built by Marketing4Effect. It helps Nigerian businesses re-engage dormant customers, automate WhatsApp marketing campaigns, and grow revenue — all from one dashboard.',
+    q: 'What is the M4E Business Growth Engine?',
+    a: 'The M4E Business Growth Engine is a WhatsApp-first platform built by Marketing4Effect with 16 integrated subsystems. It combines customer messaging, AI chatbot, campaign automation, financial tools (debt book, invoicing), inventory tracking, customer trust scoring, loyalty programmes, and business intelligence — all from one dashboard. It goes far beyond a traditional CRM.',
   },
   {
-    q: 'How is it different from Siteti, Respond.io, or WATI?',
-    a: 'Unlike global platforms, the Customer Reactivation Manager was built specifically for Nigerian businesses. It understands Nigerian Pidgin English, includes a WhatsApp contact import bridge (send contacts via WhatsApp instead of uploading files), has built-in ban protection, and comes with 14 ready-made campaign templates designed for Nigerian market conditions.',
+    q: 'How is it different from Go4whatsup, Siteti, Respond.io, or WATI?',
+    a: 'Unlike other platforms, the M4E Business Growth Engine was built specifically for Nigerian businesses. It understands Nigerian Pidgin English, includes a WhatsApp contact import bridge, has built-in ban protection, and comes with 14 ready-made campaign templates. But it also goes beyond messaging — with a built-in debt book, invoice system, inventory tracking, customer trust scoring, loyalty programmes, and AI business insights that no competitor offers.',
   },
   {
     q: 'Can I use it without buying a marketing package?',
-    a: 'Yes. The Customer Reactivation Manager is available as a standalone product starting at \u20A650,000 per month. You do not need to purchase any of our marketing service packages to use it. However, every M4E service package includes full CRM access at no extra cost.',
+    a: 'Yes. The M4E Business Growth Engine is available as a standalone product starting at \u20A650,000 per month. You do not need to purchase any of our marketing service packages to use it. However, every M4E service package includes full CRM access at no extra cost.',
   },
   {
     q: 'Does it work with my existing WhatsApp Business number?',
@@ -374,7 +378,7 @@ export default function PlatformPage() {
                     When we started delivering marketing services for Nigerian businesses, we quickly discovered that the available tools were not designed for this market. Global platforms assumed customers use email as their primary channel. They did not understand Nigerian Pidgin. They had no concept of importing contacts from a handwritten exercise book.
                   </p>
                   <p>
-                    So we built our own. The Customer Reactivation Manager started as a WhatsApp-first CRM — and has evolved into a complete Business Growth Engine. Beyond marketing, it now manages your finances with a built-in debt book and invoice system, tracks your inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate.
+                    So we built our own. The M4E Business Growth Engine started as a WhatsApp-first CRM — and has evolved into a complete platform with 16 integrated subsystems. Beyond marketing, it now manages your finances with a built-in debt book and invoice system, tracks your inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate.
                   </p>
                   <p className="font-semibold text-neutral-800">
                     We did not buy or rent a CRM. We built a complete Business Growth Engine because Nigerian businesses deserve tools that do more than just send messages.
@@ -462,7 +466,7 @@ export default function PlatformPage() {
                 <span className="gradient-text">All Three Packages</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-600">
-                Every Marketing4Effect client gets full access to the Customer Reactivation Manager as part of their service package — at no extra cost.
+                Every Marketing4Effect client gets full access to the M4E Business Growth Engine as part of their service package — at no extra cost.
               </p>
             </div>
           </ScrollReveal>
@@ -535,7 +539,7 @@ export default function PlatformPage() {
                 <span className="gradient-text-light">CRM?</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                Use the Customer Reactivation Manager on its own — no marketing package required. Or get it free with any M4E service package.
+                Use the M4E Business Growth Engine on its own — no marketing package required. Or get it free with any M4E service package.
               </p>
             </div>
           </ScrollReveal>
@@ -647,18 +651,18 @@ export default function PlatformPage() {
                 <thead>
                   <tr className="border-b-2 border-neutral-200">
                     <th className="text-left py-4 pr-4 font-semibold text-neutral-900">Feature</th>
-                    <th className="text-center py-4 px-3 font-semibold text-accent-600 bg-accent-50/50 rounded-t-lg">M4E CRM</th>
+                    <th className="text-center py-4 px-3 font-semibold text-accent-600 bg-accent-50/50 rounded-t-lg">M4E BGE</th>
+                    <th className="text-center py-4 px-3 font-semibold text-neutral-600">Go4whatsup</th>
                     <th className="text-center py-4 px-3 font-semibold text-neutral-600">Siteti</th>
                     <th className="text-center py-4 px-3 font-semibold text-neutral-600">Respond.io</th>
                     <th className="text-center py-4 px-3 font-semibold text-neutral-600">WATI</th>
-                    <th className="text-center py-4 px-3 font-semibold text-neutral-600">Trengo</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comparisonRows.map((row, i) => (
                     <tr key={i} className="border-b border-neutral-100">
                       <td className="py-3.5 pr-4 text-neutral-700">{row.feature}</td>
-                      {(['m4e', 'siteti', 'respondio', 'wati', 'trengo'] as const).map((col) => (
+                      {(['m4e', 'go4whatsup', 'siteti', 'respondio', 'wati'] as const).map((col) => (
                         <td
                           key={col}
                           className={`text-center py-3.5 px-3 ${col === 'm4e' ? 'bg-accent-50/50 font-medium' : ''}`}
@@ -739,7 +743,7 @@ export default function PlatformPage() {
               <span className="gradient-text">Dormant Customers?</span>
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-600 max-w-2xl mx-auto mb-10">
-              Book a call and we will show you exactly how the Customer Reactivation Manager can work for your business. No obligation. No pressure.
+              Book a call and we will show you exactly how the M4E Business Growth Engine can work for your business. No obligation. No pressure.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/book" className="btn-gold">
@@ -763,7 +767,7 @@ export default function PlatformPage() {
             {
               '@context': 'https://schema.org',
               '@type': 'SoftwareApplication',
-              name: 'Business Growth Engine \u2014 Customer Reactivation Manager',
+              name: 'M4E Business Growth Engine',
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Web',
               description:
