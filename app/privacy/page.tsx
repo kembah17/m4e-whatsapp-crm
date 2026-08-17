@@ -32,10 +32,10 @@ export default function PrivacyPolicyPage() {
             <p className="mt-2">
               <strong className="text-white">Contact:</strong>{" "}
               <a
-                href="mailto:hello@marketing4effect.com"
+                href="mailto:info@marketing4effect.com"
                 className="text-[#c9a84c] hover:underline"
               >
-                hello@marketing4effect.com
+                info@marketing4effect.com
               </a>
             </p>
           </section>
@@ -254,10 +254,10 @@ export default function PrivacyPolicyPage() {
             <p className="mt-2">
               To exercise any of these rights, contact us at{" "}
               <a
-                href="mailto:hello@marketing4effect.com"
+                href="mailto:info@marketing4effect.com"
                 className="text-[#c9a84c] hover:underline"
               >
-                hello@marketing4effect.com
+                info@marketing4effect.com
               </a>
               . We will respond within 30 days.
             </p>
@@ -341,10 +341,10 @@ export default function PrivacyPolicyPage() {
               <p>
                 Email:{" "}
                 <a
-                  href="mailto:hello@marketing4effect.com"
+                  href="mailto:info@marketing4effect.com"
                   className="text-[#c9a84c] hover:underline"
                 >
-                  hello@marketing4effect.com
+                  info@marketing4effect.com
                 </a>
               </p>
               <p>
