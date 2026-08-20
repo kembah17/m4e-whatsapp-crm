@@ -5,7 +5,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 export const metadata: Metadata = {
   title: 'Industries We Serve — Marketing for Nigerian Businesses',
   description:
-    'Marketing4Effect serves Nigerian businesses in retail, FMCG, healthcare, real estate, B2B services, and hospitality with self-reinforcing marketing systems.',
+    'Marketing4Effect serves Nigerian businesses in retail, FMCG, healthcare, real estate, B2B services, hospitality, agriculture, and manufacturing with self-reinforcing marketing systems and the Business Growth Engine.',
 }
 
 /* ------------------------------------------------------------------ */
@@ -19,11 +19,11 @@ const industriesSchema = [
     provider: {
       '@type': 'ProfessionalService',
       name: 'Marketing4Effect',
-      url: 'https://marketing4effect.vercel.app',
+      url: 'https://marketing4effect.com',
     },
     name: 'Digital Marketing Services for Nigerian Businesses',
     description:
-      'Self-reinforcing marketing systems for Nigerian mid-market businesses across retail, FMCG, healthcare, real estate, B2B services, and hospitality.',
+      'Self-reinforcing marketing systems for Nigerian mid-market businesses across retail, FMCG, healthcare, real estate, B2B services, hospitality, agriculture, and manufacturing.',
     areaServed: { '@type': 'Country', name: 'Nigeria' },
     serviceType: [
       'Customer Reactivation',
@@ -31,6 +31,8 @@ const industriesSchema = [
       'Digital Marketing',
       'Growth Campaigns',
       'Marketing Automation',
+      'WhatsApp Business Marketing',
+      'Business Growth Engine',
     ],
   },
   {
@@ -41,13 +43,13 @@ const industriesSchema = [
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://marketing4effect.vercel.app',
+        item: 'https://marketing4effect.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Industries',
-        item: 'https://marketing4effect.vercel.app/industries',
+        item: 'https://marketing4effect.com/industries',
       },
     ],
   },
@@ -92,7 +94,19 @@ const industries = [
     icon: '\ud83c\udfe8',
     title: 'Hospitality & Events',
     description:
-      'Hotels, restaurants, and event venues thrive on repeat visits and word-of-mouth. Our reactivation and referral systems turn one-time guests into loyal advocates who bring their networks. Powered by the Business Growth Engine — our Business Growth Engine with a loyalty programme that rewards repeat visits, inventory tracking for supplies and consumables, a receipt scanner for expense management, and ready-made campaign templates for booking confirmations, guest experience, and loyalty rewards.',
+      'Hotels, restaurants, and event venues thrive on repeat visits and word-of-mouth. Our reactivation and referral systems turn one-time guests into loyal advocates who bring their networks. Powered by the Business Growth Engine — with a loyalty programme that rewards repeat visits, operational pipelines for reservations and event management, inventory tracking for supplies and consumables, and ready-made campaign templates for booking confirmations, guest experience, and loyalty rewards.',
+  },
+  {
+    icon: '🌾',
+    title: 'Agriculture & Agro-Allied',
+    description:
+      'From agro-input dealers to processors and farm equipment suppliers, Nigerian agriculture runs on relationships and trust. Our system helps agribusinesses reactivate seasonal buyers, manage distributor networks, and build loyalty across planting cycles. Powered by the Business Growth Engine — with operational pipelines for order fulfilment and supply chain tracking, a debt book for credit sales common in agriculture, seasonal campaign templates for planting and harvest periods, and WhatsApp-first communication that reaches farmers where they already are.',
+  },
+  {
+    icon: '🏭',
+    title: 'Manufacturing',
+    description:
+      'Nigerian manufacturers selling to distributors, retailers, or directly to businesses benefit from systematic relationship management and reactivation. We help manufacturers build repeat order systems and strengthen distributor loyalty. Powered by the Business Growth Engine — with operational pipelines for production orders and quality control, a debt book for managing distributor credit, inventory tracking for raw materials and finished goods, and ready-made campaign templates for new product announcements, reorder reminders, and distributor engagement.',
   },
 ]
 
@@ -180,36 +194,29 @@ export default function IndustriesPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* INDUSTRY DISCLAIMER                                          */}
+      {/* INDUSTRY NOTE                                                */}
       {/* ============================================================ */}
       <section className="section-light py-12 border-t border-neutral-100">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
-            <div className="rounded-2xl p-8 bg-amber-50 border border-amber-200/60">
+            <div className="rounded-2xl p-8 bg-primary-50 border border-primary-200/60">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 text-2xl">⚠️</div>
+                <div className="flex-shrink-0 text-2xl">💡</div>
                 <div>
                   <h3 className="text-lg font-semibold font-heading text-neutral-900 mb-3">
-                    A Note on Heavy Industry &amp; Manufacturing
+                    Don&apos;t See Your Industry?
                   </h3>
                   <p className="text-base leading-relaxed text-neutral-700 mb-3">
-                    Our marketing systems and the Business Growth Engine are designed for
-                    businesses that sell directly to consumers or other businesses through
-                    relationship-driven channels — retail, services, hospitality, healthcare,
-                    and similar industries.
-                  </p>
-                  <p className="text-base leading-relaxed text-neutral-700 mb-3">
-                    If your business operates in heavy-duty manufacturing, industrial equipment,
-                    oil and gas, large-scale construction, or similar sectors where sales cycles
-                    are driven primarily by tenders, procurement processes, or government contracts,
-                    our approach may not be the best fit.
+                    Our marketing systems and the Business Growth Engine adapt to any
+                    business that sells to customers or other businesses through
+                    relationship-driven channels. If you have customers and want to
+                    grow systematically, we can help.
                   </p>
                   <p className="text-sm leading-relaxed text-neutral-600">
-                    Not sure if we are right for your industry?{' '}
                     <Link href="/book" className="text-accent-600 font-medium hover:underline">
                       Book a free strategy call
                     </Link>{' '}
-                    and we will give you an honest assessment.
+                    and we&apos;ll assess how our methodology fits your specific business.
                   </p>
                 </div>
               </div>
