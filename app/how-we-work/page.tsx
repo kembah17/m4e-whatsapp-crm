@@ -24,7 +24,7 @@ const howWeWorkSchema = [
         '@type': 'HowToStep',
         position: 1,
         name: 'Reactivate Existing Customers',
-        text: 'Start with your existing customer database. Reactivate dormant relationships, collect structured proof, and build referral systems. Generates immediate revenue at zero ad cost.',
+        text: 'Start with your existing customer database. Reactivate dormant relationships, collect structured proof, and build referral systems. Generates immediate revenue from customers who already trust you.',
       },
       {
         '@type': 'HowToStep',
@@ -102,7 +102,7 @@ const steps = [
     number: '01',
     title: 'Reactivate',
     description:
-      'We start with your existing customers. These people already know and trust your business. We reactivate dormant relationships, collect structured proof (reviews, testimonials), and build a referral system. This generates immediate revenue at zero ad cost.',
+      'We start with your existing customers. These people already know and trust your business. We reactivate dormant relationships, collect structured proof (reviews, testimonials), and build a referral system. This generates immediate revenue — no new advertising needed.',
   },
   {
     number: '02',
@@ -122,7 +122,7 @@ const packages = [
   {
     name: 'Package 1: Customer Reactivation',
     price: '₦2,000,000',
-    description: 'Turn your existing database into immediate revenue. Zero ad spend required.',
+    description: 'Turn your existing database into immediate revenue from customers who already trust you.',
     href: '/packages/customer-reactivation',
   },
   {
@@ -500,11 +500,11 @@ export default function HowWeWorkPage() {
               <span className="gradient-text-light">Growth System?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free 30-minute strategy call. We’ll map out exactly how the
+              Book a free 30-minute growth assessment. We’ll map out exactly how the
               self-reinforcing loop would work for your specific business.
             </p>
             <Link href="/book" className="btn-gold">
-              Book a Free Strategy Call
+              Book a Free Growth Assessment
             </Link>
           </ScrollReveal>
         </div>

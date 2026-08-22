@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s | Marketing4Effect',
   },
   description:
-    'Marketing4Effect is a digital marketing agency for Nigerian businesses. We bring back your old customers, build your online presence, and set up systems that keep your business growing bigger every month.',
+    'Marketing4Effect builds AI-powered customer growth systems for Nigerian businesses. We bring back your old customers, build your online presence, and set up systems that keep your business growing bigger every month.',
   keywords: [
     'online marketing',
     'digital marketing Nigeria',

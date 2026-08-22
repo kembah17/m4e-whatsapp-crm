@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Intelligence Suite \u2014 Trust Scores, AI Insights & Voice Intelligence | Marketing4Effect',
+  title: 'Intelligence Suite — Trust Scores, AI Insights & Voice Intelligence',
   description:
     'Customer trust scoring, AI business insights, voice note transcription, and dual analytics. Your WhatsApp CRM thinks for you.',
 }
@@ -32,7 +32,7 @@ export default function FeaturePage() {
                 <span className="gradient-text-light">Intelligence Suite</span>
               </h1>
               <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mb-10">
-                Your CRM does not just store data \u2014 it thinks. Customer trust scores tell you who to prioritise. AI insights spot trends you would miss. Voice notes become text automatically. And dual analytics show you both your marketing and operations at a glance.
+                Your CRM does not just store data — it thinks. Customer trust scores tell you who to prioritise. AI insights spot trends you would miss. Voice notes become text automatically. And dual analytics show you both your marketing and operations at a glance.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/book" className="btn-gold">Start Free Trial</Link>
@@ -71,7 +71,7 @@ export default function FeaturePage() {
             <ScrollReveal delay={160}>
               <div className="card-premium bg-white h-full">
                 <h3 className="text-lg font-semibold font-heading mb-3">Voice Note Transcription</h3>
-                <p className="text-sm leading-relaxed text-neutral-600">When customers send WhatsApp voice notes, AI transcribes them to text instantly. It also extracts action items \u2014 orders, complaints, questions \u2014 so nothing gets lost.</p>
+                <p className="text-sm leading-relaxed text-neutral-600">When customers send WhatsApp voice notes, AI transcribes them to text instantly. It also extracts action items — orders, complaints, questions — so nothing gets lost.</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={240}>
@@ -89,7 +89,7 @@ export default function FeaturePage() {
             <ScrollReveal delay={400}>
               <div className="card-premium bg-white h-full">
                 <h3 className="text-lg font-semibold font-heading mb-3">Priority Recommendations</h3>
-                <p className="text-sm leading-relaxed text-neutral-600">AI insights come with priority levels \u2014 critical, high, medium, low. The most important actions appear first so you know exactly where to focus.</p>
+                <p className="text-sm leading-relaxed text-neutral-600">AI insights come with priority levels — critical, high, medium, low. The most important actions appear first so you know exactly where to focus.</p>
               </div>
             </ScrollReveal>
           </div>

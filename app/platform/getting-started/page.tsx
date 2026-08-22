@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Get Started with the Business Growth Engine | Marketing4Effect',
+  title: 'Get Started with the Business Growth Engine',
   description:
     'Set up your WhatsApp-first CRM platform. Learn about Meta Business Verification, WhatsApp API setup, and CRM pricing plans. Start managing customer relationships today.',
   openGraph: {

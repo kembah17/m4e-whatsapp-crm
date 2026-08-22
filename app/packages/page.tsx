@@ -1,8 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { content } from '@/app/content'
 import ScrollReveal from '@/components/ScrollReveal'
 
 const c = content.packages
+
+
+export const metadata: Metadata = {
+  title: 'Marketing Packages — Customer Reactivation, Online Presence & Growth Engine',
+  description: 'Choose from three proven marketing packages: Customer Reactivation to unlock dormant revenue, Online Presence to build your digital foundation, and Growth Engine for active lead generation.',
+}
 
 export default function ServicesPage() {
   return (

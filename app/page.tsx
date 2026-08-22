@@ -28,6 +28,123 @@ const featureIcons = [
 export default function HomePage() {
   return (
     <>
+
+      {/* JSON-LD Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: `[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Marketing4Effect",
+    "alternateName": "M4E",
+    "url": "https://marketing4effect.com",
+    "logo": "https://marketing4effect.com/m4e-logo.svg",
+    "description": "AI-powered customer growth systems for established Nigerian businesses. We build technology and deliver services that help businesses acquire customers, keep them, and grow from them.",
+    "foundingDate": "2024",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Nigeria"
+    },
+    "knowsAbout": [
+      "WhatsApp Business API",
+      "Customer Reactivation",
+      "AI-Powered Marketing Automation",
+      "Nigerian Business Growth",
+      "CRM Systems",
+      "Digital Marketing"
+    ],
+    "sameAs": [],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "info@marketing4effect.com",
+      "availableLanguage": [
+        "English",
+        "Pidgin"
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Marketing4Effect",
+    "alternateName": "M4E",
+    "url": "https://marketing4effect.com",
+    "description": "AI-powered customer growth systems for established Nigerian businesses.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Marketing4Effect"
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://marketing4effect.com/faq?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Marketing4Effect",
+    "image": "https://marketing4effect.com/m4e-logo.svg",
+    "url": "https://marketing4effect.com",
+    "telephone": "+234-815-716-7093",
+    "email": "info@marketing4effect.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Abuja",
+      "addressCountry": "NG"
+    },
+    "priceRange": "₦₦₦",
+    "serviceType": [
+      "Customer Growth Systems",
+      "WhatsApp Marketing",
+      "Customer Reactivation",
+      "AI Marketing Automation"
+    ],
+    "areaServed": {
+      "@type": "Country",
+      "name": "Nigeria"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Marketing Packages",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Customer Reactivation",
+            "description": "Turn dormant customers into immediate revenue through WhatsApp-based reactivation campaigns."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Online Presence",
+            "description": "Build a conversion-engineered digital presence with website, SEO, and content strategy."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Growth Engine",
+            "description": "Active lead generation with targeted campaigns, ad management, and conversion optimization."
+          }
+        }
+      ]
+    }
+  }
+]`
+        }}
+      />
+
       {/* ================================================================ */}
       {/* HERO SECTION — Full-screen image + overlay                       */}
       {/* ================================================================ */}

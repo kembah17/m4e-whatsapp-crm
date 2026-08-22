@@ -41,7 +41,7 @@ export const content = {
       { href: '/about', label: 'About' },
       { href: '/contact', label: 'Contact Us' },
     ],
-    cta: 'Book a Call',
+    cta: 'Book a Growth Assessment',
     logoAlt: 'Marketing4Effect Logo',
     logoLine1: 'Marketing',
     logoLine2: 'Effect',
@@ -53,13 +53,13 @@ export const content = {
   // ===========================================================================
   home: {
     hero: {
-      headlineLine1: 'We Make Customers',
-      headlineLine2: 'that Need You,',
-      headlineLine3: 'Know You',
-      subtitle: 'We are a digital marketing agency that helps Nigerian businesses find more customers — and make every satisfied customer tell others about you.',
+      headlineLine1: 'Acquire Customers.',
+      headlineLine2: 'Keep Them.',
+      headlineLine3: 'Grow From Them.',
+      subtitle: 'AI-powered customer growth systems for established Nigerian businesses. We find your customers, keep them, and make every satisfied one bring you the next.',
       subtitleLine2: 'We bring back your old customers, build your online presence, and set up systems that keep your business growing — bigger and faster, every month.',
       ctaPrimary: 'See How This Works',
-      ctaSecondary: 'Book a Call',
+      ctaSecondary: 'Book a Growth Assessment',
       imageAlt: 'African business professionals in modern office',
       // trustIndicators removed per user request (golden text above hero title)
       trustIndicators: [] as readonly string[],
@@ -203,7 +203,7 @@ export const content = {
       headlineHighlight: 'For Your Business?',
       description:
         'We will walk you through exactly how a self-reinforcing system would work in your specific market. No pitch deck. No pressure. Just a clear, honest assessment of what is possible.',
-      ctaPrimary: 'Book a Call',
+      ctaPrimary: 'Book a Growth Assessment',
     },
   },
 
@@ -228,7 +228,7 @@ export const content = {
           'Most businesses sit on a database of past customers who already trust them — and never contact them again. We change that. We reactivate dormant relationships, build a structured system that turns satisfaction into visible proof, and create a referral programme that makes every happy customer your best salesperson. The revenue this generates funds everything that follows.',
         deliverables: [
           'Customer database audit and consolidation',
-          'Dormant customer reactivation — revenue at zero ad cost',
+          'Dormant customer reactivation — revenue from your existing database',
           'Satisfaction screening before review requests',
           'Structured review and testimonial collection',
           'Referral programme design and activation',
@@ -281,8 +281,8 @@ export const content = {
     cta: {
       headline: 'Ready To Build Something That Compounds?',
       description:
-        'Book a call and we will show you exactly how a self-reinforcing system would work for your specific business and market.',
-      ctaPrimary: 'Book a Call',
+        'Book a growth assessment and we will show you exactly how a self-reinforcing system would work for your specific business and market.',
+      ctaPrimary: 'Book a Growth Assessment',
       ctaSecondary: 'View Pricing',
     },
   },
@@ -409,7 +409,7 @@ export const content = {
         'Quarterly strategic reviews',
         'Direct founder communication throughout',
       ],
-      cta: 'Book a Call',
+      cta: 'Book a Growth Assessment',
     },
 
     unicorn: {
@@ -476,7 +476,7 @@ export const content = {
       headline: 'Not Sure Where To Start?',
       description:
         'Book a conversation. We will assess where your business stands today and recommend the package that would create the most immediate value — no obligation, no pressure.',
-      ctaPrimary: 'Book a Call',
+      ctaPrimary: 'Book a Growth Assessment',
     },
   },
 
@@ -501,9 +501,9 @@ export const content = {
       paragraphs: [
         'Most marketing operations make a simple but expensive assumption: you must continuously pay to find new customers, and each one costs as much as the last. That is linear growth — spend more, get proportionally more.',
         '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It starts with reactivating existing customers — generating revenue at minimal advertising cost. That revenue funds the campaigns that attract new customers. Those newer customers are themselves turned into satisfied customers, feeding the next cycle. The system gets stronger — and bigger — with each turn.',
-        'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “self-reinforcing marketing loop”. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to exponential growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
+        'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “self-reinforcing marketing loop”. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to compounding growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
         'To deliver on this vision, we built our own technology — the M4E Business Growth Engine. A WhatsApp-first platform that goes beyond marketing: it manages your finances with a built-in debt book and invoice system, tracks inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
-        'We are eager to help your business along the path of exponential growth!',
+        'We are eager to help your business build compounding customer growth — where every satisfied customer brings you the next one.',
       ],
       ctaText: 'Start a call',
     },
@@ -582,7 +582,7 @@ export const content = {
       headline: 'Curious Whether This Applies To Your Business?',
       description:
         'No pitch. No pressure. Just an honest conversation about where your business stands and whether a self-reinforcing approach would work in your market.',
-      ctaPrimary: 'Book a Call',
+      ctaPrimary: 'Book a Growth Assessment',
     },
   },
 
@@ -679,14 +679,14 @@ export const content = {
     'customer-reactivation': {
       meta: {
         title: 'Customer Reactivation',
-        description: 'Turn your dormant customers into immediate revenue. Zero ad spend required.',
+        description: 'Turn your dormant customers into immediate revenue. No new advertising needed.',
       },
       hero: {
         badge: 'Package 1',
         headline: 'Turn Your Dormant Customers Into',
         headlineHighlight: 'Immediate Revenue',
         description: 'Your existing customer database is your most valuable — and most neglected — marketing asset. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. Revenue starts before any advertising spend.',
-        ctaPrimary: 'Book a Call',
+        ctaPrimary: 'Book a Growth Assessment',
         ctaSecondary: 'View Pricing',
       },
       problem: {
@@ -767,8 +767,8 @@ export const content = {
       cta: {
         headline: 'Ready To Unlock Revenue From Your',
         headlineHighlight: 'Existing Customers?',
-        description: 'Book a call and we will estimate the revenue hiding in your customer database. No obligation. No pressure.',
-        ctaPrimary: 'Book a Call',
+        description: 'Book a growth assessment and we will estimate the revenue hiding in your customer database. No obligation. No pressure.',
+        ctaPrimary: 'Book a Growth Assessment',
       },
     },
 
@@ -782,7 +782,7 @@ export const content = {
         headline: 'Build A Digital Presence That',
         headlineHighlight: 'Converts Visitors Into Customers',
         description: 'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating. Deep market intelligence, a complete brand identity, and a website engineered for conversion.',
-        ctaPrimary: 'Book a Call',
+        ctaPrimary: 'Book a Growth Assessment',
         ctaSecondary: 'View Pricing',
       },
       problem: {
@@ -850,8 +850,8 @@ export const content = {
       cta: {
         headline: 'Ready To Build A Digital Presence That',
         headlineHighlight: 'Actually Converts?',
-        description: 'Book a call and we will assess your current online presence and show you exactly what a conversion-engineered digital infrastructure would look like for your business.',
-        ctaPrimary: 'Book a Call',
+        description: 'Book a growth assessment and we will assess your current online presence and show you exactly what a conversion-engineered digital infrastructure would look like for your business.',
+        ctaPrimary: 'Book a Growth Assessment',
       },
     },
 
@@ -865,7 +865,7 @@ export const content = {
         headline: 'Scale Your Business With',
         headlineHighlight: 'Campaigns That Compound',
         description: 'Targeted campaigns powered by real testimonials from your reactivated customers, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated.',
-        ctaPrimary: 'Book a Call',
+        ctaPrimary: 'Book a Growth Assessment',
         ctaSecondary: 'View Pricing',
       },
       problem: {
@@ -933,8 +933,8 @@ export const content = {
       cta: {
         headline: 'Ready To Scale With Campaigns That',
         headlineHighlight: 'Actually Compound?',
-        description: 'Book a call and we will show you how a properly-founded growth engine would work for your specific business and market.',
-        ctaPrimary: 'Book a Call',
+        description: 'Book a growth assessment and we will show you how a properly-founded growth engine would work for your specific business and market.',
+        ctaPrimary: 'Book a Growth Assessment',
       },
     },
   },

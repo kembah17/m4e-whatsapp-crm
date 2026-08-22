@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Growth Tools \u2014 Loyalty Programme, Referrals & Nigerian Localisation | Marketing4Effect',
+  title: 'Growth Tools — Loyalty Programme, Referrals & Nigerian Localisation',
   description:
     'Loyalty programmes, referral rewards, Nigerian contact fields, and tier-based access. Tools that help your business grow through your existing customers.',
 }
@@ -59,13 +59,13 @@ export default function FeaturePage() {
             <ScrollReveal delay={0}>
               <div className="card-premium bg-white h-full">
                 <h3 className="text-lg font-semibold font-heading mb-3">Loyalty Programme</h3>
-                <p className="text-sm leading-relaxed text-neutral-600">Customers earn points for purchases, referrals, and reviews. Four tiers \u2014 Bronze, Silver, Gold, Platinum \u2014 with increasing discounts and benefits. Fully configurable.</p>
+                <p className="text-sm leading-relaxed text-neutral-600">Customers earn points for purchases, referrals, and reviews. Four tiers — Bronze, Silver, Gold, Platinum — with increasing discounts and benefits. Fully configurable.</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={80}>
               <div className="card-premium bg-white h-full">
                 <h3 className="text-lg font-semibold font-heading mb-3">Referral Programme</h3>
-                <p className="text-sm leading-relaxed text-neutral-600">Give customers unique referral codes. When their referral makes a purchase, both get rewarded \u2014 points, discounts, or cashback. Track everything on a leaderboard.</p>
+                <p className="text-sm leading-relaxed text-neutral-600">Give customers unique referral codes. When their referral makes a purchase, both get rewarded — points, discounts, or cashback. Track everything on a leaderboard.</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={160}>
@@ -194,7 +194,7 @@ export default function FeaturePage() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                   </svg>
                 </summary>
-                <p className="mt-4 text-sm leading-relaxed text-neutral-400">Nigerian businesses often need to segment customers by location \u2014 for delivery zones, regional promotions, or understanding where their customers come from. State and LGA fields make this easy.</p>
+                <p className="mt-4 text-sm leading-relaxed text-neutral-400">Nigerian businesses often need to segment customers by location — for delivery zones, regional promotions, or understanding where their customers come from. State and LGA fields make this easy.</p>
               </details>
             </ScrollReveal>
             <ScrollReveal delay={180}>

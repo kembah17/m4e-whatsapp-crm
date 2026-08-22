@@ -3,9 +3,9 @@ import { Metadata } from 'next'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Financial Tools \u2014 Debt Book, Invoices & Inventory | Marketing4Effect',
+  title: 'Financial Tools — Debt Book, Invoices & Inventory',
   description:
-    'Track debts, create invoices, manage inventory, and handle installment plans \u2014 all from your WhatsApp CRM. Built for Nigerian businesses.',
+    'Track debts, create invoices, manage inventory, and handle installment plans — all from your WhatsApp CRM. Built for Nigerian businesses.',
 }
 
 export default function FeaturePage() {
@@ -32,7 +32,7 @@ export default function FeaturePage() {
                 <span className="gradient-text-light">Financial Tools</span>
               </h1>
               <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mb-10">
-                Track who owes you, create professional invoices, manage your inventory, and set up installment plans \u2014 all from the same platform you use to message customers. No separate accounting software needed.
+                Track who owes you, create professional invoices, manage your inventory, and set up installment plans — all from the same platform you use to message customers. No separate accounting software needed.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/book" className="btn-gold">Start Free Trial</Link>
@@ -205,7 +205,7 @@ export default function FeaturePage() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                   </svg>
                 </summary>
-                <p className="mt-4 text-sm leading-relaxed text-neutral-400">Yes. Create a payment plan with any schedule \u2014 weekly, biweekly, monthly, or custom dates. The system tracks each payment and sends reminders automatically.</p>
+                <p className="mt-4 text-sm leading-relaxed text-neutral-400">Yes. Create a payment plan with any schedule — weekly, biweekly, monthly, or custom dates. The system tracks each payment and sends reminders automatically.</p>
               </details>
             </ScrollReveal>
           </div>

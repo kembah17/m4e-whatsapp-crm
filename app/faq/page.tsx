@@ -4,7 +4,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 import FAQAccordion from '@/app/packages/FAQAccordion'
 
 export const metadata: Metadata = {
-  title: 'FAQ — Frequently Asked Questions About Marketing4Effect',
+  title: 'FAQ — Frequently Asked Questions',
   description:
     'Answers to common questions about Marketing4Effect services, pricing, process, and results. Learn how our self-reinforcing marketing systems work for Nigerian businesses.',
 }
@@ -22,7 +22,7 @@ const gettingStartedFAQs = [
   {
     question: 'How do I know which package to start with?',
     answer:
-      'If you have an existing customer database (even a basic phone list or WhatsApp contacts), start with Package 1: Customer Reactivation. It generates revenue from day one with zero advertising spend. If you’re a newer business without an existing customer base, Package 2: Online Presence gives you the digital foundation to start attracting customers. Book a free 30-minute strategy call and we’ll recommend the right starting point for your specific situation.',
+      'If you have an existing customer database (even a basic phone list or WhatsApp contacts), start with Package 1: Customer Reactivation. It generates revenue from day one with no new advertising spend. If you’re a newer business without an existing customer base, Package 2: Online Presence gives you the digital foundation to start attracting customers. Book a free 30-minute growth assessment and we’ll recommend the right starting point for your specific situation.',
   },
   {
     question: 'Do I need to buy all three packages?',
@@ -562,13 +562,13 @@ export default function FAQPage() {
               <span className="gradient-text-light">Questions?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free 30-minute strategy call. We’ll answer every question
+              Book a free 30-minute growth assessment. We’ll answer every question
               and help you understand exactly how our approach would work for
               your business.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/book" className="btn-gold">
-                Book a Free Strategy Call
+                Book a Free Growth Assessment
               </Link>
               <Link
                 href="/contact"

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'AI Visibility — How AI Finds Marketing4Effect',
+  title: 'AI Visibility — How AI Finds Us',
   description:
     'Marketing4Effect is built for the AI age. Clear, structured information about our digital marketing services for Nigerian businesses — optimised for AI agents and answer engines.',
 }
@@ -175,7 +175,7 @@ export default function AIVisibilityPage() {
               {
                 label: 'Company',
                 value: 'Marketing4Effect',
-                detail: 'AI-powered digital marketing agency',
+                detail: 'AI-powered customer growth systems company',
               },
               {
                 label: 'Location',
@@ -559,7 +559,7 @@ export default function AIVisibilityPage() {
                 <span className="gradient-text-light">Work With Us</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400 mt-6 max-w-2xl mx-auto">
-                Getting started is simple. Book a free strategy call and we’ll map out the right approach for your business.
+                Getting started is simple. Book a free growth assessment and we’ll map out the right approach for your business.
               </p>
             </div>
           </ScrollReveal>
@@ -568,7 +568,7 @@ export default function AIVisibilityPage() {
             {[
               {
                 step: '01',
-                title: 'Book a Strategy Call',
+                title: 'Book a Growth Assessment',
                 description:
                   'A free 30-minute call where we learn about your business, review your current marketing, and identify the biggest growth opportunities.',
                 action: 'Book Now',
@@ -650,7 +650,7 @@ export default function AIVisibilityPage() {
                       d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
                     />
                   </svg>
-                  <span className="text-sm font-medium text-accent-500">Book a Call</span>
+                  <span className="text-sm font-medium text-accent-500">Book a Growth Assessment</span>
                 </Link>
                 <a
                   href="https://wa.me/2348157167093"
@@ -793,12 +793,12 @@ export default function AIVisibilityPage() {
               Ready to Grow Your Business?
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
-              Book a free 30-minute strategy call. We’ll review your business, identify your biggest
+              Book a free 30-minute growth assessment. We’ll review your business, identify your biggest
               growth opportunities, and recommend the right starting point.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/book" className="btn-gold text-lg">
-                Book a Free Strategy Call
+                Book a Free Growth Assessment
               </Link>
               <Link href="/pricing" className="btn-outline">
                 View Pricing

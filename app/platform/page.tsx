@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Business Growth Engine — CRM Platform | Marketing4Effect',
+  title: 'Business Growth Engine — CRM Platform',
   description:
     'A WhatsApp-first Business Growth Engine built by Marketing4Effect for Nigerian businesses. Manage finances, inventory, customer trust, loyalty programmes, and AI-powered insights — all from WhatsApp.',
   openGraph: {
@@ -743,7 +743,7 @@ export default function PlatformPage() {
               <span className="gradient-text">Dormant Customers?</span>
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-600 max-w-2xl mx-auto mb-10">
-              Book a call and we will show you exactly how the M4E Business Growth Engine can work for your business. No obligation. No pressure.
+              Book a growth assessment and we will show you exactly how the M4E Business Growth Engine can work for your business. No obligation. No pressure.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/book" className="btn-gold">

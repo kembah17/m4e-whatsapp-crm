@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { content } from '@/app/content'
 import ScrollReveal from '@/components/ScrollReveal'
@@ -51,7 +52,7 @@ const pricingSchema = [
         "name": "Which Marketing4Effect package should I start with?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If you have an existing customer database, start with the Customer Reactivation package (₦2,000,000) — it delivers the fastest ROI by turning dormant customers into immediate revenue. If you need a professional online presence first, the Online Presence package (₦3,500,000) builds your digital foundation. Book a free strategy call and we will recommend the right starting point."
+          "text": "If you have an existing customer database, start with the Customer Reactivation package (₦2,000,000) — it delivers the fastest ROI by turning dormant customers into immediate revenue. If you need a professional online presence first, the Online Presence package (₦3,500,000) builds your digital foundation. Book a free growth assessment and we will recommend the right starting point."
         }
       },
       {
@@ -145,7 +146,7 @@ const pricingFAQs = [
   },
   {
     question: 'What if I\'m not sure which package to choose?',
-    answer: 'Book a free 30-minute strategy call. We\'ll review your business, existing assets, and goals, then recommend the right starting point. If you have an existing customer database, we almost always recommend starting with Customer Reactivation — it delivers the fastest ROI.'
+    answer: 'Book a free 30-minute growth assessment. We\'ll review your business, existing assets, and goals, then recommend the right starting point. If you have an existing customer database, we almost always recommend starting with Customer Reactivation — it delivers the fastest ROI.'
   },
   {
     question: 'Are there any hidden costs?',
@@ -165,13 +166,19 @@ const pricingFAQs = [
   },
   {
     question: 'What happens after the initial package is delivered?',
-    answer: 'After delivery, you can continue with a monthly retainer for ongoing management, optimisation, and growth. Retainer tiers range from ₦350,000 to ₦850,000 per month depending on scope. There\'s no obligation to continue — everything we build is yours to keep.'
+    answer: 'After delivery, you can continue with a monthly retainer for ongoing management, optimisation, and growth. Retainer tiers range from ₦150,000 to ₦750,000 per month depending on scope. There\'s no obligation to continue — everything we build is yours to keep.'
   },
   {
     question: 'Do you offer refunds?',
     answer: 'We don\'t offer blanket refunds, but we do guarantee our work. If a deliverable doesn\'t meet the agreed specification, we\'ll revise it until it does. Our strategy call ensures we\'re aligned before any money changes hands.'
   }
 ] as const
+
+
+export const metadata: Metadata = {
+  title: 'Transparent Pricing — Packages & Retainers',
+  description: 'Clear, transparent pricing for Marketing4Effect services. Project packages from ₦2M to ₦9M, monthly retainers from ₦150K to ₦750K. No hidden fees, no surprises.',
+}
 
 export default function PricingPage() {
   return (
@@ -814,7 +821,7 @@ export default function PricingPage() {
                 Not sure where to start? We’ll help you decide during a free strategy call.
               </p>
               <Link href="/book" className="btn-outline">
-                Book a Free Strategy Call
+                Book a Free Growth Assessment
               </Link>
             </div>
           </ScrollReveal>
@@ -958,7 +965,7 @@ export default function PricingPage() {
                 Still have questions? Let’s talk through your specific situation.
               </p>
               <Link href="/book" className="btn-gold">
-                Book a Free Strategy Call
+                Book a Free Growth Assessment
               </Link>
             </div>
           </ScrollReveal>

@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'WhatsApp Ban Protection | Business Growth Engine | Marketing4Effect',
+  title: 'WhatsApp Ban Protection — Business Growth Engine',
   description:
     'Protect your WhatsApp Business number with automatic rate limiting, quality score monitoring, warm-up sequences, and 7 built-in safety rules.',
 }
@@ -237,7 +237,7 @@ export default function FeaturePage() {
               <span className="gradient-text-light">Business Growth Engine?</span>
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
-              Start your free trial today or book a call to see how it works for your business.
+              Start your free trial today or book a growth assessment to see how it works for your business.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/book" className="btn-gold">Start Free Trial</Link>

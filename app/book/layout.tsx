@@ -1,0 +1,15 @@
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Book a Growth Assessment',
+  description:
+    "Schedule a free growth assessment with Marketing4Effect. We'll analyze your customer base and show you exactly how to generate more revenue from your existing relationships.",
+}
+
+export default function BookLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return <>{children}</>
+}

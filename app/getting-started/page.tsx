@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Getting Started — What You Need to Begin | Marketing4Effect',
+  title: 'Getting Started — What You Need to Begin',
   description:
     'Everything you need to start your customer reactivation journey with Marketing4Effect. Requirements checklist, onboarding timeline, and what to expect in your first 10 days.',
   openGraph: {

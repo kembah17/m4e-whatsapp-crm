@@ -1,9 +1,16 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { content } from '@/app/content'
 import ScrollReveal from '@/components/ScrollReveal'
 
 const c = content.about
+
+
+export const metadata: Metadata = {
+  title: 'About — AI-Powered Customer Growth for Nigerian Businesses',
+  description: 'Meet the team behind Marketing4Effect. We build AI-powered customer growth systems that help established Nigerian businesses acquire, retain, and grow from their customers.',
+}
 
 export default function AboutPage() {
   return (

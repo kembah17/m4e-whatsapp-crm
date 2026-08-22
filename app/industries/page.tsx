@@ -214,7 +214,7 @@ export default function IndustriesPage() {
                   </p>
                   <p className="text-sm leading-relaxed text-neutral-600">
                     <Link href="/book" className="text-accent-600 font-medium hover:underline">
-                      Book a free strategy call
+                      Book a free growth assessment
                     </Link>{' '}
                     and we&apos;ll assess how our methodology fits your specific business.
                   </p>
@@ -374,11 +374,11 @@ export default function IndustriesPage() {
               <span className="gradient-text-light">Business?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free strategy call. We’ll assess whether our methodology is
+              Book a free growth assessment. We’ll assess whether our methodology is
               right for your industry and business stage.
             </p>
             <Link href="/book" className="btn-gold">
-              Book a Free Strategy Call
+              Book a Free Growth Assessment
             </Link>
           </ScrollReveal>
         </div>
