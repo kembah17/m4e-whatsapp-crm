@@ -301,7 +301,7 @@ export default function FeaturePage() {
               <span className="gradient-text-light">Business Growth Engine?</span>
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
-              Start your free trial today or book a growth assessment to see how it works for your business.
+              Start your free trial today or book a business technology review to see how it works for your business.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/book" className="btn-gold">

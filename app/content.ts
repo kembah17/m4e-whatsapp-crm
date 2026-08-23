@@ -767,7 +767,7 @@ export const content = {
       cta: {
         headline: 'Ready To Unlock Revenue From Your',
         headlineHighlight: 'Existing Customers?',
-        description: 'Book a growth assessment and we will estimate the revenue hiding in your customer database. No obligation. No pressure.',
+        description: 'Book a business technology review and we will estimate the revenue hiding in your customer database. No obligation. No pressure.',
         ctaPrimary: 'Get Your Free Business Technology Review',
       },
     },
@@ -850,7 +850,7 @@ export const content = {
       cta: {
         headline: 'Ready To Build A Digital Presence That',
         headlineHighlight: 'Actually Converts?',
-        description: 'Book a growth assessment and we will assess your current online presence and show you exactly what a conversion-engineered digital infrastructure would look like for your business.',
+        description: 'Book a business technology review and we will assess your current online presence and show you exactly what a conversion-engineered digital infrastructure would look like for your business.',
         ctaPrimary: 'Get Your Free Business Technology Review',
       },
     },
@@ -933,7 +933,7 @@ export const content = {
       cta: {
         headline: 'Ready To Scale With Campaigns That',
         headlineHighlight: 'Actually Compound?',
-        description: 'Book a growth assessment and we will show you how a properly-founded growth engine would work for your specific business and market.',
+        description: 'Book a business technology review and we will show you how a properly-founded growth engine would work for your specific business and market.',
         ctaPrimary: 'Get Your Free Business Technology Review',
       },
     },

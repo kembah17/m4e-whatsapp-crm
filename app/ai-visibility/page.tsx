@@ -559,7 +559,7 @@ export default function AIVisibilityPage() {
                 <span className="gradient-text-light">Work With Us</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400 mt-6 max-w-2xl mx-auto">
-                Getting started is simple. Book a free growth assessment and we’ll map out the right approach for your business.
+                Getting started is simple. Book a free business technology review and we’ll map out the right approach for your business.
               </p>
             </div>
           </ScrollReveal>
@@ -793,12 +793,12 @@ export default function AIVisibilityPage() {
               Ready to Grow Your Business?
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
-              Book a free 30-minute growth assessment. We’ll review your business, identify your biggest
+              Book a free 30-minute business technology review. We’ll review your business, identify your biggest
               growth opportunities, and recommend the right starting point.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/book" className="btn-gold text-lg">
-                Book a Free Growth Assessment
+                Get Your Free Business Technology Review
               </Link>
               <Link href="/pricing" className="btn-outline">
                 View Pricing

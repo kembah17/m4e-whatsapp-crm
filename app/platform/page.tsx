@@ -743,7 +743,7 @@ export default function PlatformPage() {
               <span className="gradient-text">Dormant Customers?</span>
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-600 max-w-2xl mx-auto mb-10">
-              Book a growth assessment and we will show you exactly how the M4E Business Growth Engine can work for your business. No obligation. No pressure.
+              Book a business technology review and we will show you exactly how the M4E Business Growth Engine can work for your business. No obligation. No pressure.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/book" className="btn-gold">

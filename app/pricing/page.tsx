@@ -52,7 +52,7 @@ const pricingSchema = [
         "name": "Which Marketing4Effect package should I start with?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If you have an existing customer database, start with the Customer Reactivation package (₦2,000,000) — it delivers the fastest ROI by turning dormant customers into immediate revenue. If you need a professional online presence first, the Online Presence package (₦3,500,000) builds your digital foundation. Book a free growth assessment and we will recommend the right starting point."
+          "text": "If you have an existing customer database, start with the Customer Reactivation package (₦2,000,000) — it delivers the fastest ROI by turning dormant customers into immediate revenue. If you need a professional online presence first, the Online Presence package (₦3,500,000) builds your digital foundation. Book a free business technology review and we will recommend the right starting point."
         }
       },
       {
@@ -146,7 +146,7 @@ const pricingFAQs = [
   },
   {
     question: 'What if I\'m not sure which package to choose?',
-    answer: 'Book a free 30-minute growth assessment. We\'ll review your business, existing assets, and goals, then recommend the right starting point. If you have an existing customer database, we almost always recommend starting with Customer Reactivation — it delivers the fastest ROI.'
+    answer: 'Book a free 30-minute business technology review. We\'ll review your business, existing assets, and goals, then recommend the right starting point. If you have an existing customer database, we almost always recommend starting with Customer Reactivation — it delivers the fastest ROI.'
   },
   {
     question: 'Are there any hidden costs?',
@@ -821,7 +821,7 @@ export default function PricingPage() {
                 Not sure where to start? We’ll help you decide during a free strategy call.
               </p>
               <Link href="/book" className="btn-outline">
-                Book a Free Growth Assessment
+                Get Your Free Business Technology Review
               </Link>
             </div>
           </ScrollReveal>
@@ -965,7 +965,7 @@ export default function PricingPage() {
                 Still have questions? Let’s talk through your specific situation.
               </p>
               <Link href="/book" className="btn-gold">
-                Book a Free Growth Assessment
+                Get Your Free Business Technology Review
               </Link>
             </div>
           </ScrollReveal>

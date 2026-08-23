@@ -500,11 +500,11 @@ export default function HowWeWorkPage() {
               <span className="gradient-text-light">Growth System?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free 30-minute growth assessment. We’ll map out exactly how the
+              Book a free 30-minute business technology review. We’ll map out exactly how the
               technology-powered loop would work for your specific business.
             </p>
             <Link href="/book" className="btn-gold">
-              Book a Free Growth Assessment
+              Get Your Free Business Technology Review
             </Link>
           </ScrollReveal>
         </div>

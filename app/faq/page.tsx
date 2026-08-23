@@ -22,7 +22,7 @@ const gettingStartedFAQs = [
   {
     question: 'How do I know which package to start with?',
     answer:
-      'If you have an existing customer database (even a basic phone list or WhatsApp contacts), start with Package 1: Customer Reactivation. It generates revenue from day one with no new advertising spend. If you’re a newer business without an existing customer base, Package 2: Online Presence gives you the digital foundation to start attracting customers. Book a free 30-minute growth assessment and we’ll recommend the right starting point for your specific situation.',
+      'If you have an existing customer database (even a basic phone list or WhatsApp contacts), start with Package 1: Customer Reactivation. It generates revenue from day one with no new advertising spend. If you’re a newer business without an existing customer base, Package 2: Online Presence gives you the digital foundation to start attracting customers. Book a free 30-minute business technology review and we’ll recommend the right starting point for your specific situation.',
   },
   {
     question: 'Do I need to buy all three packages?',
@@ -562,13 +562,13 @@ export default function FAQPage() {
               <span className="gradient-text-light">Questions?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free 30-minute growth assessment. We’ll answer every question
+              Book a free 30-minute business technology review. We’ll answer every question
               and help you understand exactly how our approach would work for
               your business.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/book" className="btn-gold">
-                Book a Free Growth Assessment
+                Get Your Free Business Technology Review
               </Link>
               <Link
                 href="/contact"
