@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Book a Growth Assessment',
+  title: 'Get Your Free Business Technology Review',
   description:
     "Schedule a free growth assessment with Marketing4Effect. We'll analyze your customer base and show you exactly how to generate more revenue from your existing relationships.",
 }

@@ -6,7 +6,7 @@ import FAQAccordion from '@/app/packages/FAQAccordion'
 export const metadata: Metadata = {
   title: 'FAQ — Frequently Asked Questions',
   description:
-    'Answers to common questions about Marketing4Effect services, pricing, process, and results. Learn how our self-reinforcing marketing systems work for Nigerian businesses.',
+    'Answers to common questions about Marketing4Effect services, pricing, process, and results. Learn how our technology-powered growth systems work for Nigerian businesses.',
 }
 
 /* ------------------------------------------------------------------ */
@@ -17,7 +17,7 @@ const gettingStartedFAQs = [
   {
     question: 'What exactly does Marketing4Effect do?',
     answer:
-      'Marketing4Effect builds self-reinforcing marketing systems for Nigerian businesses. We start by reactivating your existing customer database to generate immediate revenue at zero ad cost, then build your digital infrastructure and brand, and finally launch targeted growth campaigns. Every satisfied customer funds the acquisition of the next one.',
+      'Marketing4Effect builds technology-powered growth systems for Nigerian businesses. We start by reactivating your existing customer database to generate immediate revenue at zero ad cost, then build your digital infrastructure and brand, and finally launch targeted growth campaigns. Every satisfied customer funds the acquisition of the next one.',
   },
   {
     question: 'How do I know which package to start with?',
@@ -111,7 +111,7 @@ const resultsFAQs = [
   {
     question: 'What makes you different from other marketing agencies?',
     answer:
-      'Three things. First, we start with your existing customers rather than immediately spending on ads — this generates revenue from day one. Second, our system is self-reinforcing: satisfied customers generate reviews, referrals, and content that attract new customers, who then do the same. Third, we’re transparent about everything — pricing, process, results, and what’s working or not. No vanity metrics. No smoke and mirrors.',
+      'Three things. First, we start with your existing customers rather than immediately spending on ads — this generates revenue from day one. Second, our system is technology-powered: satisfied customers generate reviews, referrals, and content that attract new customers, who then do the same. Third, we’re transparent about everything — pricing, process, results, and what’s working or not. No vanity metrics. No smoke and mirrors.',
   },
 ] as const
 

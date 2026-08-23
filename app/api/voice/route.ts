@@ -39,7 +39,7 @@ try {
   const full = readFileSync(kbPath, 'utf-8')
   knowledgeBase = full.slice(0, 2000)
 } catch {
-  knowledgeBase = 'You are a helpful marketing assistant for Marketing4Effect, an AI-powered customer growth company based in Abuja, Nigeria.'
+  knowledgeBase = 'You are a helpful marketing assistant for Marketing4Effect, an AI-powered business growth partner based in Abuja, Nigeria.'
 }
 
 const SYSTEM_PROMPT = `You are the Marketing4Effect AI assistant on their website. Be helpful, concise, and friendly. Answer questions about the company, services, and pricing. Keep responses under 150 words for voice readability. Do not use markdown formatting in responses.

@@ -9,7 +9,7 @@ const c = content.about
 
 export const metadata: Metadata = {
   title: 'About — AI-Powered Customer Growth for Nigerian Businesses',
-  description: 'Meet the team behind Marketing4Effect. We build AI-powered customer growth systems that help established Nigerian businesses acquire, retain, and grow from their customers.',
+  description: 'Meet the team behind Marketing4Effect. We build AI-powered business growth systems that help established Nigerian businesses acquire, retain, and grow from their customers.',
 }
 
 export default function AboutPage() {

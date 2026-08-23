@@ -211,7 +211,7 @@ export default function IntakePage() {
                 Back to Package Details
               </Link>
               <Link href="/book" className="btn-gold">
-                Book a Growth Assessment
+                Get Your Free Business Technology Review
               </Link>
             </div>
           </div>

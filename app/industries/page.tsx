@@ -5,7 +5,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 export const metadata: Metadata = {
   title: 'Industries We Serve — Marketing for Nigerian Businesses',
   description:
-    'Marketing4Effect serves Nigerian businesses in retail, FMCG, healthcare, real estate, B2B services, hospitality, agriculture, and manufacturing with self-reinforcing marketing systems and the Business Growth Engine.',
+    'Marketing4Effect serves Nigerian businesses in retail, FMCG, healthcare, real estate, B2B services, hospitality, agriculture, and manufacturing with technology-powered growth systems and the Business Growth Engine.',
 }
 
 /* ------------------------------------------------------------------ */
@@ -150,7 +150,7 @@ export default function IndustriesPage() {
               <span className="gradient-text-light">Nigerian Businesses</span>
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto">
-              Our self-reinforcing methodology works across industries. What
+              Our technology-powered methodology works across industries. What
               matters is that you have existing customers and are ready to grow
               systematically.
             </p>

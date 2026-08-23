@@ -3,9 +3,9 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'How We Work — The Self-Reinforcing Marketing Methodology',
+  title: 'How We Work — Our Business Growth Methodology',
   description:
-    'Learn how Marketing4Effect builds self-reinforcing marketing systems for Nigerian businesses. Three connected engagements that compound results over time.',
+    'Learn how Marketing4Effect helps established Nigerian businesses grow with AI, WhatsApp, and smart automation. Three connected packages that compound results over time.',
 }
 
 /* ------------------------------------------------------------------ */
@@ -16,9 +16,9 @@ const howWeWorkSchema = [
   {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How Marketing4Effect Builds Self-Reinforcing Marketing Systems',
+    name: 'How Marketing4Effect Helps Nigerian Businesses Grow With Technology',
     description:
-      'A three-step methodology that turns existing customers into a self-reinforcing growth engine for Nigerian businesses.',
+      'A three-step methodology that uses AI, WhatsApp, and smart automation to help established Nigerian businesses acquire customers, keep them, and grow revenue.',
     step: [
       {
         '@type': 'HowToStep',
@@ -204,7 +204,7 @@ export default function HowWeWorkPage() {
               <span className="gradient-text-light">Compounds</span>
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto">
-              Most marketing agencies run campaigns. We build self-reinforcing
+              Most marketing agencies run campaigns. We build technology-powered
               systems where every satisfied customer funds the acquisition of the
               next one. Here’s exactly how it works.
             </p>
@@ -501,7 +501,7 @@ export default function HowWeWorkPage() {
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
               Book a free 30-minute growth assessment. We’ll map out exactly how the
-              self-reinforcing loop would work for your specific business.
+              technology-powered loop would work for your specific business.
             </p>
             <Link href="/book" className="btn-gold">
               Book a Free Growth Assessment

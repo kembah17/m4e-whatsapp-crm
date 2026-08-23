@@ -2,7 +2,7 @@
 
 ## Company Overview
 
-Marketing4Effect is an AI-powered digital marketing agency based in Abuja, Nigeria. We help established Nigerian businesses get found online by the customers who need them most.
+Marketing4Effect is an AI-powered AI-powered business growth partner based in Abuja, Nigeria. We help established Nigerian businesses get found online by the customers who need them most.
 
 **Tagline:** We make businesses that need you, know you.
 

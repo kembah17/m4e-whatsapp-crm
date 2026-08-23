@@ -41,7 +41,7 @@ export default function HomePage() {
     "alternateName": "M4E",
     "url": "https://marketing4effect.com",
     "logo": "https://marketing4effect.com/m4e-logo.svg",
-    "description": "AI-powered customer growth systems for established Nigerian businesses. We build technology and deliver services that help businesses acquire customers, keep them, and grow from them.",
+    "description": "AI-powered business growth partner for established Nigerian businesses. We build and operate technology systems — including WhatsApp CRM, AI automation, customer intelligence, and digital presence — that help businesses acquire customers, retain them, and grow revenue.",
     "foundingDate": "2024",
     "areaServed": {
       "@type": "Country",
@@ -72,7 +72,7 @@ export default function HomePage() {
     "name": "Marketing4Effect",
     "alternateName": "M4E",
     "url": "https://marketing4effect.com",
-    "description": "AI-powered customer growth systems for established Nigerian businesses.",
+    "description": "AI-powered business growth partner for established Nigerian businesses.",
     "publisher": {
       "@type": "Organization",
       "name": "Marketing4Effect"
@@ -101,7 +101,7 @@ export default function HomePage() {
     },
     "priceRange": "₦₦₦",
     "serviceType": [
-      "Customer Growth Systems",
+      "AI-Powered Business Growth",
       "WhatsApp Marketing",
       "Customer Reactivation",
       "AI Marketing Automation"

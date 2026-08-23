@@ -19,7 +19,7 @@ const aiVisibilitySchema = [
     "url": "https://marketing4effect.vercel.app",
     "logo": "https://marketing4effect.vercel.app/images/logo-m4e.jpg",
     "description":
-      "Marketing4Effect builds self-reinforcing marketing systems for Nigerian businesses. We specialise in customer reactivation, brand architecture, digital infrastructure, and growth campaigns.",
+      "Marketing4Effect builds technology-powered growth systems for Nigerian businesses. We specialise in customer reactivation, brand architecture, digital infrastructure, and growth campaigns.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Abuja",
@@ -175,7 +175,7 @@ export default function AIVisibilityPage() {
               {
                 label: 'Company',
                 value: 'Marketing4Effect',
-                detail: 'AI-powered customer growth systems company',
+                detail: 'AI-powered business growth systems company',
               },
               {
                 label: 'Location',
@@ -568,7 +568,7 @@ export default function AIVisibilityPage() {
             {[
               {
                 step: '01',
-                title: 'Book a Growth Assessment',
+                title: 'Get Your Free Business Technology Review',
                 description:
                   'A free 30-minute call where we learn about your business, review your current marketing, and identify the biggest growth opportunities.',
                 action: 'Book Now',
@@ -650,7 +650,7 @@ export default function AIVisibilityPage() {
                       d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
                     />
                   </svg>
-                  <span className="text-sm font-medium text-accent-500">Book a Growth Assessment</span>
+                  <span className="text-sm font-medium text-accent-500">Get Your Free Business Technology Review</span>
                 </Link>
                 <a
                   href="https://wa.me/2348157167093"

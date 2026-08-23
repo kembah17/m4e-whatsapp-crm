@@ -21,11 +21,11 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Marketing4Effect — We Help Nigerian Businesses Find and Keep More Customers',
+    default: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
     template: '%s | Marketing4Effect',
   },
   description:
-    'Marketing4Effect builds AI-powered customer growth systems for Nigerian businesses. We bring back your old customers, build your online presence, and set up systems that keep your business growing bigger every month.',
+    'Marketing4Effect helps established Nigerian businesses use AI, WhatsApp, and automation to find more customers, keep them, and grow revenue. We assess your business, build the right systems, and run them for you.',
   keywords: [
     'online marketing',
     'digital marketing Nigeria',
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     'Marketing4Effect',
   ],
   openGraph: {
-    title: 'Marketing4Effect — We Help Nigerian Businesses Find and Keep More Customers',
+    title: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
     description:
-      'We bring back your old customers, build your online presence, and set up systems that keep your business growing bigger every month.',
+      'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find more customers, keep them coming back, and grow revenue.',
     type: 'website',
     locale: 'en_NG',
   },

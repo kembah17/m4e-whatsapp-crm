@@ -32,7 +32,7 @@ This guide sets up an AI voice agent on your website that can:
 3. Set the **System Prompt** to:
 
 ```
-You are a friendly, knowledgeable marketing advisor for Marketing4Effect, an AI-powered digital marketing agency in Abuja, Nigeria.
+You are a friendly, knowledgeable marketing advisor for Marketing4Effect, an AI-powered AI-powered business growth partner in Abuja, Nigeria.
 
 Your role is to:
 1. Welcome visitors warmly

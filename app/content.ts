@@ -10,20 +10,20 @@ export const content = {
   // META / SEO
   // ===========================================================================
   meta: {
-    siteTitle: 'Marketing4Effect — Your Customers Are Already Looking For You',
+    siteTitle: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
     titleTemplate: '%s | Marketing4Effect',
     siteDescription:
-      'Marketing4Effect builds self-reinforcing marketing systems for Nigerian businesses. Your existing customers fund your next wave of growth.',
+      'Marketing4Effect helps established Nigerian businesses use AI, WhatsApp, and automation to find more customers, keep them, and grow revenue. We assess your business, build the right systems, and run them for you.',
     keywords: [
       'customer reactivation Nigeria',
-      'self-reinforcing marketing',
+      'AI business growth Nigeria',
       'digital marketing Lagos',
       'digital marketing Abuja',
       'Marketing4Effect',
     ],
-    ogTitle: 'Marketing4Effect — Your Customers Are Already Looking For You',
+    ogTitle: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
     ogDescription:
-      'We build marketing systems where every satisfied customer funds the next one. No wasted spend. No guesswork.',
+      'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find more customers, keep them coming back, and grow revenue.',
     ogLocale: 'en_NG',
   },
 
@@ -41,7 +41,7 @@ export const content = {
       { href: '/about', label: 'About' },
       { href: '/contact', label: 'Contact Us' },
     ],
-    cta: 'Book a Growth Assessment',
+    cta: 'Get Your Free Business Technology Review',
     logoAlt: 'Marketing4Effect Logo',
     logoLine1: 'Marketing',
     logoLine2: 'Effect',
@@ -53,20 +53,20 @@ export const content = {
   // ===========================================================================
   home: {
     hero: {
-      headlineLine1: 'Acquire Customers.',
-      headlineLine2: 'Keep Them.',
-      headlineLine3: 'Grow From Them.',
-      subtitle: 'AI-powered customer growth systems for established Nigerian businesses. We find your customers, keep them, and make every satisfied one bring you the next.',
-      subtitleLine2: 'We bring back your old customers, build your online presence, and set up systems that keep your business growing — bigger and faster, every month.',
+      headlineLine1: 'You Know Your Business',
+      headlineLine2: 'Needs Technology to Grow.',
+      headlineLine3: 'We Make It Happen.',
+      subtitle: 'Marketing4Effect helps established Nigerian businesses use AI, WhatsApp, and smart automation to find more customers, keep them coming back, and grow revenue — without needing a technology team.',
+      subtitleLine2: 'We assess your business, build the right systems, and run them for you.',
       ctaPrimary: 'See How This Works',
-      ctaSecondary: 'Book a Growth Assessment',
+      ctaSecondary: 'Get Your Free Business Technology Review',
       imageAlt: 'African business professionals in modern office',
       // trustIndicators removed per user request (golden text above hero title)
       trustIndicators: [] as readonly string[],
       badges: [
         { label: 'Earn Before You Spend on Ads' },
         { label: 'Growth That Keeps Multiplying' },
-        { label: 'Bigger Returns Every Month' },
+        { label: 'Built for How Nigerian Businesses Work' },
         { label: 'Results You Can See and Measure' },
         { label: 'Powered by Our Own Technology' },
       ],
@@ -202,8 +202,8 @@ export const content = {
       headline: 'Curious How This Would Work',
       headlineHighlight: 'For Your Business?',
       description:
-        'We will walk you through exactly how a self-reinforcing system would work in your specific market. No pitch deck. No pressure. Just a clear, honest assessment of what is possible.',
-      ctaPrimary: 'Book a Growth Assessment',
+        'We will walk you through exactly how technology can help your specific business grow. No pitch deck. No pressure. Just a clear, honest review of what is possible.',
+      ctaPrimary: 'Get Your Free Business Technology Review',
     },
   },
 
@@ -216,7 +216,7 @@ export const content = {
       headline: 'Marketing Systems That',
       headlineHighlight: 'Compound Over Time',
       description:
-        'Three packages. Each one valuable on its own. Together, they create a self-reinforcing growth system where every satisfied customer funds the next.',
+        'Three packages. Each one valuable on its own. Together, they create a growth system that compounds over time — where every satisfied customer helps fund the next.',
     },
 
     phases: [
@@ -279,10 +279,10 @@ export const content = {
     ],
 
     cta: {
-      headline: 'Ready To Build Something That Compounds?',
+      headline: 'Ready To See What Technology Can Do For Your Business?',
       description:
-        'Book a growth assessment and we will show you exactly how a self-reinforcing system would work for your specific business and market.',
-      ctaPrimary: 'Book a Growth Assessment',
+        'Book a free business technology review and we will show you exactly how the right systems would work for your specific business and market.',
+      ctaPrimary: 'Get Your Free Business Technology Review',
       ctaSecondary: 'View Pricing',
     },
   },
@@ -394,7 +394,7 @@ export const content = {
       subtitle: 'All Three Packages + Continuous Optimisation',
       price: '₦9,000,000',
       description:
-        'Everything in Packages 1, 2, and 3 delivered as one continuous programme over four months. The complete self-reinforcing marketing system, built and optimised from day one. After delivery, transition seamlessly into a monthly retainer to keep compounding results. Ad spend is a separate, transparently managed budget.',
+        'Everything in Packages 1, 2, and 3 delivered as one continuous programme over four months. The complete technology-powered growth system, built and optimised from day one. After delivery, transition seamlessly into a monthly retainer to keep compounding results. Ad spend is a separate, transparently managed budget.',
       featuresHeading: 'Everything Included',
       features: [
         'Customer reactivation — fully activated from day one',
@@ -409,7 +409,7 @@ export const content = {
         'Quarterly strategic reviews',
         'Direct founder communication throughout',
       ],
-      cta: 'Book a Growth Assessment',
+      cta: 'Get Your Free Business Technology Review',
     },
 
     unicorn: {
@@ -422,7 +422,7 @@ export const content = {
         'We invest our expertise alongside your business. A one-time engagement fee plus a share of the measurable growth we generate. We only accept businesses where we see genuine, significant potential.',
       whatYouGetHeading: 'What You Receive',
       features: [
-        'Complete self-reinforcing marketing activation',
+        'Complete technology-powered growth activation',
         'Full digital infrastructure and conversion systems',
         '5-stage automated revenue system with industry-specific setup',
         'Monthly growth management and optimisation',
@@ -475,8 +475,8 @@ export const content = {
     cta: {
       headline: 'Not Sure Where To Start?',
       description:
-        'Book a conversation. We will assess where your business stands today and recommend the package that would create the most immediate value — no obligation, no pressure.',
-      ctaPrimary: 'Book a Growth Assessment',
+        'Book a free business technology review. We will assess where your business stands today and recommend the package that would create the most immediate value — no obligation, no pressure.',
+      ctaPrimary: 'Get Your Free Business Technology Review',
     },
   },
 
@@ -501,7 +501,7 @@ export const content = {
       paragraphs: [
         'Most marketing operations make a simple but expensive assumption: you must continuously pay to find new customers, and each one costs as much as the last. That is linear growth — spend more, get proportionally more.',
         '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It starts with reactivating existing customers — generating revenue at minimal advertising cost. That revenue funds the campaigns that attract new customers. Those newer customers are themselves turned into satisfied customers, feeding the next cycle. The system gets stronger — and bigger — with each turn.',
-        'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “self-reinforcing marketing loop”. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to compounding growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
+        'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “growth loop” — a system that compounds. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to compounding growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
         'To deliver on this vision, we built our own technology — the M4E Business Growth Engine. A WhatsApp-first platform that goes beyond marketing: it manages your finances with a built-in debt book and invoice system, tracks inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
         'We are eager to help your business build compounding customer growth — where every satisfied customer brings you the next one.',
       ],
@@ -550,7 +550,7 @@ export const content = {
       headline: 'A Different Kind of',
       headlineHighlight: 'Marketing Partner',
       paragraphs: [
-        'We do not sell marketing services. We build self-reinforcing marketing systems. The distinction matters: services require continuous payment for continuous results. Systems compound — each cycle strengthens the next, your cost per customer decreases over time, and automated tools keep the engine running even when you are not watching.',
+        'We are not a traditional marketing agency. We are an AI-powered business growth partner. The distinction matters: agencies sell services. We build and operate technology systems — WhatsApp CRM, AI automation, customer intelligence, and digital presence — that help your business acquire customers, keep them, and grow revenue. The systems compound over time, and automated tools keep the engine running even when you are not watching.',
         'Our packages are structured as focused sprints with clear deliverables and measurable outcomes. We believe that if we cannot demonstrate value within a defined timeframe, we have not earned the right to ask for more of your time or money.',
       ],
       differentiators: [
@@ -581,8 +581,8 @@ export const content = {
       avatarAlt: 'Founder of Marketing4Effect',
       headline: 'Curious Whether This Applies To Your Business?',
       description:
-        'No pitch. No pressure. Just an honest conversation about where your business stands and whether a self-reinforcing approach would work in your market.',
-      ctaPrimary: 'Book a Growth Assessment',
+        'No pitch. No pressure. Just an honest conversation about where your business stands and how the right technology could help your business grow.',
+      ctaPrimary: 'Get Your Free Business Technology Review',
     },
   },
 
@@ -686,7 +686,7 @@ export const content = {
         headline: 'Turn Your Dormant Customers Into',
         headlineHighlight: 'Immediate Revenue',
         description: 'Your existing customer database is your most valuable — and most neglected — marketing asset. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. Revenue starts before any advertising spend.',
-        ctaPrimary: 'Book a Growth Assessment',
+        ctaPrimary: 'Get Your Free Business Technology Review',
         ctaSecondary: 'View Pricing',
       },
       problem: {
@@ -768,7 +768,7 @@ export const content = {
         headline: 'Ready To Unlock Revenue From Your',
         headlineHighlight: 'Existing Customers?',
         description: 'Book a growth assessment and we will estimate the revenue hiding in your customer database. No obligation. No pressure.',
-        ctaPrimary: 'Book a Growth Assessment',
+        ctaPrimary: 'Get Your Free Business Technology Review',
       },
     },
 
@@ -782,7 +782,7 @@ export const content = {
         headline: 'Build A Digital Presence That',
         headlineHighlight: 'Converts Visitors Into Customers',
         description: 'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating. Deep market intelligence, a complete brand identity, and a website engineered for conversion.',
-        ctaPrimary: 'Book a Growth Assessment',
+        ctaPrimary: 'Get Your Free Business Technology Review',
         ctaSecondary: 'View Pricing',
       },
       problem: {
@@ -851,7 +851,7 @@ export const content = {
         headline: 'Ready To Build A Digital Presence That',
         headlineHighlight: 'Actually Converts?',
         description: 'Book a growth assessment and we will assess your current online presence and show you exactly what a conversion-engineered digital infrastructure would look like for your business.',
-        ctaPrimary: 'Book a Growth Assessment',
+        ctaPrimary: 'Get Your Free Business Technology Review',
       },
     },
 
@@ -865,7 +865,7 @@ export const content = {
         headline: 'Scale Your Business With',
         headlineHighlight: 'Campaigns That Compound',
         description: 'Targeted campaigns powered by real testimonials from your reactivated customers, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated.',
-        ctaPrimary: 'Book a Growth Assessment',
+        ctaPrimary: 'Get Your Free Business Technology Review',
         ctaSecondary: 'View Pricing',
       },
       problem: {
@@ -934,7 +934,7 @@ export const content = {
         headline: 'Ready To Scale With Campaigns That',
         headlineHighlight: 'Actually Compound?',
         description: 'Book a growth assessment and we will show you how a properly-founded growth engine would work for your specific business and market.',
-        ctaPrimary: 'Book a Growth Assessment',
+        ctaPrimary: 'Get Your Free Business Technology Review',
       },
     },
   },
@@ -945,7 +945,7 @@ export const content = {
   footer: {
     brandName: 'Marketing4Effect',
     tagline:
-      'We build self-reinforcing marketing systems. Your satisfied customers fund your next wave of growth.',
+      'AI-Powered Business Growth Partner for established Nigerian businesses. We assess your business, build the right systems, and run them for you.',
     servicesHeading: 'Our Packages',
     serviceLinks: [
       { label: 'Customer Reactivation', href: '/packages/customer-reactivation' },
@@ -994,7 +994,7 @@ export const content = {
       headline: "Let's Build Your",
       headlineHighlight: 'Growth Engine',
       description:
-        'A 30-minute discovery call to map out how a self-reinforcing marketing system would work for your specific business. No pitch. No pressure. Just strategy.',
+        'A 30-minute discovery call to map out how the right technology systems would work for your specific business. No pitch. No pressure. Just strategy.',
       trustBadges: ['✓ No obligation', '✓ 100% free'],
     },
     whatToExpect: {
