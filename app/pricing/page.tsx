@@ -90,7 +90,7 @@ const pricingSchema = [
       "url": "https://marketing4effect.vercel.app"
     },
     "name": "Marketing4Effect Digital Marketing Services",
-    "description": "Self-reinforcing marketing systems for Nigerian businesses. Packages include customer reactivation, brand architecture, digital infrastructure, and growth campaigns.",
+    "description": "AI-powered business growth systems for Nigerian businesses. Packages include customer reactivation, brand architecture, digital infrastructure, and growth campaigns.",
     "areaServed": { "@type": "Country", "name": "Nigeria" },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",

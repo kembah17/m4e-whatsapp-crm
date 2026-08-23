@@ -250,7 +250,7 @@ export default function HowWeWorkPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* THE SELF-REINFORCING LOOP                                    */}
+      {/* THE COMPOUNDING GROWTH LOOP                                    */}
       {/* ============================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
@@ -260,7 +260,7 @@ export default function HowWeWorkPage() {
                 Our Approach
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white mb-6">
-                The Self-Reinforcing{' '}
+                The Compounding{' '}
                 <span className="gradient-text-light">Marketing Loop</span>
               </h2>
               <p className="text-lg leading-relaxed text-neutral-300 max-w-2xl mx-auto">

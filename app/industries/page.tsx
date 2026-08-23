@@ -23,7 +23,7 @@ const industriesSchema = [
     },
     name: 'Digital Marketing Services for Nigerian Businesses',
     description:
-      'Self-reinforcing marketing systems for Nigerian mid-market businesses across retail, FMCG, healthcare, real estate, B2B services, hospitality, agriculture, and manufacturing.',
+      'AI-powered business growth systems for Nigerian mid-market businesses across retail, FMCG, healthcare, real estate, B2B services, hospitality, agriculture, and manufacturing.',
     areaServed: { '@type': 'Country', name: 'Nigeria' },
     serviceType: [
       'Customer Reactivation',

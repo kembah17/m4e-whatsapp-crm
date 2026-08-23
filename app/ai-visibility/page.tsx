@@ -184,7 +184,7 @@ export default function AIVisibilityPage() {
               },
               {
                 label: 'What We Build',
-                value: 'Self-Reinforcing Marketing Systems',
+                value: 'Compounding Growth Systems',
                 detail: 'Systems that compound results over time, not one-off campaigns',
               },
               {

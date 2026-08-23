@@ -181,7 +181,7 @@ export const content = {
           rating: 2,
         },
         {
-          name: 'The Self-Reinforcing Approach',
+          name: 'The Compounding Growth Approach',
           role: 'How Marketing4Effect Works',
           quote:
             'Start with customers who already trust you. Let their satisfaction generate visible proof. Use that proof — funded by recovered revenue — to attract new customers who enter the same cycle. Your cost per customer decreases over time.',
@@ -378,7 +378,7 @@ export const content = {
             'Customer mood monitoring with automatic escalation',
             'Transparent ad spend reporting — every naira tracked',
             'Abandoned cart recovery and purchase reminders',
-            'Self-reinforcing referral and review collection loop',
+            'Automated referral and review collection loop',
             'Custom Industry Wizard for non-standard business types',
           ],
           popular: false,
