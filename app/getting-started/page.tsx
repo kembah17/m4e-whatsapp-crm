@@ -212,7 +212,7 @@ export default function GettingStartedPage() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/book" className="btn-gold">
-                Book a Free Consultation
+                Get Your Free Business Technology Review
               </Link>
               <Link href="/faq" className="btn-outline">
                 Read the FAQ
@@ -501,7 +501,7 @@ export default function GettingStartedPage() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/book" className="btn-gold">
-                Book a Free Consultation
+                Get Your Free Business Technology Review
               </Link>
               <Link href="/contact" className="btn-outline">
                 Or send us a message

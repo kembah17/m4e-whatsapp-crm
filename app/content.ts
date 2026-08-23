@@ -58,8 +58,8 @@ export const content = {
       headlineLine3: 'We Make It Happen.',
       subtitle: 'Marketing4Effect helps established Nigerian businesses use AI, WhatsApp, and smart automation to find more customers, keep them coming back, and grow revenue — without needing a technology team.',
       subtitleLine2: 'We assess your business, build the right systems, and run them for you.',
-      ctaPrimary: 'See How This Works',
-      ctaSecondary: 'Get Your Free Business Technology Review',
+      ctaPrimary: 'Get Your Free Business Technology Review',
+      ctaSecondary: 'See How This Works',
       imageAlt: 'African business professionals in modern office',
       // trustIndicators removed per user request (golden text above hero title)
       trustIndicators: [] as readonly string[],
