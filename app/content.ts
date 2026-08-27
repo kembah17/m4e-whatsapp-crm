@@ -65,10 +65,9 @@ export const content = {
       trustIndicators: [] as readonly string[],
       badges: [
         { label: 'Earn Before You Spend on Ads' },
-        { label: 'Growth That Keeps Multiplying' },
-        { label: 'Built for How Nigerian Businesses Work' },
+        { label: 'Growth That Compounds Over Time' },
+        { label: 'Built for Nigerian Businesses' },
         { label: 'Results You Can See and Measure' },
-        { label: 'Powered by Our Own Technology' },
       ],
     },
 
