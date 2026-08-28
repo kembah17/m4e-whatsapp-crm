@@ -55,7 +55,7 @@ export default function ServicesPage() {
                     } leading-none block mb-4`}>
                       {phase.number}
                     </span>
-                    <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-3 block">
+                    <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-3 block">
                       {phase.subtitle}
                     </span>
                     <h2 className={`text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-6 ${
@@ -99,7 +99,7 @@ export default function ServicesPage() {
                     <ul className="space-y-4">
                       {phase.deliverables.map((item, j) => (
                         <li key={j} className="flex items-start gap-3">
-                          <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <svg className="w-5 h-5 text-accent-700 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                           </svg>
                           <span className={`text-sm leading-relaxed ${
@@ -122,7 +122,7 @@ export default function ServicesPage() {
       {/* CTA — Dark                                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#121228] via-primary-900 to-[#121228]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.15),transparent_70%)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">

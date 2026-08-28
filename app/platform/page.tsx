@@ -366,7 +366,7 @@ export default function PlatformPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <ScrollReveal>
               <div>
-                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                   Why We Built It
                 </span>
                 <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -458,7 +458,7 @@ export default function PlatformPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 The Engine Behind Every Package
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -500,7 +500,7 @@ export default function PlatformPage() {
                     </span>
                     <h3 className="text-xl font-semibold font-heading mb-3">{pkg.title}</h3>
                     <p className="text-sm leading-relaxed text-neutral-600 mb-4">{pkg.desc}</p>
-                    <span className="text-xs font-medium text-accent-500 group-hover:text-accent-600 transition-colors">
+                    <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">
                       View package &rarr;
                     </span>
                   </div>
@@ -512,7 +512,7 @@ export default function PlatformPage() {
           <ScrollReveal delay={400}>
             <div className="mt-10 text-center">
               <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary-500/5 border border-primary-500/10">
-                <svg className="w-5 h-5 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-5 h-5 text-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span className="text-sm font-medium text-neutral-700">
@@ -570,7 +570,7 @@ export default function PlatformPage() {
                     <span className={`text-3xl md:text-4xl font-bold font-heading ${tier.popular ? 'text-neutral-900' : 'text-white'}`}>
                       {tier.price}
                     </span>
-                    <span className={`text-sm ${tier.popular ? 'text-neutral-500' : 'text-neutral-400'}`}>
+                    <span className={`text-sm ${tier.popular ? 'text-neutral-600' : 'text-neutral-400'}`}>
                       {tier.period}
                     </span>
                   </div>
@@ -582,7 +582,7 @@ export default function PlatformPage() {
                   <ul className="space-y-3 mb-8 flex-1">
                     {tier.features.map((feat, j) => (
                       <li key={j} className="flex items-start gap-3">
-                        <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <svg className="w-5 h-5 text-accent-700 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
                         <span className={`text-sm ${tier.popular ? 'text-neutral-600' : 'text-neutral-300'}`}>
@@ -613,10 +613,10 @@ export default function PlatformPage() {
                 Save 20% with annual billing. WhatsApp Business API messaging costs billed separately at Meta&apos;s standard rates.
               </p>
               <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-500/10 border border-accent-500/20">
-                <svg className="w-4 h-4 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-4 h-4 text-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
                 </svg>
-                <span className="text-sm font-medium text-accent-500">
+                <span className="text-sm font-medium text-accent-700">
                   Included free with all M4E service packages
                 </span>
               </div>
@@ -632,7 +632,7 @@ export default function PlatformPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 How We Compare
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -735,7 +735,7 @@ export default function PlatformPage() {
       <section className="section-light py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
-            <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+            <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
               Get Started
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">

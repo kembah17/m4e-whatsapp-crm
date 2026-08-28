@@ -84,7 +84,7 @@ export default function ContactPage() {
                 {submitted ? (
                   <div className="text-center py-12">
                     <div className="w-16 h-16 rounded-full bg-accent-500/10 flex items-center justify-center mx-auto mb-6">
-                      <svg className="w-8 h-8 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <svg className="w-8 h-8 text-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                     </div>
@@ -100,7 +100,7 @@ export default function ContactPage() {
                     <h2 className="text-2xl md:text-3xl font-bold font-heading mb-2">
                       {c.form.heading}
                     </h2>
-                    <p className="text-base text-neutral-500 mb-8">
+                    <p className="text-base text-neutral-600 mb-8">
                       {c.form.subheading}
                     </p>
 
@@ -290,7 +290,7 @@ export default function ContactPage() {
                   <ul className="space-y-4">
                     {c.sidebar.reasons.map((reason, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <svg className="w-5 h-5 text-accent-700 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
                         <span className="text-sm text-neutral-600">{reason}</span>
@@ -308,7 +308,7 @@ export default function ContactPage() {
       {/* CTA — Dark                                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#121228] via-primary-900 to-[#121228]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.15),transparent_70%)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">

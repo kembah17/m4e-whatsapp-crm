@@ -107,7 +107,7 @@ export default function BookPage() {
                   <h3 className="text-lg font-bold text-neutral-900 mb-3 font-heading">
                     {card.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-neutral-500">
+                  <p className="text-sm leading-relaxed text-neutral-600">
                     {card.description}
                   </p>
                   <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-accent-500 transition-all duration-300 group-hover:w-1/2 rounded-full" />
@@ -186,7 +186,7 @@ export default function BookPage() {
       <section className="section-light py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
-            <p className="text-neutral-500 text-sm uppercase tracking-[3px] font-medium mb-10">
+            <p className="text-neutral-600 text-sm uppercase tracking-[3px] font-medium mb-10">
               {c.trustStrip.headline}
             </p>
             <div className="grid grid-cols-3 gap-8 max-w-xl mx-auto">
@@ -195,7 +195,7 @@ export default function BookPage() {
                   <div className="text-3xl md:text-4xl font-bold font-heading text-primary-600 mb-1">
                     {stat.value}
                   </div>
-                  <div className="text-xs text-neutral-500 uppercase tracking-wider">
+                  <div className="text-xs text-neutral-600 uppercase tracking-wider">
                     {stat.label}
                   </div>
                 </div>

@@ -208,7 +208,7 @@ export default function PlatformGettingStartedPage() {
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 Step 1: Verification
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
@@ -312,7 +312,7 @@ export default function PlatformGettingStartedPage() {
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 CRM Pricing
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
@@ -343,10 +343,10 @@ export default function PlatformGettingStartedPage() {
                     <h3 className="text-xl font-bold text-neutral-900 font-heading mb-1">
                       {tier.name}
                     </h3>
-                    <p className="text-sm text-neutral-500 mb-4">{tier.contacts}</p>
+                    <p className="text-sm text-neutral-600 mb-4">{tier.contacts}</p>
                     <div className="flex items-baseline gap-1">
                       <span className="text-3xl font-bold text-neutral-900">{tier.price}</span>
-                      <span className="text-neutral-500 text-sm">{tier.period}</span>
+                      <span className="text-neutral-600 text-sm">{tier.period}</span>
                     </div>
                     <p className="text-sm text-neutral-600 mt-3">{tier.description}</p>
                   </div>
@@ -432,7 +432,7 @@ export default function PlatformGettingStartedPage() {
           </ScrollReveal>
 
           <ScrollReveal>
-            <p className="text-sm text-neutral-500 text-center mt-8">
+            <p className="text-sm text-neutral-600 text-center mt-8">
               Prices are per conversation (24-hour window), billed by Meta. Rates may vary.
               M4E does not add any markup to WhatsApp messaging costs.
             </p>

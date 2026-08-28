@@ -160,7 +160,7 @@ export default function AIVisibilityPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-700 text-xs uppercase tracking-[3px] font-medium mb-6">
                 Company Profile
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">
@@ -195,7 +195,7 @@ export default function AIVisibilityPage() {
             ].map((item, i) => (
               <ScrollReveal key={i} delay={i * 100}>
                 <div className="rounded-2xl p-8 bg-white border border-neutral-200/60 shadow-premium h-full">
-                  <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 block mb-3">
+                  <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 block mb-3">
                     {item.label}
                   </span>
                   <h3 className="text-xl md:text-2xl font-semibold font-heading text-neutral-900 mb-2">
@@ -210,7 +210,7 @@ export default function AIVisibilityPage() {
           <ScrollReveal>
             <div className="mt-12 max-w-3xl mx-auto">
               <div className="rounded-2xl p-8 bg-white border border-neutral-200/60 shadow-premium">
-                <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-500 mb-4">
+                <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-700 mb-4">
                   Our Specialties
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -229,7 +229,7 @@ export default function AIVisibilityPage() {
                       className="flex items-center gap-2 text-sm text-neutral-700"
                     >
                       <svg
-                        className="w-4 h-4 text-accent-500 flex-shrink-0"
+                        className="w-4 h-4 text-accent-700 flex-shrink-0"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -336,14 +336,14 @@ export default function AIVisibilityPage() {
                     {service.description}
                   </p>
                   <div className="mt-auto">
-                    <h4 className="text-xs uppercase tracking-[2px] font-medium text-accent-500 mb-3">
+                    <h4 className="text-xs uppercase tracking-[2px] font-medium text-accent-700 mb-3">
                       Key Outcomes
                     </h4>
                     <ul className="space-y-2">
                       {service.outcomes.map((outcome, j) => (
                         <li key={j} className="flex items-start gap-3">
                           <svg
-                            className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5"
+                            className="w-5 h-5 text-accent-700 flex-shrink-0 mt-0.5"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -374,7 +374,7 @@ export default function AIVisibilityPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-700 text-xs uppercase tracking-[3px] font-medium mb-6">
                 Target Market
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">
@@ -444,7 +444,7 @@ export default function AIVisibilityPage() {
               <div className="rounded-2xl p-8 bg-white border border-neutral-200/60 shadow-premium h-full">
                 <div className="w-12 h-12 rounded-xl bg-accent-500/10 flex items-center justify-center mb-6">
                   <svg
-                    className="w-6 h-6 text-accent-500"
+                    className="w-6 h-6 text-accent-700"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -480,7 +480,7 @@ export default function AIVisibilityPage() {
                     },
                   ].map((item, i) => (
                     <li key={i}>
-                      <span className="text-xs uppercase tracking-[2px] font-medium text-accent-500 block mb-1">
+                      <span className="text-xs uppercase tracking-[2px] font-medium text-accent-700 block mb-1">
                         {item.label}
                       </span>
                       <span className="text-sm text-neutral-700">{item.value}</span>
@@ -604,7 +604,7 @@ export default function AIVisibilityPage() {
                   </p>
                   <Link
                     href={step.href}
-                    className="text-sm font-medium text-accent-500 hover:text-accent-400 transition-colors inline-flex items-center gap-2"
+                    className="text-sm font-medium text-accent-700 hover:text-accent-400 transition-colors inline-flex items-center gap-2"
                   >
                     {step.action}
                     <svg
@@ -650,7 +650,7 @@ export default function AIVisibilityPage() {
                       d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
                     />
                   </svg>
-                  <span className="text-sm font-medium text-accent-500">Get Your Free Business Technology Review</span>
+                  <span className="text-sm font-medium text-accent-700">Get Your Free Business Technology Review</span>
                 </Link>
                 <a
                   href="https://wa.me/2348157167093"
@@ -695,7 +695,7 @@ export default function AIVisibilityPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-700 text-xs uppercase tracking-[3px] font-medium mb-6">
                 Proprietary Technology
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">
@@ -746,7 +746,7 @@ export default function AIVisibilityPage() {
             ].map((item, i) => (
               <ScrollReveal key={i} delay={i * 100}>
                 <div className="rounded-2xl p-8 bg-white border border-neutral-200/60 shadow-premium h-full">
-                  <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 block mb-3">
+                  <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 block mb-3">
                     {item.label}
                   </span>
                   <h3 className="text-xl md:text-2xl font-semibold font-heading text-neutral-900 mb-2">
@@ -761,7 +761,7 @@ export default function AIVisibilityPage() {
           <ScrollReveal>
             <div className="mt-12 max-w-3xl mx-auto">
               <div className="rounded-2xl p-8 bg-white border border-neutral-200/60 shadow-premium text-center">
-                <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-500 mb-4">
+                <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-700 mb-4">
                   Why We Built Our Own
                 </h3>
                 <p className="text-base leading-relaxed text-neutral-700 mb-4">
@@ -784,7 +784,7 @@ export default function AIVisibilityPage() {
       {/* CTA — Dark Gradient                                             */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#121228] via-primary-900 to-[#121228]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.15),transparent_70%)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">

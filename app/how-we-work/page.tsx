@@ -144,7 +144,7 @@ const principles = [
     title: 'Start With Trust',
     description: 'Existing customers already trust you. Reactivating them is 5-10x cheaper than acquiring new ones.',
     icon: (
-      <svg className="w-6 h-6 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <svg className="w-6 h-6 text-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
       </svg>
     ),
@@ -153,7 +153,7 @@ const principles = [
     title: 'Proof Before Promotion',
     description: 'We collect reviews, testimonials, and success stories before running ads. Real proof converts better than any creative.',
     icon: (
-      <svg className="w-6 h-6 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <svg className="w-6 h-6 text-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
       </svg>
     ),
@@ -162,7 +162,7 @@ const principles = [
     title: 'Revenue Funds Growth',
     description: 'Package 1 revenue helps fund Package 2 and 3. Your marketing investment starts paying for itself immediately.',
     icon: (
-      <svg className="w-6 h-6 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <svg className="w-6 h-6 text-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
       </svg>
     ),
@@ -171,7 +171,7 @@ const principles = [
     title: 'Compound, Don’t Campaign',
     description: 'Each cycle of the loop makes the next one stronger. More proof, more referrals, lower acquisition costs.',
     icon: (
-      <svg className="w-6 h-6 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <svg className="w-6 h-6 text-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
       </svg>
     ),
@@ -219,7 +219,7 @@ export default function HowWeWorkPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 The Challenge
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
@@ -322,7 +322,7 @@ export default function HowWeWorkPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 The Packages
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
@@ -337,7 +337,7 @@ export default function HowWeWorkPage() {
               <ScrollReveal key={i} delay={i * 100}>
                 <Link href={pkg.href} className="block h-full">
                   <div className="rounded-2xl p-8 h-full bg-white border border-neutral-200/60 shadow-premium hover:-translate-y-2 transition-all duration-300 group">
-                    <div className="text-sm font-semibold text-accent-500 mb-2">
+                    <div className="text-sm font-semibold text-accent-700 mb-2">
                       {pkg.price}
                     </div>
                     <h3 className="text-xl font-semibold font-heading mb-4 text-neutral-900 group-hover:text-primary-500 transition-colors">
@@ -380,7 +380,7 @@ export default function HowWeWorkPage() {
         <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-12">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-700 text-xs uppercase tracking-[3px] font-medium mb-6">
                 The Technology Behind It
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
@@ -443,7 +443,7 @@ export default function HowWeWorkPage() {
 
           <ScrollReveal>
             <div className="text-center mt-10">
-              <p className="text-sm text-neutral-500 mb-4">
+              <p className="text-sm text-neutral-600 mb-4">
                 Every M4E client gets full CRM access as part of their package.
               </p>
               <Link href="/platform" className="btn-gold">

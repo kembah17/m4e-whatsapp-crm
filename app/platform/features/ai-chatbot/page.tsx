@@ -25,7 +25,7 @@ export default function FeaturePage() {
                 </svg>
                 Back to Platform
               </Link>
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 Platform Feature
               </span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -47,7 +47,7 @@ export default function FeaturePage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">What It Does</span>
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">What It Does</span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
                 Your Always-On{' '}<span className="gradient-text">Customer Assistant</span>
               </h2>
@@ -207,21 +207,21 @@ export default function FeaturePage() {
               <div className="card-premium bg-white h-full group">
                 <h3 className="text-lg font-semibold font-heading mb-2">WhatsApp Inbox</h3>
                 <p className="text-sm text-neutral-600 leading-relaxed mb-3">When the chatbot escalates, your team picks up in the unified inbox.</p>
-                <span className="text-xs font-medium text-accent-500 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
               </div>
             </Link>
             <Link href="/platform/features/campaign-templates" className="block h-full">
               <div className="card-premium bg-white h-full group">
                 <h3 className="text-lg font-semibold font-heading mb-2">Campaign Templates</h3>
                 <p className="text-sm text-neutral-600 leading-relaxed mb-3">Combine chatbot engagement with targeted campaign outreach.</p>
-                <span className="text-xs font-medium text-accent-500 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
               </div>
             </Link>
             <Link href="/platform/features/analytics" className="block h-full">
               <div className="card-premium bg-white h-full group">
                 <h3 className="text-lg font-semibold font-heading mb-2">Analytics Dashboard</h3>
                 <p className="text-sm text-neutral-600 leading-relaxed mb-3">Track chatbot performance, resolution rates, and customer satisfaction.</p>
-                <span className="text-xs font-medium text-accent-500 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
               </div>
             </Link>
           </div>

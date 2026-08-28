@@ -216,7 +216,7 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 {c.individualPhases.sectionLabel}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">
@@ -273,13 +273,13 @@ export default function PricingPage() {
               </div>
 
               <div className="mb-10">
-                <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-500 mb-6 text-center">
+                <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-700 mb-6 text-center">
                   {c.fullEngagement.featuresHeading}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {c.fullEngagement.features.map((feature, i) => (
                     <div key={i} className="flex items-start gap-3">
-                      <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <svg className="w-5 h-5 text-accent-700 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                       <span className="text-sm text-neutral-300">{feature}</span>
@@ -312,7 +312,7 @@ export default function PricingPage() {
                 <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-2">
                   {c.unicorn.title}
                 </h2>
-                <p className="text-lg text-neutral-500 mb-4">
+                <p className="text-lg text-neutral-600 mb-4">
                   {c.unicorn.subtitle}
                 </p>
                 <div className="mb-2">
@@ -331,13 +331,13 @@ export default function PricingPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
                 {/* What You Get */}
                 <div>
-                  <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-500 mb-6">
+                  <h3 className="text-sm uppercase tracking-[3px] font-medium text-accent-700 mb-6">
                     {c.unicorn.whatYouGetHeading}
                   </h3>
                   <ul className="space-y-3">
                     {c.unicorn.features.map((feature, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <svg className="w-5 h-5 text-accent-700 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
                         <span className="text-sm text-neutral-600">{feature}</span>
@@ -381,13 +381,13 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-700 text-xs uppercase tracking-[3px] font-medium mb-6">
                 {c.retainer.badge}
               </span>
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-4">
                 {c.retainer.title}
               </h2>
-              <p className="text-lg text-neutral-500 mb-2">
+              <p className="text-lg text-neutral-600 mb-2">
                 {c.retainer.subtitle}
               </p>
               <p className="text-base leading-relaxed text-neutral-600 max-w-2xl mx-auto">
@@ -410,7 +410,7 @@ export default function PricingPage() {
                     <span className="text-3xl md:text-4xl font-bold font-heading text-neutral-900">
                       {tier.price}
                     </span>
-                    <span className="text-base text-neutral-500 ml-1">
+                    <span className="text-base text-neutral-600 ml-1">
                       {tier.period}
                     </span>
                   </div>
@@ -422,7 +422,7 @@ export default function PricingPage() {
 
                   {/* Best for tag */}
                   <div className="mt-auto pt-4 border-t border-neutral-100">
-                    <span className="text-xs uppercase tracking-[2px] font-medium text-accent-500">
+                    <span className="text-xs uppercase tracking-[2px] font-medium text-accent-700">
                       Best for: {tier.bestFor}
                     </span>
                   </div>
@@ -432,7 +432,7 @@ export default function PricingPage() {
           </div>
 
           <ScrollReveal>
-            <p className="text-center text-sm text-neutral-500">
+            <p className="text-center text-sm text-neutral-600">
               {c.retainer.note}
             </p>
           </ScrollReveal>
@@ -606,7 +606,7 @@ export default function PricingPage() {
       {/* CTA — Dark                                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#121228] via-primary-900 to-[#121228]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.15),transparent_70%)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
@@ -631,7 +631,7 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-700 text-xs uppercase tracking-[3px] font-medium mb-6">
                 Investment Guide
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">
@@ -691,7 +691,7 @@ export default function PricingPage() {
                       <div className="flex items-center justify-between mb-2">
                         <h4 className="text-base font-semibold text-neutral-900">{item.name}</h4>
                         <span className={`text-sm font-bold ${
-                          item.color === 'accent' ? 'text-accent-500' :
+                          item.color === 'accent' ? 'text-accent-700' :
                           item.color === 'primary' ? 'text-primary-500' :
                           'text-secondary-500'
                         }`}>{item.price}</span>
@@ -835,7 +835,7 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-700 text-xs uppercase tracking-[3px] font-medium mb-6">
                 Full Transparency
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading">

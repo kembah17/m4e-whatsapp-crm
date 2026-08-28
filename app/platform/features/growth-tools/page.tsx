@@ -25,7 +25,7 @@ export default function FeaturePage() {
                 </svg>
                 Back to Platform
               </Link>
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 Customer Growth
               </span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -48,7 +48,7 @@ export default function FeaturePage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">What It Does</span>
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">What It Does</span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
                 Grow Through{' '}<span className="gradient-text">Your Customers</span>
               </h2>
@@ -227,21 +227,21 @@ export default function FeaturePage() {
               <div className="card-premium bg-white h-full group">
                 <h3 className="text-lg font-semibold font-heading mb-2">Financial Tools</h3>
                 <p className="text-sm text-neutral-600 leading-relaxed mb-3">Debt tracking, invoicing, and inventory management that feeds into your growth data.</p>
-                <span className="text-xs font-medium text-accent-500 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
               </div>
             </Link>
             <Link href="/platform/features/intelligence-suite" className="block h-full">
               <div className="card-premium bg-white h-full group">
                 <h3 className="text-lg font-semibold font-heading mb-2">Intelligence Suite</h3>
                 <p className="text-sm text-neutral-600 leading-relaxed mb-3">Trust scores and AI insights that power smarter loyalty and referral decisions.</p>
-                <span className="text-xs font-medium text-accent-500 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
               </div>
             </Link>
             <Link href="/platform/features/ai-chatbot" className="block h-full">
               <div className="card-premium bg-white h-full group">
                 <h3 className="text-lg font-semibold font-heading mb-2">AI-Powered Chatbot</h3>
                 <p className="text-sm text-neutral-600 leading-relaxed mb-3">Automate customer conversations while your growth tools work in the background.</p>
-                <span className="text-xs font-medium text-accent-500 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
               </div>
             </Link>
           </div>

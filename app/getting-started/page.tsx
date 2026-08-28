@@ -229,7 +229,7 @@ export default function GettingStartedPage() {
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 Requirements Checklist
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
@@ -369,7 +369,7 @@ export default function GettingStartedPage() {
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 Onboarding Timeline
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
@@ -397,7 +397,7 @@ export default function GettingStartedPage() {
                       </div>
                     </div>
                     <div className="bg-white border border-neutral-200/60 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex-1">
-                      <span className="text-xs uppercase tracking-[2px] font-medium text-accent-500 mb-1 block">
+                      <span className="text-xs uppercase tracking-[2px] font-medium text-accent-700 mb-1 block">
                         {step.days}
                       </span>
                       <h3 className="text-xl font-bold text-neutral-900 mb-2 font-heading">

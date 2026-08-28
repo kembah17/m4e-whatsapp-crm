@@ -97,7 +97,7 @@ export default function PackagePage({ data }: { data: PackagePageData }) {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 {d.problem.sectionLabel}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -150,7 +150,7 @@ export default function PackagePage({ data }: { data: PackagePageData }) {
               <ScrollReveal key={i} delay={i * 80}>
                 <div className="flex items-start gap-6 md:gap-8">
                   <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-accent-500/10 border border-accent-500/20 flex items-center justify-center">
-                    <span className="text-lg font-bold text-accent-500 font-heading">{step.number}</span>
+                    <span className="text-lg font-bold text-accent-700 font-heading">{step.number}</span>
                   </div>
                   <div className="flex-1 pt-2">
                     <h3 className="text-xl md:text-2xl font-semibold font-heading text-white mb-2">
@@ -174,7 +174,7 @@ export default function PackagePage({ data }: { data: PackagePageData }) {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 {d.deliverables.sectionLabel}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -190,7 +190,7 @@ export default function PackagePage({ data }: { data: PackagePageData }) {
                 <ul className="space-y-4">
                   {d.deliverables.items.map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <svg className="w-5 h-5 text-accent-700 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                       </svg>
                       <span className="text-base leading-relaxed text-neutral-600">{item}</span>
@@ -281,7 +281,7 @@ export default function PackagePage({ data }: { data: PackagePageData }) {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 {d.faq.sectionLabel}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -303,7 +303,7 @@ export default function PackagePage({ data }: { data: PackagePageData }) {
       {/* CTA — Dark gradient                                              */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0F0F1A] via-primary-900 to-[#0F0F1A]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#121228] via-primary-900 to-[#121228]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.15),transparent_70%)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">

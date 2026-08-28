@@ -57,7 +57,7 @@ export default function AboutPage() {
             {/* Right: All text content (60%) */}
             <ScrollReveal direction="right" className="lg:col-span-3">
               <div>
-                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                   {c.founder.sectionLabel}
                 </span>
                 {c.founder.headline && (
@@ -100,7 +100,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 {c.values.sectionLabel}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -182,7 +182,7 @@ export default function AboutPage() {
       {/* CTA — Gradient                                                   */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-900 via-[#0F0F1A] to-primary-900" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-900 via-[#121228] to-primary-900" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,148,10,0.08),transparent_70%)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8">

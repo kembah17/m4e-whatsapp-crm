@@ -226,7 +226,7 @@ export default function VoiceWidget() {
             right: 0,
             width: 300,
             maxHeight: 460,
-            background: '#0F0F1A',
+            background: '#121228',
             borderRadius: 16,
             border: '1px solid rgba(79,70,229,0.3)',
             boxShadow: '0 20px 60px rgba(0,0,0,0.5)',

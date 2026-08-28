@@ -38,7 +38,7 @@ export default function PricingCard({ tier }: PricingCardProps) {
       )}
 
       {/* Phase label */}
-      <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-2 block">
+      <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-2 block">
         {tier.phase}
       </span>
 
@@ -63,7 +63,7 @@ export default function PricingCard({ tier }: PricingCardProps) {
       <ul className="space-y-3 mb-4 flex-1">
         {tier.features.map((feature, j) => (
           <li key={j} className="flex items-start gap-3">
-            <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="w-5 h-5 text-accent-700 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
             </svg>
             <span className="text-sm text-neutral-600">{feature}</span>
@@ -83,7 +83,7 @@ export default function PricingCard({ tier }: PricingCardProps) {
               <ul className="space-y-3">
                 {tier.expandedFeatures.map((feature, j) => (
                   <li key={j} className="flex items-start gap-3">
-                    <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <svg className="w-5 h-5 text-accent-700 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                     <span className="text-sm text-neutral-600">{feature}</span>
@@ -95,7 +95,7 @@ export default function PricingCard({ tier }: PricingCardProps) {
 
           <button
             onClick={() => setExpanded(!expanded)}
-            className="text-xs font-medium text-accent-500 hover:text-accent-600 transition-colors duration-200 mb-6 cursor-pointer"
+            className="text-xs font-medium text-accent-700 hover:text-accent-600 transition-colors duration-200 mb-6 cursor-pointer"
           >
             {expanded ? 'Hide deliverables ▲' : 'See full deliverables ▼'}
           </button>

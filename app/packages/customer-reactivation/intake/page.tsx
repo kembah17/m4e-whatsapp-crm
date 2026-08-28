@@ -203,7 +203,7 @@ export default function IntakePage() {
             <p className="text-neutral-400 text-lg mb-8">
               Thank you for completing the intake form. Our team will review your information and begin customising your chatbot and campaign materials within 48 hours.
             </p>
-            <p className="text-neutral-500 text-sm mb-8">
+            <p className="text-neutral-600 text-sm mb-8">
               A confirmation has been sent to <span className="text-white">{form.contactEmail}</span>
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -349,7 +349,7 @@ export default function IntakePage() {
 
                 <Field label="Average Transaction Value">
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">{"₦"}</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-600 text-sm">{"₦"}</span>
                     <input type="text" value={form.avgTransactionValue} onChange={e => set('avgTransactionValue', e.target.value)}
                       className="form-input pl-8" placeholder="e.g. 15,000" />
                   </div>
@@ -501,7 +501,7 @@ export default function IntakePage() {
                   Back
                 </button>
               ) : (
-                <Link href="/packages/customer-reactivation" className="text-sm text-neutral-500 hover:text-neutral-300 transition-colors">
+                <Link href="/packages/customer-reactivation" className="text-sm text-neutral-600 hover:text-neutral-300 transition-colors">
                   &larr; Back to Package
                 </Link>
               )}

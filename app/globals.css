@@ -24,40 +24,42 @@
 }
 
 @layer components {
+  /* === GRADIENT TEXT UTILITIES === */
   .gradient-text {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #4F46E5 0%, #9E46E5 50%, #D4940A 100%);
+    background-image: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #8B5E06 100%);
   }
 
   .gradient-text-light {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #E8B931 100%);
+    background-image: linear-gradient(135deg, #A5B4FC 0%, #C4B5FD 50%, #E8B931 100%);
   }
 
-  /* Progressive golden headline gradients - each line more golden than the one above */
+  /* Progressive golden headline gradients */
   .gradient-text-line1 {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 40%, #e0c97a 100%);
+    background-image: linear-gradient(135deg, #C4B5FD 0%, #D4B896 50%, #E0C97A 100%);
   }
 
   .gradient-text-line2 {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #c4b5fd 0%, #d4a853 50%, #E8B931 100%);
+    background-image: linear-gradient(135deg, #D4B896 0%, #D4A853 50%, #E8B931 100%);
   }
 
   .gradient-text-line3 {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #E8B931 0%, #D4940A 50%, #c8860a 100%);
+    background-image: linear-gradient(135deg, #E8B931 0%, #D4940A 50%, #C8860A 100%);
   }
 
+  /* === BUTTONS === */
   .btn-gold {
     @apply inline-flex items-center justify-center rounded-full px-8 py-4 font-body font-semibold text-white transition-all duration-300;
-    background: linear-gradient(135deg, #D4940A 0%, #E8B931 100%);
-    box-shadow: 0 4px 15px rgba(212, 148, 10, 0.3);
+    background: linear-gradient(135deg, #8B5E06 0%, #B87D08 45%, #D4940A 100%);
+    box-shadow: 0 4px 15px rgba(139, 94, 6, 0.35);
   }
 
   .btn-gold:hover {
-    box-shadow: 0 0 20px rgba(212, 148, 10, 0.4), 0 8px 25px rgba(212, 148, 10, 0.3);
+    box-shadow: 0 0 20px rgba(184, 125, 8, 0.4), 0 8px 25px rgba(139, 94, 6, 0.35);
     transform: translateY(-1px);
   }
 
@@ -66,10 +68,11 @@
     @apply border-2 border-white/30 text-white hover:bg-white/10 hover:border-white/50;
   }
 
+  /* === CARDS === */
   .card-premium {
     @apply rounded-2xl p-8 transition-all duration-500 ease-out;
+    border: 1px solid rgba(0,0,0,0.08);
     box-shadow:
-      0 0 0 1px rgba(0,0,0,0.04),
       0 1px 2px rgba(0,0,0,0.04),
       0 4px 8px rgba(0,0,0,0.04),
       0 12px 24px rgba(0,0,0,0.06);
@@ -77,36 +80,39 @@
 
   .card-premium:hover {
     transform: translateY(-8px);
+    border-color: rgba(79,70,229,0.15);
     box-shadow:
-      0 0 0 1px rgba(79,70,229,0.08),
-      0 4px 8px rgba(79,70,229,0.06),
-      0 8px 30px rgba(79,70,229,0.15),
+      0 4px 8px rgba(79,70,229,0.08),
+      0 8px 30px rgba(79,70,229,0.12),
       0 20px 40px rgba(0,0,0,0.08);
   }
 
   .card-dark {
     @apply rounded-2xl p-8 transition-all duration-500 ease-out;
-    background: linear-gradient(135deg, rgba(79,70,229,0.08) 0%, rgba(158,70,229,0.05) 100%);
-    border: 1px solid rgba(255,255,255,0.06);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, rgba(79,70,229,0.12) 0%, rgba(158,70,229,0.08) 100%);
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
   }
 
   .card-dark:hover {
     transform: translateY(-8px);
-    border-color: rgba(212,148,10,0.3);
+    border-color: rgba(212,148,10,0.35);
     box-shadow:
-      0 8px 30px rgba(79,70,229,0.15),
-      0 0 20px rgba(212,148,10,0.1);
+      0 8px 30px rgba(79,70,229,0.2),
+      0 0 20px rgba(212,148,10,0.12);
   }
 
+  /* === NAVIGATION === */
   .glass-nav {
     @apply backdrop-blur-xl border-b;
-    background: rgba(15, 15, 26, 0.8);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(18, 18, 40, 0.85);
+    border-color: rgba(255, 255, 255, 0.08);
   }
 
+  /* === SECTION BACKGROUNDS === */
   .section-dark {
-    @apply bg-[#0F0F1A] text-white;
+    @apply text-white;
+    background-color: #121228;
   }
 
   .section-light {
@@ -185,7 +191,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0F0F1A;
+  background: #121228;
 }
 
 ::-webkit-scrollbar-thumb {
