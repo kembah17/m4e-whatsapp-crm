@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s | Marketing4Effect',
   },
   description:
-    'Marketing4Effect helps established Nigerian businesses use AI, WhatsApp, and automation to find more customers, keep them, and grow revenue. We assess your business, build the right systems, and run them for you.',
+    'Marketing4Effect helps established Nigerian businesses use AI, WhatsApp, and automation to find and keep more customers, run your business more smoothly, and grow revenue. We assess your business, build the right systems, and run them for you.',
   keywords: [
     'online marketing',
     'digital marketing Nigeria',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
     description:
-      'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find more customers, keep them coming back, and grow revenue.',
+      'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find and keep more customers, run your business more smoothly, and grow revenue.',
     type: 'website',
     locale: 'en_NG',
   },

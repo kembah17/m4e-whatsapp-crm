@@ -13,7 +13,7 @@ export const content = {
     siteTitle: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
     titleTemplate: '%s | Marketing4Effect',
     siteDescription:
-      'We help established Nigerian businesses use AI, WhatsApp, and automation to find more customers, keep them, and grow revenue. We assess your business, build the right systems, and run them for you.',
+      'We help established Nigerian businesses use AI, WhatsApp, and automation to find and keep more customers, run your business more smoothly, and grow revenue. We assess your business, build the right systems, and run them for you.',
     keywords: [
       'customer reactivation Nigeria',
       'AI business growth Nigeria',
@@ -23,7 +23,7 @@ export const content = {
     ],
     ogTitle: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
     ogDescription:
-      'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find more customers, keep them coming back, and grow revenue.',
+      'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find and keep more customers, run your business more smoothly, and grow revenue.',
     ogLocale: 'en_NG',
   },
 
@@ -58,7 +58,7 @@ export const content = {
       headlineLine2: 'Needs Technology',
       headlineLine3: 'to Grow...',
       headlineLine4: 'We Make It Happen.',
-      subtitle: 'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find more customers, keep them coming back, and grow revenue — without needing a technology team.',
+      subtitle: 'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find and keep more customers, run your business more smoothly, and grow revenue — without needing a technology team.',
       subtitleLine2: 'We assess your business, build the right systems, and run them for you.',
       ctaPrimary: 'Get Your Free Business Technology Review',
       ctaSecondary: 'See How This Works',
