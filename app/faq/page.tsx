@@ -106,7 +106,7 @@ const resultsFAQs = [
   {
     question: 'Can you guarantee results?',
     answer:
-      'We don’t make guarantees because every business is different. What we can tell you is that our methodology is proven: reactivating existing customers consistently delivers the highest ROI of any marketing activity because these people already know and trust your business. We’re transparent about what’s working and what needs adjustment, and we optimise continuously based on data.',
+      'We don’t make guarantees because every business is different. What we can tell you is that the methodology is well-established in marketing research: reactivating existing customers consistently delivers higher ROI than cold acquisition because these people already know and trust your business. We’re transparent about what’s working and what needs adjustment, and we optimise continuously based on data.',
   },
   {
     question: 'What makes you different from other marketing agencies?',

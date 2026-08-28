@@ -703,7 +703,7 @@ export const content = {
       },
       process: {
         sectionLabel: 'Our Process',
-        headline: 'A Proven System That',
+        headline: 'A Systematic Approach That',
         headlineHighlight: 'Delivers Revenue Fast',
         steps: [
           { number: '01', title: 'Database Audit & Consolidation', description: 'We gather your customer data from every source — POS, spreadsheets, phone contacts, social media — and build a clean, unified database.' },
@@ -743,13 +743,13 @@ export const content = {
       },
       results: {
         sectionLabel: 'Expected Results',
-        headline: 'What Our Clients',
-        headlineHighlight: 'Typically See',
+        headline: 'What Industry Research',
+        headlineHighlight: 'Suggests You Can Expect',
         stats: [
-          { value: '25-35%', label: 'Dormant Customer Win-Back Rate' },
+          { value: '15-25%', label: 'Typical Dormant Customer Win-Back Rate' },
           { value: '₦0', label: 'Advertising Spend Required' },
-          { value: '60 Days', label: 'To First Measurable Results' },
-          { value: '390%+', label: 'Average ROI on Investment' },
+          { value: '60-90 Days', label: 'To First Measurable Results' },
+          { value: '3-5×', label: 'Typical ROI on Reactivation Investment' },
         ],
       },
       faq: {
@@ -828,8 +828,8 @@ export const content = {
       },
       results: {
         sectionLabel: 'Expected Results',
-        headline: 'What Our Clients',
-        headlineHighlight: 'Typically See',
+        headline: 'What Industry Research',
+        headlineHighlight: 'Suggests You Can Expect',
         stats: [
           { value: '3-5x', label: 'Increase in Online Enquiries' },
           { value: '40%+', label: 'Lead Capture Rate' },
@@ -911,8 +911,8 @@ export const content = {
       },
       results: {
         sectionLabel: 'Expected Results',
-        headline: 'What Our Clients',
-        headlineHighlight: 'Typically See',
+        headline: 'What Industry Research',
+        headlineHighlight: 'Suggests You Can Expect',
         stats: [
           { value: '3-7x', label: 'Return on Ad Spend (ROAS)' },
           { value: '40-60%', label: 'Lower Cost Per Acquisition' },
@@ -1044,7 +1044,7 @@ export const content = {
       contactFormHref: '/contact',
     },
     trustStrip: {
-      headline: 'Trusted by Nigerian businesses ready to grow',
+      headline: 'Built for Nigerian businesses ready to grow',
       stats: [
         { value: '30min', label: 'Call Duration' },
         { value: '₦0', label: 'Cost to You' },

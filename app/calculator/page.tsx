@@ -20,7 +20,7 @@ interface CalculatorResults {
   roi: number
 }
 
-const REACTIVATION_RATE = 0.29 // 29% win-back rate (proven M4E benchmark)
+const REACTIVATION_RATE = 0.15 // 15% conservative win-back estimate (industry research)
 const MONTHS_IN_YEAR = 12
 
 const industryPresets: Record<string, Partial<CalculatorInputs>> = {
@@ -279,13 +279,13 @@ export default function CalculatorPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div className="card-premium bg-white text-center">
                   <p className="text-sm font-medium text-neutral-500 mb-2">
-                    Customers We Can Win Back
+                    Potential Customers to Win Back
                   </p>
                   <p className="text-3xl font-bold text-primary-600">
                     {results.reactivatedCustomers.toLocaleString()}
                   </p>
                   <p className="text-xs text-neutral-500 mt-1">
-                    Based on 29% proven win-back rate
+                    Based on 15% conservative industry estimate
                   </p>
                 </div>
 
@@ -391,9 +391,10 @@ export default function CalculatorPage() {
 
               {/* Fine Print */}
               <p className="text-xs text-neutral-400 text-center mt-6">
-                Calculations based on a 29% customer win-back rate, which is the
-                proven average from our reactivation campaigns. Actual results
-                vary based on industry, data quality, and customer engagement.
+                Calculations use a conservative 15% customer win-back estimate based on
+                published industry research into database reactivation campaigns.
+                Actual results vary based on industry, data quality, and customer
+                engagement. These are projections, not guarantees.
                 ROI calculated against Package 1 (Customer Reactivation) at
                 N2,300,000.
               </p>
