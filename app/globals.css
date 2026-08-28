@@ -53,7 +53,7 @@
 
   /* === BUTTONS === */
   .btn-gold {
-    @apply inline-flex items-center justify-center rounded-full px-8 py-4 font-body font-semibold text-white transition-all duration-300;
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-body font-semibold text-white transition-all duration-300;
     background: linear-gradient(135deg, #8B5E06 0%, #B87D08 45%, #D4940A 100%);
     box-shadow: 0 4px 15px rgba(139, 94, 6, 0.35);
   }
@@ -64,7 +64,7 @@
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center rounded-full px-8 py-4 font-body font-semibold transition-all duration-300;
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-body font-semibold transition-all duration-300;
     @apply border-2 border-white/30 text-white hover:bg-white/10 hover:border-white/50;
   }
 

@@ -209,7 +209,7 @@ export default function HomePage() {
 
           {/* Value badges at bottom */}
           <ScrollReveal delay={400}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 justify-items-center">
               {c.hero.badges.map((badge, i) => (
                 <div
                   key={i}

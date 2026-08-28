@@ -68,7 +68,7 @@ export const content = {
         { label: 'Earn Before You Spend on Ads' },
         { label: 'Growth That Compounds Over Time' },
         { label: 'Built for Nigerian Businesses' },
-        { label: 'Results You Can See and Measure' },
+        { label: 'Real-time Results You Can See and Measure' },
       ],
     },
 
