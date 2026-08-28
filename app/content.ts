@@ -54,8 +54,9 @@ export const content = {
   home: {
     hero: {
       headlineLine1: 'You Know Your Business',
-      headlineLine2: 'Needs Technology to Grow.',
-      headlineLine3: 'We Make It Happen.',
+      headlineLine2: 'Needs Technology',
+      headlineLine3: 'to Grow...',
+      headlineLine4: 'We Make It Happen.',
       subtitle: 'Marketing4Effect helps established Nigerian businesses use AI, WhatsApp, and smart automation to find more customers, keep them coming back, and grow revenue — without needing a technology team.',
       subtitleLine2: 'We assess your business, build the right systems, and run them for you.',
       ctaPrimary: 'Get Your Free Business Technology Review',

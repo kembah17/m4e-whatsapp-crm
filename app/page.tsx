@@ -178,6 +178,9 @@ export default function HomePage() {
                 <span className="block text-5xl md:text-6xl lg:text-7xl gradient-text-line3 mt-2">
                   {c.hero.headlineLine3}
                 </span>
+                <span className="block text-5xl md:text-7xl lg:text-8xl gradient-text-line3 mt-6">
+                  {c.hero.headlineLine4}
+                </span>
               </h1>
             </ScrollReveal>
 
