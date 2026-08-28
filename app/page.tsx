@@ -169,16 +169,16 @@ export default function HomePage() {
             {/* Headlines with progressive golden gradient */}
             <ScrollReveal delay={100}>
               <h1 className="font-heading font-bold tracking-tighter leading-none mb-6">
-                <span className="block text-5xl md:text-6xl lg:text-7xl gradient-text-line1">
+                <span className="block text-3xl md:text-5xl lg:text-6xl gradient-text-line1">
                   {c.hero.headlineLine1}
                 </span>
-                <span className="block text-5xl md:text-6xl lg:text-7xl gradient-text-line2 mt-2">
+                <span className="block text-3xl md:text-5xl lg:text-6xl gradient-text-line2 mt-2">
                   {c.hero.headlineLine2}
                 </span>
-                <span className="block text-5xl md:text-6xl lg:text-7xl gradient-text-line3 mt-2">
+                <span className="block text-3xl md:text-5xl lg:text-6xl gradient-text-line3 mt-2">
                   {c.hero.headlineLine3}
                 </span>
-                <span className="block text-5xl md:text-7xl lg:text-8xl gradient-text-line3 mt-6">
+                <span className="block text-4xl md:text-6xl lg:text-7xl gradient-text-line3 mt-4">
                   {c.hero.headlineLine4}
                 </span>
               </h1>
