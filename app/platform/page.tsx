@@ -339,8 +339,8 @@ export default function PlatformPage() {
                 Built In-House &middot; Business Growth Engine &middot; AI Powered
               </span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight font-heading mb-6">
-                The Customer{' '}
-                <span className="gradient-text-light">Reactivation Manager</span>
+                The{' '}
+                <span className="gradient-text-light">Business Growth Engine</span>
               </h1>
               <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-3xl mx-auto mb-10">
                 Built by Marketing4Effect. Powered by Artificial Intelligence. Made for Nigerian businesses.
