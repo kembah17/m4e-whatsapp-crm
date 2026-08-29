@@ -99,7 +99,7 @@ export default function GrowthMethodologyPage() {
               <span className="gradient-text-light">Actually Works</span>
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 mb-12">
-              Four stages that build on each other. Each one makes the next more powerful.
+              Four stages that build on each other — combining marketing, operations, and finances into one system. Each stage makes the next more powerful.
             </p>
           </ScrollReveal>
 
@@ -111,9 +111,9 @@ export default function GrowthMethodologyPage() {
                   <span className="text-2xl font-bold text-accent-500">01</span>
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white mb-3">Reactivate What You Already Have</h3>
+                  <h3 className="text-xl font-bold text-white mb-3">Set Up Your Foundation and Reactivate</h3>
                   <p className="text-base leading-relaxed text-neutral-400">
-                    We start with your existing customer database. Using AI-personalised WhatsApp and email sequences, we reach out to dormant customers with the right message at the right time. Industry data suggests 15-25% of dormant customers will re-engage when approached correctly. This generates revenue before any advertising spend.
+                    We start by setting up your Business Growth Engine — invoicing, debt tracking, and customer management — so your operations run on proper systems from day one. Then we reactivate your existing customer database using AI-personalised WhatsApp and email sequences. Industry data suggests 15-25% of dormant customers will re-engage when approached correctly. This generates revenue before any advertising spend, while your business operations are already improving.
                   </p>
                 </div>
               </div>
@@ -143,7 +143,7 @@ export default function GrowthMethodologyPage() {
                 <div>
                   <h3 className="text-xl font-bold text-white mb-3">Fund Growth With Recovered Revenue</h3>
                   <p className="text-base leading-relaxed text-neutral-400">
-                    Revenue from reactivated customers funds targeted campaigns. Those campaigns use real customer proof — not stock photos and generic claims — to attract new customers. The marketing budget comes from revenue the system already generated, not from your operating capital.
+                    Revenue from reactivated customers funds targeted campaigns and operational improvements. Those campaigns use real customer proof — not stock photos and generic claims — to attract new customers. Meanwhile, your support desk handles customer issues, your inventory stays tracked, and your finances are visible in real time. The marketing budget comes from revenue the system already generated, not from your operating capital.
                   </p>
                 </div>
               </div>
@@ -265,7 +265,7 @@ export default function GrowthMethodologyPage() {
                 description: 'You have been in business for at least 2-3 years. You have relationships, reputation, and history to build on.',
               },
               {
-                title: 'Frustration With Traditional Marketing',
+                title: 'Frustration With Scattered Operations',
                 description: 'You have tried ads, agencies, or social media and felt like you were starting from zero every month. You want something that builds.',
               },
             ].map((item, i) => (
@@ -309,8 +309,9 @@ export default function GrowthMethodologyPage() {
               { title: 'Satisfaction Screening', description: 'Automated happiness checks before review requests. Unhappy customers get recovery; happy ones enter the proof system.' },
               { title: 'Proof Collection Engine', description: 'Structured capture of reviews, testimonials, video stories, and referrals — deployed across your marketing automatically.' },
               { title: 'Campaign Automation', description: '14 ready-made templates, automated follow-ups, and behaviour-triggered sequences that run without manual intervention.' },
-              { title: 'Real-Time Dashboard', description: 'Track every contact, message, response, and conversion. See exactly what the system is doing and what results it is producing.' },
-              { title: 'WhatsApp-First Design', description: 'Built for how Nigerian businesses actually communicate. Invoicing, debt tracking, inventory, and customer management — all from WhatsApp.' },
+              { title: 'Real-Time Business Dashboard', description: 'Track campaigns, revenue, outstanding debts, inventory levels, and customer activity. See exactly what your entire business is doing — not just marketing.' },
+              { title: 'Financial & Operations Tools', description: 'Built-in invoicing, debt book, inventory tracking, and support desk. Create invoices and send them via WhatsApp. Track who owes what. Monitor stock levels. Handle customer issues — all from one platform.' },
+              { title: 'WhatsApp-First Design', description: 'Built for how Nigerian businesses actually communicate. Every feature — from marketing messages to invoice delivery to payment reminders — works through WhatsApp.' },
             ].map((item, i) => (
               <ScrollReveal key={i} delay={i * 100}>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-6 shadow-sm h-full">

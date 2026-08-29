@@ -80,7 +80,7 @@ export const content = {
       headline: 'Built on Technology',
       headlineHighlight: 'We Created',
       description:
-        'We don\'t rent tools — we built our own. The M4E Business Growth Engine powers every campaign, every automation, and every client interaction.',
+        'We don\'t rent tools — we built our own. The M4E Business Growth Engine powers your marketing campaigns, financial operations, inventory tracking, customer management, and business intelligence — all from one platform.',
       cards: [
         {
           title: 'WhatsApp Inbox',
@@ -89,10 +89,10 @@ export const content = {
           href: '/platform/features/whatsapp-inbox',
         },
         {
-          title: 'Campaign Templates',
+          title: 'Financial & Operations Tools',
           description:
-            '14 ready-made campaign templates for win-back, birthday, abandoned cart, and more. One-click setup with full customisation.',
-          href: '/platform/features/campaign-templates',
+            'Invoicing, debt tracking, inventory management, and automated payment reminders — all built in. Run your daily operations from the same platform that runs your marketing.',
+          href: '/platform/features/financial-tools',
         },
         {
           title: 'AI-Powered Chatbot',
@@ -101,9 +101,9 @@ export const content = {
           href: '/platform/features/ai-chatbot',
         },
         {
-          title: 'Real-Time Analytics',
+          title: 'Business Intelligence Dashboard',
           description:
-            'Track campaign performance, customer engagement, and revenue attribution with a dashboard that shows you exactly what is working.',
+            'Track campaign performance, revenue, outstanding debts, inventory levels, and customer health scores — all in one real-time dashboard.',
           href: '/platform/features/analytics',
         },
       ],
@@ -152,19 +152,19 @@ export const content = {
           number: '01',
           title: 'Unlock Revenue You Already Earned',
           description:
-            'We start with what you already have — your existing customers and your daily operations. We set up your Business Growth Engine, organise your customer data, automate your invoicing and debt tracking, and reactivate dormant relationships. Revenue starts before any advertising spend.',
+            'We start with what you already have — your existing customers and your daily operations. We set up your Business Growth Engine, import your customer database, configure your invoicing and debt book, set up inventory tracking, and reactivate dormant relationships. Your business operations start running on a proper system from day one — and revenue starts before any advertising spend.',
         },
         {
           number: '02',
           title: 'Build Your Digital Foundation',
           description:
-            'With revenue flowing and operations running smoothly, we build the digital infrastructure that makes your business visible and credible — brand identity, a website that converts visitors into customers, and automated systems that capture and nurture leads while you focus on running your business.',
+            'With revenue flowing and operations running on proper systems, we build the digital infrastructure that makes your business visible and credible — brand identity, a website that converts visitors into customers, a support desk for customer issues, and automated systems that capture and nurture leads while your Business Growth Engine handles the daily operations.',
         },
         {
           number: '03',
           title: 'Scale What\'s Working',
           description:
-            'Now we scale. Targeted campaigns powered by real customer testimonials, AI-powered WhatsApp conversations that qualify leads automatically, and a 5-stage system that attracts, captures, nurtures, closes, and expands — getting stronger every month.',
+            'Now we scale. Targeted campaigns powered by real customer testimonials, AI-powered WhatsApp conversations that qualify leads automatically, operational pipelines that track every order and project, and a 5-stage system that attracts, captures, nurtures, closes, and expands — with your finances, inventory, and customer relationships all managed in one place.',
         },
       ],
       cta: 'Explore Our Packages',
@@ -218,7 +218,7 @@ export const content = {
       headline: 'Marketing Systems That',
       headlineHighlight: 'Compound Over Time',
       description:
-        'Three packages. Each one valuable on its own. Together, they create a growth system that compounds over time — where every satisfied customer helps fund the next.',
+        'Three packages. Each one valuable on its own. Together, they create a complete business system — marketing, operations, and finances — that compounds over time, where every satisfied customer helps fund the next.',
     },
 
     phases: [
@@ -227,9 +227,11 @@ export const content = {
         title: 'Customer Reactivation',
         subtitle: 'Revenue Before Ad Spend',
         description:
-          'Most businesses sit on a database of past customers who already trust them — and never contact them again. We change that. We reactivate dormant relationships, build a structured system that turns satisfaction into visible proof, and create a referral programme that makes every happy customer your best salesperson. The revenue this generates funds everything that follows.',
+          'Most businesses sit on a database of past customers who already trust them — and never contact them again. We change that. We set up your Business Growth Engine with invoicing, debt tracking, and customer management, then reactivate dormant relationships, build a structured proof collection system, and create a referral programme that makes every happy customer your best salesperson. The revenue this generates funds everything that follows.',
         deliverables: [
-          'Customer database audit and consolidation',
+          'Business Growth Engine setup with your branding and configuration',
+          'Customer database audit, consolidation, and CRM import',
+          'Invoice system and debt book configuration',
           'Dormant customer reactivation — revenue from your existing database',
           'Satisfaction screening before review requests',
           'Structured review and testimonial collection',
@@ -245,7 +247,7 @@ export const content = {
         title: 'Online Presence',
         subtitle: 'Build What Converts',
         description:
-          'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating. Deep market intelligence, a complete brand identity, a website engineered for conversion, and automated systems that turn visitors into customers while you sleep.',
+          'With revenue flowing and your operations running on proper systems, we build the digital infrastructure to capture and convert the attention you are now generating. Deep market intelligence, a complete brand identity, a website engineered for conversion, a support desk for customer issues, inventory management, and automated systems that turn visitors into customers while you sleep.',
         deliverables: [
           'Customer research and buyer profiles',
           'Competitor analysis with gap identification',
@@ -253,6 +255,8 @@ export const content = {
           'Conversion-engineered website design and build',
           'Search engine and local listing configuration',
           'Lead capture system with intelligent forms',
+          'Support desk setup for customer issue tracking',
+          'Inventory management configuration (if applicable)',
           'Automated email nurture sequence',
           'Analytics and conversion tracking — fully configured',
         ],
@@ -264,15 +268,16 @@ export const content = {
         title: 'Growth Engine',
         subtitle: 'Install Your Revenue System',
         description:
-          'Now we install the engine. A 5-stage automated system that attracts new prospects through targeted ads, captures them into your WhatsApp CRM, nurtures them with personalised sequences, closes sales automatically, and turns happy customers into referrers who bring you more business. Every naira of ad spend is funded by the revenue the first two packages already generated.',
+          'Now we install the full growth engine. A 5-stage automated system that attracts new prospects through targeted ads, captures them into your WhatsApp CRM, nurtures them with personalised sequences, closes sales through your pipeline, and turns happy customers into referrers. Your operational pipeline tracks every order and project, while business intelligence reports keep you informed on campaigns, revenue, debts, and inventory — all in one place.',
         deliverables: [
           '5-stage automated revenue funnel setup and configuration',
-          'Industry-specific preset tailored to your business type',
+          'Industry-specific operational pipeline for your business type',
           'AI-powered WhatsApp chatbot with your business knowledge',
           'Automated nurture and follow-up sequences',
+          'Sales pipeline with deal tracking and forecasting',
           'Customer lookalike audience targeting on Meta',
-          'Performance reports delivered to your WhatsApp',
-          'Real-time funnel dashboard with alerts',
+          'Financial and operational reporting delivered to your WhatsApp',
+          'Real-time business dashboard — campaigns, revenue, inventory, and debts',
           'Quarterly strategic review and system refinement',
         ],
         whatYouGet: 'What You Receive',
@@ -298,7 +303,7 @@ export const content = {
       headline: 'An Investment That',
       headlineHighlight: 'Pays For Itself',
       description:
-        'Start with the package that makes the biggest immediate difference. Every naira tracked. Every outcome measured. No hidden costs.',
+        'Start with the package that makes the biggest immediate difference. Marketing, operations, and finances — all in one platform. Every naira tracked. Every outcome measured. No hidden costs.',
     },
 
     individualPhases: {
@@ -312,12 +317,13 @@ export const content = {
           description:
             'Turn your existing customer database into immediate revenue — at zero ad cost. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. This is where most businesses should start.',
           features: [
-            'Customer database audit and consolidation',
+            'Business Growth Engine setup and configuration',
+            'Customer database audit, consolidation, and CRM import',
+            'Invoice system and debt book setup',
             'Dormant customer reactivation sequences',
             'Satisfaction screening before review requests',
             'Structured review and testimonial collection',
             'Referral programme design and activation',
-            'Gamified review and referral programme — your happiest customers compete to spread the word',
             'WhatsApp and email outreach sequences',
             'Monthly performance measurement and reporting',
           ],
@@ -325,7 +331,9 @@ export const content = {
             'RFM segmentation with tailored strategies per customer segment',
             'Custom WhatsApp chatbot for automated customer interactions',
             'Dedicated CRM dashboard for real-time campaign tracking',
-          'Easy contact import via WhatsApp, file upload, photo OCR, or Google Sheets — up to 100,000 contacts per day',
+            'Invoice generation and WhatsApp delivery with payment tracking',
+            'Debt book with automated payment reminders',
+            'Easy contact import via WhatsApp, file upload, photo OCR, or Google Sheets — up to 100,000 contacts per day',
             'Satisfaction-gated review system — only happy customers are asked for reviews',
             'Automated follow-up sequences with time-based and behaviour triggers',
           ],
@@ -345,6 +353,8 @@ export const content = {
             'Conversion-engineered website design and build',
             'Search engine and local listing configuration',
             'Lead capture system with intelligent forms',
+            'Support desk setup for customer issue tracking',
+            'Inventory management configuration',
             'Automated email nurture sequence',
             'Analytics and conversion tracking — fully configured',
           ],
@@ -354,6 +364,8 @@ export const content = {
             'Detailed buyer personas with purchase behaviour mapping',
             'Competitive gap analysis with actionable recommendations',
             'Full brand guide document — colours, typography, voice, usage rules',
+            'Support desk with SLA tracking and ticket categories',
+            'Inventory alerts for low stock and reorder points',
           ],
           popular: true,
           popularLabel: 'Most Popular',
@@ -367,11 +379,12 @@ export const content = {
             'A 5-stage automated revenue system — attract prospects, capture them into WhatsApp, nurture with AI-powered messages, close sales automatically, and turn buyers into referrers. Includes industry-specific setup, AI chatbot, and performance reports delivered to your WhatsApp. Ad spend is a separate, transparently managed budget.',
           features: [
             '5-stage automated revenue system (Attract → Capture → Nurture → Close → Expand)',
-            'Industry-specific configuration for your business type',
+            'Industry-specific operational pipeline for your business type',
             'AI-powered WhatsApp chatbot trained on your business',
+            'Sales pipeline with deal tracking and forecasting',
             'Automated nurture sequences and follow-up campaigns',
             'Customer lookalike audience targeting',
-            'Performance reports delivered to your WhatsApp',
+            'Business intelligence reports delivered to your WhatsApp — campaigns, revenue, debts, inventory',
             'Real-time dashboard with alerts and recommendations',
             'Social media content engine',
             'Quarterly strategic review and system refinement',
@@ -382,6 +395,8 @@ export const content = {
             'Abandoned cart recovery and purchase reminders',
             'Automated referral and review collection loop',
             'Custom Industry Wizard for non-standard business types',
+            'Financial reporting — revenue trends, outstanding debts, payment patterns',
+            'Operational pipeline tracking for orders, projects, or service delivery',
           ],
           popular: false,
           cta: 'Scale Your Growth',
@@ -399,15 +414,19 @@ export const content = {
         'Everything in Packages 1, 2, and 3 delivered as one continuous programme over four months. The complete technology-powered growth system, built and optimised from day one. After delivery, transition seamlessly into a monthly retainer to keep compounding results. Ad spend is a separate, transparently managed budget.',
       featuresHeading: 'Everything Included',
       features: [
+        'Complete Business Growth Engine setup — CRM, invoicing, debt book, inventory, support desk',
         'Customer reactivation — fully activated from day one',
         'Complete market intelligence and brand architecture',
         'Full digital infrastructure and conversion systems',
         '5-stage automated revenue system — attract, capture, nurture, close, expand',
+        'Industry-specific operational pipeline for your business type',
+        'Sales pipeline with deal tracking and forecasting',
         'Continuous four-month engagement',
         'Monthly campaign management and optimisation',
         'Ongoing strategic content creation',
         'Search visibility improvements',
         'Conversion rate testing and refinement',
+        'Business intelligence reporting — campaigns, finances, operations',
         'Quarterly strategic reviews',
         'Direct founder communication throughout',
       ],
@@ -424,9 +443,10 @@ export const content = {
         'We invest our expertise alongside your business. A one-time engagement fee plus a share of the measurable growth we generate. We only accept businesses where we see genuine, significant potential.',
       whatYouGetHeading: 'What You Receive',
       features: [
-        'Complete technology-powered growth activation',
+        'Complete Business Growth Engine — CRM, invoicing, debt book, inventory, and operations',
         'Full digital infrastructure and conversion systems',
         '5-stage automated revenue system with industry-specific setup',
+        'Operational pipeline and sales pipeline configuration',
         'Monthly growth management and optimisation',
         'Revenue-aligned model — we grow when you grow',
         'Quarterly performance reviews',
@@ -491,7 +511,7 @@ export const content = {
       headline: 'Forging an Effective',
       headlineHighlight: 'Marketing Strategy',
       description:
-        'After retiring from the Navy as a marine engineer in December 2022, my passion for technology and helping others succeed led me to digital marketing. I quickly discovered that technical jargon and over-hyped buzzwords frustrate business owners when shopping for marketing services. In a harsh and competitive economic environment, we saw the need to present marketing in a more relatable way — curated to the specific needs of Nigerian businesses. We crafted our services into three sequentially supporting packages that solve core marketing needs: retaining existing customers, building a compelling online presence, and maximising sales through automated systems. Each package builds on the last, creating a logical, measurable path to growth. Welcome to Marketing for Effect!',
+        'After retiring from the Navy as a marine engineer in December 2022, my passion for technology and helping others succeed led me to digital marketing. I quickly discovered that technical jargon and over-hyped buzzwords frustrate business owners when shopping for marketing services. In a harsh and competitive economic environment, we saw the need to present marketing in a more relatable way — curated to the specific needs of Nigerian businesses. We crafted our services into three sequentially supporting packages that solve core business needs: retaining existing customers, streamlining daily operations and finances, building a compelling online presence, and maximising sales through automated systems. Each package builds on the last, creating a logical, measurable path to growth. Welcome to Marketing for Effect!',
     },
 
     founder: {
@@ -527,17 +547,17 @@ export const content = {
         {
           title: 'Clarity Over Complexity',
           description:
-            'We explain everything in plain language. No jargon, no acronyms, no confusing dashboards. You always know what we are doing, why we are doing it, and whether it is working.',
+            'We explain everything in plain language. No jargon, no acronyms, no confusing dashboards. Whether it is your marketing campaigns, your invoices, or your inventory — you always know what we are doing, why we are doing it, and whether it is working.',
         },
         {
           title: 'Outcomes You Can Measure',
           description:
-            'Every naira is tracked. Every campaign is measured against specific outcomes. You see exactly what is working, what is not, and what we are doing about it.',
+            'Every naira is tracked — in your campaigns, your invoices, and your debt book. Every campaign is measured against specific outcomes. You see exactly what is working, what is not, and what we are doing about it.',
         },
         {
           title: 'Systems, Not Dependency',
           description:
-            'We build marketing infrastructure that your business owns. If you ever leave, everything goes with you — your website, your data, your systems, your accounts. We earn your continued business by delivering results, not by holding assets hostage.',
+            'We build business infrastructure that your business owns — marketing systems, financial tools, customer data, and operational processes. If you ever leave, everything goes with you. We earn your continued business by delivering results, not by holding assets hostage.',
         },
         {
           title: 'Precision Over Volume',
@@ -552,14 +572,14 @@ export const content = {
       headline: 'A Different Kind of',
       headlineHighlight: 'Marketing Partner',
       paragraphs: [
-        'We are not a traditional marketing agency. We are an AI-powered business growth partner. The distinction matters: agencies sell services. We build and operate technology systems — WhatsApp CRM, AI automation, customer intelligence, and digital presence — that help your business acquire customers, keep them, and grow revenue. The systems compound over time, and automated tools keep the engine running even when you are not watching.',
+        'We are not a traditional marketing agency. We are an AI-powered business growth partner. The distinction matters: agencies sell services. We build and operate technology systems — WhatsApp CRM, invoicing, debt tracking, inventory management, AI automation, customer intelligence, and digital presence — that help your business acquire customers, keep them, and grow revenue. The systems compound over time, and automated tools keep the engine running even when you are not watching.',
         'Our packages are structured as focused sprints with clear deliverables and measurable outcomes. We believe that if we cannot demonstrate value within a defined timeframe, we have not earned the right to ask for more of your time or money.',
       ],
       differentiators: [
         {
           title: 'Reports You Actually Understand',
           description:
-            'Monthly reports written in plain language with clear numbers and honest interpretation. No vanity metrics. No jargon. Just what happened, what it means, and what we are doing next.',
+            'Monthly reports written in plain language covering campaigns, revenue, outstanding debts, and inventory. No vanity metrics. No jargon. Just what happened across your entire business, what it means, and what we are doing next.',
         },
         {
           title: 'You Own Everything',
@@ -569,7 +589,7 @@ export const content = {
         {
           title: 'Earn Your Business Every Month',
           description:
-            'Focused packages with clear outcomes and automated systems that keep working for you. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
+            'Focused packages with clear outcomes — marketing, operations, and finances all improving together. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
         },
         {
           title: 'Proprietary Technology',
@@ -583,7 +603,7 @@ export const content = {
       avatarAlt: 'Founder of Marketing4Effect',
       headline: 'Curious Whether This Applies To Your Business?',
       description:
-        'No pitch. No pressure. Just an honest conversation about where your business stands and how the right technology could help your business grow.',
+        'No pitch. No pressure. Just an honest conversation about where your business stands — marketing, operations, and finances — and how the right technology could help your business grow.',
       ctaPrimary: 'Get Your Free Business Technology Review',
     },
   },
@@ -719,15 +739,17 @@ export const content = {
         headline: 'Complete Reactivation',
         headlineHighlight: 'Infrastructure',
         items: [
+          'Business Growth Engine setup with your branding and configuration',
           'Customer database audit and consolidation from all sources',
+          'Invoice system and debt book — create, send, and track payments via WhatsApp',
           'RFM segmentation with tailored strategies per segment',
           'Dormant customer reactivation sequences (WhatsApp + Email)',
           'Satisfaction screening system — route unhappy customers to recovery',
           'Structured Google review and testimonial collection',
           'Gamified referral programme with raffle incentives',
           'Custom WhatsApp chatbot for automated customer interactions',
-          'Monthly performance reports with clear, plain-language insights',
-          'Dedicated CRM dashboard for real-time campaign tracking',
+          'Monthly performance reports — campaigns, revenue, and outstanding debts',
+          'Dedicated business dashboard for real-time tracking',
         ],
       },
       technology: {
@@ -737,9 +759,10 @@ export const content = {
         description: 'Your reactivation campaign is powered by purpose-built AI systems that automate outreach, personalise messages, track satisfaction, and generate actionable insights — so every customer interaction is strategic, not random.',
         capabilities: [
           { title: 'Smart Outreach Engine', description: 'AI-personalised WhatsApp and email sequences that adapt messaging based on customer segment, purchase history, and response patterns.' },
+          { title: 'Financial Operations', description: 'Built-in invoicing, debt tracking, and automated payment reminders. Create invoices and send them via WhatsApp. Track who owes what and when payments are due.' },
           { title: 'Satisfaction Intelligence', description: 'Automated satisfaction screening before review requests. Unhappy customers get service recovery. Happy ones enter the proof collection system.' },
-          { title: 'Real-Time Campaign Dashboard', description: 'Live CRM dashboard tracking every contact, message, response, and conversion. You see exactly what is happening, when.' },
-          { title: 'Automated Follow-Up Logic', description: 'Time-based and behaviour-triggered follow-ups that ensure no customer falls through the cracks. The system never forgets.' },
+          { title: 'Real-Time Business Dashboard', description: 'Live dashboard tracking campaigns, revenue, outstanding debts, customer responses, and conversions. You see exactly what is happening across your entire business.' },
+          { title: 'Automated Follow-Up Logic', description: 'Time-based and behaviour-triggered follow-ups for both marketing messages and payment reminders. The system never forgets.' },
         ],
       },
       results: {
@@ -822,6 +845,8 @@ export const content = {
           'Mobile-responsive design optimised for Nigerian internet speeds',
           'Search engine optimisation and local listing configuration',
           'Lead capture system with intelligent forms',
+          'Support desk setup — ticket categories, SLA policies, and customer issue tracking',
+          'Inventory management configuration with stock alerts and reorder points',
           'Automated email nurture sequences',
           'Analytics and conversion tracking — fully configured',
           'Social media profile optimisation and consistency',
@@ -901,11 +926,13 @@ export const content = {
           'Targeted campaign development and management',
           'Ad creative production — scripts, visuals, video',
           'Campaign-specific conversion landing pages',
+          'Sales pipeline with deal stages, tracking, and forecasting',
+          'Industry-specific operational pipeline — track orders, projects, or service delivery',
           'Strategic content creation and distribution',
           'Customer success stories turned into campaign content',
           'Search visibility improvements and SEO content',
           'Conversion rate testing and refinement (A/B testing)',
-          'Monthly performance measurement and optimisation',
+          'Monthly business intelligence reporting — campaigns, revenue, operations, and finances',
           'Quarterly strategic review and system refinement',
           'Transparent ad spend reporting — every naira tracked',
         ],
@@ -947,7 +974,7 @@ export const content = {
   footer: {
     brandName: 'Marketing4Effect',
     tagline:
-      'AI-Powered Business Growth Partner for established Nigerian businesses. We assess your business, build the right systems, and run them for you.',
+      'AI-Powered Business Growth Partner for established Nigerian businesses. Marketing, operations, and finances — one platform. We assess your business, build the right systems, and run them for you.',
     servicesHeading: 'Our Packages',
     serviceLinks: [
       { label: 'Customer Reactivation', href: '/packages/customer-reactivation' },
@@ -997,7 +1024,7 @@ export const content = {
       headline: "Let's Build Your",
       headlineHighlight: 'Growth Engine',
       description:
-        'A 30-minute discovery call to map out how the right technology systems would work for your specific business. No pitch. No pressure. Just strategy.',
+        'A 30-minute discovery call to map out how the right technology systems — marketing, operations, and finances — would work for your specific business. No pitch. No pressure. Just strategy.',
       trustBadges: ['✓ No obligation', '✓ 100% free'],
     },
     whatToExpect: {
@@ -1015,7 +1042,7 @@ export const content = {
           icon: '🗺️',
           title: 'Custom Strategy Map',
           description:
-            "You'll get a tailored roadmap showing exactly how to reactivate dormant customers",
+            "You'll get a tailored roadmap showing how to streamline your operations and reactivate dormant customers",
         },
         {
           icon: '💰',

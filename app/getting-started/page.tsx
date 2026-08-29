@@ -5,11 +5,11 @@ import ScrollReveal from '@/components/ScrollReveal'
 export const metadata: Metadata = {
   title: 'Getting Started — What You Need to Begin',
   description:
-    'Everything you need to start your customer reactivation journey with Marketing4Effect. Requirements checklist, onboarding timeline, and what to expect in your first 10 days.',
+    'Everything you need to start your business growth journey with Marketing4Effect. Requirements checklist, onboarding timeline, and what to expect in your first 10 days — from CRM setup and invoicing to your first campaign.',
   openGraph: {
     title: 'Getting Started with Marketing4Effect',
     description:
-      'Ready to bring back your customers? Here is exactly what you need and what to expect during onboarding.',
+      'Ready to transform your business operations and bring back your customers? Here is exactly what you need and what to expect during onboarding.',
   },
 }
 
@@ -41,7 +41,7 @@ const howToSchema = {
   '@type': 'HowTo',
   name: 'How to Get Started with Marketing4Effect',
   description:
-    'A 10-day onboarding process to launch your first customer reactivation campaign with Marketing4Effect.',
+    'A 10-day onboarding process to set up your Business Growth Engine — invoicing, debt tracking, customer management — and launch your first reactivation campaign with Marketing4Effect.',
   totalTime: 'P10D',
   step: [
     {
@@ -54,7 +54,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 2,
       name: 'Data & Configuration',
-      text: 'Day 3-5: Customer database import, CRM setup, WhatsApp Business API configuration, and campaign template selection.',
+      text: 'Day 3-5: Customer database import, CRM setup, invoice and debt book configuration, inventory setup, WhatsApp Business API configuration, and campaign template selection.',
     },
     {
       '@type': 'HowToStep',
@@ -142,19 +142,19 @@ const timelineSteps = [
   {
     days: 'Day 3–5',
     title: 'Data & Configuration',
-    description: 'Customer database import, CRM setup, WhatsApp Business API configuration, and campaign template selection.',
+    description: 'Customer database import, CRM setup, invoice system and debt book configuration, inventory tracking setup, WhatsApp Business API configuration, and campaign template selection.',
     color: 'from-secondary-500 to-primary-500',
   },
   {
     days: 'Day 6–8',
     title: 'Testing & Refinement',
-    description: 'Test messages sent, chatbot trained on your business, campaign flows reviewed, and final adjustments made.',
+    description: 'Test messages sent, chatbot trained on your business, invoice templates reviewed, campaign flows tested, and final adjustments made.',
     color: 'from-accent-500 to-secondary-500',
   },
   {
     days: 'Day 9–10',
     title: 'Launch',
-    description: 'Your first reactivation campaign goes live. Real-time monitoring begins. Performance tracking dashboard activated.',
+    description: 'Your first reactivation campaign goes live. Real-time monitoring begins. Your business dashboard — campaigns, invoices, debts, and customer activity — is fully activated.',
     color: 'from-green-500 to-accent-500',
   },
 ]
@@ -163,11 +163,13 @@ const m4eHandles = [
   'Meta Business Verification',
   'WhatsApp Business API setup',
   'CRM configuration & branding',
+  'Invoice system & debt book setup',
+  'Inventory tracking configuration',
   'Campaign template design',
   'AI chatbot training',
   'Database import & cleaning',
   'Message template approval',
-  'Ongoing campaign management',
+  'Ongoing campaign & operations management',
 ]
 
 const youProvide = [
@@ -203,12 +205,13 @@ export default function GettingStartedPage() {
               Getting Started
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
-              Ready to Bring Back Your Customers?{' '}
+              Ready to Transform Your Business?{' '}
               <span className="gradient-text-light">Here&apos;s What You Need.</span>
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto mb-8">
-              Getting started with Marketing4Effect is straightforward. We handle the
-              technical complexity — you just need a few essentials and 10 business days.
+              Getting started with Marketing4Effect is straightforward. We set up your
+              entire business system — marketing, invoicing, inventory, and customer management —
+              in just 10 business days. You just need a few essentials.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/book" className="btn-gold">

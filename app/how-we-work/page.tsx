@@ -5,7 +5,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 export const metadata: Metadata = {
   title: 'How We Work — Our Business Growth Methodology',
   description:
-    'Learn how Marketing4Effect helps established Nigerian businesses grow with AI, WhatsApp, and smart automation. Three connected packages that compound results over time.',
+    'Learn how Marketing4Effect helps established Nigerian businesses grow with AI, WhatsApp, and smart automation. Marketing, operations, and finances — three connected packages that compound results over time.',
 }
 
 /* ------------------------------------------------------------------ */
@@ -24,19 +24,19 @@ const howWeWorkSchema = [
         '@type': 'HowToStep',
         position: 1,
         name: 'Reactivate Existing Customers',
-        text: 'Start with your existing customer database. Reactivate dormant relationships, collect structured proof, and build referral systems. Generates immediate revenue from customers who already trust you.',
+        text: 'Start with your existing customer database. Set up invoicing, debt tracking, and customer management. Reactivate dormant relationships, collect structured proof, and build referral systems. Generates immediate revenue from customers who already trust you.',
       },
       {
         '@type': 'HowToStep',
         position: 2,
         name: 'Build Digital Infrastructure',
-        text: 'Using revenue and proof from reactivation, build complete brand identity, conversion-engineered website, lead capture, and automated nurture sequences.',
+        text: 'Using revenue and proof from reactivation, build complete brand identity, conversion-engineered website, support desk, inventory management, lead capture, and automated nurture sequences.',
       },
       {
         '@type': 'HowToStep',
         position: 3,
         name: 'Install Your Revenue System',
-        text: 'With proof, infrastructure, and revenue in place, we install a 5-stage automated funnel that attracts new prospects, captures them into WhatsApp, nurtures with AI-powered messages, closes sales, and turns buyers into referrers. The system runs automatically and gets stronger every month.',
+        text: 'With proof, infrastructure, and revenue in place, we install a 5-stage automated system with sales pipelines, operational tracking, and business intelligence. It attracts new prospects, captures them into WhatsApp, nurtures with AI-powered messages, closes sales, and turns buyers into referrers — while tracking your finances, inventory, and operations in one place.',
       },
     ],
   },
@@ -102,19 +102,19 @@ const steps = [
     number: '01',
     title: 'Reactivate',
     description:
-      'We start with your existing customers. These people already know and trust your business. We reactivate dormant relationships, collect structured proof (reviews, testimonials), and build a referral system. This generates immediate revenue — no new advertising needed.',
+      'We start with your existing customers and your daily operations. We set up your Business Growth Engine with invoicing, debt tracking, and customer management, then reactivate dormant relationships, collect structured proof (reviews, testimonials), and build a referral system. This generates immediate revenue — no new advertising needed — while your operations start running on proper systems from day one.',
   },
   {
     number: '02',
     title: 'Build',
     description:
-      'Using revenue and proof from Step 1, we build your complete digital infrastructure: brand identity, conversion-engineered website, lead capture systems, and automated nurture sequences. Every element is designed to convert attention into revenue.',
+      'Using revenue and proof from Step 1, we build your complete digital infrastructure: brand identity, conversion-engineered website, support desk for customer issues, inventory management, lead capture systems, and automated nurture sequences. Every element is designed to convert attention into revenue while strengthening your operations.',
   },
   {
     number: '03',
     title: 'Grow',
     description:
-      'With proof, infrastructure, and revenue in place, we install a 5-stage automated revenue system. It attracts new prospects through targeted ads, captures them into your WhatsApp CRM, nurtures them with AI-powered messages, closes sales automatically, and turns happy buyers into referrers who bring you more business.',
+      'With proof, infrastructure, and revenue in place, we install a 5-stage automated revenue system with sales pipelines and operational tracking. It attracts new prospects through targeted ads, captures them into your WhatsApp CRM, nurtures them with AI-powered messages, closes sales through your pipeline, and turns happy buyers into referrers — with business intelligence reports covering campaigns, revenue, debts, and inventory.',
   },
 ]
 
@@ -122,19 +122,19 @@ const packages = [
   {
     name: 'Package 1: Customer Reactivation',
     price: '₦2,000,000',
-    description: 'Turn your existing database into immediate revenue from customers who already trust you.',
+    description: 'Set up your Business Growth Engine with invoicing and debt tracking, then turn your existing database into immediate revenue.',
     href: '/packages/customer-reactivation',
   },
   {
     name: 'Package 2: Online Presence',
     price: '₦3,500,000',
-    description: 'Complete brand identity and conversion-engineered digital infrastructure.',
+    description: 'Complete brand identity, conversion-engineered website, support desk, and inventory management.',
     href: '/packages/online-presence',
   },
   {
     name: 'Package 3: Growth Engine',
     price: '₦5,000,000',
-    description: 'Targeted campaigns powered by proof and revenue from Packages 1 and 2.',
+    description: 'Sales pipelines, operational tracking, and targeted campaigns powered by proof and revenue from Packages 1 and 2.',
     href: '/packages/growth-engine',
   },
 ]
