@@ -266,7 +266,7 @@ export default function GrowthMethodologyPage() {
               },
               {
                 title: 'Frustration With Scattered Operations',
-                description: 'You have tried ads, agencies, or social media and felt like you were starting from zero every month. You want something that builds.',
+                description: 'You have tried ads, social media, or hired help and felt like you were starting from zero every month. You want something that builds.',
               },
             ].map((item, i) => (
               <ScrollReveal key={i} delay={i * 100}>

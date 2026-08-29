@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     'online marketing',
     'digital marketing Nigeria',
     'business growth',
-    'marketing agency',
+    'business growth systems',
     'Marketing4Effect',
   ],
   openGraph: {

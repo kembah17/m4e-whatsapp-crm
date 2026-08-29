@@ -109,7 +109,7 @@ const resultsFAQs = [
       'We don’t make guarantees because every business is different. What we can tell you is that the methodology is well-established in marketing research: reactivating existing customers consistently delivers higher ROI than cold acquisition because these people already know and trust your business. We’re transparent about what’s working and what needs adjustment, and we optimise continuously based on data.',
   },
   {
-    question: 'What makes you different from other marketing agencies?',
+    question: 'How is Marketing4Effect different from other approaches to growing a business?',
     answer:
       'Three things. First, we start with your existing customers rather than immediately spending on ads — this generates revenue from day one. Second, our system is technology-powered: satisfied customers generate reviews, referrals, and content that attract new customers, who then do the same. Third, we’re transparent about everything — pricing, process, results, and what’s working or not. No vanity metrics. No smoke and mirrors.',
   },

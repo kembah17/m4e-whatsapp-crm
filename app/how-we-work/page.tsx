@@ -78,7 +78,7 @@ const problems = [
   {
     title: 'The Campaign Treadmill',
     description:
-      'Traditional agencies run campaign after campaign. When the budget stops, the leads stop. There’s no compounding effect.',
+      'Traditional approaches mean running campaign after campaign. When the budget stops, the leads stop. There’s no compounding effect.',
     icon: (
       <svg className="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" />
@@ -204,7 +204,8 @@ export default function HowWeWorkPage() {
               <span className="gradient-text-light">Compounds</span>
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto">
-              Most marketing agencies run campaigns. We build technology-powered
+              Most businesses spend money on marketing that stops working the
+              moment they stop paying. We build technology-powered
               systems where every satisfied customer funds the acquisition of the
               next one. Here’s exactly how it works.
             </p>

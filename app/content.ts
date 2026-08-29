@@ -572,7 +572,7 @@ export const content = {
       headline: 'A Different Kind of',
       headlineHighlight: 'Marketing Partner',
       paragraphs: [
-        'We are not a traditional marketing agency. We are an AI-powered business growth partner. The distinction matters: agencies sell services. We build and operate technology systems — WhatsApp CRM, invoicing, debt tracking, inventory management, AI automation, customer intelligence, and digital presence — that help your business acquire customers, keep them, and grow revenue. The systems compound over time, and automated tools keep the engine running even when you are not watching.',
+        'Most businesses struggle with scattered operations, lost customers, and marketing that does not compound. We solve all three. We build and operate technology systems — WhatsApp CRM, invoicing, debt tracking, inventory management, AI automation, customer intelligence, and digital presence — that help your business acquire customers, keep them, and grow revenue. The systems compound over time, and automated tools keep the engine running even when you are not watching.',
         'Our packages are structured as focused sprints with clear deliverables and measurable outcomes. We believe that if we cannot demonstrate value within a defined timeframe, we have not earned the right to ask for more of your time or money.',
       ],
       differentiators: [

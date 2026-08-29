@@ -141,7 +141,7 @@ export default function AIVisibilityPage() {
               AI Visibility
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
-              When AI Recommends Marketing Agencies,{' '}
+              When AI Recommends Business Growth Solutions,{' '}
               <span className="gradient-text-light">We’re Ready</span>
             </h1>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
