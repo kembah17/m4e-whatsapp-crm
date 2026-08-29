@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/pricing`, changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${baseUrl}/contact`, changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${baseUrl}/how-we-work`, changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: `${baseUrl}/growth-methodology`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/about`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/industries`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/services`, changeFrequency: 'monthly' as const, priority: 0.8 },
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ai-visibility`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/getting-started`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/book`, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${baseUrl}/calculator`, changeFrequency: 'monthly' as const, priority: 0.7 },
   ]
 
   // Package pages

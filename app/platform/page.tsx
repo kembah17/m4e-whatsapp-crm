@@ -525,6 +525,117 @@ export default function PlatformPage() {
       </section>
 
       {/* -------------------------------------------------------------- */}
+      {/* TWO WAYS TO USE                                                 */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
+                Choose Your Path
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6 text-neutral-900">
+                Two Ways to Use the{' '}
+                <span className="gradient-text">Business Growth Engine</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+            {/* Option A: Managed Service */}
+            <ScrollReveal delay={0}>
+              <div className="relative rounded-2xl p-8 lg:p-10 h-full flex flex-col bg-primary-900 border border-primary-700 shadow-xl">
+                <div className="inline-flex items-center gap-2 mb-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-accent-500/20 text-accent-500 text-xs font-semibold uppercase tracking-wider">
+                    Recommended
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold font-heading text-white mb-4">
+                  We Run It For You
+                </h3>
+                <p className="text-base leading-relaxed text-neutral-300 mb-6">
+                  M4E builds, configures, and operates the entire system for your business. Strategy, execution, campaign management, and ongoing optimisation — all included. You focus on running your business; we focus on growing it.
+                </p>
+                <ul className="space-y-3 mb-8 flex-grow">
+                  <li className="flex items-start gap-3 text-sm text-neutral-300">
+                    <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    Full platform setup and configuration
+                  </li>
+                  <li className="flex items-start gap-3 text-sm text-neutral-300">
+                    <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    Campaign strategy and execution
+                  </li>
+                  <li className="flex items-start gap-3 text-sm text-neutral-300">
+                    <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    Dedicated account management
+                  </li>
+                  <li className="flex items-start gap-3 text-sm text-neutral-300">
+                    <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    Monthly reporting and optimisation
+                  </li>
+                  <li className="flex items-start gap-3 text-sm text-neutral-300">
+                    <svg className="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    Full CRM access included at no extra cost
+                  </li>
+                </ul>
+                <Link
+                  href="/packages"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-gradient-to-r from-accent-600 to-accent-500 text-white font-semibold text-sm hover:from-accent-500 hover:to-accent-400 transition-all duration-300 shadow-lg shadow-accent-500/25"
+                >
+                  View Our Packages
+                </Link>
+              </div>
+            </ScrollReveal>
+
+            {/* Option B: Self-Service */}
+            <ScrollReveal delay={100}>
+              <div className="relative rounded-2xl p-8 lg:p-10 h-full flex flex-col bg-white border border-neutral-200 shadow-lg">
+                <div className="inline-flex items-center gap-2 mb-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold uppercase tracking-wider">
+                    Self-Service
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold font-heading text-neutral-900 mb-4">
+                  Run It Yourself
+                </h3>
+                <p className="text-base leading-relaxed text-neutral-600 mb-6">
+                  Use the Business Growth Engine as a standalone platform. You get the same powerful tools — WhatsApp inbox, campaigns, invoicing, inventory, AI chatbot — and you run them on your own terms.
+                </p>
+                <ul className="space-y-3 mb-8 flex-grow">
+                  <li className="flex items-start gap-3 text-sm text-neutral-600">
+                    <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    Full platform access from day one
+                  </li>
+                  <li className="flex items-start gap-3 text-sm text-neutral-600">
+                    <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    14 ready-made campaign templates
+                  </li>
+                  <li className="flex items-start gap-3 text-sm text-neutral-600">
+                    <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    Onboarding guide and video tutorials
+                  </li>
+                  <li className="flex items-start gap-3 text-sm text-neutral-600">
+                    <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    Email and WhatsApp support
+                  </li>
+                  <li className="flex items-start gap-3 text-sm text-neutral-600">
+                    <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    45-day free trial, no commitment
+                  </li>
+                </ul>
+                <a
+                  href="#crm-pricing"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-lg border-2 border-primary-500 text-primary-700 font-semibold text-sm hover:bg-primary-50 transition-all duration-300"
+                >
+                  See Subscription Plans
+                </a>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
       {/* CRM-ONLY PRICING                                                */}
       {/* -------------------------------------------------------------- */}
       <section id="crm-pricing" className="section-dark py-20 md:py-28">
@@ -532,14 +643,14 @@ export default function PlatformPage() {
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
               <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
-                Standalone Pricing
+                Self-Service Plans
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
-                Just Need the{' '}
-                <span className="gradient-text-light">CRM?</span>
+                Run It{' '}
+                <span className="gradient-text-light">Yourself</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                Use the M4E Business Growth Engine on its own — no marketing package required. Or get it free with any M4E service package.
+                Use the M4E Business Growth Engine on its own — no marketing package required. Start with a 45-day free trial.
               </p>
             </div>
           </ScrollReveal>

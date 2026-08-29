@@ -37,6 +37,7 @@ export const content = {
       { href: '/packages', label: 'Packages' },
       { href: '/pricing#pricing-cards', label: 'Pricing' },
       { href: '/how-we-work', label: 'How We Work' },
+      { href: '/growth-methodology', label: 'Our Methodology' },
       { href: '/getting-started', label: 'Getting Started' },
       { href: '/about', label: 'About' },
       { href: '/calculator', label: 'Free Tool' },
@@ -66,8 +67,8 @@ export const content = {
       // trustIndicators removed per user request (golden text above hero title)
       trustIndicators: [] as readonly string[],
       badges: [
-        { label: 'Earn Before You Spend on Ads' },
-        { label: 'Growth That Compounds Over Time' },
+        { label: 'One Platform for Your Entire Business' },
+        { label: 'WhatsApp, Invoicing, Inventory & More' },
         { label: 'Built for Nigerian Businesses' },
         { label: 'Real-time Results Dashboard' },
       ],
@@ -112,58 +113,58 @@ export const content = {
 
     features: {
       sectionLabel: 'The Problem We Solve',
-      headline: 'Marketing can be',
-      headlineHighlight: 'Expensive!',
+      headline: 'Running a Business Shouldn\'t Be',
+      headlineHighlight: 'This Hard',
       description:
-        'Traditional marketing treats every customer as a one-time transaction. You pay to find them, serve them, and then start from zero again. We build something different — a system where each customer naturally creates the conditions for the next.',
+        'You started your business to serve customers and build something meaningful. But somewhere along the way, the operations became overwhelming — and the technology that should help feels like another problem to solve.',
       cards: [
         {
-          title: 'Your Existing Customers Are an Untapped Asset',
+          title: 'Your Customers Are Slipping Away',
           description:
-            'Most businesses sit on thousands — sometimes millions — in dormant revenue. Past customers who already trust you, already know your quality, and would buy again if approached correctly. We start here.',
+            'Past customers who trusted you haven\'t heard from you in months. Meanwhile, you\'re spending money finding strangers. The right system brings them back automatically.',
         },
         {
-          title: 'Satisfaction Creates Its Own Marketing',
+          title: 'Your Operations Run on WhatsApp and Hope',
           description:
-            'When a customer is genuinely happy, that satisfaction has commercial value. Not as a favour you ask for — as a structured system that converts goodwill into visible proof that attracts new buyers.',
+            'Invoices in chat threads. Stock counts in your head. Customer debts in a notebook. Voice notes you haven\'t listened to. Your business needs systems, not more hours in the day.',
         },
         {
-          title: 'Growth That Funds Itself',
+          title: 'You Know You Need Technology — But Where Do You Start?',
           description:
-            'Revenue from reactivated customers funds targeted campaigns. Those campaigns bring new customers who enter the same cycle. The system accelerates without proportionally increasing your spend.',
+            'Every vendor sells a piece of the puzzle. A website here, a CRM there, an ad campaign somewhere else. None of them talk to each other. You need one system that connects everything.',
         },
         {
-          title: 'Compounding, Not Linear',
+          title: 'Growth Should Get Easier Over Time, Not Harder',
           description:
-            'Most marketing delivers linear returns — spend more, get proportionally more. Our approach delivers compounding returns. Each cycle strengthens the next. Month three outperforms month one without additional investment.',
+            'The right technology creates a compounding effect: each satisfied customer helps fund and attract the next one. Your cost per customer decreases, not increases.',
         },
       ],
     },
 
     howItWorks: {
-      sectionLabel: 'How we Help',
-      headline: 'Three Packages That',
-      headlineHighlight: 'Build On Each Other',
+      sectionLabel: 'How We Transform Your Business',
+      headline: 'Three Steps From Where You Are',
+      headlineHighlight: 'to Where You Want to Be',
       description:
-        'Start with the one that makes the biggest immediate difference. Each package stands on its own — and each makes the next more powerful.',
+        'Each phase builds on the last. We start with what you already have, fix what\'s broken, and build the systems that make growth automatic.',
       phases: [
         {
           number: '01',
-          title: 'Customer Reactivation',
+          title: 'Unlock Revenue You Already Earned',
           description:
-            'We start with what you already have — your existing customers. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that turns every happy customer into your next introduction. Revenue starts before any advertising spend.',
+            'We start with what you already have — your existing customers and your daily operations. We set up your Business Growth Engine, organise your customer data, automate your invoicing and debt tracking, and reactivate dormant relationships. Revenue starts before any advertising spend.',
         },
         {
           number: '02',
-          title: 'Online Presence',
+          title: 'Build Your Digital Foundation',
           description:
-            'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating — a website engineered for conversion, search visibility, lead capture, and automated nurture sequences.',
+            'With revenue flowing and operations running smoothly, we build the digital infrastructure that makes your business visible and credible — brand identity, a website that converts visitors into customers, and automated systems that capture and nurture leads while you focus on running your business.',
         },
         {
           number: '03',
-          title: 'Growth Engine',
+          title: 'Scale What\'s Working',
           description:
-            'Now we scale. Targeted campaigns powered by real testimonials, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated.',
+            'Now we scale. Targeted campaigns powered by real customer testimonials, AI-powered WhatsApp conversations that qualify leads automatically, and a 5-stage system that attracts, captures, nurtures, closes, and expands — getting stronger every month.',
         },
       ],
       cta: 'Explore Our Packages',
@@ -175,24 +176,24 @@ export const content = {
       headlineHighlight: 'Different Premise',
       items: [
         {
-          name: 'The Conventional Approach',
-          role: 'How Most Agencies Work',
+          name: 'Running Your Business Without Systems',
+          role: 'The Way Most Businesses Operate',
           quote:
-            'Spend money on ads to find strangers. Convert some of them. Start from zero next month. Your cost per customer stays flat or rises. Growth requires proportionally more spend.',
+            'Invoices in WhatsApp chats. Customer debts in a notebook. Stock counts from memory. Marketing campaigns that stop working when the budget runs out. Every month starts from zero.',
           rating: 2,
         },
         {
-          name: 'The Compounding Growth Approach',
+          name: 'Running Your Business With the Right Technology',
           role: 'How Marketing4Effect Works',
           quote:
-            'Start with customers who already trust you. Let their satisfaction generate visible proof. Use that proof — funded by recovered revenue — to attract new customers who enter the same cycle. Your cost per customer decreases over time.',
+            'One platform that manages your customers, tracks your money, monitors your stock, and runs your marketing — all from WhatsApp. Each satisfied customer funds the campaigns that bring the next one. The system gets stronger every month.',
           rating: 5,
         },
         {
           name: 'The Difference',
           role: 'Why It Matters',
           quote:
-            'One approach treats marketing as an expense. The other treats it as an investment that compounds. After three months, the gap between the two becomes difficult to close.',
+            'One approach treats technology as an expense. The other treats it as infrastructure that compounds. After three months, the business running on systems outperforms the one running on effort — and the gap widens every month.',
           rating: 5,
         },
       ],
