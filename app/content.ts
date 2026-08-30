@@ -10,20 +10,22 @@ export const content = {
   // META / SEO
   // ===========================================================================
   meta: {
-    siteTitle: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
+    siteTitle: 'Marketing4Effect — WhatsApp Customer Intelligence Platform for Nigerian Businesses',
     titleTemplate: '%s | Marketing4Effect',
     siteDescription:
-      'We help established Nigerian businesses use AI, WhatsApp, and automation to find and keep more customers, run your business more smoothly, and grow revenue. We assess your business, build the right systems, and run them for you.',
+      'We turn your WhatsApp conversations, voice notes, and customer data into actionable intelligence that grows revenue. Pidgin-aware sentiment analysis, voice note transcription, customer trust scoring, and AI-powered business insights — built for how Nigerian businesses actually communicate.',
     keywords: [
+      'WhatsApp CRM Nigeria',
+      'WhatsApp customer intelligence Nigeria',
+      'voice note transcription business Nigeria',
+      'Pidgin AI customer service',
       'customer reactivation Nigeria',
-      'AI business growth Nigeria',
-      'digital marketing Lagos',
-      'digital marketing Abuja',
+      'WhatsApp business platform Lagos',
       'Marketing4Effect',
     ],
-    ogTitle: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
+    ogTitle: 'Marketing4Effect — WhatsApp Customer Intelligence Platform for Nigerian Businesses',
     ogDescription:
-      'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find and keep more customers, run your business more smoothly, and grow revenue.',
+      'We turn your WhatsApp conversations, voice notes, and customer data into actionable intelligence that grows revenue. Pidgin-aware AI, voice note transcription, and customer trust scoring — built for Nigerian businesses.',
     ogLocale: 'en_NG',
   },
 
@@ -39,7 +41,6 @@ export const content = {
       { href: '/how-we-work', label: 'How We Work' },
       { href: '/growth-methodology', label: 'Our Methodology' },
       { href: '/getting-started', label: 'Getting Started' },
-      { href: '/about', label: 'About' },
       { href: '/calculator', label: 'Free Tool' },
       { href: '/contact', label: 'Contact Us' },
     ],
@@ -55,20 +56,20 @@ export const content = {
   // ===========================================================================
   home: {
     hero: {
-      headlineLine1: 'You Know Your Business',
-      headlineLine2: 'Needs Technology',
-      headlineLine3: 'to Grow...',
-      headlineLine4: 'We Make It Happen.',
-      subtitle: 'We help established Nigerian businesses use AI, WhatsApp, and smart automation to find and keep more customers, run your business more smoothly, and grow revenue — without needing a technology team.',
-      subtitleLine2: 'We assess your business, build the right systems, and run them for you.',
+      headlineLine1: 'Your Customers Are',
+      headlineLine2: 'Already Talking.',
+      headlineLine3: 'Are You Listening?',
+      headlineLine4: 'We Make Sure You Are.',
+      subtitle: 'We turn your WhatsApp conversations, voice notes, and customer data into intelligence that finds and keeps more customers, runs your business more smoothly, and grows revenue — without needing a technology team.',
+      subtitleLine2: 'We assess your business, build the right intelligence systems, and run them for you.',
       ctaPrimary: 'Get Your Free Business Technology Review',
       ctaSecondary: 'See How This Works',
       imageAlt: 'African business professionals in modern office',
       // trustIndicators removed per user request (golden text above hero title)
       trustIndicators: [] as readonly string[],
       badges: [
-        { label: 'One Platform for Your Entire Business' },
-        { label: 'WhatsApp, Invoicing, Inventory & More' },
+        { label: 'Intelligence From Every Customer Conversation' },
+        { label: 'Voice Notes, Sentiment, Trust Scores & More' },
         { label: 'Built for Nigerian Businesses' },
         { label: 'Real-time Results Dashboard' },
       ],
@@ -80,35 +81,40 @@ export const content = {
       headline: 'Built on Technology',
       headlineHighlight: 'We Created',
       description:
-        'We don\'t rent tools — we built our own. The M4E Business Growth Engine powers your marketing campaigns, financial operations, inventory tracking, customer management, and business intelligence — all from one platform.',
+        'We don\'t rent tools — we built our own. The M4E Business Growth Engine reads every customer conversation, transcribes voice notes, detects sentiment — even in Pidgin — scores customer trust, and turns it all into actionable intelligence that grows your revenue.',
       cards: [
         {
           title: 'WhatsApp Inbox',
           description:
-            'A unified inbox for all your WhatsApp conversations. Manage customer messages, send quick replies, and collaborate with your team — all in one place.',
+            'A unified inbox for all your WhatsApp conversations. Manage customer messages, send quick replies, and collaborate with your team — with conversation intelligence built in.',
           href: '/platform/features/whatsapp-inbox',
         },
         {
           title: 'Financial & Operations Tools',
           description:
-            'Invoicing, debt tracking, inventory management, and automated payment reminders — all built in. Run your daily operations from the same platform that runs your marketing.',
+            'Invoicing, debt tracking, inventory management, and automated payment reminders — all built in. Run your daily operations from the same platform that grows your customer base.',
           href: '/platform/features/financial-tools',
         },
         {
           title: 'AI-Powered Chatbot',
           description:
-            'An intelligent chatbot that understands Nigerian Pidgin English, handles enquiries around the clock, and escalates to your team when needed.',
+            'An intelligent chatbot that understands Nigerian Pidgin English, detects customer sentiment and urgency, handles enquiries around the clock, and escalates to your team when a conversation needs human attention.',
           href: '/platform/features/ai-chatbot',
         },
         {
           title: 'Business Intelligence Dashboard',
           description:
-            'Track campaign performance, revenue, outstanding debts, inventory levels, and customer health scores — all in one real-time dashboard.',
+            'Track campaign performance, revenue, outstanding debts, inventory levels, and customer health scores — with AI-powered insights from every customer conversation.',
           href: '/platform/features/analytics',
         },
       ],
       cta: 'Explore the Platform',
       ctaHref: '/platform',
+      differentiators: [
+        'The only Nigerian WhatsApp platform with built-in Pidgin-aware sentiment analysis',
+        'The only WhatsApp CRM that transcribes voice notes and extracts action items automatically',
+        'The only platform that builds customer trust scores from conversation and payment history',
+      ],
     },
 
     features: {
@@ -126,12 +132,12 @@ export const content = {
         {
           title: 'Your Operations Run on WhatsApp and Hope',
           description:
-            'Invoices in chat threads. Stock counts in your head. Customer debts in a notebook. Voice notes you haven\'t listened to. Your business needs systems, not more hours in the day.',
+            'Invoices in chat threads. Stock counts in your head. Customer debts in a notebook. Fifty voice notes you haven\'t listened to — each one potentially containing an order, a complaint, or an opportunity. Your business data is trapped in conversations no one has time to read.',
         },
         {
           title: 'You Know You Need Technology — But Where Do You Start?',
           description:
-            'Every vendor sells a piece of the puzzle. A website here, a CRM there, an ad campaign somewhere else. None of them talk to each other. You need one system that connects everything.',
+            'Every vendor sells a piece of the puzzle. A website here, a CRM there, an ad campaign somewhere else. None of them understand how your customers actually communicate — in voice notes, in Pidgin, in WhatsApp threads that hold the real intelligence about your business.',
         },
         {
           title: 'Growth Should Get Easier Over Time, Not Harder',
@@ -139,6 +145,69 @@ export const content = {
             'The right technology creates a compounding effect: each satisfied customer helps fund and attract the next one. Your cost per customer decreases, not increases.',
         },
       ],
+    },
+
+
+    conversationIntelligence: {
+      sectionLabel: 'Conversation Intelligence',
+      headline: 'Your Conversations Hold',
+      headlineHighlight: 'the Answers',
+      description:
+        'Every day, your business generates hundreds of WhatsApp messages, voice notes, and customer interactions. Inside them are orders, complaints, opportunities, and insights — but they are trapped in conversations no one has time to read. Our AI reads every one.',
+      features: [
+        {
+          title: 'Voice Note Intelligence',
+          description:
+            'The average Nigerian business owner receives 50+ voice notes per day. How many contain orders, complaints, or opportunities you never heard? Our AI transcribes every voice note, extracts action items with priority levels, detects sentiment, and logs everything to the customer record — so nothing falls through the cracks.',
+          stat: '50+',
+          statLabel: 'voice notes processed daily',
+        },
+        {
+          title: 'Pidgin-Aware Sentiment Analysis',
+          description:
+            'Our AI does not just understand English — it understands how Nigerians actually talk. When a customer says "this thing no correct at all, na wa o" our system detects negative sentiment, identifies a complaint, and flags it for immediate attention. No other Nigerian WhatsApp platform can do this.',
+          stat: '100%',
+          statLabel: 'Pidgin English comprehension',
+        },
+        {
+          title: 'Customer Trust Scoring',
+          description:
+            'In Nigeria, extending credit without formal credit scores is a daily business reality. Our trust scoring analyses payment history, order patterns, and conversation sentiment to build a credit-worthiness profile for every customer — so you know who deserves terms and who needs upfront payment.',
+          stat: '3x',
+          statLabel: 'faster credit decisions',
+        },
+      ],
+      pidginShowcase: {
+        title: 'See How Our AI Understands Nigerian Conversations',
+        examples: [
+          {
+            message: 'Oga, this thing wey una deliver, e no correct at all. Na wa o. I no go recommend una again.',
+            sentiment: 'Negative',
+            sentimentColor: 'red',
+            detected: 'Complaint — Product Quality Issue',
+            action: 'Escalate to customer service immediately',
+            urgency: 'High',
+          },
+          {
+            message: 'God bless you, the goods don land. You try well well. I go tell my people about una.',
+            sentiment: 'Positive',
+            sentimentColor: 'green',
+            detected: 'Satisfaction — Delivery Confirmation',
+            action: 'Trigger review request sequence',
+            urgency: 'Low',
+          },
+          {
+            message: 'Abeg, I wan order that thing wey I buy last month. How much e be now? Make una give me better price.',
+            sentiment: 'Neutral',
+            sentimentColor: 'amber',
+            detected: 'Purchase Intent — Repeat Customer',
+            action: 'Route to sales with loyalty discount',
+            urgency: 'Medium',
+          },
+        ],
+      },
+      cta: 'See the Full Intelligence Suite',
+      ctaHref: '/platform/features/intelligence-suite',
     },
 
     howItWorks: {
@@ -186,7 +255,7 @@ export const content = {
           name: 'Running Your Business With the Right Technology',
           role: 'How Marketing4Effect Works',
           quote:
-            'One platform that manages your customers, tracks your money, monitors your stock, and runs your marketing — all from WhatsApp. Each satisfied customer funds the campaigns that bring the next one. The system gets stronger every month.',
+            'A WhatsApp-first intelligence platform that understands your customer conversations, tracks your money, monitors your stock, and turns every interaction into growth. Each satisfied customer funds the campaigns that bring the next one. The system gets stronger every month.',
           rating: 5,
         },
         {
@@ -215,10 +284,10 @@ export const content = {
   packages: {
     hero: {
       badge: 'Our Packages',
-      headline: 'Marketing Systems That',
+      headline: 'Business Systems That',
       headlineHighlight: 'Compound Over Time',
       description:
-        'Three packages. Each one valuable on its own. Together, they create a complete business system — marketing, operations, and finances — that compounds over time, where every satisfied customer helps fund the next.',
+        'Three packages. Each one valuable on its own. Together, they create a complete business system — customer growth, operations, and finances — that compounds over time, where every satisfied customer helps fund the next.',
     },
 
     phases: [
@@ -268,7 +337,7 @@ export const content = {
         title: 'Growth Engine',
         subtitle: 'Install Your Revenue System',
         description:
-          'Now we install the full growth engine. A 5-stage automated system that attracts new prospects through targeted ads, captures them into your WhatsApp CRM, nurtures them with personalised sequences, closes sales through your pipeline, and turns happy customers into referrers. Your operational pipeline tracks every order and project, while business intelligence reports keep you informed on campaigns, revenue, debts, and inventory — all in one place.',
+          'Now we install the full growth engine. A 5-stage automated system that attracts new prospects through targeted ads, captures them into your WhatsApp CRM, nurtures them with personalised sequences, closes sales through your pipeline, and turns happy customers into referrers. Your operational pipeline tracks every order and project, while business intelligence reports keep you informed on campaigns, revenue, debts, and inventory — unified place.',
         deliverables: [
           '5-stage automated revenue funnel setup and configuration',
           'Industry-specific operational pipeline for your business type',
@@ -303,7 +372,7 @@ export const content = {
       headline: 'An Investment That',
       headlineHighlight: 'Pays For Itself',
       description:
-        'Start with the package that makes the biggest immediate difference. Marketing, operations, and finances — all in one platform. Every naira tracked. Every outcome measured. No hidden costs.',
+        'Start with the package that makes the biggest immediate difference. Customer growth, operations, and finances — powered by conversation intelligence. Every naira tracked. Every outcome measured. No hidden costs.',
     },
 
     individualPhases: {
@@ -511,7 +580,7 @@ export const content = {
       headline: 'Forging an Effective',
       headlineHighlight: 'Marketing Strategy',
       description:
-        'After retiring from the Navy as a marine engineer in December 2022, my passion for technology and helping others succeed led me to digital marketing. I quickly discovered that technical jargon and over-hyped buzzwords frustrate business owners when shopping for marketing services. In a harsh and competitive economic environment, we saw the need to present marketing in a more relatable way — curated to the specific needs of Nigerian businesses. We crafted our services into three sequentially supporting packages that solve core business needs: retaining existing customers, streamlining daily operations and finances, building a compelling online presence, and maximising sales through automated systems. Each package builds on the last, creating a logical, measurable path to growth. Welcome to Marketing for Effect!',
+        'After retiring from the Navy as a marine engineer in December 2022, my passion for technology and helping others succeed led me to helping businesses grow with technology. I quickly discovered that technical jargon and over-hyped buzzwords frustrate business owners when shopping for marketing services. In a harsh and competitive economic environment, we saw the need to present business growth in a more relatable way — curated to the specific needs of Nigerian businesses. We crafted our services into three sequentially supporting packages that solve core business needs: retaining existing customers, streamlining daily operations and finances, building a compelling online presence, and maximising sales through automated systems. Each package builds on the last, creating a logical, measurable path to growth. Welcome to Marketing for Effect!',
     },
 
     founder: {
@@ -521,10 +590,10 @@ export const content = {
       headline: '',
       headlineHighlight: '',
       paragraphs: [
-        'Most marketing operations make a simple but expensive assumption: you must continuously pay to find new customers, and each one costs as much as the last. That is linear growth — spend more, get proportionally more.',
+        'Most business growth strategies make a simple but expensive assumption: you must continuously pay to find new customers, and each one costs as much as the last. That is linear growth — spend more, get proportionally more.',
         '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It starts with reactivating existing customers — generating revenue at minimal advertising cost. That revenue funds the campaigns that attract new customers. Those newer customers are themselves turned into satisfied customers, feeding the next cycle. The system gets stronger — and bigger — with each turn.',
         'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “growth loop” — a system that compounds. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to compounding growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
-        'To deliver on this vision, we built our own technology — the M4E Business Growth Engine. A WhatsApp-first platform that goes beyond marketing: it manages your finances with a built-in debt book and invoice system, tracks inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
+        'To deliver on this vision, we built our own technology — the M4E Business Growth Engine. A WhatsApp-first platform that goes beyond marketing: it manages your finances with a built-in debt book and invoice system, tracks inventory, scores customer trust, runs loyalty and referral programmes, transcribes every voice note into searchable text with action items, analyses customer sentiment even in Pidgin English, scans receipts, builds trust scores from payment and conversation history, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
         'We are eager to help your business build compounding customer growth — where every satisfied customer brings you the next one.',
       ],
       ctaText: 'Start a call',
@@ -532,7 +601,7 @@ export const content = {
 
     milestones: [
       { number: '4', label: 'Integrated System Components' },
-      { number: '52', label: 'Specialised Marketing Capabilities' },
+      { number: '52', label: 'Specialised Business Growth Capabilities' },
       { number: '60', label: 'Days to First Measurable Results' },
       { number: '0', label: 'Naira Spent Before Strategy Is Set' },
     ],
@@ -557,7 +626,7 @@ export const content = {
         {
           title: 'Systems, Not Dependency',
           description:
-            'We build business infrastructure that your business owns — marketing systems, financial tools, customer data, and operational processes. If you ever leave, everything goes with you. We earn your continued business by delivering results, not by holding assets hostage.',
+            'We build business infrastructure that your business owns — customer growth systems, financial tools, customer data, and operational processes. If you ever leave, everything goes with you. We earn your continued business by delivering results, not by holding assets hostage.',
         },
         {
           title: 'Precision Over Volume',
@@ -570,9 +639,9 @@ export const content = {
     whyUs: {
       sectionLabel: 'Why Choose Marketing4Effect',
       headline: 'A Different Kind of',
-      headlineHighlight: 'Marketing Partner',
+      headlineHighlight: 'Growth Partner',
       paragraphs: [
-        'Most businesses struggle with scattered operations, lost customers, and marketing that does not compound. We solve all three. We build and operate technology systems — WhatsApp CRM, invoicing, debt tracking, inventory management, AI automation, customer intelligence, and digital presence — that help your business acquire customers, keep them, and grow revenue. The systems compound over time, and automated tools keep the engine running even when you are not watching.',
+        'Most businesses struggle with scattered operations, lost customers, and growth efforts that do not compound. We solve all three. We build and operate technology systems — WhatsApp CRM, invoicing, debt tracking, inventory management, AI automation, customer intelligence, and digital presence — that help your business acquire customers, keep them, and grow revenue. The systems compound over time, and automated tools keep the engine running even when you are not watching.',
         'Our packages are structured as focused sprints with clear deliverables and measurable outcomes. We believe that if we cannot demonstrate value within a defined timeframe, we have not earned the right to ask for more of your time or money.',
       ],
       differentiators: [
@@ -589,12 +658,12 @@ export const content = {
         {
           title: 'Earn Your Business Every Month',
           description:
-            'Focused packages with clear outcomes — marketing, operations, and finances all improving together. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
+            'Focused packages with clear outcomes — customer growth, operations, and finances all improving together. Stay with us because the system is compounding, not because you are locked into a contract. Results are the only retention strategy we use.',
         },
         {
           title: 'Proprietary Technology',
           description:
-            'We built the tools we use. Our Business Growth Engine is not rented from a third party — it is a WhatsApp-first Business Growth Engine designed specifically for Nigerian businesses, with Artificial Intelligence automation, financial management, inventory tracking, customer trust scoring, loyalty programmes, and local payment integration.',
+            'We built the tools we use. Our Business Growth Engine is not rented from a third party — it is a WhatsApp-first Business Growth Engine designed specifically for Nigerian businesses, with Artificial Intelligence automation, financial management, inventory tracking, customer trust scoring that solves the Nigerian credit challenge by analysing payment history and conversation patterns, loyalty programmes, and local payment integration.',
         },
       ],
     },
@@ -603,7 +672,7 @@ export const content = {
       avatarAlt: 'Founder of Marketing4Effect',
       headline: 'Curious Whether This Applies To Your Business?',
       description:
-        'No pitch. No pressure. Just an honest conversation about where your business stands — marketing, operations, and finances — and how the right technology could help your business grow.',
+        'No pitch. No pressure. Just an honest conversation about where your business stands — customer growth, operations, and finances — and how the right technology could help your business grow.',
       ctaPrimary: 'Get Your Free Business Technology Review',
     },
   },
@@ -665,7 +734,7 @@ export const content = {
       phonePlaceholder: '+234 815 716 7093',
       companyLabel: 'Company Name',
       companyPlaceholder: 'Your Company Ltd',
-      budgetLabel: 'Marketing Investment Range',
+      budgetLabel: 'Investment Range',
       budgetDefault: 'Select a range',
       budgetOptions: [
         { value: 'under-1m', label: 'Under ₦1,000,000' },
@@ -707,7 +776,7 @@ export const content = {
         badge: 'Package 1',
         headline: 'Turn Your Dormant Customers Into',
         headlineHighlight: 'Immediate Revenue',
-        description: 'Your existing customer database is your most valuable — and most neglected — marketing asset. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. Revenue starts before any advertising spend.',
+        description: 'Your existing customer database is your most valuable — and most neglected — business asset. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. Revenue starts before any advertising spend.',
         ctaPrimary: 'Get Your Free Business Technology Review',
         ctaSecondary: 'View Pricing',
       },
@@ -899,7 +968,7 @@ export const content = {
         sectionLabel: 'The Problem',
         headline: 'Paid Advertising Without',
         headlineHighlight: 'Strategy Burns Money',
-        description: 'Most Nigerian businesses jump straight to paid ads without the foundation to make them work. The result? Wasted budget, disappointing returns, and the belief that digital marketing does not work.',
+        description: 'Most Nigerian businesses jump straight to paid advertising without the foundation to make them work. The result? Wasted budget, disappointing returns, and the belief that digital marketing does not work.',
         cards: [
           { title: 'No Social Proof', description: 'Running ads without testimonials or reviews. Potential customers see your ad but find no evidence that anyone else trusts you.' },
           { title: 'No Conversion Infrastructure', description: 'Sending paid traffic to a homepage or WhatsApp number. No landing pages, no lead capture, no follow-up — just hope.' },
@@ -974,7 +1043,7 @@ export const content = {
   footer: {
     brandName: 'Marketing4Effect',
     tagline:
-      'AI-Powered Business Growth Partner for established Nigerian businesses. Marketing, operations, and finances — one platform. We assess your business, build the right systems, and run them for you.',
+      'WhatsApp Customer Intelligence Platform for established Nigerian businesses. We turn your customer conversations, voice notes, and business data into actionable intelligence that grows revenue. We assess your business, build the right systems, and run them for you.',
     servicesHeading: 'Our Packages',
     serviceLinks: [
       { label: 'Customer Reactivation', href: '/packages/customer-reactivation' },
@@ -1024,7 +1093,7 @@ export const content = {
       headline: "Let's Build Your",
       headlineHighlight: 'Growth Engine',
       description:
-        'A 30-minute discovery call to map out how the right technology systems — marketing, operations, and finances — would work for your specific business. No pitch. No pressure. Just strategy.',
+        'A 30-minute discovery call to map out how the right technology systems — customer growth, operations, and finances — would work for your specific business. No pitch. No pressure. Just strategy.',
       trustBadges: ['✓ No obligation', '✓ 100% free'],
     },
     whatToExpect: {
