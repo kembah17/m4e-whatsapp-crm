@@ -170,16 +170,16 @@ export default function HomePage() {
             <ScrollReveal delay={100}>
               <h1 className="font-heading font-bold tracking-tighter leading-none mb-6">
                 <span className="block text-3xl md:text-5xl lg:text-6xl gradient-text-line1">
-                  {c.hero.headlineLine1}
+                  Your <span className="text-[#25D366] drop-shadow-[0_0_12px_rgba(37,211,102,0.4)]" style={{ fontStyle: 'italic', fontWeight: 800 }}>WhatsApp</span> Knows
                 </span>
                 <span className="block text-3xl md:text-5xl lg:text-6xl gradient-text-line2 mt-2">
-                  {c.hero.headlineLine2}
+                  Who Will Buy.
                 </span>
                 <span className="block text-3xl md:text-5xl lg:text-6xl gradient-text-line3 mt-2">
-                  {c.hero.headlineLine3}
+                  Your Business Doesn’t.
                 </span>
-                <span className="block text-4xl md:text-6xl lg:text-7xl gradient-text-line3 mt-4">
-                  {c.hero.headlineLine4}
+                <span className="block text-4xl md:text-6xl lg:text-7xl mt-4 text-white font-extrabold" style={{ textShadow: '0 0 30px rgba(232,185,49,0.3)' }}>
+                  We Change That.
                 </span>
               </h1>
             </ScrollReveal>
@@ -262,6 +262,192 @@ export default function HomePage() {
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* CONVERSATION INTELLIGENCE — Dark                                  */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                {c.conversationIntelligence.sectionLabel}
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                {c.conversationIntelligence.headline}{' '}
+                <span className="gradient-text-light">{c.conversationIntelligence.headlineHighlight}</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                {c.conversationIntelligence.description}
+              </p>
+            </div>
+          </ScrollReveal>
+
+          {/* Intelligence Features */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16">
+            {c.conversationIntelligence.features.map((feature, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="card-dark h-full">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="text-3xl font-heading font-bold gradient-text-light">
+                      {feature.stat}
+                    </span>
+                    <span className="text-sm text-neutral-500">{feature.statLabel}</span>
+                  </div>
+                  <h3 className="text-xl font-semibold font-heading text-white mb-3">
+                    {feature.title}
+                  </h3>
+                  <p className="text-base leading-relaxed text-neutral-400">
+                    {feature.description}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {/* Pidgin Showcase */}
+          <ScrollReveal delay={300}>
+            <div className="max-w-4xl mx-auto">
+              <h3 className="text-xl md:text-2xl font-semibold font-heading text-white text-center mb-8">
+                {c.conversationIntelligence.pidginShowcase.title}
+              </h3>
+              <div className="space-y-4">
+                {c.conversationIntelligence.pidginShowcase.examples.map((example, i) => (
+                  <div
+                    key={i}
+                    className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/[0.07] transition-colors"
+                  >
+                    {/* Message bubble */}
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                        <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                        </svg>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-white/90 text-base italic leading-relaxed">
+                          &ldquo;{example.message}&rdquo;
+                        </p>
+                      </div>
+                    </div>
+                    {/* AI Analysis */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pl-14">
+                      <div>
+                        <span className="text-xs text-neutral-500 block mb-1">Sentiment</span>
+                        <span className={`text-sm font-medium ${
+                          example.sentimentColor === 'red' ? 'text-red-400' :
+                          example.sentimentColor === 'green' ? 'text-green-400' :
+                          'text-amber-400'
+                        }`}>
+                          {example.sentiment}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-xs text-neutral-500 block mb-1">Detected</span>
+                        <span className="text-sm text-white/80">{example.detected}</span>
+                      </div>
+                      <div>
+                        <span className="text-xs text-neutral-500 block mb-1">Auto-Action</span>
+                        <span className="text-sm text-white/80">{example.action}</span>
+                      </div>
+                      <div>
+                        <span className="text-xs text-neutral-500 block mb-1">Urgency</span>
+                        <span className={`text-sm font-medium ${
+                          example.urgency === 'High' ? 'text-red-400' :
+                          example.urgency === 'Medium' ? 'text-amber-400' :
+                          'text-green-400'
+                        }`}>
+                          {example.urgency}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={400}>
+            <div className="text-center mt-12">
+              <Link href={c.conversationIntelligence.ctaHref} className="btn-gold">
+                {c.conversationIntelligence.cta}
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+            {/* ================================================================ */}
+      {/* TECHNOLOGY SECTION — Light                                        */}
+      {/* ================================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
+                {c.poweredBy.sectionLabel}
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                {c.poweredBy.headline}{' '}
+                <span className="gradient-text">{c.poweredBy.headlineHighlight}</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600">
+                {c.poweredBy.description}
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {c.poweredBy.cards.map((card, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <Link href={card.href} className="block">
+                  <div className="card-premium bg-white h-full hover:shadow-lg transition-shadow">
+                    <h3 className="text-xl md:text-2xl font-semibold font-heading mb-3">
+                      {card.title}
+                    </h3>
+                    <p className="text-base leading-relaxed text-neutral-600">
+                      {card.description}
+                    </p>
+                    <span className="inline-flex items-center gap-1 mt-4 text-sm font-medium text-primary-600">
+                      Learn more
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {/* Competitive Differentiators */}
+          {c.poweredBy.differentiators && (
+            <ScrollReveal delay={400}>
+              <div className="flex flex-wrap justify-center gap-3 mt-12">
+                {c.poweredBy.differentiators.map((d: string, i: number) => (
+                  <span
+                    key={i}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 border border-primary-200 text-sm text-primary-700"
+                  >
+                    <svg className="w-4 h-4 flex-shrink-0 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    {d}
+                  </span>
+                ))}
+              </div>
+            </ScrollReveal>
+          )}
+
+          <ScrollReveal delay={500}>
+            <div className="text-center mt-10">
+              <Link href={c.poweredBy.ctaHref} className="btn-gold">
+                {c.poweredBy.cta}
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 

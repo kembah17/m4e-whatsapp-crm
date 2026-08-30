@@ -207,7 +207,7 @@ export default function IndustriesPage() {
                     Don&apos;t See Your Industry?
                   </h3>
                   <p className="text-base leading-relaxed text-neutral-700 mb-3">
-                    Our marketing systems and the Business Growth Engine adapt to any
+                    Our business growth systems and the Business Growth Engine adapt to any
                     business that sells to customers or other businesses through
                     relationship-driven channels. If you have customers and want to
                     grow systematically, we can help.

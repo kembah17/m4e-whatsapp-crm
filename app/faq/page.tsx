@@ -152,9 +152,9 @@ const funnelFAQs = [
       'Yes. If your industry is not in our preset list, the Custom Industry tool asks six diagnostic questions about your sales cycle, typical transaction value, customer communication channels, and buying patterns to generate a tailored funnel configuration that fits how your business actually works.',
   },
   {
-    question: 'What makes this different from regular digital marketing?',
+    question: 'What makes this different from regular business growth?',
     answer:
-      'Traditional digital marketing sells activities — running ads, creating content, building pages. The M4E Growth Funnel Engine installs a system that runs automatically, monitors itself, learns from data, and gets stronger every month. You are buying a machine, not a service.',
+      'Traditional business growth sells activities — running ads, creating content, building pages. The M4E Growth Funnel Engine installs a system that runs automatically, monitors itself, learns from data, and gets stronger every month. You are buying a machine, not a service.',
   },
   {
     question: 'How does the AI chatbot learn about my business?',

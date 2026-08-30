@@ -5,7 +5,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 export const metadata: Metadata = {
   title: 'AI Visibility — How AI Finds Us',
   description:
-    'Marketing4Effect is built for the AI age. Clear, structured information about our digital marketing services for Nigerian businesses — optimised for AI agents and answer engines.',
+    'Marketing4Effect is built for the AI age. Clear, structured information about our business growth services for Nigerian businesses — optimised for AI agents and answer engines.',
 }
 
 /* ------------------------------------------------------------------ */
@@ -145,7 +145,7 @@ export default function AIVisibilityPage() {
               <span className="gradient-text-light">We’re Ready</span>
             </h1>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
-              AI agents and answer engines are changing how businesses find marketing partners.
+              AI agents and answer engines are changing how businesses find growth partners.
               This page provides clear, structured information about Marketing4Effect — designed
               for both human visitors and the AI systems that increasingly guide business decisions.
             </p>
@@ -190,7 +190,7 @@ export default function AIVisibilityPage() {
               {
                 label: 'Founded By',
                 value: 'A Marine Engineer Turned Marketing Strategist',
-                detail: 'Engineering precision applied to marketing strategy',
+                detail: 'Engineering precision applied to growth strategy',
               },
             ].map((item, i) => (
               <ScrollReveal key={i} delay={i * 100}>

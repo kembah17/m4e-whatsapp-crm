@@ -56,10 +56,10 @@ export const content = {
   // ===========================================================================
   home: {
     hero: {
-      headlineLine1: 'Your Customers Are',
-      headlineLine2: 'Already Talking.',
-      headlineLine3: 'Are You Listening?',
-      headlineLine4: 'We Make Sure You Are.',
+      headlineLine1: 'Your {WhatsApp} Knows',
+      headlineLine2: 'Who Will Buy.',
+      headlineLine3: 'Your Business Doesn\u2019t.',
+      headlineLine4: 'We Change That.',
       subtitle: 'We turn your WhatsApp conversations, voice notes, and customer data into intelligence that finds and keeps more customers, runs your business more smoothly, and grows revenue — without needing a technology team.',
       subtitleLine2: 'We assess your business, build the right intelligence systems, and run them for you.',
       ctaPrimary: 'Get Your Free Business Technology Review',
