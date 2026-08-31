@@ -41,7 +41,7 @@ export const content = {
       { href: '/how-we-work', label: 'How We Work' },
       { href: '/growth-methodology', label: 'Our Methodology' },
       { href: '/getting-started', label: 'Getting Started' },
-      { href: '/calculator', label: 'Free Tool' },
+      { href: '/calculator', label: 'Revenue Calculator' },
       { href: '/contact', label: 'Contact Us' },
     ],
     cta: 'Get Your Free Business Technology Review',
