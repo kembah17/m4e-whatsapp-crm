@@ -39,7 +39,7 @@ export const content = {
       { href: '/packages', label: 'Packages' },
       { href: '/pricing#pricing-cards', label: 'Pricing' },
       { href: '/how-we-work', label: 'How We Work' },
-      { href: '/growth-methodology', label: 'Our Methodology' },
+      { href: '/growth-methodology', label: 'Our Philosophy' },
       { href: '/getting-started', label: 'Getting Started' },
       { href: '/calculator', label: 'Revenue Calculator' },
       { href: '/contact', label: 'Contact Us' },

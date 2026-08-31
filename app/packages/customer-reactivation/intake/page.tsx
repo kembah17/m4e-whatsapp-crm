@@ -189,7 +189,7 @@ export default function IntakePage() {
 
   if (submitted) {
     return (
-      <main className="section-dark min-h-screen pt-32 pb-20">
+      <main className="section-dark min-h-screen pt-40 pb-20 md:pt-32">
         <div className="max-w-2xl mx-auto px-4 md:px-6 text-center">
           <div className="bg-white/5 border border-white/10 backdrop-blur rounded-3xl p-8 md:p-12">
             <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-6">
@@ -221,7 +221,7 @@ export default function IntakePage() {
   }
 
   return (
-    <main className="section-dark min-h-screen pt-32 pb-20">
+    <main className="section-dark min-h-screen pt-40 pb-20 md:pt-32">
       <div className="max-w-3xl mx-auto px-4 md:px-6">
         {/* Header */}
         <div className="text-center mb-10">

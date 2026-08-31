@@ -124,7 +124,7 @@ export default function Header() {
         >
           {/* Backdrop overlay */}
           <div
-            className="absolute inset-0 bg-[#0B0E1F]/90 backdrop-blur-lg"
+            className="absolute inset-0 bg-[#0B0E1F]/40 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
           {/* Slide-in panel */}

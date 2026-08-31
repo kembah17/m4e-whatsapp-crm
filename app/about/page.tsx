@@ -18,7 +18,7 @@ export default function AboutPage() {
       {/* ================================================================ */}
       {/* HERO — All text + avatar in one unified section                  */}
       {/* ================================================================ */}
-      <section className="section-dark pt-32 pb-20 md:pb-28">
+      <section className="section-dark pt-40 pb-20 md:pb-28 md:pt-32">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           {/* Top: Badge + Headline centered */}
           <ScrollReveal>

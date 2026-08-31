@@ -164,7 +164,7 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#121228] via-transparent to-[#121228]/30" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-40 pb-20 md:pt-32 w-full">
           <div className="max-w-3xl">
             {/* Headlines with progressive golden gradient */}
             <ScrollReveal delay={100}>

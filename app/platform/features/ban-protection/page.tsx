@@ -12,7 +12,7 @@ export default function FeaturePage() {
   return (
     <>
       {/* HERO */}
-      <section className="section-dark pt-32 pb-20 md:pt-40 md:pb-28">
+      <section className="section-dark pt-40 pb-20 md:pt-40 md:pb-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="max-w-3xl">

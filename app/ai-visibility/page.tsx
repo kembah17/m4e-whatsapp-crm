@@ -134,7 +134,7 @@ export default function AIVisibilityPage() {
       {/* ================================================================ */}
       {/* HERO — Built for the AI Age (Dark)                              */}
       {/* ================================================================ */}
-      <section className="section-dark pt-32 pb-20">
+      <section className="section-dark pt-40 pb-20 md:pt-32">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
