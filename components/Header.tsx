@@ -120,11 +120,11 @@ export default function Header() {
         }`}
       >
         <div
-          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/70 backdrop-blur-md"
           onClick={() => setMobileOpen(false)}
         />
         <div
-          className={`absolute right-0 top-0 h-full w-72 bg-neutral-900 border-l border-white/10 shadow-2xl transition-transform duration-300 ${
+          className={`absolute right-0 top-0 h-full w-72 bg-[#1B1F3B] border-l border-accent-500/20 shadow-2xl transition-transform duration-300 ${
             mobileOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >

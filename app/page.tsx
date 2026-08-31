@@ -176,7 +176,7 @@ export default function HomePage() {
                   Who Will Buy.
                 </span>
                 <span className="block text-3xl md:text-5xl lg:text-6xl gradient-text-line3 mt-2">
-                  Your Business Doesn’t.
+                  Your Business Doesn’t?
                 </span>
                 <span className="block text-4xl md:text-6xl lg:text-7xl mt-4 text-white font-extrabold" style={{ textShadow: '0 0 30px rgba(232,185,49,0.3)' }}>
                   We Change That.
