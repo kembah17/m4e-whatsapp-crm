@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/getting-started`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/book`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/calculator`, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${baseUrl}/subscribe`, changeFrequency: 'monthly' as const, priority: 0.9 },
   ]
 
   // Package pages
