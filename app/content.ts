@@ -36,7 +36,6 @@ export const content = {
     links: [
       { href: '/', label: 'Home' },
       { href: '/platform', label: 'Platform' },
-      { href: '/subscribe', label: 'Subscribe' },
       { href: '/packages', label: 'Packages' },
       { href: '/pricing#pricing-cards', label: 'Pricing' },
       { href: '/how-we-work', label: 'How We Work' },
@@ -1062,7 +1061,6 @@ export const content = {
       { label: 'How We Work', href: '/how-we-work' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'Our Technology', href: '/platform' },
-      { label: 'Subscribe', href: '/subscribe' },
       { label: 'FAQ', href: '/faq' },
       { label: 'Revenue Calculator', href: '/calculator' },
       { label: 'AI Visibility', href: '/ai-visibility' },

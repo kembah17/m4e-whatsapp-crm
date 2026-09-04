@@ -246,7 +246,7 @@ export default function SubscribePage() {
       <section className="section-dark pt-40 pb-20 md:pt-40 md:pb-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs uppercase tracking-[3px] font-medium mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border bg-amber-500/20 text-amber-400 text-xs uppercase tracking-[3px] font-medium mb-6">
               WhatsApp Revenue Leakage
             </span>
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight font-heading mb-6">
@@ -255,7 +255,7 @@ export default function SubscribePage() {
               <br className="hidden md:block" />
               On Their Personal Phones.
               <br />
-              <span className="text-red-400">When They Leave, So Do Your Customers.</span>
+              <span className="text-amber-400">When They Leave, So Do Your Customers.</span>
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-3xl mx-auto mb-4">
               Every day, Nigerian businesses lose money through unmanaged WhatsApp \u2014 dropped messages, stolen contacts, invisible conversations, and forgotten payments. Most owners don\u2019t even know it\u2019s happening.
@@ -289,7 +289,7 @@ export default function SubscribePage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-600 text-xs uppercase tracking-[3px] font-medium mb-4">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border bg-amber-500/20 text-amber-600 text-xs uppercase tracking-[3px] font-medium mb-4">
                 The Problem
               </span>
               <h2 className="text-3xl md:text-4xl font-bold font-heading text-neutral-900 mb-4">
@@ -311,7 +311,7 @@ export default function SubscribePage() {
                       <h3 className="text-lg font-bold text-neutral-900 mb-2">{item.title}</h3>
                       <p className="text-neutral-600 text-sm leading-relaxed mb-3">{item.description}</p>
                       <div className="flex flex-wrap gap-3">
-                        <span className="inline-block px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                        <span className="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-medium">
                           Cost: {item.cost}
                         </span>
                       </div>
@@ -336,22 +336,22 @@ export default function SubscribePage() {
             <h2 className="text-3xl md:text-4xl font-bold font-heading mb-6">
               A Business With 10,000+ WhatsApp Customers
               <br />
-              <span className="text-red-400">Is Losing \u20a6500K\u2013\u20a65M Every Month</span>
+              <span className="text-amber-400">Is Losing \u20a6500K\u2013\u20a65M Every Month</span>
             </h2>
             <p className="text-lg text-neutral-300 mb-8 max-w-2xl mx-auto">
               They just don\u2019t know it \u2014 because they can\u2019t see it. The leakage is invisible until you have a system that makes it visible.
             </p>
             <div className="grid sm:grid-cols-3 gap-6 mb-10">
               <div className="bg-neutral-800/50 rounded-xl border border-neutral-700 p-6">
-                <p className="text-3xl font-bold text-red-400 mb-2">90%+</p>
+                <p className="text-3xl font-bold text-amber-400 mb-2">90%+</p>
                 <p className="text-sm text-neutral-400">of Nigerian SMEs use WhatsApp as their primary customer channel</p>
               </div>
               <div className="bg-neutral-800/50 rounded-xl border border-neutral-700 p-6">
-                <p className="text-3xl font-bold text-red-400 mb-2">15\u201330%</p>
+                <p className="text-3xl font-bold text-amber-400 mb-2">15\u201330%</p>
                 <p className="text-sm text-neutral-400">of customer messages go completely unanswered</p>
               </div>
               <div className="bg-neutral-800/50 rounded-xl border border-neutral-700 p-6">
-                <p className="text-3xl font-bold text-red-400 mb-2">100%</p>
+                <p className="text-3xl font-bold text-amber-400 mb-2">100%</p>
                 <p className="text-sm text-neutral-400">of contacts lost when staff leave \u2014 if on personal phones</p>
               </div>
             </div>
@@ -386,7 +386,7 @@ export default function SubscribePage() {
               <ScrollReveal key={i}>
                 <div className="bg-white rounded-xl border border-neutral-200 p-6 flex flex-col md:flex-row md:items-center gap-4">
                   <div className="md:w-1/4">
-                    <span className="inline-block px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                    <span className="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-medium">
                       {item.leakage}
                     </span>
                   </div>
@@ -603,7 +603,7 @@ export default function SubscribePage() {
             <h2 className="text-3xl md:text-4xl font-bold font-heading mb-6">
               Every Day Without a System,
               <br />
-              <span className="text-red-400">You\u2019re Losing Customers You Already Won</span>
+              <span className="text-amber-400">You\u2019re Losing Customers You Already Won</span>
             </h2>
             <p className="text-lg text-neutral-300 max-w-2xl mx-auto mb-10">
               Your competitors are not better than you. They just have systems that don\u2019t leak. Get yours today.
