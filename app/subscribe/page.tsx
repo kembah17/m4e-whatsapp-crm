@@ -5,11 +5,11 @@ import ScrollReveal from '@/components/ScrollReveal'
 export const metadata: Metadata = {
   title: 'Stop Losing Customers Through WhatsApp — Start Your Free Trial',
   description:
-    'Your staff are chatting with customers on personal phones. When they leave, your customers leave with them. The M4E Business Growth Engine gives you one inbox, full visibility, and zero leakage. 45-day free trial.',
+    'Your staff are chatting with customers on personal phones. When they leave, your customers leave with them. The M4E Business Growth Engine gives you one inbox, full visibility, and zero leakage. 30-day free trial.',
   openGraph: {
     title: 'Your WhatsApp Is Leaking Money — Here\u2019s How to Fix It',
     description:
-      'Staff stealing contacts. Dropped chats. No visibility. The M4E Business Growth Engine stops WhatsApp revenue leakage for Nigerian businesses. Try free for 45 days.',
+      'Staff stealing contacts. Dropped chats. No visibility. The M4E Business Growth Engine stops WhatsApp revenue leakage for Nigerian businesses. Try free for 30 days.',
   },
 }
 
@@ -182,7 +182,7 @@ const tiers = [
 
 const faqs = [
   {
-    q: 'What happens during the 45-day free trial?',
+    q: 'What happens during the 30-day free trial?',
     a: 'You get full access to your chosen plan with no restrictions. We set up your shared inbox and automated welcome messages within 48 hours, so you feel the difference immediately. Import your contacts, connect your WhatsApp number, and start seeing results. No credit card required to start.',
   },
   {
@@ -261,7 +261,7 @@ export default function SubscribePage() {
               Every day, Nigerian businesses lose money through unmanaged WhatsApp \u2014 dropped messages, stolen contacts, invisible conversations, and forgotten payments. Most owners don\u2019t even know it\u2019s happening.
             </p>
             <p className="text-base md:text-lg leading-relaxed text-accent-400 font-medium max-w-2xl mx-auto mb-10">
-              The M4E Business Growth Engine gives you one inbox, full visibility, and zero leakage. Try it free for 45 days.
+              The M4E Business Growth Engine gives you one inbox, full visibility, and zero leakage. Try it free for 30 days.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
@@ -451,7 +451,7 @@ export default function SubscribePage() {
                 Choose Your Plan. Start Free for 45 Days.
               </h2>
               <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-                Every plan includes a 45-day free trial with full access. No credit card required. No commitment. If it doesn\u2019t work for you, walk away \u2014 no questions asked.
+                Every plan includes a 30-day free trial with full access. No credit card required. No commitment. If it doesn\u2019t work for you, walk away \u2014 no questions asked.
               </p>
             </div>
           </ScrollReveal>
@@ -478,7 +478,7 @@ export default function SubscribePage() {
                       <span className="text-4xl font-bold text-neutral-900">{tier.price}</span>
                       <span className="text-neutral-500">{tier.period}</span>
                     </div>
-                    <p className="text-xs text-accent-700 font-medium mt-1">Free for 45 days</p>
+                    <p className="text-xs text-accent-700 font-medium mt-1">Free for 30 days</p>
                   </div>
                   <ul className="space-y-3 mb-8 flex-grow">
                     {tier.features.map((f, j) => (

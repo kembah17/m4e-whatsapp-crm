@@ -624,7 +624,7 @@ export default function PlatformPage() {
                   </li>
                   <li className="flex items-start gap-3 text-sm text-neutral-600">
                     <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    45-day free trial — first results in 48 hours
+                    30-day free trial — first results in 48 hours
                   </li>
                 </ul>
                 <Link
@@ -654,7 +654,7 @@ export default function PlatformPage() {
                 <span className="gradient-text-light">Yourself</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                Every month without a system, you lose contacts, miss follow-ups, and forget who owes you. Start with a 45-day free trial — no marketing package required.
+                Every month without a system, you lose contacts, miss follow-ups, and forget who owes you. Start with a 30-day free trial — no marketing package required.
               </p>
               <p className="text-sm text-neutral-500 mt-3">
                 <Link href="/subscribe" className="text-accent-500 hover:text-accent-400 underline">See the 7 ways WhatsApp leakage costs you money →</Link>
