@@ -268,7 +268,7 @@ export default function SubscribePage() {
                 href="/book"
                 className="btn-gold"
               >
-                Start Your 45-Day Free Trial
+                Start Your 30-Day Free Trial
               </Link>
               <a
                 href="#leakage-types"
@@ -448,7 +448,7 @@ export default function SubscribePage() {
                 Pricing
               </span>
               <h2 className="text-3xl md:text-4xl font-bold font-heading text-neutral-900 mb-4">
-                Choose Your Plan. Start Free for 45 Days.
+                Choose Your Plan. Start Free for 30 Days.
               </h2>
               <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
                 Every plan includes a 30-day free trial with full access. No credit card required. No commitment. If it doesn\u2019t work for you, walk away \u2014 no questions asked.
@@ -609,7 +609,7 @@ export default function SubscribePage() {
               Your competitors are not better than you. They just have systems that don\u2019t leak. Get yours today.
             </p>
             <Link href="/book" className="btn-gold text-lg px-10 py-4">
-              Start Your 45-Day Free Trial
+              Start Your 30-Day Free Trial
             </Link>
             <p className="text-sm text-neutral-500 mt-4">
               No credit card \u00b7 No commitment \u00b7 Full access \u00b7 Cancel anytime
