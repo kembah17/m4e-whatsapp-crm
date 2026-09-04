@@ -599,36 +599,40 @@ export default function PlatformPage() {
                   Run It Yourself
                 </h3>
                 <p className="text-base leading-relaxed text-neutral-600 mb-6">
-                  Use the Business Growth Engine as a standalone platform. You get the same powerful tools — WhatsApp inbox, campaigns, invoicing, inventory, AI chatbot — and you run them on your own terms.
+                  Your staff reply customers from personal phones. Contacts leave when they do. Voice notes pile up unread. You have no idea which customers owe you or who your best buyers are. The Business Growth Engine fixes all of this — and you control it yourself.
                 </p>
                 <ul className="space-y-3 mb-8 flex-grow">
                   <li className="flex items-start gap-3 text-sm text-neutral-600">
                     <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    Full platform access from day one
+                    One company inbox — no more personal phone chaos
                   </li>
                   <li className="flex items-start gap-3 text-sm text-neutral-600">
                     <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    14 ready-made campaign templates
+                    Every contact stays with your business, not your staff
                   </li>
                   <li className="flex items-start gap-3 text-sm text-neutral-600">
                     <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    Onboarding guide and video tutorials
+                    Debt book, invoicing, and inventory built in
                   </li>
                   <li className="flex items-start gap-3 text-sm text-neutral-600">
                     <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    Email and WhatsApp support
+                    AI chatbot that understands Pidgin and works 24/7
                   </li>
                   <li className="flex items-start gap-3 text-sm text-neutral-600">
                     <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    45-day free trial, no commitment
+                    Voice notes transcribed automatically
+                  </li>
+                  <li className="flex items-start gap-3 text-sm text-neutral-600">
+                    <svg className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    45-day free trial — first results in 48 hours
                   </li>
                 </ul>
-                <a
-                  href="#crm-pricing"
+                <Link
+                  href="/subscribe"
                   className="inline-flex items-center justify-center px-6 py-3 rounded-lg border-2 border-primary-500 text-primary-700 font-semibold text-sm hover:bg-primary-50 transition-all duration-300"
                 >
-                  See Subscription Plans
-                </a>
+                  See What You Are Losing — Start Free Trial
+                </Link>
               </div>
             </ScrollReveal>
           </div>
@@ -650,7 +654,10 @@ export default function PlatformPage() {
                 <span className="gradient-text-light">Yourself</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                Use the M4E Business Growth Engine on its own — no marketing package required. Start with a 45-day free trial.
+                Every month without a system, you lose contacts, miss follow-ups, and forget who owes you. Start with a 45-day free trial — no marketing package required.
+              </p>
+              <p className="text-sm text-neutral-500 mt-3">
+                <Link href="/subscribe" className="text-accent-500 hover:text-accent-400 underline">See the 7 ways WhatsApp leakage costs you money →</Link>
               </p>
             </div>
           </ScrollReveal>
