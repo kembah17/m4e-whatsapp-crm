@@ -68,10 +68,10 @@ export const content = {
       // trustIndicators removed per user request (golden text above hero title)
       trustIndicators: [] as readonly string[],
       badges: [
-        { label: 'Intelligence From Every Customer Conversation' },
-        { label: 'Voice Notes, Sentiment, Trust Scores & More' },
-        { label: 'Built for Nigerian Businesses' },
-        { label: 'Real-time Results Dashboard' },
+        { label: 'Know What Your Customers Really Think' },
+        { label: 'Every Voice Note, Read and Acted On' },
+        { label: 'Understands Pidgin. Built for Nigeria.' },
+        { label: 'Your Money, Stock & Customers — One Screen' },
       ],
     },
 
@@ -81,39 +81,39 @@ export const content = {
       headline: 'Built on Technology',
       headlineHighlight: 'We Created',
       description:
-        'We don\'t rent tools — we built our own. The M4E Business Growth Engine reads every customer conversation, transcribes voice notes, detects sentiment — even in Pidgin — scores customer trust, and turns it all into actionable intelligence that grows your revenue.',
+        'Other WhatsApp tools help you send messages. We help you run your business. The M4E Business Growth Engine reads every customer conversation, transcribes voice notes, detects sentiment — even in Pidgin — scores customer trust, and turns it all into actionable intelligence that grows your revenue.',
       cards: [
         {
-          title: 'WhatsApp Inbox',
+          title: 'Never Miss a Customer Message Again',
           description:
-            'A unified inbox for all your WhatsApp conversations. Manage customer messages, send quick replies, and collaborate with your team — with conversation intelligence built in.',
+            'One inbox for every WhatsApp conversation. Your team sees every message, every voice note, every opportunity — with AI that reads sentiment and flags what needs attention before you lose the sale.',
           href: '/platform/features/whatsapp-inbox',
         },
         {
-          title: 'Financial & Operations Tools',
+          title: 'See Who Owes You. Send Invoices From WhatsApp.',
           description:
-            'Invoicing, debt tracking, inventory management, and automated payment reminders — all built in. Run your daily operations from the same platform that grows your customer base.',
+            'Debt book, invoicing, inventory tracking, and automated payment reminders — built into the same platform that manages your customers. No more juggling spreadsheets, notebooks, and separate apps.',
           href: '/platform/features/financial-tools',
         },
         {
-          title: 'AI-Powered Chatbot',
+          title: 'Customers Get Answers at 2am. You Sleep.',
           description:
-            'An intelligent chatbot that understands Nigerian Pidgin English, detects customer sentiment and urgency, handles enquiries around the clock, and escalates to your team when a conversation needs human attention.',
+            'An intelligent chatbot that understands Pidgin English, detects urgency, handles enquiries around the clock, and escalates to your team when a conversation needs human attention. Your customers never wait.',
           href: '/platform/features/ai-chatbot',
         },
         {
-          title: 'Business Intelligence Dashboard',
+          title: 'Know Exactly Where Your Money Goes',
           description:
-            'Track campaign performance, revenue, outstanding debts, inventory levels, and customer health scores — with AI-powered insights from every customer conversation.',
+            'Campaign performance, revenue, outstanding debts, inventory levels, and customer health scores — all on one screen. AI-powered insights from every conversation tell you what you are missing.',
           href: '/platform/features/analytics',
         },
       ],
       cta: 'Explore the Platform',
       ctaHref: '/platform',
       differentiators: [
-        'The only Nigerian WhatsApp platform with built-in Pidgin-aware sentiment analysis',
-        'The only WhatsApp CRM that transcribes voice notes and extracts action items automatically',
-        'The only platform that builds customer trust scores from conversation and payment history',
+        'A unique WhatsApp platform with built-in Pidgin-aware sentiment analysis — something no other platform in this category offers',
+        'Unique voice note intelligence: every WhatsApp voice note is transcribed, action items extracted, and logged to the customer record automatically',
+        'Unique customer trust scoring built from conversation patterns and payment history — so you know who deserves credit before you extend it',
       ],
     },
 
@@ -135,14 +135,14 @@ export const content = {
             'Invoices in chat threads. Stock counts in your head. Customer debts in a notebook. Fifty voice notes you haven\'t listened to — each one potentially containing an order, a complaint, or an opportunity. Your business data is trapped in conversations no one has time to read.',
         },
         {
-          title: 'You Know You Need Technology — But Where Do You Start?',
+          title: 'Too Many Tools. None of Them Talk to Each Other.',
           description:
-            'Every vendor sells a piece of the puzzle. A website here, a CRM there, an ad campaign somewhere else. None of them understand how your customers actually communicate — in voice notes, in Pidgin, in WhatsApp threads that hold the real intelligence about your business.',
+            'You have a CRM that does not know about your invoices. An accounting app that does not know your customers. A WhatsApp full of orders no one tracks. One platform that connects conversations, money, stock, and customers changes everything.',
         },
         {
-          title: 'Growth Should Get Easier Over Time, Not Harder',
+          title: 'Every Month Starts From Zero',
           description:
-            'The right technology creates a compounding effect: each satisfied customer helps fund and attract the next one. Your cost per customer decreases, not increases.',
+            'Without the right systems, every month is a fresh hustle. The right technology creates a compounding effect — each satisfied customer funds and attracts the next one. Your cost per customer drops, not rises.',
         },
       ],
     },
@@ -158,23 +158,23 @@ export const content = {
         {
           title: 'Voice Note Intelligence',
           description:
-            'The average Nigerian business owner receives 50+ voice notes per day. How many contain orders, complaints, or opportunities you never heard? Our AI transcribes every voice note, extracts action items with priority levels, detects sentiment, and logs everything to the customer record — so nothing falls through the cracks.',
-          stat: '50+',
+            'The average Nigerian business owner receives dozens of voice notes per day. How many contain orders, complaints, or opportunities you never heard? Our AI transcribes every voice note, extracts action items with priority levels, detects sentiment, and logs everything to the customer record — so nothing falls through the cracks.',
+          stat: 'Dozens',
           statLabel: 'voice notes processed daily',
         },
         {
           title: 'Pidgin-Aware Sentiment Analysis',
           description:
-            'Our AI does not just understand English — it understands how Nigerians actually talk. When a customer says "this thing no correct at all, na wa o" our system detects negative sentiment, identifies a complaint, and flags it for immediate attention. No other Nigerian WhatsApp platform can do this.',
-          stat: '100%',
+            'Our AI does not just understand English — it understands how Nigerians actually talk. When a customer says "this thing no correct at all, na wa o" our system detects negative sentiment, identifies a complaint, and flags it for immediate attention. This is a unique capability — something you will not find on other WhatsApp platforms.',
+          stat: 'Full',
           statLabel: 'Pidgin English comprehension',
         },
         {
           title: 'Customer Trust Scoring',
           description:
             'In Nigeria, extending credit without formal credit scores is a daily business reality. Our trust scoring analyses payment history, order patterns, and conversation sentiment to build a credit-worthiness profile for every customer — so you know who deserves terms and who needs upfront payment.',
-          stat: '3x',
-          statLabel: 'faster credit decisions',
+          stat: '✓',
+          statLabel: 'credit decisions backed by data',
         },
       ],
       pidginShowcase: {
@@ -926,8 +926,8 @@ export const content = {
         headline: 'What Industry Research',
         headlineHighlight: 'Suggests You Can Expect',
         stats: [
-          { value: '3-5x', label: 'Increase in Online Enquiries' },
-          { value: '40%+', label: 'Lead Capture Rate' },
+          { value: 'Measurable', label: 'Increase in Online Enquiries' },
+          { value: 'Higher', label: 'Lead Capture Rate' },
           { value: '24/7', label: 'Automated Lead Nurturing' },
           { value: 'Page 1', label: 'Local Search Visibility' },
         ],
@@ -1011,8 +1011,8 @@ export const content = {
         headline: 'What Industry Research',
         headlineHighlight: 'Suggests You Can Expect',
         stats: [
-          { value: '3-7x', label: 'Return on Ad Spend (ROAS)' },
-          { value: '40-60%', label: 'Lower Cost Per Acquisition' },
+          { value: 'Strong', label: 'Return on Every Naira Spent' },
+          { value: 'Lower', label: 'Cost Per New Customer' },
           { value: 'Monthly', label: 'Creative Refresh Cycle' },
           { value: '∞', label: 'Compounding Returns Over Time' },
         ],

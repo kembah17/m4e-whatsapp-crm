@@ -5,9 +5,9 @@ import ScrollReveal from '@/components/ScrollReveal'
 export const metadata: Metadata = {
   title: 'Business Growth Engine — CRM Platform',
   description:
-    'A WhatsApp-first Business Growth Engine built by Marketing4Effect for Nigerian businesses. Manage finances, inventory, customer trust, loyalty programmes, and AI-powered insights — all from WhatsApp.',
+    'The M4E Business Growth Engine combines WhatsApp messaging, voice note transcription, Pidgin-aware sentiment analysis, customer trust scoring, debt tracking, invoicing, inventory, and loyalty programmes — capabilities no other WhatsApp CRM offers. Built for Nigerian businesses.',
   openGraph: {
-    title: 'Business Growth Engine — Built for Nigerian Businesses',
+    title: 'Business Growth Engine — Your WhatsApp Conversations, Payments, and Operations in One Place',
     description:
       'We did not rent a CRM — we built a Business Growth Engine. WhatsApp-first, AI-powered, with financial tools, inventory tracking, loyalty programmes, and 14 campaign templates.',
   },
@@ -18,9 +18,10 @@ export const metadata: Metadata = {
 /* ------------------------------------------------------------------ */
 const features = [
   {
-    title: 'WhatsApp Inbox & Messaging',
+    title: 'One Inbox. Every Conversation. Nothing Lost.',
+    tier: 'core' as const,
     description:
-      'A unified inbox for every WhatsApp conversation. Quick replies, message templates, media sharing, and team collaboration — all in one place.',
+      'Every WhatsApp message, voice note, and customer interaction in one place. Your team sees everything — no more conversations trapped on personal phones.',
     href: '/platform/features/whatsapp-inbox',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -29,7 +30,8 @@ const features = [
     ),
   },
   {
-    title: '14 Ready-Made Campaign Templates',
+    title: 'Launch a Campaign in Minutes, Not Weeks',
+    tier: 'core' as const,
     description:
       'Win-back campaigns, birthday messages, abandoned cart recovery, and more. Each template is pre-built with proven messaging — just customise and launch.',
     href: '/platform/features/campaign-templates',
@@ -40,9 +42,10 @@ const features = [
     ),
   },
   {
-    title: 'AI-Powered Chatbot',
+    title: 'Customers Get Answers at 2am. You Sleep.',
+    tier: 'core' as const,
     description:
-      'An intelligent chatbot that understands Nigerian Pidgin English, handles customer enquiries around the clock, and escalates to your team when needed.',
+      'An intelligent chatbot that understands Pidgin English, handles customer enquiries around the clock, and escalates to your team when a conversation needs human attention.',
     href: '/platform/features/ai-chatbot',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -51,9 +54,10 @@ const features = [
     ),
   },
   {
-    title: 'Smart Contact Import',
+    title: 'Your Customer List — However You Keep It',
+    tier: 'unique' as const,
     description:
-      'Send contacts via WhatsApp, take a photo of your customer notebook, upload a spreadsheet, or paste a Google Sheets link. Our AI handles the rest.',
+      'Send contacts via WhatsApp, photograph your customer notebook, upload a spreadsheet, or paste a Google Sheets link. Our AI reads it all — even handwriting.',
     href: '/platform/features/contact-import',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -62,9 +66,10 @@ const features = [
     ),
   },
   {
-    title: 'Real-Time Analytics Dashboard',
+    title: 'See Your Entire Business on One Screen',
+    tier: 'core' as const,
     description:
-      'Track campaign performance, customer engagement, and revenue attribution. See exactly what is working — and what needs attention — at a glance.',
+      'Campaigns, revenue, debts, inventory, and customer health — all on one dashboard. Know exactly what is working and what needs attention, at a glance.',
     href: '/platform/features/analytics',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -73,9 +78,10 @@ const features = [
     ),
   },
   {
-    title: 'WhatsApp Ban Protection',
+    title: 'Your WhatsApp Number Stays Safe',
+    tier: 'core' as const,
     description:
-      'Automatic message rate limiting, quality score monitoring, warm-up sequences, and template compliance checking. Seven built-in safety rules protect your number.',
+      'Automatic message rate limiting, quality score monitoring, warm-up sequences, and template compliance checking. Seven built-in safety rules protect your business number.',
     href: '/platform/features/ban-protection',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -84,9 +90,10 @@ const features = [
     ),
   },
   {
-    title: 'Debt & Credit Book',
+    title: 'Track Every Naira Owed to You',
+    tier: 'unique' as const,
     description:
-      'Track who owes you and who you owe. Record credit sales, set payment reminders, accept partial payments, and see your outstanding balance at a glance \u2014 all from WhatsApp.',
+      'Record credit sales, set payment reminders, accept partial payments, and see your outstanding balance at a glance. No other WhatsApp CRM has this.',
     href: '/platform/features/financial-tools',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -95,9 +102,10 @@ const features = [
     ),
   },
   {
-    title: 'Invoice & Quotation System',
+    title: 'Send Professional Invoices From WhatsApp',
+    tier: 'core' as const,
     description:
-      'Create professional invoices, quotations, proforma invoices, receipts, and credit notes. Send them directly via WhatsApp. Track payment status automatically.',
+      'Create invoices, quotations, proforma invoices, receipts, and credit notes. Send them directly via WhatsApp. Track payment status automatically.',
     href: '/platform/features/financial-tools',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -106,9 +114,10 @@ const features = [
     ),
   },
   {
-    title: 'Inventory Tracking',
+    title: 'Know What You Have Before You Sell What You Don\u2019t',
+    tier: 'core' as const,
     description:
-      'Know exactly what you have in stock. Get alerts when items run low, track stock movements, and connect inventory to your sales \u2014 so you never oversell or run out.',
+      'Stock levels, low-stock alerts, movement tracking, and sales integration. Never oversell, never run out, never guess.',
     href: '/platform/features/financial-tools',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -117,9 +126,10 @@ const features = [
     ),
   },
   {
-    title: 'Customer Trust Score',
+    title: 'Know Which Customers Deserve Credit',
+    tier: 'unique' as const,
     description:
-      'Every customer gets a trust score based on payment history, order frequency, and communication. Know instantly who your most reliable customers are \u2014 and who needs attention.',
+      'Every customer gets a trust score based on payment history, order patterns, and conversation sentiment. Know who deserves terms and who needs upfront payment. No other WhatsApp CRM has this.',
     href: '/platform/features/intelligence-suite',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -128,9 +138,10 @@ const features = [
     ),
   },
   {
-    title: 'AI Business Insights',
+    title: 'Your CRM Tells You What You\u2019re Missing',
+    tier: 'unique' as const,
     description:
-      'Your CRM watches your business data and tells you what matters \u2014 sales trends, at-risk customers, seasonal patterns, and opportunities you might miss. Like having a business analyst on your team.',
+      'AI watches your conversations, payments, inventory, and customer patterns — then tells you what matters. Sales trends, at-risk customers, seasonal patterns, and opportunities you would otherwise miss.',
     href: '/platform/features/intelligence-suite',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -139,9 +150,10 @@ const features = [
     ),
   },
   {
-    title: 'Loyalty & Referral Programme',
+    title: 'Turn Happy Customers Into Your Sales Team',
+    tier: 'unique' as const,
     description:
-      'Reward your best customers automatically. Points for purchases, referrals, and reviews. Four loyalty tiers with increasing benefits. Your customers earn while you grow.',
+      'Points for purchases, referrals, and reviews. Four loyalty tiers with increasing benefits. Your best customers earn rewards while bringing you new ones. No other WhatsApp CRM has this.',
     href: '/platform/features/growth-tools',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -150,9 +162,10 @@ const features = [
     ),
   },
   {
-    title: 'Voice Note Intelligence',
+    title: 'Dozens of Voice Notes a Day? We Read Every One.',
+    tier: 'unique' as const,
     description:
-      'Customers send voice notes? Our AI transcribes them to text, extracts action items, and logs everything \u2014 so nothing falls through the cracks, even when you are busy.',
+      'Our AI transcribes every WhatsApp voice note to text, extracts action items with priority levels, detects sentiment, and logs everything to the customer record. No other WhatsApp CRM does this.',
     href: '/platform/features/intelligence-suite',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -407,30 +420,30 @@ export default function PlatformPage() {
       </section>
 
       {/* -------------------------------------------------------------- */}
-      {/* FEATURE OVERVIEW GRID                                           */}
+            {/* WHAT MAKES US DIFFERENT                                        */}
       {/* -------------------------------------------------------------- */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="text-center max-w-3xl mx-auto mb-6">
               <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
-                Platform Features
+                What Makes Us Different
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
-                Everything You Need to{' '}
-                <span className="gradient-text-light">Run and Grow Your Business</span>
+                Six Capabilities{' '}
+                <span className="gradient-text-light">No Other WhatsApp CRM Has</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                Thirteen powerful capabilities designed to help Nigerian businesses turn dormant customers into active revenue — and keep them coming back.
+                Other WhatsApp tools help you send messages. We help you run your business. These six features exist on no other WhatsApp CRM platform — verified across 18+ competitors.
               </p>
             </div>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f, i) => (
+            {features.filter(f => f.tier === 'unique').map((f, i) => (
               <ScrollReveal key={i} delay={i * 80}>
                 <Link href={f.href} className="block h-full">
-                  <div className="card-dark h-full group hover:border-accent-500/30 transition-all duration-300">
+                  <div className="card-dark h-full group hover:border-accent-500/30 transition-all duration-300 ring-1 ring-accent-500/20">
                     <div className="w-12 h-12 rounded-xl bg-accent-500/10 flex items-center justify-center text-accent-500 mb-5 group-hover:bg-accent-500/20 transition-colors">
                       {f.icon}
                     </div>
@@ -441,6 +454,51 @@ export default function PlatformPage() {
                       {f.description}
                     </p>
                     <span className="text-xs font-medium text-accent-500 group-hover:text-accent-400 transition-colors">
+                      Learn more &rarr;
+                    </span>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* EVERYTHING ELSE YOU NEED                                        */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
+                Everything Else You Need
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-6 text-neutral-900">
+                Plus Every Feature You’d Expect{' '}
+                <span className="gradient-text">Done Well</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600">
+                Shared inbox, chatbot, campaigns, analytics, invoicing, inventory — everything the best WhatsApp CRMs offer, built into the same platform as our unique intelligence layer.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {features.filter(f => f.tier === 'core').map((f, i) => (
+              <ScrollReveal key={i} delay={i * 80}>
+                <Link href={f.href} className="block h-full">
+                  <div className="bg-white border border-neutral-200 rounded-2xl p-6 h-full group hover:border-accent-500/30 hover:shadow-lg transition-all duration-300">
+                    <div className="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center text-primary-600 mb-5 group-hover:bg-primary-100 transition-colors">
+                      {f.icon}
+                    </div>
+                    <h3 className="text-lg font-semibold font-heading text-neutral-900 mb-3">
+                      {f.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-neutral-600 mb-4">
+                      {f.description}
+                    </p>
+                    <span className="text-xs font-medium text-primary-600 group-hover:text-accent-700 transition-colors">
                       Learn more &rarr;
                     </span>
                   </div>

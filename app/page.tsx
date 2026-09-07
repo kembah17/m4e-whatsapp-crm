@@ -41,7 +41,7 @@ export default function HomePage() {
     "alternateName": "M4E",
     "url": "https://marketing4effect.com",
     "logo": "https://marketing4effect.com/m4e-logo.svg",
-    "description": "AI-powered business growth partner for established Nigerian businesses. We build and operate technology systems — including WhatsApp CRM, AI automation, customer intelligence, and digital presence — that help businesses acquire customers, retain them, and grow revenue.",
+    "description": "WhatsApp Customer Intelligence Platform for Nigerian businesses. Voice note transcription, Pidgin-aware sentiment analysis, customer trust scoring, debt tracking, invoicing, inventory, and loyalty programmes — capabilities no other WhatsApp CRM offers.",
     "foundingDate": "2024",
     "areaServed": {
       "@type": "Country",

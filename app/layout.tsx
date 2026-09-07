@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s | Marketing4Effect',
   },
   description:
-    'Marketing4Effect helps established Nigerian businesses use AI, WhatsApp, and automation to find and keep more customers, run your business more smoothly, and grow revenue. We assess your business, build the right systems, and run them for you.',
+    'Marketing4Effect is a WhatsApp Customer Intelligence Platform for Nigerian businesses. Voice note transcription, Pidgin-aware sentiment analysis, customer trust scoring, debt tracking, invoicing, inventory, and loyalty — capabilities no other WhatsApp CRM offers. We assess your business, build the right systems, and run them for you.',
   keywords: [
     'online marketing',
     'digital marketing Nigeria',
