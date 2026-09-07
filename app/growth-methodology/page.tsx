@@ -113,7 +113,7 @@ export default function GrowthMethodologyPage() {
                   <div>
                     <h3 className="text-xl font-bold text-white mb-3">Start With Trust, Not Attention</h3>
                     <p className="text-base leading-relaxed text-neutral-400 mb-4">
-                      The most expensive thing in business is earning someone’s trust for the first time. Your existing customers have already given you that trust. Starting with them means starting with your highest-value, lowest-cost audience.
+                      The most expensive thing in business is earning someone's trust for the first time. Your existing customers have already given you that trust. Starting with them means starting with your highest-value, lowest-cost audience.
                     </p>
                     <p className="text-sm text-neutral-500 italic">
                       This is why we always begin with customer reactivation — not advertising.
@@ -168,7 +168,7 @@ export default function GrowthMethodologyPage() {
                     <span className="text-xl font-bold text-accent-500">4</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white mb-3">Compound, Don’t Campaign</h3>
+                    <h3 className="text-xl font-bold text-white mb-3">Compound, Don't Campaign</h3>
                     <p className="text-base leading-relaxed text-neutral-400 mb-4">
                       The real power is in the loop. New customers enter the same cycle: they buy, they are satisfied, their satisfaction generates proof, that proof attracts more customers. Each cycle strengthens the next. Month six outperforms month one without additional investment. Your cost per customer decreases as the system matures.
                     </p>

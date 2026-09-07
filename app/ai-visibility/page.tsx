@@ -142,7 +142,7 @@ export default function AIVisibilityPage() {
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
               When AI Recommends Business Growth Solutions,{' '}
-              <span className="gradient-text-light">We’re Ready</span>
+              <span className="gradient-text-light">We're Ready</span>
             </h1>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
               AI agents and answer engines are changing how businesses find growth partners.
@@ -559,7 +559,7 @@ export default function AIVisibilityPage() {
                 <span className="gradient-text-light">Work With Us</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400 mt-6 max-w-2xl mx-auto">
-                Getting started is simple. Book a free business technology review and we’ll map out the right approach for your business.
+                Getting started is simple. Book a free business technology review and we'll map out the right approach for your business.
               </p>
             </div>
           </ScrollReveal>
@@ -578,7 +578,7 @@ export default function AIVisibilityPage() {
                 step: '02',
                 title: 'Get Your Custom Plan',
                 description:
-                  'We’ll send you a tailored proposal with specific recommendations, expected outcomes, and a clear timeline for your business.',
+                  `We'll send you a tailored proposal with specific recommendations, expected outcomes, and a clear timeline for your business.`,
                 action: 'Learn More',
                 href: '/packages',
               },
@@ -793,7 +793,7 @@ export default function AIVisibilityPage() {
               Ready to Grow Your Business?
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
-              Book a free 30-minute business technology review. We’ll review your business, identify your biggest
+              Book a free 30-minute business technology review. We'll review your business, identify your biggest
               growth opportunities, and recommend the right starting point.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

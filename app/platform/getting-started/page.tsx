@@ -49,7 +49,7 @@ const breadcrumbSchema = {
 const verificationRequirements = [
   {
     title: 'Facebook Business Page',
-    description: 'An active Facebook Business Page for your company. If you don\u2019t have one, we\u2019ll help you create it during onboarding.',
+    description: `An active Facebook Business Page for your company. If you don't have one, we'll help you create it during onboarding.`,
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
@@ -76,7 +76,7 @@ const verificationRequirements = [
   },
   {
     title: 'Business Website',
-    description: 'A live website with your business name and contact details. If you don\u2019t have one yet, our Online Presence package can help.',
+    description: `A live website with your business name and contact details. If you don't have one yet, our Online Presence package can help.`,
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
@@ -89,33 +89,33 @@ const apiSetupSteps = [
   {
     step: '01',
     title: 'Meta Business Verification',
-    description: 'We submit your CAC certificate and business details to Meta for verification. This typically takes 24\u201372 hours. M4E handles the entire submission process.',
-    duration: '24\u201372 hours',
+    description: 'We submit your CAC certificate and business details to Meta for verification. This typically takes 24–72 hours. M4E handles the entire submission process.',
+    duration: '24–72 hours',
   },
   {
     step: '02',
     title: 'WhatsApp Business Account Creation',
     description: 'Once verified, we create your official WhatsApp Business Account and connect it to the Cloud API. Your existing number or a new provisioned number can be used.',
-    duration: '1\u20132 hours',
+    duration: '1–2 hours',
   },
   {
     step: '03',
     title: 'Message Template Approval',
-    description: 'We design and submit your campaign message templates to Meta for approval. Templates must follow WhatsApp\u2019s content policies. Most are approved within 24 hours.',
+    description: `We design and submit your campaign message templates to Meta for approval. Templates must follow WhatsApp's content policies. Most are approved within 24 hours.`,
     duration: '24 hours',
   },
   {
     step: '04',
     title: 'CRM Configuration & Testing',
     description: 'Your Business Growth Engine is configured with your branding, chatbot knowledge base, and campaign templates. We run test messages before going live.',
-    duration: '1\u20132 days',
+    duration: '1–2 days',
   },
 ]
 
 const pricingTiers = [
   {
     name: 'Starter',
-    price: '\u20A650,000',
+    price: '₦50,000',
     period: '/month',
     contacts: 'Up to 1,000 contacts',
     description: 'Perfect for small businesses starting their customer reactivation journey.',
@@ -129,7 +129,7 @@ const pricingTiers = [
   },
   {
     name: 'Professional',
-    price: '\u20A6120,000',
+    price: '₦120,000',
     period: '/month',
     contacts: 'Up to 10,000 contacts',
     description: 'For growing businesses that need AI-powered automation and deeper insights.',
@@ -145,7 +145,7 @@ const pricingTiers = [
   },
   {
     name: 'Business',
-    price: '\u20A6250,000',
+    price: '₦250,000',
     period: '/month',
     contacts: 'Unlimited contacts',
     description: 'Enterprise-grade features for businesses with multiple branches and high volume.',
@@ -187,7 +187,7 @@ export default function PlatformGettingStartedPage() {
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto mb-8">
               Your WhatsApp-first CRM platform, purpose-built for Nigerian businesses.
-              Here\u2019s everything you need to know to get set up and running.
+              Here's everything you need to know to get set up and running.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact" className="btn-gold">
@@ -217,7 +217,7 @@ export default function PlatformGettingStartedPage() {
               </h2>
               <p className="text-lg text-neutral-600 mt-4 max-w-2xl mx-auto">
                 Before you can use the WhatsApp Business API, Meta requires your business
-                to be verified. We handle the submission \u2014 you just provide these documents.
+                to be verified. We handle the submission — you just provide these documents.
               </p>
             </div>
           </ScrollReveal>
@@ -246,7 +246,7 @@ export default function PlatformGettingStartedPage() {
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                 </svg>
-                M4E handles the entire verification process for you \u2014 typically approved in 24\u201372 hours
+                M4E handles the entire verification process for you — typically approved in 24–72 hours
               </div>
             </div>
           </ScrollReveal>
@@ -268,7 +268,7 @@ export default function PlatformGettingStartedPage() {
                 <span className="gradient-text-light">Setup Process</span>
               </h2>
               <p className="text-lg text-neutral-300 mt-4 max-w-2xl mx-auto">
-                From verification to your first campaign \u2014 here\u2019s the technical
+                From verification to your first campaign — here's the technical
                 setup process. We manage every step.
               </p>
             </div>
@@ -382,7 +382,7 @@ export default function PlatformGettingStartedPage() {
               <p className="text-neutral-600">
                 Need a detailed feature comparison?{' '}
                 <Link href="/pricing#pricing-cards" className="text-primary-500 font-semibold hover:underline">
-                  View full pricing page \u2192
+                  View full pricing page →
                 </Link>
               </p>
             </div>
@@ -414,12 +414,12 @@ export default function PlatformGettingStartedPage() {
           <ScrollReveal>
             <div className="grid sm:grid-cols-3 gap-6">
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
-                <div className="text-2xl font-bold text-white mb-1 font-heading">\u20A645\u2013\u20A675</div>
+                <div className="text-2xl font-bold text-white mb-1 font-heading">₦45–₦75</div>
                 <div className="text-sm text-accent-400 font-medium mb-2">Marketing</div>
                 <p className="text-xs text-neutral-400">Promotional messages, offers, product announcements</p>
               </div>
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
-                <div className="text-2xl font-bold text-white mb-1 font-heading">\u20A620\u2013\u20A635</div>
+                <div className="text-2xl font-bold text-white mb-1 font-heading">₦20–₦35</div>
                 <div className="text-sm text-accent-400 font-medium mb-2">Utility</div>
                 <p className="text-xs text-neutral-400">Order updates, appointment reminders, account alerts</p>
               </div>
@@ -452,7 +452,7 @@ export default function PlatformGettingStartedPage() {
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
               Talk to our team about getting your Business Growth Engine
-              configured and connected. We\u2019ll guide you through every step.
+              configured and connected. We'll guide you through every step.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact" className="btn-gold">

@@ -114,7 +114,7 @@ const features = [
     ),
   },
   {
-    title: 'Know What You Have Before You Sell What You Don\u2019t',
+    title: `Know What You Have Before You Sell What You Don't`,
     tier: 'core' as const,
     description:
       'Stock levels, low-stock alerts, movement tracking, and sales integration. Never oversell, never run out, never guess.',
@@ -138,7 +138,7 @@ const features = [
     ),
   },
   {
-    title: 'Your CRM Tells You What You\u2019re Missing',
+    title: `Your CRM Tells You What You're Missing`,
     tier: 'unique' as const,
     description:
       'AI watches your conversations, payments, inventory, and customer patterns — then tells you what matters. Sales trends, at-risk customers, seasonal patterns, and opportunities you would otherwise miss.',
@@ -181,7 +181,7 @@ const features = [
 const crmTiers = [
   {
     name: 'Starter',
-    price: '\u20A650,000',
+    price: '₦50,000',
     period: '/month',
     description: 'Everything you need to start managing customers on WhatsApp.',
     features: [
@@ -199,9 +199,9 @@ const crmTiers = [
   },
   {
     name: 'Professional',
-    price: '\u20A6120,000',
+    price: '₦120,000',
     period: '/month',
-    description: 'Run your entire business from WhatsApp \u2014 finances, inventory, and intelligence included.',
+    description: 'Run your entire business from WhatsApp — finances, inventory, and intelligence included.',
     features: [
       'Up to 10,000 contacts',
       'Unlimited campaigns',
@@ -223,7 +223,7 @@ const crmTiers = [
   },
   {
     name: 'Business',
-    price: '\u20A6250,000',
+    price: '₦250,000',
     period: '/month',
     description: 'The complete Business Growth Engine with loyalty, referrals, AI insights, and dedicated support.',
     features: [
@@ -287,7 +287,7 @@ const faqs = [
   },
   {
     q: 'Can I use it without buying a marketing package?',
-    a: 'Yes. The M4E Business Growth Engine is available as a standalone product starting at \u20A650,000 per month. You do not need to purchase any of our marketing service packages to use it. However, every M4E service package includes full CRM access at no extra cost.',
+    a: 'Yes. The M4E Business Growth Engine is available as a standalone product starting at ₦50,000 per month. You do not need to purchase any of our marketing service packages to use it. However, every M4E service package includes full CRM access at no extra cost.',
   },
   {
     q: 'Does it work with my existing WhatsApp Business number?',
@@ -299,7 +299,7 @@ const faqs = [
   },
   {
     q: 'Is it suitable for small businesses?',
-    a: 'Absolutely. The Starter plan supports up to 1,000 contacts at \u20A650,000 per month — designed specifically for small businesses. As you grow, you can upgrade to Professional or Business plans without losing any data.',
+    a: 'Absolutely. The Starter plan supports up to 1,000 contacts at ₦50,000 per month — designed specifically for small businesses. As you grow, you can upgrade to Professional or Business plans without losing any data.',
   },
   {
     q: 'What happens to my data if I cancel?',
@@ -331,7 +331,7 @@ const faqs = [
   },
   {
     q: 'How does the Loyalty Programme work?',
-    a: 'Customers earn points for purchases, referrals, and reviews. Four tiers \u2014 Bronze, Silver, Gold, and Platinum \u2014 unlock increasing discounts and benefits. You configure the rules: how many points per naira spent, what rewards are available, and when points expire. Everything runs automatically.',
+    a: 'Customers earn points for purchases, referrals, and reviews. Four tiers — Bronze, Silver, Gold, and Platinum — unlock increasing discounts and benefits. You configure the rules: how many points per naira spent, what rewards are available, and when points expire. Everything runs automatically.',
   },
 ]
 
@@ -427,7 +427,7 @@ export default function PlatformPage() {
                 Everything Else You Need
               </span>
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-6 text-neutral-900">
-                Plus Every Feature You’d Expect{' '}
+                Plus Every Feature You'd Expect{' '}
                 <span className="gradient-text">Done Well</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-600">

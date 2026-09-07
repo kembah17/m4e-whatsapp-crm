@@ -172,7 +172,7 @@ export default function FeaturePage() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                   </svg>
                 </summary>
-                <p className="mt-4 text-sm leading-relaxed text-neutral-400">No. The system uses simple language. \u201cWho owes you\u201d instead of \u201caccounts receivable\u201d. If you can use WhatsApp, you can use this.</p>
+                <p className="mt-4 text-sm leading-relaxed text-neutral-400">No. The system uses simple language. "Who owes you" instead of "accounts receivable". If you can use WhatsApp, you can use this.</p>
               </details>
             </ScrollReveal>
             <ScrollReveal delay={60}>

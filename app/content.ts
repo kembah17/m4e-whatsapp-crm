@@ -58,7 +58,7 @@ export const content = {
     hero: {
       headlineLine1: 'Your {WhatsApp} Knows',
       headlineLine2: 'Who Will Buy.',
-      headlineLine3: 'Your Business Doesn\u2019t?',
+      headlineLine3: `Your Business Doesn't?`,
       headlineLine4: 'We Change That.',
       subtitle: 'We turn your WhatsApp conversations, voice notes, and customer data into intelligence that finds and keeps more customers, runs your business more smoothly, and grows revenue — without needing a technology team.',
       subtitleLine2: 'We assess your business, build the right intelligence systems, and run them for you.',
@@ -119,7 +119,7 @@ export const content = {
 
     features: {
       sectionLabel: 'The Problem We Solve',
-      headline: 'Running a Business Shouldn\'t Be',
+      headline: `Running a Business Shouldn't Be`,
       headlineHighlight: 'This Hard',
       description:
         'You started your business to serve customers and build something meaningful. But somewhere along the way, the operations became overwhelming — and the technology that should help feels like another problem to solve.',
@@ -127,12 +127,12 @@ export const content = {
         {
           title: 'Your Customers Are Slipping Away',
           description:
-            'Past customers who trusted you haven\'t heard from you in months. Meanwhile, you\'re spending money finding strangers. The right system brings them back automatically.',
+            `Past customers who trusted you haven't heard from you in months. Meanwhile, you're spending money finding strangers. The right system brings them back automatically.`,
         },
         {
           title: 'Your Operations Run on WhatsApp and Hope',
           description:
-            'Invoices in chat threads. Stock counts in your head. Customer debts in a notebook. Fifty voice notes you haven\'t listened to — each one potentially containing an order, a complaint, or an opportunity. Your business data is trapped in conversations no one has time to read.',
+            `Invoices in chat threads. Stock counts in your head. Customer debts in a notebook. Fifty voice notes you haven't listened to — each one potentially containing an order, a complaint, or an opportunity. Your business data is trapped in conversations no one has time to read.`,
         },
         {
           title: 'Too Many Tools. None of Them Talk to Each Other.',
@@ -215,7 +215,7 @@ export const content = {
       headline: 'Three Steps From Where You Are',
       headlineHighlight: 'to Where You Want to Be',
       description:
-        'Each phase builds on the last. We start with what you already have, fix what\'s broken, and build the systems that make growth automatic.',
+        `Each phase builds on the last. We start with what you already have, fix what's broken, and build the systems that make growth automatic.`,
       phases: [
         {
           number: '01',
@@ -231,7 +231,7 @@ export const content = {
         },
         {
           number: '03',
-          title: 'Scale What\'s Working',
+          title: `Scale What's Working`,
           description:
             'Now we scale. Targeted campaigns powered by real customer testimonials, AI-powered WhatsApp conversations that qualify leads automatically, operational pipelines that track every order and project, and a 5-stage system that attracts, captures, nurtures, closes, and expands — with your finances, inventory, and customer relationships all managed in one place.',
         },
@@ -471,7 +471,7 @@ export const content = {
           cta: 'Scale Your Growth',
         },
       ],
-      footnote: 'WhatsApp Business API messaging costs are billed separately at Meta\'s standard rates. We manage the integration — you only pay for messages sent.',
+      footnote: `WhatsApp Business API messaging costs are billed separately at Meta's standard rates. We manage the integration — you only pay for messages sent.`,
     },
 
     fullEngagement: {
@@ -592,7 +592,7 @@ export const content = {
       paragraphs: [
         'Most business growth strategies make a simple but expensive assumption: you must continuously pay to find new customers, and each one costs as much as the last. That is linear growth — spend more, get proportionally more.',
         '<b>Our package strategy is based on the belief that satisfied customers naturally create conditions for new ones.</b> It starts with reactivating existing customers — generating revenue at minimal advertising cost. That revenue funds the campaigns that attract new customers. Those newer customers are themselves turned into satisfied customers, feeding the next cycle. The system gets stronger — and bigger — with each turn.',
-        'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the “growth loop” — a system that compounds. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to compounding growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
+        'Our three packages — Customer Reactivation, Online Presence, and Growth Engine — each stand on their own, but together they build what we call the "growth loop" — a system that compounds. Satisfaction attracts more customer attention and revenue. That revenue funds targeted campaigns that bring in new customers, reinforcing the next cycle — which can lead to compounding growth. Our Growth Engine uses an automated 5-stage funnel powered by AI and WhatsApp to keep this cycle running with minimal manual effort. Our Unicorn Programme, specially designed for promising start-ups, is a fine-tuned derivative of this same strategy.',
         'To deliver on this vision, we built our own technology — the M4E Business Growth Engine. A WhatsApp-first platform that goes beyond marketing: it manages your finances with a built-in debt book and invoice system, tracks inventory, scores customer trust, runs loyalty and referral programmes, transcribes every voice note into searchable text with action items, analyses customer sentiment even in Pidgin English, scans receipts, builds trust scores from payment and conversation history, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate. It is the engine behind every M4E campaign, and it is now available as a standalone tool for businesses of any size.',
         'We are eager to help your business build compounding customer growth — where every satisfied customer brings you the next one.',
       ],
@@ -883,7 +883,7 @@ export const content = {
         sectionLabel: 'The Problem',
         headline: 'Your Online Presence Is',
         headlineHighlight: 'Costing You Customers',
-        description: 'In Nigeria\'s digital economy, your online presence is often the first — and sometimes only — impression potential customers get. Most businesses either have no website, or one that actively drives customers away.',
+        description: `In Nigeria's digital economy, your online presence is often the first — and sometimes only — impression potential customers get. Most businesses either have no website, or one that actively drives customers away.`,
         cards: [
           { title: 'Invisible Online', description: 'No website, outdated website, or a website that does not appear in search results. Potential customers cannot find you when they are ready to buy.' },
           { title: 'No Brand Identity', description: 'Inconsistent colours, fonts, and messaging across platforms. Your business looks different on Instagram, WhatsApp, and your website — if you have one.' },

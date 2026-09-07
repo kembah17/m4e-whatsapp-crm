@@ -145,8 +145,8 @@ const pricingFAQs = [
     answer: 'The Customer Reactivation package typically delivers measurable revenue within 60–90 days. Online Presence builds your digital foundation over 6–8 weeks. Growth Engine campaigns start generating leads within the first month, with compounding returns over 3–6 months.'
   },
   {
-    question: 'What if I\'m not sure which package to choose?',
-    answer: 'Book a free 30-minute business technology review. We\'ll review your business, existing assets, and goals, then recommend the right starting point. If you have an existing customer database, we almost always recommend starting with Customer Reactivation — it delivers the fastest ROI.'
+    question: `What if I'm not sure which package to choose?`,
+    answer: `Book a free 30-minute business technology review. We'll review your business, existing assets, and goals, then recommend the right starting point. If you have an existing customer database, we almost always recommend starting with Customer Reactivation — it delivers the fastest ROI.`
   },
   {
     question: 'Are there any hidden costs?',
@@ -166,11 +166,11 @@ const pricingFAQs = [
   },
   {
     question: 'What happens after the initial package is delivered?',
-    answer: 'After delivery, you can continue with a monthly retainer for ongoing management, optimisation, and growth. Retainer tiers range from ₦150,000 to ₦750,000 per month depending on scope. There\'s no obligation to continue — everything we build is yours to keep.'
+    answer: `After delivery, you can continue with a monthly retainer for ongoing management, optimisation, and growth. Retainer tiers range from ₦150,000 to ₦750,000 per month depending on scope. There's no obligation to continue — everything we build is yours to keep.`
   },
   {
     question: 'Do you offer refunds?',
-    answer: 'We don\'t offer blanket refunds, but we do guarantee our work. If a deliverable doesn\'t meet the agreed specification, we\'ll revise it until it does. Our strategy call ensures we\'re aligned before any money changes hands.'
+    answer: `We don't offer blanket refunds, but we do guarantee our work. If a deliverable doesn't meet the agreed specification, we'll revise it until it does. Our strategy call ensures we're aligned before any money changes hands.`
   }
 ] as const
 
@@ -639,7 +639,7 @@ export default function PricingPage() {
                 <span className="gradient-text">Your Investment</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-600 mt-6">
-                Every business is different. Here’s what shapes your investment and what you can expect at each level.
+                Every business is different. Here's what shapes your investment and what you can expect at each level.
               </p>
             </div>
           </ScrollReveal>
@@ -733,7 +733,7 @@ export default function PricingPage() {
                 subtitle: 'You have an existing customer database',
                 recommendation: 'Customer Reactivation (₦2M)',
                 points: [
-                  'You\'ve been in business 2+ years',
+                  `You've been in business 2+ years`,
                   'You have customer records (even in spreadsheets)',
                   'You want the fastest possible ROI',
                   'You need to prove marketing works before investing more',
@@ -747,7 +747,7 @@ export default function PricingPage() {
                 recommendation: 'Online Presence (₦3.5M)',
                 points: [
                   'Your website is outdated or non-existent',
-                  'You\'re losing credibility to competitors online',
+                  `You're losing credibility to competitors online`,
                   'You need consistent branding across channels',
                   'You want to attract higher-value clients',
                 ],
@@ -756,13 +756,13 @@ export default function PricingPage() {
               },
               {
                 title: 'Go All-In When…',
-                subtitle: 'You\'re ready for aggressive growth',
+                subtitle: `You're ready for aggressive growth`,
                 recommendation: 'Complete Programme (₦9M)',
                 points: [
-                  'You\'ve validated your market and product',
+                  `You've validated your market and product`,
                   'You have budget for ongoing ad spend',
                   'You want an integrated system, not piecemeal tactics',
-                  'You\'re targeting significant revenue growth this year',
+                  `You're targeting significant revenue growth this year`,
                 ],
                 highlight: 'Maximum impact, maximum efficiency',
                 color: 'secondary',
@@ -818,7 +818,7 @@ export default function PricingPage() {
           <ScrollReveal>
             <div className="text-center">
               <p className="text-base text-neutral-400 mb-6">
-                Not sure where to start? We’ll help you decide during a free strategy call.
+                Not sure where to start? We'll help you decide during a free strategy call.
               </p>
               <Link href="/book" className="btn-outline">
                 Get Your Free Business Technology Review
@@ -843,7 +843,7 @@ export default function PricingPage() {
                 <span className="gradient-text">Costs</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-600 mt-6">
-                We believe in complete pricing transparency. Here’s exactly what’s included and what’s separate.
+                We believe in complete pricing transparency. Here's exactly what's included and what's separate.
               </p>
             </div>
           </ScrollReveal>
@@ -962,7 +962,7 @@ export default function PricingPage() {
           <ScrollReveal>
             <div className="text-center mt-12">
               <p className="text-base text-neutral-400 mb-6">
-                Still have questions? Let’s talk through your specific situation.
+                Still have questions? Let's talk through your specific situation.
               </p>
               <Link href="/book" className="btn-gold">
                 Get Your Free Business Technology Review

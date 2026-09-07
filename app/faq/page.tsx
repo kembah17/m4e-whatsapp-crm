@@ -22,7 +22,7 @@ const gettingStartedFAQs = [
   {
     question: 'How do I know which package to start with?',
     answer:
-      'If you have an existing customer database (even a basic phone list or WhatsApp contacts), start with Package 1: Customer Reactivation. It generates revenue from day one with no new advertising spend. If you’re a newer business without an existing customer base, Package 2: Online Presence gives you the digital foundation to start attracting customers. Book a free 30-minute business technology review and we’ll recommend the right starting point for your specific situation.',
+      `If you have an existing customer database (even a basic phone list or WhatsApp contacts), start with Package 1: Customer Reactivation. It generates revenue from day one with no new advertising spend. If you're a newer business without an existing customer base, Package 2: Online Presence gives you the digital foundation to start attracting customers. Book a free 30-minute business technology review and we'll recommend the right starting point for your specific situation.`,
   },
   {
     question: 'Do I need to buy all three packages?',
@@ -50,10 +50,10 @@ const pricingFAQs = [
   {
     question: 'Is there a payment plan?',
     answer:
-      'Yes. Package 1 is typically paid in two instalments. Packages 2 and 3 can be structured across three payments aligned with delivery milestones. The Complete Programme is paid in four monthly instalments. We’re flexible and will discuss terms that work for your cash flow during our strategy call.',
+      `Yes. Package 1 is typically paid in two instalments. Packages 2 and 3 can be structured across three payments aligned with delivery milestones. The Complete Programme is paid in four monthly instalments. We're flexible and will discuss terms that work for your cash flow during our strategy call.`,
   },
   {
-    question: 'What’s the ROI I can expect?',
+    question: `What's the ROI I can expect?`,
     answer:
       'Package 1 clients typically recover their full investment within 60-90 days through reactivated customer revenue. The Complete Programme clients see 3-5x return within the first six months. We track every naira and provide monthly performance reports so you always know exactly what your investment is generating.',
   },
@@ -63,9 +63,9 @@ const pricingFAQs = [
       'No. Our package prices include strategy, implementation, management, and monthly reporting. The only separate costs are: advertising spend for Package 3 campaigns (we recommend starting at ₦200,000-500,000/month, transparently managed), WhatsApp Business API messaging costs (billed by Meta at standard rates), and premium stock photography if needed (we use your real business photos wherever possible).',
   },
   {
-    question: 'What if it doesn’t work?',
+    question: `What if it doesn't work?`,
     answer:
-      'We’ve designed our system to minimise risk. Package 1 starts with your existing customers — people who already know and trust your business — so response rates are significantly higher than cold outreach. We provide monthly performance reports and quarterly strategic reviews. If something isn’t working, we adjust the approach. Our Unicorn Programme even aligns our compensation with your results — we only earn more when you do.',
+      `We've designed our system to minimise risk. Package 1 starts with your existing customers — people who already know and trust your business — so response rates are significantly higher than cold outreach. We provide monthly performance reports and quarterly strategic reviews. If something isn't working, we adjust the approach. Our Unicorn Programme even aligns our compensation with your results — we only earn more when you do.`,
   },
 ] as const
 
@@ -73,17 +73,17 @@ const processFAQs = [
   {
     question: 'What happens during the free strategy call?',
     answer:
-      'It’s a focused 30-minute conversation where we understand your business, current marketing situation, and growth goals. We’ll assess whether our approach is right for your business and, if so, recommend which package to start with. You’ll leave with actionable insights regardless of whether you engage us. No pitch. No pressure. Book at marketing4effect.vercel.app/book.',
+      `It's a focused 30-minute conversation where we understand your business, current marketing situation, and growth goals. We'll assess whether our approach is right for your business and, if so, recommend which package to start with. You'll leave with actionable insights regardless of whether you engage us. No pitch. No pressure. Book at marketing4effect.vercel.app/book.`,
   },
   {
     question: 'How much of my time will this require?',
     answer:
-      'We handle the heavy lifting. During onboarding (week 1), we’ll need 2-3 hours of your time for business discovery and access setup. After that, expect 1-2 hours per month for review meetings and approvals. We communicate primarily via WhatsApp and email, and you’ll have direct access to the founder throughout.',
+      `We handle the heavy lifting. During onboarding (week 1), we'll need 2-3 hours of your time for business discovery and access setup. After that, expect 1-2 hours per month for review meetings and approvals. We communicate primarily via WhatsApp and email, and you'll have direct access to the founder throughout.`,
   },
   {
     question: 'Do you work with businesses outside Abuja?',
     answer:
-      'Yes. While we’re based in Abuja, we serve businesses across Nigeria. Our process is designed to work remotely — strategy calls via video, communication via WhatsApp and email, and all deliverables shared digitally. We’ve worked with businesses in Lagos, Port Harcourt, and other major cities.',
+      `Yes. While we're based in Abuja, we serve businesses across Nigeria. Our process is designed to work remotely — strategy calls via video, communication via WhatsApp and email, and all deliverables shared digitally. We've worked with businesses in Lagos, Port Harcourt, and other major cities.`,
   },
   {
     question: 'What do I need to provide to get started?',
@@ -106,12 +106,12 @@ const resultsFAQs = [
   {
     question: 'Can you guarantee results?',
     answer:
-      'We don’t make guarantees because every business is different. What we can tell you is that the methodology is well-established in marketing research: reactivating existing customers consistently delivers higher ROI than cold acquisition because these people already know and trust your business. We’re transparent about what’s working and what needs adjustment, and we optimise continuously based on data.',
+      `We don't make guarantees because every business is different. What we can tell you is that the methodology is well-established in marketing research: reactivating existing customers consistently delivers higher ROI than cold acquisition because these people already know and trust your business. We're transparent about what's working and what needs adjustment, and we optimise continuously based on data.`,
   },
   {
     question: 'How is Marketing4Effect different from other approaches to growing a business?',
     answer:
-      'Three things. First, we start with your existing customers rather than immediately spending on ads — this generates revenue from day one. Second, our system is technology-powered: satisfied customers generate reviews, referrals, and content that attract new customers, who then do the same. Third, we’re transparent about everything — pricing, process, results, and what’s working or not. No vanity metrics. No smoke and mirrors.',
+      `Three things. First, we start with your existing customers rather than immediately spending on ads — this generates revenue from day one. Second, our system is technology-powered: satisfied customers generate reviews, referrals, and content that attract new customers, who then do the same. Third, we're transparent about everything — pricing, process, results, and what's working or not. No vanity metrics. No smoke and mirrors.`,
   },
 ] as const
 
@@ -230,11 +230,11 @@ const businessToolsFAQs = [
   },
   {
     question: 'How does the Loyalty Programme work?',
-    answer: 'Customers earn points for purchases, referrals, and reviews. Four tiers \u2014 Bronze, Silver, Gold, and Platinum \u2014 unlock increasing discounts and benefits. You configure the rules: how many points per naira spent, what rewards are available, and when points expire. Everything runs automatically.',
+    answer: 'Customers earn points for purchases, referrals, and reviews. Four tiers — Bronze, Silver, Gold, and Platinum — unlock increasing discounts and benefits. You configure the rules: how many points per naira spent, what rewards are available, and when points expire. Everything runs automatically.',
   },
   {
     question: 'What is the Referral Programme?',
-    answer: 'Give customers a unique referral code. When their referral makes a purchase, both the referrer and the new customer get rewarded \u2014 with points, discounts, or cashback. Track everything automatically on a leaderboard.',
+    answer: 'Give customers a unique referral code. When their referral makes a purchase, both the referrer and the new customer get rewarded — with points, discounts, or cashback. Track everything automatically on a leaderboard.',
   },
   {
     question: 'Can the CRM read my voice notes?',
@@ -242,7 +242,7 @@ const businessToolsFAQs = [
   },
   {
     question: 'What is the Receipt Scanner?',
-    answer: 'Take a photo of a payment receipt. Our Artificial Intelligence reads the amount, date, and reference, then matches it to the correct debt, invoice, or installment \u2014 saving you manual data entry.',
+    answer: 'Take a photo of a payment receipt. Our Artificial Intelligence reads the amount, date, and reference, then matches it to the correct debt, invoice, or installment — saving you manual data entry.',
   },
   {
     question: 'What are AI Business Insights?',
@@ -258,32 +258,32 @@ const requirementsFAQs = [
   {
     question: 'What do I need before signing up?',
     answer:
-      'You need six things to get started: your CAC (Corporate Affairs Commission) certificate for Meta Business Verification, a dedicated business phone number for WhatsApp, your existing customer database in any format, a high-resolution business logo, a product or service list with pricing, and an active business email address. Don\u2019t worry if some items aren\u2019t polished \u2014 we help you prepare everything during onboarding.',
+      `You need six things to get started: your CAC (Corporate Affairs Commission) certificate for Meta Business Verification, a dedicated business phone number for WhatsApp, your existing customer database in any format, a high-resolution business logo, a product or service list with pricing, and an active business email address. Don't worry if some items aren't polished — we help you prepare everything during onboarding.`,
   },
   {
     question: 'How does Meta Business Verification work?',
     answer:
-      'Meta requires every business using the WhatsApp Business API to be verified. M4E handles the entire process for you. We submit your CAC certificate, business details, and Facebook Business Page to Meta for review. Verification typically takes 24 to 72 hours. You\u2019ll need an active Facebook Business Page and your CAC registration \u2014 we take care of the rest.',
+      `Meta requires every business using the WhatsApp Business API to be verified. M4E handles the entire process for you. We submit your CAC certificate, business details, and Facebook Business Page to Meta for review. Verification typically takes 24 to 72 hours. You'll need an active Facebook Business Page and your CAC registration — we take care of the rest.`,
   },
   {
     question: 'How long does onboarding take?',
     answer:
-      'From your first strategy call to your first live reactivation campaign takes 10 business days. Days 1\u20132 cover welcome and discovery, Days 3\u20135 handle data import and CRM configuration, Days 6\u20138 are for testing and refinement, and Days 9\u201310 are launch day. Most of your time commitment is in the first two days \u2014 after that, we handle the heavy lifting.',
+      'From your first strategy call to your first live reactivation campaign takes 10 business days. Days 1–2 cover welcome and discovery, Days 3–5 handle data import and CRM configuration, Days 6–8 are for testing and refinement, and Days 9–10 are launch day. Most of your time commitment is in the first two days — after that, we handle the heavy lifting.',
   },
   {
     question: 'What are WhatsApp API messaging costs?',
     answer:
-      'WhatsApp Business API uses per-conversation pricing set by Meta (not by M4E). In Nigeria, Marketing conversations (promotions, offers) cost approximately \u20A645\u2013\u20A675 per conversation, Utility conversations (order updates, reminders) cost approximately \u20A620\u2013\u20A635, and Service conversations (customer-initiated support) are free for the first 1,000 per month. Each conversation covers a 24-hour messaging window. M4E does not add any markup to these costs.',
+      'WhatsApp Business API uses per-conversation pricing set by Meta (not by M4E). In Nigeria, Marketing conversations (promotions, offers) cost approximately ₦45–₦75 per conversation, Utility conversations (order updates, reminders) cost approximately ₦20–₦35, and Service conversations (customer-initiated support) are free for the first 1,000 per month. Each conversation covers a 24-hour messaging window. M4E does not add any markup to these costs.',
   },
   {
     question: 'Can I keep using my WhatsApp Business App?',
     answer:
-      'Yes. Meta\u2019s Coexistence feature allows you to use both the WhatsApp Business App and the WhatsApp Business API simultaneously on the same phone number. This means your team can continue handling day-to-day conversations in the app while the CRM manages automated campaigns, chatbot responses, and bulk messaging through the API. There is no disruption to your existing workflow.',
+      `Yes. Meta's Coexistence feature allows you to use both the WhatsApp Business App and the WhatsApp Business API simultaneously on the same phone number. This means your team can continue handling day-to-day conversations in the app while the CRM manages automated campaigns, chatbot responses, and bulk messaging through the API. There is no disruption to your existing workflow.`,
   },
   {
     question: 'What formats can I send my customer database in?',
     answer:
-      'Literally any format. You can send contact cards directly via WhatsApp, upload a CSV or Excel spreadsheet, share a Google Sheets link, import vCard files, or even take a photo of your handwritten customer notebook \u2014 our AI reads it automatically. Each method supports thousands of contacts at once (up to 10,000 per file), and you can import up to 100,000 contacts per day across multiple sessions.',
+      'Literally any format. You can send contact cards directly via WhatsApp, upload a CSV or Excel spreadsheet, share a Google Sheets link, import vCard files, or even take a photo of your handwritten customer notebook — our AI reads it automatically. Each method supports thousands of contacts at once (up to 10,000 per file), and you can import up to 100,000 contacts per day across multiple sessions.',
   },
 ] as const
 
@@ -562,7 +562,7 @@ export default function FAQPage() {
               <span className="gradient-text-light">Questions?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free 30-minute business technology review. We’ll answer every question
+              Book a free 30-minute business technology review. We'll answer every question
               and help you understand exactly how our approach would work for
               your business.
             </p>

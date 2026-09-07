@@ -61,37 +61,37 @@ const industriesSchema = [
 
 const industries = [
   {
-    icon: '\ud83d\udecd\ufe0f',
+    icon: '🛍',
     title: 'Retail & E-Commerce',
     description:
       'From fashion boutiques to electronics stores, we help retailers reactivate past buyers, build online presence, and drive repeat purchases. Nigerian retail thrives on relationships — our system strengthens every one. Powered by the Business Growth Engine — our WhatsApp-first Business Growth Engine with a built-in debt book for credit customers, real-time inventory tracking, a loyalty programme that rewards repeat buyers, and ready-made campaign templates for product launches, seasonal promotions, and cart recovery.',
   },
   {
-    icon: '\ud83d\udce6',
+    icon: '📦',
     title: 'FMCG & Consumer Goods',
     description:
       'Fast-moving consumer goods brands need consistent visibility and distribution partner engagement. We build systems that keep your brand top-of-mind with both consumers and channel partners. Powered by the Business Growth Engine — our Business Growth Engine with inventory alerts that prevent stockouts, installment plans for distributors, customer trust scores that identify your most reliable partners, and ready-made campaign templates for repeat purchase reminders, loyalty rewards, and distributor engagement.',
   },
   {
-    icon: '\ud83c\udfe5',
+    icon: '🏥',
     title: 'Healthcare & Wellness',
     description:
       'Clinics, pharmacies, and wellness brands benefit enormously from patient reactivation and review collection. Trust is everything in healthcare — our system builds it systematically. Powered by the Business Growth Engine — our Business Growth Engine with a professional invoice system for patient billing, installment plans for treatment payments, pharmacy inventory tracking with expiry alerts, and ready-made campaign templates for appointment reminders, health tips, and patient follow-up.',
   },
   {
-    icon: '\ud83c\udfd7\ufe0f',
+    icon: '🏗',
     title: 'Real Estate & Property',
     description:
       'Property developers and agents have high-value, long-cycle sales. Our approach nurtures leads over time, builds credibility through client testimonials, and generates referrals from satisfied buyers. Powered by the Business Growth Engine — our Business Growth Engine with installment plans for property payments, a debt book for tracking deposits and balances, customer trust scores that identify serious buyers, and ready-made campaign templates for property alerts, viewing scheduling, and long-cycle nurturing.',
   },
   {
-    icon: '\ud83d\udcbc',
+    icon: '💼',
     title: 'B2B Services',
     description:
       'Professional services firms, consultancies, and B2B providers need thought leadership and relationship nurturing. We build systems that position you as the obvious choice when prospects are ready to buy. Powered by the Business Growth Engine — our Business Growth Engine with a professional invoice and quotation system, a debt book for tracking retainers and outstanding payments, a referral programme that rewards client introductions, and ready-made campaign templates for consultation booking, proposal follow-up, and relationship building.',
   },
   {
-    icon: '\ud83c\udfe8',
+    icon: '🏨',
     title: 'Hospitality & Events',
     description:
       'Hotels, restaurants, and event venues thrive on repeat visits and word-of-mouth. Our reactivation and referral systems turn one-time guests into loyal advocates who bring their networks. Powered by the Business Growth Engine — with a loyalty programme that rewards repeat visits, operational pipelines for reservations and event management, inventory tracking for supplies and consumables, and ready-made campaign templates for booking confirmations, guest experience, and loyalty rewards.',
@@ -322,7 +322,7 @@ export default function IndustriesPage() {
 
           <ScrollReveal>
             <p className="text-base text-neutral-400 mt-10 text-center">
-              Don’t meet all criteria? Let’s talk anyway. We evaluate every
+              Don't meet all criteria? Let's talk anyway. We evaluate every
               business individually.
             </p>
           </ScrollReveal>
@@ -374,7 +374,7 @@ export default function IndustriesPage() {
               <span className="gradient-text-light">Business?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free business technology review. We’ll assess whether our methodology is
+              Book a free business technology review. We'll assess whether our methodology is
               right for your industry and business stage.
             </p>
             <Link href="/book" className="btn-gold">

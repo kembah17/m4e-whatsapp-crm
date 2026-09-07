@@ -197,7 +197,7 @@ export default function HowWeWorkPage() {
               Our Process
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
-              Here’s Exactly What{' '}
+              Here's Exactly What{' '}
               <span className="gradient-text-light">Happens Next</span>
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto mb-4">
