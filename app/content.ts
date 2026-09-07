@@ -140,7 +140,7 @@ export const content = {
             'You have a CRM that does not know about your invoices. An accounting app that does not know your customers. A WhatsApp full of orders no one tracks. One platform that connects conversations, money, stock, and customers changes everything.',
         },
         {
-          title: 'Every Month Starts From Zero',
+          title: 'Every Month Starts From Zero?',
           description:
             'Without the right systems, every month is a fresh hustle. The right technology creates a compounding effect — each satisfied customer funds and attracts the next one. Your cost per customer drops, not rises.',
         },

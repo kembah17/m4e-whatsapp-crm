@@ -372,54 +372,6 @@ export default function PlatformPage() {
       </section>
 
       {/* -------------------------------------------------------------- */}
-      {/* ORIGIN STORY                                                    */}
-      {/* -------------------------------------------------------------- */}
-      <section className="section-light py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <ScrollReveal>
-              <div>
-                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
-                  Why We Built It
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-6">
-                  We Built It Ourselves —{' '}
-                  <span className="gradient-text">Because Nigerian Businesses Deserve Better Tools</span>
-                </h2>
-                <div className="space-y-4 text-base leading-relaxed text-neutral-600">
-                  <p>
-                    When we started delivering marketing services for Nigerian businesses, we quickly discovered that the available tools were not designed for this market. Global platforms assumed customers use email as their primary channel. They did not understand Nigerian Pidgin. They had no concept of importing contacts from a handwritten exercise book.
-                  </p>
-                  <p>
-                    So we built our own. The M4E Business Growth Engine started as a WhatsApp-first CRM — and has evolved into a complete platform with 16 integrated subsystems. Beyond marketing, it now manages your finances with a built-in debt book and invoice system, tracks your inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate.
-                  </p>
-                  <p className="font-semibold text-neutral-800">
-                    We did not buy or rent a CRM. We built a complete Business Growth Engine because Nigerian businesses deserve tools that do more than just send messages.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={200}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[
-                  { label: 'Pidgin-Aware AI', desc: 'Our chatbot understands Nigerian Pidgin English — not just formal English.' },
-                  { label: 'WhatsApp-First', desc: 'Built around WhatsApp because that is where Nigerian customers actually are.' },
-                  { label: 'Nigerian Payments', desc: 'Integrated with local payment systems — no dollar-denominated pricing walls.' },
-                  { label: 'Offline-Friendly Import', desc: 'Photo import reads handwritten customer lists. No spreadsheet skills needed.' },
-                ].map((item, i) => (
-                  <div key={i} className="card-premium bg-white">
-                    <h3 className="text-sm font-semibold text-neutral-900 mb-2">{item.label}</h3>
-                    <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* -------------------------------------------------------------- */}
             {/* WHAT MAKES US DIFFERENT                                        */}
       {/* -------------------------------------------------------------- */}
       <section className="section-dark py-20 md:py-28">
@@ -798,6 +750,54 @@ export default function PlatformPage() {
               </div>
             </div>
           </ScrollReveal>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------- */}
+      {/* ORIGIN STORY                                                    */}
+      {/* -------------------------------------------------------------- */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <ScrollReveal>
+              <div>
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
+                  Why We Built It
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading mb-6">
+                  We Built It Ourselves —{' '}
+                  <span className="gradient-text">Because Nigerian Businesses Deserve Better Tools</span>
+                </h2>
+                <div className="space-y-4 text-base leading-relaxed text-neutral-600">
+                  <p>
+                    When we started delivering marketing services for Nigerian businesses, we quickly discovered that the available tools were not designed for this market. Global platforms assumed customers use email as their primary channel. They did not understand Nigerian Pidgin. They had no concept of importing contacts from a handwritten exercise book.
+                  </p>
+                  <p>
+                    So we built our own. The M4E Business Growth Engine started as a WhatsApp-first CRM — and has evolved into a complete platform with 16 integrated subsystems. Beyond marketing, it now manages your finances with a built-in debt book and invoice system, tracks your inventory, scores customer trust, runs loyalty and referral programmes, transcribes voice notes, scans receipts, and delivers AI-powered business insights. All designed from the ground up for how Nigerian businesses actually operate.
+                  </p>
+                  <p className="font-semibold text-neutral-800">
+                    We did not buy or rent a CRM. We built a complete Business Growth Engine because Nigerian businesses deserve tools that do more than just send messages.
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={200}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { label: 'Pidgin-Aware AI', desc: 'Our chatbot understands Nigerian Pidgin English — not just formal English.' },
+                  { label: 'WhatsApp-First', desc: 'Built around WhatsApp because that is where Nigerian customers actually are.' },
+                  { label: 'Nigerian Payments', desc: 'Integrated with local payment systems — no dollar-denominated pricing walls.' },
+                  { label: 'Offline-Friendly Import', desc: 'Photo import reads handwritten customer lists. No spreadsheet skills needed.' },
+                ].map((item, i) => (
+                  <div key={i} className="card-premium bg-white">
+                    <h3 className="text-sm font-semibold text-neutral-900 mb-2">{item.label}</h3>
+                    <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
