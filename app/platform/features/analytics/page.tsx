@@ -129,6 +129,42 @@ export default function FeaturePage() {
       </section>
 
 
+      {/* RELATED FEATURES */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight font-heading mb-4">
+                Explore More{' '}<span className="gradient-text">Features</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Link href="/platform/features/campaign-templates" className="block h-full">
+              <div className="card-premium bg-white h-full group">
+                <h3 className="text-lg font-semibold font-heading mb-2">Campaign Templates</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Launch campaigns and track their performance in real time.</p>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+              </div>
+            </Link>
+            <Link href="/platform/features/contact-import" className="block h-full">
+              <div className="card-premium bg-white h-full group">
+                <h3 className="text-lg font-semibold font-heading mb-2">Smart Contact Import</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Build your contact database for richer analytics insights.</p>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+              </div>
+            </Link>
+            <Link href="/platform/features/ai-chatbot" className="block h-full">
+              <div className="card-premium bg-white h-full group">
+                <h3 className="text-lg font-semibold font-heading mb-2">AI Chatbot</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Track chatbot performance and customer satisfaction scores.</p>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
@@ -177,42 +213,6 @@ export default function FeaturePage() {
                 <p className="mt-4 text-sm leading-relaxed text-neutral-400">Yes. You can export any dashboard view as a PDF report or spreadsheet. You can also set up automated weekly or monthly reports emailed to your team.</p>
               </details>
             </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* RELATED FEATURES */}
-      <section className="section-light py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight font-heading mb-4">
-                Explore More{' '}<span className="gradient-text">Features</span>
-              </h2>
-            </div>
-          </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Link href="/platform/features/campaign-templates" className="block h-full">
-              <div className="card-premium bg-white h-full group">
-                <h3 className="text-lg font-semibold font-heading mb-2">Campaign Templates</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Launch campaigns and track their performance in real time.</p>
-                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
-              </div>
-            </Link>
-            <Link href="/platform/features/contact-import" className="block h-full">
-              <div className="card-premium bg-white h-full group">
-                <h3 className="text-lg font-semibold font-heading mb-2">Smart Contact Import</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Build your contact database for richer analytics insights.</p>
-                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
-              </div>
-            </Link>
-            <Link href="/platform/features/ai-chatbot" className="block h-full">
-              <div className="card-premium bg-white h-full group">
-                <h3 className="text-lg font-semibold font-heading mb-2">AI Chatbot</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Track chatbot performance and customer satisfaction scores.</p>
-                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
-              </div>
-            </Link>
           </div>
         </div>
       </section>

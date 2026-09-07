@@ -81,7 +81,7 @@ export const content = {
       headline: 'Built on Technology',
       headlineHighlight: 'We Created',
       description:
-        'Other WhatsApp tools help you send messages. We help you run your business. The M4E Business Growth Engine reads every customer conversation, transcribes voice notes, detects sentiment — even in Pidgin — scores customer trust, and turns it all into actionable intelligence that grows your revenue.',
+        'Other WhatsApp tools help you send messages. We help you run your business. The M4E Business Growth Engine pulls intelligence from six domains — conversations, voice notes, payments, inventory, customer trust, and sentiment — and connects them into a single picture of your business that no other platform can build.',
       cards: [
         {
           title: 'Never Miss a Customer Message Again',
@@ -114,6 +114,7 @@ export const content = {
         'A unique WhatsApp platform with built-in Pidgin-aware sentiment analysis — something no other platform in this category offers',
         'Unique voice note intelligence: every WhatsApp voice note is transcribed, action items extracted, and logged to the customer record automatically',
         'Unique customer trust scoring built from conversation patterns and payment history — so you know who deserves credit before you extend it',
+        'Cross-domain business intelligence: conversations, payments, inventory, trust scores, voice notes, and sentiment feed into one unified view — no other WhatsApp CRM connects these six data sources',
       ],
     },
 
@@ -255,7 +256,7 @@ export const content = {
           name: 'Running Your Business With the Right Technology',
           role: 'How Marketing4Effect Works',
           quote:
-            'A WhatsApp-first intelligence platform that understands your customer conversations, tracks your money, monitors your stock, and turns every interaction into growth. Each satisfied customer funds the campaigns that bring the next one. The system gets stronger every month.',
+            'A WhatsApp-first cross-domain intelligence platform that connects your conversations, payments, inventory, and customer trust into one unified view — then turns every interaction into growth. Each satisfied customer funds the campaigns that bring the next one. The system gets stronger every month.',
           rating: 5,
         },
         {

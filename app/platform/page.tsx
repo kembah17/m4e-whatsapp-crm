@@ -5,7 +5,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 export const metadata: Metadata = {
   title: 'Business Growth Engine — CRM Platform',
   description:
-    'The M4E Business Growth Engine combines WhatsApp messaging, voice note transcription, Pidgin-aware sentiment analysis, customer trust scoring, debt tracking, invoicing, inventory, and loyalty programmes — capabilities no other WhatsApp CRM offers. Built for Nigerian businesses.',
+    'The M4E Business Growth Engine is a cross-domain intelligence platform combining WhatsApp messaging, voice note transcription, Pidgin-aware sentiment analysis, customer trust scoring, debt tracking, invoicing, inventory, and loyalty programmes — capabilities no other WhatsApp CRM offers. Built for Nigerian businesses.',
   openGraph: {
     title: 'Business Growth Engine — Your WhatsApp Conversations, Payments, and Operations in One Place',
     description:
@@ -386,7 +386,7 @@ export default function PlatformPage() {
                 <span className="gradient-text-light">No Other WhatsApp CRM Has</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                Other WhatsApp tools help you send messages. We help you run your business. These six features exist on no other WhatsApp CRM platform — verified across 18+ competitors.
+                Other WhatsApp tools help you send messages. We help you run your business. These six cross-domain intelligence features connect your conversations, payments, inventory, and customer trust into one unified view — verified across 18+ competitors.
               </p>
             </div>
           </ScrollReveal>

@@ -138,7 +138,7 @@ const tiers = [
     name: 'Professional',
     price: '₦120,000',
     period: '/month',
-    description: 'Run your entire business from WhatsApp — finances, inventory, and intelligence included.',
+    description: 'Run your entire business from WhatsApp — cross-domain intelligence connecting conversations, payments, inventory, and customer trust into one view.',
     features: [
       'Up to 10,000 contacts',
       'Unlimited campaigns',
@@ -528,7 +528,7 @@ export default function SubscribePage() {
                 This Is Not Just a WhatsApp Tool
               </h2>
               <p className="text-lg text-neutral-300 max-w-2xl mx-auto">
-                Other platforms give you a shared inbox. We give you a complete business operating system.
+                Other platforms give you a shared inbox. We give you cross-domain business intelligence — connecting your conversations, payments, inventory, and customer trust into one unified view.
               </p>
             </div>
           </ScrollReveal>

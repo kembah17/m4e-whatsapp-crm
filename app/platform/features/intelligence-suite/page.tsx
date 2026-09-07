@@ -52,7 +52,7 @@ export default function FeaturePage() {
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
                 A CRM That{' '}<span className="gradient-text">Thinks for You</span>
               </h2>
-              <p className="text-base md:text-lg leading-relaxed text-neutral-600">Six intelligence features that turn raw business data into clear decisions and actionable next steps.</p>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600">Six cross-domain intelligence features that connect your conversations, payments, inventory, and customer trust into clear decisions and actionable next steps.</p>
             </div>
           </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -115,7 +115,7 @@ export default function FeaturePage() {
                   <span className="flex items-center justify-center w-10 h-10 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 font-bold text-sm">1</span>
                   <h3 className="text-lg font-semibold font-heading text-white">Data Flows In</h3>
                 </div>
-                <p className="text-sm leading-relaxed text-neutral-400">Every transaction, message, payment, and interaction feeds into the intelligence engine automatically.</p>
+                <p className="text-sm leading-relaxed text-neutral-400">Every transaction, message, payment, and interaction feeds into the cross-domain intelligence engine automatically — connecting six data sources that no other WhatsApp CRM combines.</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={80}>
@@ -145,6 +145,42 @@ export default function FeaturePage() {
                 <p className="text-sm leading-relaxed text-neutral-400">Clear, actionable insights appear on your dashboard with priority levels and suggested next steps.</p>
               </div>
             </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* RELATED FEATURES */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight font-heading mb-4">
+                Explore More{' '}<span className="gradient-text">Features</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Link href="/platform/features/financial-tools" className="block h-full">
+              <div className="card-premium bg-white h-full group">
+                <h3 className="text-lg font-semibold font-heading mb-2">Financial Tools</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Debt tracking, invoicing, inventory, and installment plans powered by the data intelligence analyses.</p>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+              </div>
+            </Link>
+            <Link href="/platform/features/growth-tools" className="block h-full">
+              <div className="card-premium bg-white h-full group">
+                <h3 className="text-lg font-semibold font-heading mb-2">Growth Tools</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Use trust scores to power loyalty tiers and referral rewards automatically.</p>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+              </div>
+            </Link>
+            <Link href="/platform/features/analytics" className="block h-full">
+              <div className="card-premium bg-white h-full group">
+                <h3 className="text-lg font-semibold font-heading mb-2">Analytics Dashboard</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed mb-3">The dual analytics dashboard where all intelligence insights come together visually.</p>
+                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -208,42 +244,6 @@ export default function FeaturePage() {
                 <p className="mt-4 text-sm leading-relaxed text-neutral-400">Yes. The AI model handles Nigerian English, Pidgin, and accented speech. It is not perfect with every accent, but it captures the meaning accurately enough to extract action items.</p>
               </details>
             </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* RELATED FEATURES */}
-      <section className="section-light py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight font-heading mb-4">
-                Explore More{' '}<span className="gradient-text">Features</span>
-              </h2>
-            </div>
-          </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Link href="/platform/features/financial-tools" className="block h-full">
-              <div className="card-premium bg-white h-full group">
-                <h3 className="text-lg font-semibold font-heading mb-2">Financial Tools</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Debt tracking, invoicing, inventory, and installment plans powered by the data intelligence analyses.</p>
-                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
-              </div>
-            </Link>
-            <Link href="/platform/features/growth-tools" className="block h-full">
-              <div className="card-premium bg-white h-full group">
-                <h3 className="text-lg font-semibold font-heading mb-2">Growth Tools</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed mb-3">Use trust scores to power loyalty tiers and referral rewards automatically.</p>
-                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
-              </div>
-            </Link>
-            <Link href="/platform/features/analytics" className="block h-full">
-              <div className="card-premium bg-white h-full group">
-                <h3 className="text-lg font-semibold font-heading mb-2">Analytics Dashboard</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed mb-3">The dual analytics dashboard where all intelligence insights come together visually.</p>
-                <span className="text-xs font-medium text-accent-700 group-hover:text-accent-600 transition-colors">Learn more &rarr;</span>
-              </div>
-            </Link>
           </div>
         </div>
       </section>
