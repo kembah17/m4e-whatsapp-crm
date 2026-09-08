@@ -211,7 +211,7 @@ const faqs = [
   },
   {
     q: 'How is this different from Go4WhatsUp, Siteti, or WATI?',
-    a: `Those are messaging tools. This is a complete business operating system. We include a debt book, invoice system, inventory tracking, customer trust scoring, voice note transcription, Pidgin-aware sentiment analysis, loyalty programmes, and AI business insights — features no competitor offers. And it's built specifically for how Nigerian businesses actually operate.`,
+    a: `Those are messaging tools. This is a complete business operating system. We include a debt book, invoice system, inventory tracking, customer trust scoring, voice note transcription, Pidgin-aware sentiment analysis, loyalty programmes, and AI business insights — features that single-domain messaging tools cannot provide. And it's built specifically for how Nigerian businesses actually operate.`,
   },
 ]
 

@@ -81,7 +81,7 @@ export const content = {
       headline: 'Built on Technology',
       headlineHighlight: 'We Created',
       description:
-        'Other WhatsApp tools help you send messages. We help you run your business. The M4E Business Growth Engine pulls intelligence from six domains — conversations, voice notes, payments, inventory, customer trust, and sentiment — and connects them into a single picture of your business that no other platform can build.',
+        'Other WhatsApp tools help you send messages. We help you run your business. The M4E Business Growth Engine pulls intelligence from six domains — conversations, voice notes, payments, inventory, customer trust, and sentiment — and connects them into a single picture of your business that no single-domain tool ever could.',
       cards: [
         {
           title: 'Never Miss a Customer Message Again',
@@ -111,7 +111,7 @@ export const content = {
       cta: 'Explore the Platform',
       ctaHref: '/platform',
       differentiators: [
-        'A unique WhatsApp platform with built-in Pidgin-aware sentiment analysis — something no other platform in this category offers',
+        'A unique WhatsApp platform with built-in Pidgin-aware sentiment analysis — a capability that single-domain WhatsApp tools cannot replicate',
         'Unique voice note intelligence: every WhatsApp voice note is transcribed, action items extracted, and logged to the customer record automatically',
         'Unique customer trust scoring built from conversation patterns and payment history — so you know who deserves credit before you extend it',
         'Cross-domain business intelligence: conversations, payments, inventory, trust scores, voice notes, and sentiment feed into one unified view — no other WhatsApp CRM connects these six data sources',

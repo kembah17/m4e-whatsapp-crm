@@ -283,7 +283,7 @@ const faqs = [
   },
   {
     q: 'How is it different from Go4whatsup, Siteti, Respond.io, or WATI?',
-    a: 'Unlike other platforms, the M4E Business Growth Engine was built specifically for Nigerian businesses. It understands Nigerian Pidgin English, includes a WhatsApp contact import bridge, has built-in ban protection, and comes with 14 ready-made campaign templates. But it also goes beyond messaging — with a built-in debt book, invoice system, inventory tracking, customer trust scoring, loyalty programmes, and AI business insights that no competitor offers.',
+    a: 'Unlike other platforms, the M4E Business Growth Engine was built specifically for Nigerian businesses. It understands Nigerian Pidgin English, includes a WhatsApp contact import bridge, has built-in ban protection, and comes with 14 ready-made campaign templates. But it also goes beyond messaging — with a built-in debt book, invoice system, inventory tracking, customer trust scoring, loyalty programmes, and AI business insights that single-domain messaging tools simply cannot provide.',
   },
   {
     q: 'Can I use it without buying a marketing package?',

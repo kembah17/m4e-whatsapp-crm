@@ -29,7 +29,7 @@ export default function FeaturePage() {
                 Wide-Breadth Analytics
               </span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight font-heading mb-6">
-                <span className="gradient-text-light">Six Data Domains. One Dashboard. Insights No Other Platform Can Build.</span>
+                <span className="gradient-text-light">Six Data Domains. One Dashboard. Insights No Single-Domain Tool Can Match.</span>
               </h1>
               <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mb-10">
                 Most WhatsApp CRMs show you message delivery rates. We show you what your customers actually said, what they ordered, what they complained about, who you can trust with credit, and where your money is going &mdash; all from one screen. This is what happens when analytics pulls from conversations, voice notes, payments, inventory, trust scores, and sentiment instead of just campaign metrics.
@@ -315,7 +315,7 @@ export default function FeaturePage() {
               <span className="gradient-text-light">Is Actually Telling You</span>
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
-              Start your free trial and discover the insights hiding in your conversations, voice notes, payments, and customer interactions. Six data domains. One dashboard. Intelligence no other platform can build.
+              Start your free trial and discover the insights hiding in your conversations, voice notes, payments, and customer interactions. Six data domains. One dashboard. Intelligence no single-domain tool can match.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/book" className="btn-gold">Start Free Trial</Link>
