@@ -129,7 +129,7 @@ const journeySteps = [
       'Targeted ad campaigns with real customer proof',
       'AI chatbot handling WhatsApp enquiries',
       'Operational tracking across your business',
-      'Business intelligence dashboard',
+      'Wide-breadth analytics dashboard — intelligence from conversations, voice notes, payments, inventory, trust scores, and sentiment',
     ],
   },
   {

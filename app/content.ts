@@ -102,9 +102,9 @@ export const content = {
           href: '/platform/features/ai-chatbot',
         },
         {
-          title: 'Know Exactly Where Your Money Goes',
+          title: 'Six Data Domains. One Dashboard.',
           description:
-            'Campaign performance, revenue, outstanding debts, inventory levels, and customer health scores — all on one screen. AI-powered insights from every conversation tell you what you are missing.',
+            'Most CRMs show you campaign metrics. We pull intelligence from conversations, voice notes, payments, inventory, trust scores, and sentiment — then connect them. You see why sales dropped, which customers deserve credit, and what your team is missing. Wide-breadth analytics that no single-domain tool can match.',
           href: '/platform/features/analytics',
         },
       ],
@@ -154,32 +154,32 @@ export const content = {
       headline: 'Your Conversations Hold',
       headlineHighlight: 'the Answers',
       description:
-        'Every day, your business generates hundreds of WhatsApp messages, voice notes, and customer interactions. Inside them are orders, complaints, opportunities, and insights — but they are trapped in conversations no one has time to read. Our AI reads every one.',
+        'Every WhatsApp message your business sends and receives contains business intelligence — orders, complaints, opportunities, buying signals, and feedback. Every voice note holds action items no one has time to transcribe. Every payment, every invoice, every inventory change adds context. Our AI reads all of it, connects it, and turns it into insights that tell you exactly what is happening in your business and what to do next.',
       features: [
         {
-          title: 'Voice Note Intelligence',
+          title: 'Every Message Becomes Data',
           description:
-            'The average Nigerian business owner receives dozens of voice notes per day. How many contain orders, complaints, or opportunities you never heard? Our AI transcribes every voice note, extracts action items with priority levels, detects sentiment, and logs everything to the customer record — so nothing falls through the cracks.',
-          stat: 'Dozens',
-          statLabel: 'voice notes processed daily',
+            'A customer sends "I need 5 cartons of the red one by Friday, and please check my last invoice — I think I was overcharged." Our AI reads that message and extracts: one order (5 cartons, red variant, Friday deadline), one complaint (invoice dispute), and one action item (verify invoice). This happens automatically for every message and every voice note, in English and Pidgin.',
+          stat: '6',
+          statLabel: 'data domains connected',
         },
         {
-          title: 'Pidgin-Aware Sentiment Analysis',
+          title: 'Six Domains Feed One Picture',
           description:
-            'Our AI does not just understand English — it understands how Nigerians actually talk. When a customer says "this thing no correct at all, na wa o" our system detects negative sentiment, identifies a complaint, and flags it for immediate attention. This is a unique capability — something you will not find on other WhatsApp platforms.',
-          stat: 'Full',
-          statLabel: 'Pidgin English comprehension',
+            'Most CRMs track messages. We connect six data domains: conversations (what customers say), voice notes (what they record), payments (who pays and when), inventory (what you have in stock), trust scores (who you can rely on), and sentiment (how customers feel). When these connect, you see patterns no single-domain tool can show you.',
+          stat: 'Wide',
+          statLabel: 'breadth analytics',
         },
         {
-          title: 'Customer Trust Scoring',
+          title: 'Insights You Can Act On',
           description:
-            'In Nigeria, extending credit without formal credit scores is a daily business reality. Our trust scoring analyses payment history, order patterns, and conversation sentiment to build a credit-worthiness profile for every customer — so you know who deserves terms and who needs upfront payment.',
-          stat: '✓',
-          statLabel: 'credit decisions backed by data',
+            'The system does not just collect data — it tells you what to do. "Customer Adebayo ordered 4 times this month, always pays within 24 hours, trust score 94 — recommend extending credit terms." Or: "Tuesday sales dropped 23%, three customers mentioned delivery delays in voice notes." Intelligence from conversations, payments, and sentiment combined into one recommendation.',
+          stat: 'AI',
+          statLabel: 'powered recommendations',
         },
       ],
       pidginShowcase: {
-        title: 'See How Our AI Understands Nigerian Conversations',
+        title: 'See How Conversations Become Business Intelligence',
         examples: [
           {
             message: 'Oga, this thing wey una deliver, e no correct at all. Na wa o. I no go recommend una again.',
@@ -207,7 +207,7 @@ export const content = {
           },
         ],
       },
-      cta: 'See the Full Intelligence Suite',
+      cta: 'See the Full Intelligence Suite & Wide-Breadth Analytics',
       ctaHref: '/platform/features/intelligence-suite',
     },
 
@@ -632,7 +632,7 @@ export const content = {
         {
           title: 'Precision Over Volume',
           description:
-            'We built our own M4E Business Growth Engine — a WhatsApp-first platform with Artificial Intelligence automation, financial tools, inventory tracking, and customer intelligence — to deliver faster, more precisely, and more reliably than traditional approaches. Not because technology is impressive — because it produces better outcomes for your investment.',
+            'We built our own M4E Business Growth Engine — a WhatsApp-first platform with wide-breadth analytics that pulls intelligence from six data domains: conversations, voice notes, payments, inventory, customer trust, and sentiment. This cross-domain intelligence delivers faster, more precise, and more reliable outcomes than traditional approaches. Not because technology is impressive — because connecting all your business data in one place produces better decisions for your investment.',
         },
       ],
     },

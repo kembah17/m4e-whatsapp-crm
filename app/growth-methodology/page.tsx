@@ -313,7 +313,7 @@ export default function GrowthMethodologyPage() {
               our proprietary Business Growth Engine — a WhatsApp-first platform
               with AI automation, built specifically for how Nigerian businesses
               operate. Invoicing, debt tracking, inventory, support desk, campaigns,
-              and customer intelligence — all in one place.
+              and customer intelligence — all in one place. Our wide-breadth analytics connects six data domains (conversations, voice notes, payments, inventory, trust scores, and sentiment) to generate insights that no single-domain tool can match.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

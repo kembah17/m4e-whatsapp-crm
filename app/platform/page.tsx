@@ -386,7 +386,7 @@ export default function PlatformPage() {
                 <span className="gradient-text-light">No Other WhatsApp CRM Has</span>
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                Other WhatsApp tools help you send messages. We help you run your business. These six cross-domain intelligence features connect your conversations, payments, inventory, and customer trust into one unified view — verified across 18+ competitors.
+                Other WhatsApp tools help you send messages. We help you run your business. These six cross-domain intelligence features feed our wide-breadth analytics — connecting conversations, voice notes, payments, inventory, customer trust, and sentiment into one unified view. The result: insights that no single-domain CRM can build. Verified across 18+ competitors.
               </p>
             </div>
           </ScrollReveal>

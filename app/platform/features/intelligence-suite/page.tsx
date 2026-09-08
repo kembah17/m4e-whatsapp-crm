@@ -5,7 +5,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 export const metadata: Metadata = {
   title: 'Intelligence Suite — Trust Scores, AI Insights & Voice Intelligence',
   description:
-    'Customer trust scoring, AI business insights, voice note transcription, and dual analytics. Your WhatsApp CRM thinks for you.',
+    'The intelligence engine behind our wide-breadth analytics. Trust scoring, AI business insights, voice note transcription, Pidgin-aware sentiment analysis, and cross-domain intelligence from six data sources. Your WhatsApp CRM thinks for you.',
 }
 
 export default function FeaturePage() {
@@ -32,7 +32,7 @@ export default function FeaturePage() {
                 <span className="gradient-text-light">Intelligence Suite</span>
               </h1>
               <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mb-10">
-                Your CRM does not just store data — it thinks. Customer trust scores tell you who to prioritise. AI insights spot trends you would miss. Voice notes become text automatically. And dual analytics show you both your marketing and operations at a glance.
+                Your CRM does not just store data — it thinks. This is the intelligence engine that powers our wide-breadth analytics. It reads every conversation and voice note, detects sentiment in English and Pidgin, scores customer trust from seven data points, and generates cross-domain insights by connecting conversations, payments, inventory, and behaviour patterns. The result: a dashboard that tells you not just what happened, but why — and what to do next.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/book" className="btn-gold">Start Free Trial</Link>
