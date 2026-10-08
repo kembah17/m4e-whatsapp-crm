@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { getAllPosts } from './blog/lib'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://marketing4effect.com'
@@ -45,7 +46,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/platform/features/ban-protection`, changeFrequency: 'monthly' as const, priority: 0.7 },
   ]
 
+  // Blog pages
+  const blogIndex = [
+    { url: `${baseUrl}/blog`, changeFrequency: 'weekly' as const, priority: 0.8 },
+  ]
+
+  const blogPosts = getAllPosts().map((post) => ({
+    url: `${baseUrl}/blog/${post.frontmatter.slug}`,
+    lastModified: new Date(post.frontmatter.date),
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }))
+
   // Combine all pages and add lastModified to each
-  const allPages = [...corePages, ...packagePages, ...platformPages]
-  return allPages.map(page => ({ ...page, lastModified }))
+  const staticPages = [...corePages, ...packagePages, ...platformPages, ...blogIndex]
+  return [
+    ...staticPages.map((page) => ({ ...page, lastModified })),
+    ...blogPosts,
+  ]
 }
