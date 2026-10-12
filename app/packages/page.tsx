@@ -217,7 +217,7 @@ export default function PackagesPage() {
             <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
                 {/* Left: Phase info */}
-                <ScrollReveal direction={i % 2 === 0 ? 'left' : 'right'}>
+                <ScrollReveal animation={i % 2 === 0 ? 'fade-left' : 'fade-right'}>
                   <div>
                     <span
                       className={`text-8xl font-heading font-bold ${
@@ -270,7 +270,7 @@ export default function PackagesPage() {
                 </ScrollReveal>
 
                 {/* Right: Deliverables */}
-                <ScrollReveal direction={i % 2 === 0 ? 'right' : 'left'} delay={150}>
+                <ScrollReveal animation={i % 2 === 0 ? 'fade-right' : 'fade-left'} delay={150}>
                   <div
                     className={`rounded-2xl p-8 ${
                       isDark

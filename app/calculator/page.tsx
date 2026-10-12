@@ -396,7 +396,7 @@ export default function CalculatorPage() {
                 Actual results vary based on industry, data quality, and customer
                 engagement. These are projections, not guarantees.
                 ROI calculated against Package 1 (Customer Reactivation) at
-                N2,300,000.
+                ₦2,000,000.
               </p>
             </div>
           )}

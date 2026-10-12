@@ -36,7 +36,7 @@ export default function AboutPage() {
           {/* Content: Avatar + All paragraphs side by side */}
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start">
             {/* Left: Avatar (40%) */}
-            <ScrollReveal direction="left" className="lg:col-span-2">
+            <ScrollReveal animation="fade-left" className="lg:col-span-2">
               <div className="relative">
                 <div className="relative w-full max-w-sm mx-auto aspect-square rounded-2xl overflow-hidden gold-ring">
                   <Image
@@ -55,7 +55,7 @@ export default function AboutPage() {
             </ScrollReveal>
 
             {/* Right: All text content (60%) */}
-            <ScrollReveal direction="right" className="lg:col-span-3">
+            <ScrollReveal animation="fade-right" className="lg:col-span-3">
               <div>
                 <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                   {c.founder.sectionLabel}
@@ -188,7 +188,7 @@ export default function AboutPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
             {/* Avatar */}
-            <ScrollReveal direction="left">
+            <ScrollReveal animation="fade-left">
               <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden ring-4 ring-accent-500/30 flex-shrink-0">
                 <Image
                   src="/images/avatar.png"
@@ -201,7 +201,7 @@ export default function AboutPage() {
             </ScrollReveal>
 
             {/* Content */}
-            <ScrollReveal direction="right">
+            <ScrollReveal animation="fade-right">
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight font-heading text-white mb-4">
                   {c.cta.headline}

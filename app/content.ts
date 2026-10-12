@@ -248,7 +248,7 @@ export const content = {
           number: '01',
           title: 'Unlock Revenue You Already Earned',
           package: 'Customer Reactivation Package',
-          price: 'From ₦2,300,000',
+          price: 'From ₦2,000,000',
           description:
             'We start with what you already have — your existing customers and your daily operations. We set up your Business Growth Engine, import your customer database, configure your invoicing and debt book, set up inventory tracking, and reactivate dormant relationships. Your business operations start running on a proper system from day one — and revenue starts before any advertising spend.',
         },
@@ -256,7 +256,7 @@ export const content = {
           number: '02',
           title: 'Build Your Digital Foundation',
           package: 'Online Presence Package',
-          price: 'From ₦3,200,000',
+          price: 'From ₦3,500,000',
           description:
             'With revenue flowing and operations running on proper systems, we build the digital infrastructure that makes your business visible and credible — brand identity, a website that converts visitors into customers, a support desk for customer issues, and automated systems that capture and nurture leads while your Business Growth Engine handles the daily operations.',
         },
@@ -264,12 +264,12 @@ export const content = {
           number: '03',
           title: `Scale What's Working`,
           package: 'Growth Engine Package',
-          price: 'From ₦4,500,000',
+          price: 'From ₦5,000,000',
           description:
             'Now we scale. Targeted campaigns powered by real customer testimonials, AI-powered WhatsApp conversations that qualify leads automatically, operational pipelines that track every order and project, and a 5-stage system that attracts, captures, nurtures, closes, and expands — with your finances, inventory, and customer relationships all managed in one place.',
         },
       ],
-      pricingNote: 'All three phases together: Complete Package from ₦8,500,000. Need strategic guidance first? Unicorn Consultation from ₦3,500,000.',
+      pricingNote: 'All three phases together: Complete Programme from ₦9,000,000. Need strategic guidance first? Unicorn Programme from ₦3,000,000.',
       cta: 'Explore Our Packages',
     },
 

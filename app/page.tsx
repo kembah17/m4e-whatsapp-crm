@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { content } from '@/app/content'
 import ScrollReveal from '@/components/ScrollReveal'
+import { SectionDivider } from '@/components/SectionDivider'
+import { GridBackground } from '@/components/GridBackground'
 
 const c = content.home
 
@@ -41,7 +43,7 @@ export default function HomePage() {
     "alternateName": "M4E",
     "url": "https://marketing4effect.com",
     "logo": "https://marketing4effect.com/m4e-logo.svg",
-    "description": "WhatsApp Customer Intelligence Platform for Nigerian businesses. Voice note transcription, Pidgin-aware sentiment analysis, customer trust scoring, debt tracking, invoicing, inventory, and loyalty programmes — capabilities no other WhatsApp CRM offers.",
+    "description": "WhatsApp Customer Intelligence Platform for Nigerian businesses. Voice note transcription, Pidgin-aware sentiment analysis, customer trust scoring, debt tracking, invoicing, inventory, and loyalty programmes \u2014 capabilities no other WhatsApp CRM offers.",
     "foundingDate": "2024",
     "areaServed": {
       "@type": "Country",
@@ -146,7 +148,7 @@ export default function HomePage() {
       />
 
       {/* ================================================================ */}
-      {/* HERO SECTION — Full-screen image + overlay                       */}
+      {/* HERO SECTION \u2014 Full-screen image + overlay                       */}
       {/* ================================================================ */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
         {/* Background image */}
@@ -162,6 +164,8 @@ export default function HomePage() {
           {/* Dark gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#121228]/95 via-[#121228]/80 to-[#121228]/60" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#121228] via-transparent to-[#121228]/30" />
+          {/* Spotlight gradient overlay */}
+          <div className="absolute inset-0 bg-spotlight" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-40 pb-20 md:pt-32 w-full">
@@ -213,7 +217,7 @@ export default function HomePage() {
               {c.hero.badges.map((badge, i) => (
                 <div
                   key={i}
-                  className="card-dark p-5 text-center"
+                  className="card-dark p-5 text-center hover-lift"
                 >
                   <span className="text-sm font-medium text-neutral-200">
                     {badge.label}
@@ -226,7 +230,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================ */}
-      {/* BRIDGE SECTION — Dark band (compact)                             */}
+      {/* BRIDGE SECTION \u2014 Dark band (compact)                             */}
       {/* ================================================================ */}
       <section className="section-dark py-10 md:py-14 border-t border-white/5">
         <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
@@ -258,8 +262,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Divider: Bridge (dark) \u2192 Features (light) */}
+      <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
+
       {/* ================================================================ */}
-      {/* FEATURES SECTION — Light                                         */}
+      {/* FEATURES SECTION \u2014 Light                                         */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -281,7 +288,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             {c.features.cards.map((card, i) => (
               <ScrollReveal key={i} delay={i * 100}>
-                <div className="card-premium bg-white h-full">
+                <div className="card-premium bg-white h-full hover-lift">
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-500/10 to-secondary-500/10 flex items-center justify-center text-primary-500 mb-6">
                     {featureIcons[i]}
                   </div>
@@ -298,122 +305,130 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================================================================ */}
-      {/* CONVERSATION INTELLIGENCE — Dark                                  */}
-      {/* ================================================================ */}
-      <section className="section-dark py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
-                {c.conversationIntelligence.sectionLabel}
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
-                {c.conversationIntelligence.headline}{' '}
-                <span className="gradient-text-light">{c.conversationIntelligence.headlineHighlight}</span>
-              </h2>
-              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                {c.conversationIntelligence.description}
-              </p>
-            </div>
-          </ScrollReveal>
+      {/* Divider: Features (light) \u2192 Conversation Intelligence (dark) */}
+      <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
-          {/* Intelligence Features */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16">
-            {c.conversationIntelligence.features.map((feature, i) => (
-              <ScrollReveal key={i} delay={i * 100}>
-                <div className="card-dark h-full">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="text-3xl font-heading font-bold gradient-text-light">
-                      {feature.stat}
-                    </span>
-                    <span className="text-sm text-neutral-500">{feature.statLabel}</span>
-                  </div>
-                  <h3 className="text-xl font-semibold font-heading text-white mb-3">
-                    {feature.title}
-                  </h3>
-                  <p className="text-base leading-relaxed text-neutral-400">
-                    {feature.description}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-
-          {/* Pidgin Showcase */}
-          <ScrollReveal delay={300}>
-            <div className="max-w-4xl mx-auto">
-              <h3 className="text-xl md:text-2xl font-semibold font-heading text-white text-center mb-8">
-                {c.conversationIntelligence.pidginShowcase.title}
-              </h3>
-              <div className="space-y-4">
-                {c.conversationIntelligence.pidginShowcase.examples.map((example, i) => (
-                  <div
-                    key={i}
-                    className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/[0.07] transition-colors"
-                  >
-                    {/* Message bubble */}
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
-                        <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                        </svg>
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-white/90 text-base italic leading-relaxed">
-                          &ldquo;{example.message}&rdquo;
-                        </p>
-                      </div>
-                    </div>
-                    {/* AI Analysis */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pl-14">
-                      <div>
-                        <span className="text-xs text-neutral-500 block mb-1">Sentiment</span>
-                        <span className={`text-sm font-medium ${
-                          example.sentimentColor === 'red' ? 'text-red-400' :
-                          example.sentimentColor === 'green' ? 'text-green-400' :
-                          'text-amber-400'
-                        }`}>
-                          {example.sentiment}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-neutral-500 block mb-1">Detected</span>
-                        <span className="text-sm text-white/80">{example.detected}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-neutral-500 block mb-1">Auto-Action</span>
-                        <span className="text-sm text-white/80">{example.action}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-neutral-500 block mb-1">Urgency</span>
-                        <span className={`text-sm font-medium ${
-                          example.urgency === 'High' ? 'text-red-400' :
-                          example.urgency === 'Medium' ? 'text-amber-400' :
-                          'text-green-400'
-                        }`}>
-                          {example.urgency}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+      {/* ================================================================ */}
+      {/* CONVERSATION INTELLIGENCE \u2014 Dark                                  */}
+      {/* ================================================================ */}
+      <GridBackground variant="dots" fade="radial" opacity={0.08}>
+        <section className="section-dark py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <ScrollReveal>
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                  {c.conversationIntelligence.sectionLabel}
+                </span>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                  {c.conversationIntelligence.headline}{' '}
+                  <span className="gradient-text-light">{c.conversationIntelligence.headlineHighlight}</span>
+                </h2>
+                <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                  {c.conversationIntelligence.description}
+                </p>
               </div>
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
 
-          <ScrollReveal delay={400}>
-            <div className="text-center mt-12">
-              <Link href={c.conversationIntelligence.ctaHref} className="btn-gold">
-                {c.conversationIntelligence.cta}
-              </Link>
+            {/* Intelligence Features */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16">
+              {c.conversationIntelligence.features.map((feature, i) => (
+                <ScrollReveal key={i} delay={i * 100}>
+                  <div className="card-dark h-full hover-glow">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="text-3xl font-heading font-bold gradient-text-light">
+                        {feature.stat}
+                      </span>
+                      <span className="text-sm text-neutral-500">{feature.statLabel}</span>
+                    </div>
+                    <h3 className="text-xl font-semibold font-heading text-white mb-3">
+                      {feature.title}
+                    </h3>
+                    <p className="text-base leading-relaxed text-neutral-400">
+                      {feature.description}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              ))}
             </div>
-          </ScrollReveal>
-        </div>
-      </section>
+
+            {/* Pidgin Showcase */}
+            <ScrollReveal delay={300}>
+              <div className="max-w-4xl mx-auto">
+                <h3 className="text-xl md:text-2xl font-semibold font-heading text-white text-center mb-8">
+                  {c.conversationIntelligence.pidginShowcase.title}
+                </h3>
+                <div className="space-y-4">
+                  {c.conversationIntelligence.pidginShowcase.examples.map((example, i) => (
+                    <div
+                      key={i}
+                      className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/[0.07] transition-colors"
+                    >
+                      {/* Message bubble */}
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                          <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                          </svg>
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-white/90 text-base italic leading-relaxed">
+                            &ldquo;{example.message}&rdquo;
+                          </p>
+                        </div>
+                      </div>
+                      {/* AI Analysis */}
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pl-14">
+                        <div>
+                          <span className="text-xs text-neutral-500 block mb-1">Sentiment</span>
+                          <span className={`text-sm font-medium ${
+                            example.sentimentColor === 'red' ? 'text-red-400' :
+                            example.sentimentColor === 'green' ? 'text-green-400' :
+                            'text-amber-400'
+                          }`}>
+                            {example.sentiment}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-xs text-neutral-500 block mb-1">Detected</span>
+                          <span className="text-sm text-white/80">{example.detected}</span>
+                        </div>
+                        <div>
+                          <span className="text-xs text-neutral-500 block mb-1">Auto-Action</span>
+                          <span className="text-sm text-white/80">{example.action}</span>
+                        </div>
+                        <div>
+                          <span className="text-xs text-neutral-500 block mb-1">Urgency</span>
+                          <span className={`text-sm font-medium ${
+                            example.urgency === 'High' ? 'text-red-400' :
+                            example.urgency === 'Medium' ? 'text-amber-400' :
+                            'text-green-400'
+                          }`}>
+                            {example.urgency}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={400}>
+              <div className="text-center mt-12">
+                <Link href={c.conversationIntelligence.ctaHref} className="btn-gold">
+                  {c.conversationIntelligence.cta}
+                </Link>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+      </GridBackground>
+
+      {/* Divider: Conversation Intelligence (dark) \u2192 Escalation (light) */}
+      <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* ESCALATION SECTION — Light                                       */}
+      {/* ESCALATION SECTION \u2014 Light                                       */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -435,7 +450,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             {c.escalation.capabilities.map((cap, i) => (
               <ScrollReveal key={i} delay={i * 100}>
-                <div className="card-premium bg-white h-full">
+                <div className="card-premium bg-white h-full hover-lift">
                   <h3 className="text-xl md:text-2xl font-semibold font-heading mb-3">
                     {cap.title}
                   </h3>
@@ -449,99 +464,107 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================================================================ */}
-      {/* TECHNOLOGY SECTION — Dark                                        */}
-      {/* ================================================================ */}
-      <section className="section-dark py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
-                {c.poweredBy.sectionLabel}
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
-                {c.poweredBy.headline}{' '}
-                <span className="gradient-text-light">{c.poweredBy.headlineHighlight}</span>
-              </h2>
-              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                {c.poweredBy.description}
-              </p>
-            </div>
-          </ScrollReveal>
+      {/* Divider: Escalation (light) \u2192 Technology (dark) */}
+      <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {c.poweredBy.cards.map((card, i) => (
-              <ScrollReveal key={i} delay={i * 100}>
-                <Link href={card.href} className="block">
-                  <div className="card-dark h-full hover:bg-white/[0.07] transition-colors">
-                    <h3 className="text-xl md:text-2xl font-semibold font-heading text-white mb-3">
-                      {card.title}
-                    </h3>
-                    <p className="text-base leading-relaxed text-neutral-400">
-                      {card.description}
-                    </p>
-                    <span className="inline-flex items-center gap-1 mt-4 text-sm font-medium text-accent-400">
-                      Learn more
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+      {/* ================================================================ */}
+      {/* TECHNOLOGY SECTION \u2014 Dark                                        */}
+      {/* ================================================================ */}
+      <GridBackground variant="dots" fade="radial" opacity={0.08}>
+        <section className="section-dark py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <ScrollReveal>
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                  {c.poweredBy.sectionLabel}
+                </span>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                  {c.poweredBy.headline}{' '}
+                  <span className="gradient-text-light">{c.poweredBy.headlineHighlight}</span>
+                </h2>
+                <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                  {c.poweredBy.description}
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {c.poweredBy.cards.map((card, i) => (
+                <ScrollReveal key={i} delay={i * 100}>
+                  <Link href={card.href} className="block">
+                    <div className="card-dark h-full hover:bg-white/[0.07] transition-colors hover-glow">
+                      <h3 className="text-xl md:text-2xl font-semibold font-heading text-white mb-3">
+                        {card.title}
+                      </h3>
+                      <p className="text-base leading-relaxed text-neutral-400">
+                        {card.description}
+                      </p>
+                      <span className="inline-flex items-center gap-1 mt-4 text-sm font-medium text-accent-400">
+                        Learn more
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                    </div>
+                  </Link>
+                </ScrollReveal>
+              ))}
+            </div>
+
+            {/* Competitive Differentiators */}
+            {c.poweredBy.differentiators && (
+              <ScrollReveal delay={400}>
+                <div className="flex flex-wrap justify-center gap-3 mt-12">
+                  {c.poweredBy.differentiators.map((d: string, i: number) => (
+                    <span
+                      key={i}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-neutral-300"
+                    >
+                      <svg className="w-4 h-4 flex-shrink-0 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
+                      {d}
                     </span>
-                  </div>
-                </Link>
+                  ))}
+                </div>
               </ScrollReveal>
-            ))}
+            )}
+
+            {/* Badges */}
+            {c.poweredBy.badges && (
+              <ScrollReveal delay={450}>
+                <div className="flex flex-wrap justify-center gap-3 mt-6">
+                  {c.poweredBy.badges.map((badge: string, i: number) => (
+                    <span
+                      key={i}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-accent-500/30 bg-accent-500/10 text-sm font-medium text-accent-400"
+                    >
+                      <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clipRule="evenodd" />
+                      </svg>
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+              </ScrollReveal>
+            )}
+
+            <ScrollReveal delay={500}>
+              <div className="text-center mt-10">
+                <Link href={c.poweredBy.ctaHref} className="btn-gold">
+                  {c.poweredBy.cta}
+                </Link>
+              </div>
+            </ScrollReveal>
           </div>
+        </section>
+      </GridBackground>
 
-          {/* Competitive Differentiators */}
-          {c.poweredBy.differentiators && (
-            <ScrollReveal delay={400}>
-              <div className="flex flex-wrap justify-center gap-3 mt-12">
-                {c.poweredBy.differentiators.map((d: string, i: number) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-neutral-300"
-                  >
-                    <svg className="w-4 h-4 flex-shrink-0 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    {d}
-                  </span>
-                ))}
-              </div>
-            </ScrollReveal>
-          )}
-
-          {/* Badges */}
-          {c.poweredBy.badges && (
-            <ScrollReveal delay={450}>
-              <div className="flex flex-wrap justify-center gap-3 mt-6">
-                {c.poweredBy.badges.map((badge: string, i: number) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-accent-500/30 bg-accent-500/10 text-sm font-medium text-accent-400"
-                  >
-                    <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clipRule="evenodd" />
-                    </svg>
-                    {badge}
-                  </span>
-                ))}
-              </div>
-            </ScrollReveal>
-          )}
-
-          <ScrollReveal delay={500}>
-            <div className="text-center mt-10">
-              <Link href={c.poweredBy.ctaHref} className="btn-gold">
-                {c.poweredBy.cta}
-              </Link>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
+      {/* Divider: Technology (dark) \u2192 How It Works (light) */}
+      <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* HOW IT WORKS — Light                                             */}
+      {/* HOW IT WORKS \u2014 Light                                             */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -573,7 +596,7 @@ export default function HomePage() {
                     </span>
                   </div>
                   {/* Content */}
-                  <div className="card-premium bg-white flex-1">
+                  <div className="card-premium bg-white flex-1 hover-lift">
                     <h3 className="text-xl md:text-2xl font-semibold font-heading text-neutral-800 mb-3">
                       {phase.title}
                     </h3>
@@ -616,28 +639,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================================================================ */}
-      {/* BELIEF SECTION — Dark                                            */}
-      {/* ================================================================ */}
-      <section className="section-dark py-20 md:py-28">
-        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
-          <ScrollReveal>
-            {/* Decorative quotation mark */}
-            <svg className="w-16 h-16 mx-auto mb-6 text-accent-500/30" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151C7.546 6.068 5.983 8.789 5.983 11H10v10H0z" />
-            </svg>
-            <blockquote className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold italic leading-tight gradient-text-light mb-8">
-              {c.belief.statement}
-            </blockquote>
-            <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-              {c.belief.elaboration}
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
+      {/* Divider: How It Works (light) \u2192 Belief (dark) \u2014 Gold */}
+      <SectionDivider variant="gradient" color="rgba(212, 148, 10, 0.3)" />
 
       {/* ================================================================ */}
-      {/* TESTIMONIALS — Light                                             */}
+      {/* BELIEF SECTION \u2014 Dark                                            */}
+      {/* ================================================================ */}
+      <GridBackground variant="dots" fade="radial" opacity={0.06}>
+        <section className="section-dark py-20 md:py-28">
+          <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+            <ScrollReveal>
+              {/* Decorative quotation mark */}
+              <svg className="w-16 h-16 mx-auto mb-6 text-accent-500/30" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151C7.546 6.068 5.983 8.789 5.983 11H10v10H0z" />
+              </svg>
+              <blockquote className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold italic leading-tight gradient-text-light mb-8">
+                {c.belief.statement}
+              </blockquote>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                {c.belief.elaboration}
+              </p>
+            </ScrollReveal>
+          </div>
+        </section>
+      </GridBackground>
+
+      {/* Divider: Belief (dark) \u2192 Testimonials (light) \u2014 Gold */}
+      <SectionDivider variant="gradient" color="rgba(212, 148, 10, 0.3)" />
+
+      {/* ================================================================ */}
+      {/* TESTIMONIALS \u2014 Light                                             */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -656,7 +687,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {c.testimonials.items.map((item, i) => (
               <ScrollReveal key={i} delay={i * 100}>
-                <div className="card-premium bg-white h-full flex flex-col">
+                <div className="card-premium bg-white h-full flex flex-col hover-lift">
                   {/* Stars */}
                   <div className="flex gap-1 mb-4">
                     {Array.from({ length: item.rating }).map((_, s) => (
@@ -686,42 +717,50 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Divider: Testimonials (light) \u2192 Objections (dark) */}
+      <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
+
       {/* ================================================================ */}
-      {/* OBJECTIONS SECTION — Dark                                        */}
+      {/* OBJECTIONS SECTION \u2014 Dark                                        */}
       {/* ================================================================ */}
-      <section className="section-dark py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
-                {c.objections.sectionLabel}
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
-                {c.objections.headline}{' '}
-                <span className="gradient-text-light">{c.objections.headlineHighlight}</span>
-              </h2>
+      <GridBackground variant="dots" fade="radial" opacity={0.08}>
+        <section className="section-dark py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <ScrollReveal>
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                  {c.objections.sectionLabel}
+                </span>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                  {c.objections.headline}{' '}
+                  <span className="gradient-text-light">{c.objections.headlineHighlight}</span>
+                </h2>
+              </div>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {c.objections.items.map((item, i) => (
+                <ScrollReveal key={i} delay={i * 100}>
+                  <div className="card-dark h-full hover-glow">
+                    <h3 className="text-lg md:text-xl font-semibold font-heading text-white mb-3">
+                      {item.question}
+                    </h3>
+                    <p className="text-base leading-relaxed text-neutral-400">
+                      {item.answer}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              ))}
             </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {c.objections.items.map((item, i) => (
-              <ScrollReveal key={i} delay={i * 100}>
-                <div className="card-dark h-full">
-                  <h3 className="text-lg md:text-xl font-semibold font-heading text-white mb-3">
-                    {item.question}
-                  </h3>
-                  <p className="text-base leading-relaxed text-neutral-400">
-                    {item.answer}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </GridBackground>
+
+      {/* Divider: Objections (dark) \u2192 Positioning (light) */}
+      <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* POSITIONING SECTION — Light                                      */}
+      {/* POSITIONING SECTION \u2014 Light                                      */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -743,7 +782,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {c.positioning.comparisons.map((comp, i) => (
               <ScrollReveal key={i} delay={i * 100}>
-                <div className="card-premium bg-white h-full">
+                <div className="card-premium bg-white h-full hover-lift">
                   <h3 className="text-lg font-semibold font-heading text-neutral-800 mb-4">
                     {comp.category}
                   </h3>
@@ -766,50 +805,55 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================================================================ */}
-      {/* VIDEO SECTION — Dark (before CTA)                    */}
-      {/* ================================================================ */}
-      <section className="section-dark py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
-                {c.video.sectionLabel}
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
-                {c.video.headline}{' '}
-                <span className="gradient-text-light">{c.video.headlineHighlight}</span>
-              </h2>
-              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                {c.video.description}
-              </p>
-            </div>
-          </ScrollReveal>
+      {/* Divider: Positioning (light) \u2192 Video (dark) */}
+      <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
-          <ScrollReveal delay={200}>
-            <div className="max-w-4xl mx-auto">
-              <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10">
-                {/* Play button */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-                  <div className="w-20 h-20 rounded-full bg-accent-500/20 border-2 border-accent-500/40 flex items-center justify-center backdrop-blur-sm hover:bg-accent-500/30 transition-colors cursor-pointer">
-                    <svg className="w-8 h-8 text-accent-500 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                  <span className="text-sm font-medium text-neutral-400 uppercase tracking-widest">
-                    Coming Soon
-                  </span>
-                </div>
-                {/* Decorative gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121228]/60 via-transparent to-transparent pointer-events-none" />
+      {/* ================================================================ */}
+      {/* VIDEO SECTION \u2014 Dark (before CTA)                    */}
+      {/* ================================================================ */}
+      <GridBackground variant="dots" fade="radial" opacity={0.08}>
+        <section className="section-dark py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <ScrollReveal>
+              <div className="text-center max-w-2xl mx-auto mb-12">
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                  {c.video.sectionLabel}
+                </span>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                  {c.video.headline}{' '}
+                  <span className="gradient-text-light">{c.video.headlineHighlight}</span>
+                </h2>
+                <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                  {c.video.description}
+                </p>
               </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
+            </ScrollReveal>
+
+            <ScrollReveal delay={200}>
+              <div className="max-w-4xl mx-auto">
+                <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10">
+                  {/* Play button */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+                    <div className="w-20 h-20 rounded-full bg-accent-500/20 border-2 border-accent-500/40 flex items-center justify-center backdrop-blur-sm hover:bg-accent-500/30 transition-colors cursor-pointer">
+                      <svg className="w-8 h-8 text-accent-500 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                    <span className="text-sm font-medium text-neutral-400 uppercase tracking-widest">
+                      Coming Soon
+                    </span>
+                  </div>
+                  {/* Decorative gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#121228]/60 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+      </GridBackground>
 
       {/* ================================================================ */}
-      {/* CTA SECTION — Dark gradient                                      */}
+      {/* CTA SECTION \u2014 Dark gradient                                      */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#121228] via-primary-900 to-[#121228]" />

@@ -79,7 +79,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
             {/* Left: Form (60%) */}
-            <ScrollReveal direction="left" className="lg:col-span-3">
+            <ScrollReveal animation="fade-left" className="lg:col-span-3">
               <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200/60 shadow-premium">
                 {submitted ? (
                   <div className="text-center py-12">
@@ -227,7 +227,7 @@ export default function ContactPage() {
             </ScrollReveal>
 
             {/* Right: Sidebar (40%) */}
-            <ScrollReveal direction="right" delay={150} className="lg:col-span-2">
+            <ScrollReveal animation="fade-right" delay={150} className="lg:col-span-2">
               <div className="space-y-8">
                 {/* Contact Info */}
                 <div className="bg-white rounded-2xl p-8 border border-neutral-200/60 shadow-premium">
