@@ -76,6 +76,14 @@ export const content = {
       ],
     },
 
+    bridge: {
+      stat: '96.5%',
+      statLabel: 'of Nigerian internet users are on WhatsApp',
+      statSource: 'Business of Apps, 2026',
+      description: 'Every conversation contains business intelligence — orders, complaints, buying signals, frustrations. Most businesses never capture it.',
+      pivotalQuestion: 'How much does your business know about what your customers think, feel, or will likely do?',
+    },
+
 
     poweredBy: {
       sectionLabel: 'Our Technology',
@@ -117,6 +125,10 @@ export const content = {
         'Unique customer trust scoring built from conversation patterns and payment history — so you know who deserves credit before you extend it',
         'Cross-domain business intelligence: conversations, payments, inventory, trust scores, voice notes, and sentiment feed into one unified view — no other WhatsApp CRM connects these six data sources',
       ],
+      badges: [
+        'No technology team needed — we build, configure, and manage everything',
+        'One of the most practical AI integrations built specifically for Nigerian businesses',
+      ],
     },
 
     features: {
@@ -134,7 +146,7 @@ export const content = {
         {
           title: 'Your Operations Run on WhatsApp and Hope',
           description:
-            `Invoices in chat threads. Stock counts in your head. Customer debts in a notebook. Fifty voice notes you haven't listened to — each one potentially containing an order, a complaint, or an opportunity. Your business data is trapped in conversations no one has time to read.`,
+            `Invoices in chat threads. Stock counts in your head. Customer debts in a notebook — and the average Nigerian business has 15–25% of its revenue sitting in unpaid invoices. Fifty voice notes you haven't listened to — each one potentially containing an order, a complaint, or an opportunity. Your business data is trapped in conversations no one has time to read.`,
         },
         {
           title: 'Too Many Tools. None of Them Talk to Each Other.',
@@ -174,7 +186,7 @@ export const content = {
         {
           title: 'Insights You Can Act On',
           description:
-            'The system does not just collect data — it tells you what to do. "Customer Adebayo ordered 4 times this month, always pays within 24 hours, trust score 94 — recommend extending credit terms." Or: "Tuesday sales dropped 23%, three customers mentioned delivery delays in voice notes." Intelligence from conversations, payments, and sentiment combined into one recommendation.',
+            `The system does not just collect data — it tells you what to do. "Customer Adebayo ordered 4 times this month, always pays within 24 hours, trust score 94 — recommend extending credit terms." Or: "Tuesday sales dropped 23%, three customers mentioned delivery delays in voice notes." Intelligence from conversations, payments, and sentiment combined into one recommendation. The system doesn't just report what happened — it predicts what's coming. "Customer Adebayo's reorder is 5 days overdue based on buying pattern — flag for follow-up." Or: "3 customers mentioned delivery delays this week — predict churn risk elevated."`,
           stat: 'AI',
           statLabel: 'powered recommendations',
         },
@@ -212,6 +224,19 @@ export const content = {
       ctaHref: '/platform/features/intelligence-suite',
     },
 
+    escalation: {
+      sectionLabel: 'Beyond Messages',
+      headline: 'But We Go',
+      headlineHighlight: 'Much Further',
+      description: 'Most WhatsApp tools stop at messages. We extend intelligence into your entire operations.',
+      capabilities: [
+        { title: 'Inventory That Catches Theft', description: 'Multi-tier stock tracking across locations. The system flags discrepancies before they become losses — because in Nigeria, shrinkage is not just a retail problem.' },
+        { title: 'Invoicing From the Same Platform', description: 'Generate and send invoices directly from WhatsApp conversations. Track who has paid, who owes, and automate reminders — no more chasing payments manually.' },
+        { title: 'Debt Book That Protects Your Cash', description: 'The average Nigerian business has 15–25% of revenue in unpaid invoices. Our debt tracking system scores customer reliability and tells your team exactly who deserves credit.' },
+        { title: 'Trust Scores That Guide Decisions', description: 'Built from payment history, conversation patterns, and order behaviour — so your team knows exactly who deserves priority, credit, or attention before extending it.' },
+      ],
+    },
+
     howItWorks: {
       sectionLabel: 'How We Transform Your Business',
       headline: 'Three Steps From Where You Are',
@@ -222,23 +247,35 @@ export const content = {
         {
           number: '01',
           title: 'Unlock Revenue You Already Earned',
+          package: 'Customer Reactivation Package',
+          price: 'From ₦2,300,000',
           description:
             'We start with what you already have — your existing customers and your daily operations. We set up your Business Growth Engine, import your customer database, configure your invoicing and debt book, set up inventory tracking, and reactivate dormant relationships. Your business operations start running on a proper system from day one — and revenue starts before any advertising spend.',
         },
         {
           number: '02',
           title: 'Build Your Digital Foundation',
+          package: 'Online Presence Package',
+          price: 'From ₦3,200,000',
           description:
             'With revenue flowing and operations running on proper systems, we build the digital infrastructure that makes your business visible and credible — brand identity, a website that converts visitors into customers, a support desk for customer issues, and automated systems that capture and nurture leads while your Business Growth Engine handles the daily operations.',
         },
         {
           number: '03',
           title: `Scale What's Working`,
+          package: 'Growth Engine Package',
+          price: 'From ₦4,500,000',
           description:
             'Now we scale. Targeted campaigns powered by real customer testimonials, AI-powered WhatsApp conversations that qualify leads automatically, operational pipelines that track every order and project, and a 5-stage system that attracts, captures, nurtures, closes, and expands — with your finances, inventory, and customer relationships all managed in one place.',
         },
       ],
+      pricingNote: 'All three phases together: Complete Package from ₦8,500,000. Need strategic guidance first? Unicorn Consultation from ₦3,500,000.',
       cta: 'Explore Our Packages',
+    },
+
+    belief: {
+      statement: 'Satisfied customers create conditions for new customers.',
+      elaboration: 'This is the belief our entire platform is built on. When your existing customers are genuinely satisfied — when they pay on time, refer their friends, and come back for more — your cost of acquiring new customers drops. The system compounds. Each month builds on the last.',
     },
 
     testimonials: {
@@ -268,6 +305,38 @@ export const content = {
           rating: 5,
         },
       ],
+    },
+
+    objections: {
+      sectionLabel: 'Common Concerns',
+      headline: 'Questions You Might',
+      headlineHighlight: 'Be Asking',
+      items: [
+        { question: 'Do I need a technology team?', answer: 'No. We build, configure, and manage the entire infrastructure. Your team uses it — we maintain it.' },
+        { question: 'What about my existing customer data?', answer: 'We provide easy data transfer processes in multiple formats. Your contacts, invoices, and history come with you.' },
+        { question: 'Is this just another CRM I will not use?', answer: 'This is not a tool you log into occasionally. It runs inside WhatsApp — where your business already operates. Your team does not need to learn a new system.' },
+        { question: 'What if it does not work for my industry?', answer: 'We have built configurations for retail, restaurants, real estate, professional services, healthcare, agriculture, manufacturing, hotels, and more. If your business uses WhatsApp, this works.' },
+      ],
+    },
+
+    positioning: {
+      sectionLabel: 'Where We Fit',
+      headline: 'Not a CRM. Not a Marketing Agency.',
+      headlineHighlight: 'Something Different.',
+      description: 'If you consider Artificial Intelligence a useful tool to help grow your business, this is one of the most practical AI integrations built specifically for Nigerian businesses.',
+      comparisons: [
+        { category: 'Generic CRMs', limitation: 'Track contacts but do not understand WhatsApp, voice notes, or Pidgin', mfeDifference: 'Built WhatsApp-first with Pidgin-aware AI that reads every message and voice note' },
+        { category: 'WhatsApp Marketing Tools', limitation: 'Send broadcasts but do not connect to your invoices, inventory, or debt book', mfeDifference: 'Six data domains connected: conversations, voice notes, payments, inventory, trust scores, sentiment' },
+        { category: 'Marketing Agencies', limitation: 'Run campaigns but leave when the budget ends', mfeDifference: 'Build systems that compound — each satisfied customer funds the campaigns that bring the next one' },
+      ],
+    },
+
+    video: {
+      sectionLabel: 'See It In Action',
+      headline: 'Watch How It',
+      headlineHighlight: 'All Comes Together',
+      description: 'A 90-second overview of how the Business Growth Engine transforms your WhatsApp conversations into business intelligence and growth.',
+      placeholder: true,
     },
 
     cta: {

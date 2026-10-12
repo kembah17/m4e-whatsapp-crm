@@ -99,7 +99,7 @@ export default function HomePage() {
       "addressLocality": "Abuja",
       "addressCountry": "NG"
     },
-    "priceRange": "₦₦₦",
+    "priceRange": "\u20a6\u20a6\u20a6",
     "serviceType": [
       "AI-Powered Business Growth",
       "WhatsApp Marketing",
@@ -176,7 +176,7 @@ export default function HomePage() {
                   Who Will Buy.
                 </span>
                 <span className="block text-3xl md:text-5xl lg:text-6xl gradient-text-line3 mt-2">
-                  Your Business Doesn't?
+                  Your Business Doesn&apos;t?
                 </span>
                 <span className="block text-4xl md:text-6xl lg:text-7xl mt-4 text-white font-extrabold" style={{ textShadow: '0 0 30px rgba(232,185,49,0.3)' }}>
                   We Change That.
@@ -220,6 +220,81 @@ export default function HomePage() {
                   </span>
                 </div>
               ))}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* VIDEO SECTION — Dark (immediately after Hero)                    */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                {c.video.sectionLabel}
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                {c.video.headline}{' '}
+                <span className="gradient-text-light">{c.video.headlineHighlight}</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                {c.video.description}
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={200}>
+            <div className="max-w-4xl mx-auto">
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10">
+                {/* Play button */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+                  <div className="w-20 h-20 rounded-full bg-accent-500/20 border-2 border-accent-500/40 flex items-center justify-center backdrop-blur-sm hover:bg-accent-500/30 transition-colors cursor-pointer">
+                    <svg className="w-8 h-8 text-accent-500 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <span className="text-sm font-medium text-neutral-400 uppercase tracking-widest">
+                    Coming Soon
+                  </span>
+                </div>
+                {/* Decorative gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121228]/60 via-transparent to-transparent pointer-events-none" />
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* BRIDGE SECTION — Dark band (compact)                             */}
+      {/* ================================================================ */}
+      <section className="section-dark py-10 md:py-14 border-t border-white/5">
+        <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10">
+              {/* Stat */}
+              <div className="flex-shrink-0 text-center md:text-left">
+                <span className="text-5xl md:text-6xl font-heading font-bold gradient-text-light">
+                  {c.bridge.stat}
+                </span>
+                <p className="text-sm text-neutral-400 mt-1">
+                  {c.bridge.statLabel}
+                </p>
+                <p className="text-xs text-neutral-600 mt-1">
+                  Source: {c.bridge.statSource}
+                </p>
+              </div>
+              {/* Description + Question */}
+              <div className="flex-1">
+                <p className="text-base md:text-lg leading-relaxed text-neutral-300 mb-4">
+                  {c.bridge.description}
+                </p>
+                <p className="text-base md:text-lg leading-relaxed text-accent-400 italic font-medium">
+                  {c.bridge.pivotalQuestion}
+                </p>
+              </div>
             </div>
           </ScrollReveal>
         </div>
@@ -379,21 +454,58 @@ export default function HomePage() {
         </div>
       </section>
 
-            {/* ================================================================ */}
-      {/* TECHNOLOGY SECTION — Light                                        */}
+      {/* ================================================================ */}
+      {/* ESCALATION SECTION — Light                                       */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
               <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
+                {c.escalation.sectionLabel}
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                {c.escalation.headline}{' '}
+                <span className="gradient-text">{c.escalation.headlineHighlight}</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600">
+                {c.escalation.description}
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {c.escalation.capabilities.map((cap, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="card-premium bg-white h-full">
+                  <h3 className="text-xl md:text-2xl font-semibold font-heading mb-3">
+                    {cap.title}
+                  </h3>
+                  <p className="text-base leading-relaxed text-neutral-600">
+                    {cap.description}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* TECHNOLOGY SECTION — Dark                                        */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
                 {c.poweredBy.sectionLabel}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
                 {c.poweredBy.headline}{' '}
-                <span className="gradient-text">{c.poweredBy.headlineHighlight}</span>
+                <span className="gradient-text-light">{c.poweredBy.headlineHighlight}</span>
               </h2>
-              <p className="text-base md:text-lg leading-relaxed text-neutral-600">
+              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
                 {c.poweredBy.description}
               </p>
             </div>
@@ -403,14 +515,14 @@ export default function HomePage() {
             {c.poweredBy.cards.map((card, i) => (
               <ScrollReveal key={i} delay={i * 100}>
                 <Link href={card.href} className="block">
-                  <div className="card-premium bg-white h-full hover:shadow-lg transition-shadow">
-                    <h3 className="text-xl md:text-2xl font-semibold font-heading mb-3">
+                  <div className="card-dark h-full hover:bg-white/[0.07] transition-colors">
+                    <h3 className="text-xl md:text-2xl font-semibold font-heading text-white mb-3">
                       {card.title}
                     </h3>
-                    <p className="text-base leading-relaxed text-neutral-600">
+                    <p className="text-base leading-relaxed text-neutral-400">
                       {card.description}
                     </p>
-                    <span className="inline-flex items-center gap-1 mt-4 text-sm font-medium text-primary-600">
+                    <span className="inline-flex items-center gap-1 mt-4 text-sm font-medium text-accent-400">
                       Learn more
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -429,12 +541,31 @@ export default function HomePage() {
                 {c.poweredBy.differentiators.map((d: string, i: number) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 border border-primary-200 text-sm text-primary-700"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-neutral-300"
                   >
-                    <svg className="w-4 h-4 flex-shrink-0 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 flex-shrink-0 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     {d}
+                  </span>
+                ))}
+              </div>
+            </ScrollReveal>
+          )}
+
+          {/* Badges */}
+          {c.poweredBy.badges && (
+            <ScrollReveal delay={450}>
+              <div className="flex flex-wrap justify-center gap-3 mt-6">
+                {c.poweredBy.badges.map((badge: string, i: number) => (
+                  <span
+                    key={i}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-accent-500/30 bg-accent-500/10 text-sm font-medium text-accent-400"
+                  >
+                    <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clipRule="evenodd" />
+                    </svg>
+                    {badge}
                   </span>
                 ))}
               </div>
@@ -452,20 +583,20 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================ */}
-      {/* HOW IT WORKS — Dark                                              */}
+      {/* HOW IT WORKS — Light                                             */}
       {/* ================================================================ */}
-      <section className="section-dark py-20 md:py-28">
+      <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
                 {c.howItWorks.sectionLabel}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
                 {c.howItWorks.headline}{' '}
-                <span className="gradient-text-light">{c.howItWorks.headlineHighlight}</span>
+                <span className="gradient-text">{c.howItWorks.headlineHighlight}</span>
               </h2>
-              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600">
                 {c.howItWorks.description}
               </p>
             </div>
@@ -479,23 +610,43 @@ export default function HomePage() {
                 }`}>
                   {/* Number */}
                   <div className="flex-shrink-0">
-                    <span className="text-6xl md:text-7xl font-heading font-bold text-white/5">
+                    <span className="text-6xl md:text-7xl font-heading font-bold text-neutral-200">
                       {phase.number}
                     </span>
                   </div>
                   {/* Content */}
-                  <div className="card-dark flex-1">
-                    <h3 className="text-xl md:text-2xl font-semibold font-heading text-white mb-3">
+                  <div className="card-premium bg-white flex-1">
+                    <h3 className="text-xl md:text-2xl font-semibold font-heading text-neutral-800 mb-3">
                       {phase.title}
                     </h3>
-                    <p className="text-base leading-relaxed text-neutral-400">
+                    <p className="text-base leading-relaxed text-neutral-600 mb-4">
                       {phase.description}
                     </p>
+                    {/* Package badge */}
+                    {'package' in phase && (
+                      <div className="flex flex-wrap gap-2">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary-50 border border-primary-200 text-xs font-medium text-primary-700">
+                          {(phase as typeof phase & { package: string }).package}
+                        </span>
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent-50 border border-accent-200 text-xs font-medium text-accent-700">
+                          {(phase as typeof phase & { price: string }).price}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </ScrollReveal>
             ))}
           </div>
+
+          {/* Pricing Note */}
+          {'pricingNote' in c.howItWorks && (
+            <ScrollReveal delay={350}>
+              <p className="text-center text-sm md:text-base text-neutral-500 mt-10 max-w-2xl mx-auto">
+                {(c.howItWorks as typeof c.howItWorks & { pricingNote: string }).pricingNote}
+              </p>
+            </ScrollReveal>
+          )}
 
           <ScrollReveal delay={400}>
             <div className="text-center mt-12">
@@ -503,6 +654,26 @@ export default function HomePage() {
                 {c.howItWorks.cta}
               </Link>
             </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* BELIEF SECTION — Dark                                            */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+          <ScrollReveal>
+            {/* Decorative quotation mark */}
+            <svg className="w-16 h-16 mx-auto mb-6 text-accent-500/30" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151C7.546 6.068 5.983 8.789 5.983 11H10v10H0z" />
+            </svg>
+            <blockquote className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold italic leading-tight gradient-text-light mb-8">
+              {c.belief.statement}
+            </blockquote>
+            <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+              {c.belief.elaboration}
+            </p>
           </ScrollReveal>
         </div>
       </section>
@@ -549,6 +720,86 @@ export default function HomePage() {
                   <div className="mt-6 pt-4 border-t border-neutral-100">
                     <p className="font-semibold text-neutral-800">{item.name}</p>
                     <p className="text-sm text-neutral-600">{item.role}</p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* OBJECTIONS SECTION — Dark                                        */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                {c.objections.sectionLabel}
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                {c.objections.headline}{' '}
+                <span className="gradient-text-light">{c.objections.headlineHighlight}</span>
+              </h2>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {c.objections.items.map((item, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="card-dark h-full">
+                  <h3 className="text-lg md:text-xl font-semibold font-heading text-white mb-3">
+                    {item.question}
+                  </h3>
+                  <p className="text-base leading-relaxed text-neutral-400">
+                    {item.answer}
+                  </p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* POSITIONING SECTION — Light                                      */}
+      {/* ================================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
+                {c.positioning.sectionLabel}
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                {c.positioning.headline}{' '}
+                <span className="gradient-text">{c.positioning.headlineHighlight}</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-600">
+                {c.positioning.description}
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {c.positioning.comparisons.map((comp, i) => (
+              <ScrollReveal key={i} delay={i * 100}>
+                <div className="card-premium bg-white h-full">
+                  <h3 className="text-lg font-semibold font-heading text-neutral-800 mb-4">
+                    {comp.category}
+                  </h3>
+                  <div className="mb-4">
+                    <span className="text-xs uppercase tracking-wider text-neutral-400 block mb-1">Their Limitation</span>
+                    <p className="text-sm leading-relaxed text-neutral-500">
+                      {comp.limitation}
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-neutral-100">
+                    <span className="text-xs uppercase tracking-wider text-accent-700 block mb-1">M4E Difference</span>
+                    <p className="text-sm leading-relaxed text-neutral-700 font-medium">
+                      {comp.mfeDifference}
+                    </p>
                   </div>
                 </div>
               </ScrollReveal>
