@@ -226,48 +226,6 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================ */}
-      {/* VIDEO SECTION — Dark (immediately after Hero)                    */}
-      {/* ================================================================ */}
-      <section className="section-dark py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
-                {c.video.sectionLabel}
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
-                {c.video.headline}{' '}
-                <span className="gradient-text-light">{c.video.headlineHighlight}</span>
-              </h2>
-              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
-                {c.video.description}
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={200}>
-            <div className="max-w-4xl mx-auto">
-              <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10">
-                {/* Play button */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-                  <div className="w-20 h-20 rounded-full bg-accent-500/20 border-2 border-accent-500/40 flex items-center justify-center backdrop-blur-sm hover:bg-accent-500/30 transition-colors cursor-pointer">
-                    <svg className="w-8 h-8 text-accent-500 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                  <span className="text-sm font-medium text-neutral-400 uppercase tracking-widest">
-                    Coming Soon
-                  </span>
-                </div>
-                {/* Decorative gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121228]/60 via-transparent to-transparent pointer-events-none" />
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ================================================================ */}
       {/* BRIDGE SECTION — Dark band (compact)                             */}
       {/* ================================================================ */}
       <section className="section-dark py-10 md:py-14 border-t border-white/5">
@@ -805,6 +763,48 @@ export default function HomePage() {
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ================================================================ */}
+      {/* VIDEO SECTION — Dark (before CTA)                    */}
+      {/* ================================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-4 block">
+                {c.video.sectionLabel}
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                {c.video.headline}{' '}
+                <span className="gradient-text-light">{c.video.headlineHighlight}</span>
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-neutral-400">
+                {c.video.description}
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={200}>
+            <div className="max-w-4xl mx-auto">
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10">
+                {/* Play button */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+                  <div className="w-20 h-20 rounded-full bg-accent-500/20 border-2 border-accent-500/40 flex items-center justify-center backdrop-blur-sm hover:bg-accent-500/30 transition-colors cursor-pointer">
+                    <svg className="w-8 h-8 text-accent-500 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <span className="text-sm font-medium text-neutral-400 uppercase tracking-widest">
+                    Coming Soon
+                  </span>
+                </div>
+                {/* Decorative gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121228]/60 via-transparent to-transparent pointer-events-none" />
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
