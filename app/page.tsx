@@ -154,7 +154,7 @@ export default function HomePage() {
         {/* Background image */}
         <div className="absolute inset-0">
           <Image
-            src="/images/hero-photo.png"
+            src="/images/hero-photo.jpg"
             alt={c.hero.imageAlt}
             fill
             className="object-cover"

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Metadata } from 'next'
 import ScrollReveal from '@/components/ScrollReveal'
 
@@ -344,8 +345,20 @@ export default function PlatformPage() {
       {/* -------------------------------------------------------------- */}
       {/* HERO                                                            */}
       {/* -------------------------------------------------------------- */}
-      <section className="section-dark pt-40 pb-20 md:pt-40 md:pb-28">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <section className="section-dark pt-40 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
+        {/* Hero background image */}
+        <div className="absolute inset-0">
+          <Image
+            src="/images/website-active/platform.jpg"
+            alt="Analytics dashboard with real-time data tracking"
+            fill
+            className="object-cover opacity-15"
+            sizes="100vw"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#121228]/80 via-[#121228]/90 to-[#121228]" />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center max-w-4xl mx-auto">
               <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[3px] font-medium text-accent-500 mb-6">

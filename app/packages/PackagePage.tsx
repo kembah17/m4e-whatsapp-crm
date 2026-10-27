@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import ScrollReveal from '@/components/ScrollReveal'
 import FAQAccordion from './FAQAccordion'
 
@@ -10,6 +11,8 @@ interface PackagePageData {
     description: string
     ctaPrimary: string
     ctaSecondary: string
+    heroImage?: string
+    heroImageAlt?: string
   }
   problem: {
     sectionLabel: string
@@ -65,8 +68,21 @@ export default function PackagePage({ data }: { data: PackagePageData }) {
       {/* ================================================================ */}
       {/* HERO — Dark                                                      */}
       {/* ================================================================ */}
-      <section className="section-dark pt-32 pb-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+      <section className="section-dark pt-32 pb-20 relative overflow-hidden">
+        {/* Optional hero background image */}
+        {d.hero.heroImage && (
+          <div className="absolute inset-0">
+            <Image
+              src={d.hero.heroImage}
+              alt={d.hero.heroImageAlt || ''}
+              fill
+              className="object-cover opacity-20"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#121228]/80 via-[#121228]/90 to-[#121228]" />
+          </div>
+        )}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
               {d.hero.badge}

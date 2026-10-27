@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
@@ -190,8 +191,20 @@ export default function HowWeWorkPage() {
       />
 
       {/* HERO */}
-      <section className="section-dark pt-40 pb-20 md:pb-28 md:pt-32">
-        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+      <section className="section-dark pt-40 pb-20 md:pb-28 md:pt-32 relative overflow-hidden">
+        {/* Hero background image */}
+        <div className="absolute inset-0">
+          <Image
+            src="/images/website-active/how-we-work.jpg"
+            alt="Business professionals collaborating in Lagos, Nigeria"
+            fill
+            className="object-cover opacity-20"
+            sizes="100vw"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#121228]/80 via-[#121228]/90 to-[#121228]" />
+        </div>
+        <div className="relative z-10 max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
               Our Process

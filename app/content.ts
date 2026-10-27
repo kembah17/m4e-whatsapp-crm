@@ -850,6 +850,8 @@ export const content = {
         description: 'Your existing customer database is your most valuable — and most neglected — business asset. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. Revenue starts before any advertising spend.',
         ctaPrimary: 'Get Your Free Business Technology Review',
         ctaSecondary: 'View Pricing',
+        heroImage: '/images/website-active/packages-reactivation.jpg',
+        heroImageAlt: 'Customer engagement and WhatsApp business communication',
       },
       problem: {
         sectionLabel: 'The Problem',
@@ -949,6 +951,8 @@ export const content = {
         description: 'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating. Deep market intelligence, a complete brand identity, and a website engineered for conversion.',
         ctaPrimary: 'Get Your Free Business Technology Review',
         ctaSecondary: 'View Pricing',
+        heroImage: '/images/website-active/packages-online.jpg',
+        heroImageAlt: 'Professional website design and digital presence',
       },
       problem: {
         sectionLabel: 'The Problem',
@@ -1034,6 +1038,8 @@ export const content = {
         description: 'Targeted campaigns powered by real testimonials from your reactivated customers, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated.',
         ctaPrimary: 'Get Your Free Business Technology Review',
         ctaSecondary: 'View Pricing',
+        heroImage: '/images/website-active/packages-growth.jpg',
+        heroImageAlt: 'Business growth and digital marketing strategy',
       },
       problem: {
         sectionLabel: 'The Problem',
