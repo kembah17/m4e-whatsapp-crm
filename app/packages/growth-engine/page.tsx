@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: data.meta.description,
 }
 
-const growthEngineSchema = {
+const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'M4E Growth Funnel Engine',
@@ -44,14 +44,40 @@ const growthEngineSchema = {
   },
 }
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: data.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+}
+
+const relatedArticles = [
+  {
+    slug: 'whatsapp-intelligence-nigerian-real-estate',
+    title: 'WhatsApp Intelligence for Nigerian Real Estate: From Leads to Closings',
+    description: 'How Nigerian real estate companies can transform WhatsApp from a chaotic messaging tool into an intelligent sales pipeline that tracks every lead.',
+  },
+  {
+    slug: 'whatsapp-crm-nigeria-complete-guide',
+    title: 'WhatsApp CRM Nigeria: The Complete Guide for Nigerian Businesses',
+    description: 'Everything Nigerian business owners need to know about WhatsApp CRM — what it is, why you need one, features to look for, and how to choose the right platform.',
+  },
+]
+
 export default function Page() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(growthEngineSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceSchema, faqSchema]) }}
       />
-      <PackagePage data={data} />
+      <PackagePage data={data} relatedArticles={relatedArticles} />
     </>
   )
 }

@@ -60,7 +60,13 @@ interface PackagePageData {
   }
 }
 
-export default function PackagePage({ data }: { data: PackagePageData }) {
+interface RelatedArticle {
+  slug: string
+  title: string
+  description: string
+}
+
+export default function PackagePage({ data, relatedArticles }: { data: PackagePageData; relatedArticles?: RelatedArticle[] }) {
   const d = data
 
   return (
@@ -314,6 +320,51 @@ export default function PackagePage({ data }: { data: PackagePageData }) {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* ================================================================ */}
+      {/* RELATED ARTICLES — Light                                         */}
+      {/* ================================================================ */}
+      {relatedArticles && relatedArticles.length > 0 && (
+        <section className="section-light py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <ScrollReveal>
+              <div className="text-center max-w-2xl mx-auto mb-12">
+                <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
+                  Further Reading
+                </span>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading mb-6">
+                  Related{' '}
+                  <span className="gradient-text">Articles</span>
+                </h2>
+              </div>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+              {relatedArticles.map((article, i) => (
+                <ScrollReveal key={article.slug} delay={i * 100}>
+                  <Link
+                    href={`/blog/${article.slug}`}
+                    className="card-premium bg-white h-full block group hover:shadow-lg transition-all duration-300"
+                  >
+                    <h3 className="text-lg md:text-xl font-semibold font-heading mb-3 group-hover:text-primary-600 transition-colors">
+                      {article.title}
+                    </h3>
+                    <p className="text-base leading-relaxed text-neutral-600 mb-4">
+                      {article.description}
+                    </p>
+                    <span className="text-sm font-medium text-primary-600 group-hover:text-primary-700 inline-flex items-center gap-1">
+                      Read article
+                      <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                      </svg>
+                    </span>
+                  </Link>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ================================================================ */}
       {/* CTA — Dark gradient                                              */}

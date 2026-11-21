@@ -841,7 +841,7 @@ export const content = {
     'customer-reactivation': {
       meta: {
         title: 'Customer Reactivation',
-        description: 'Turn your dormant customers into immediate revenue. No new advertising needed.',
+        description: 'Customer reactivation for Nigerian businesses. Recover dormant customers, build referral engines, and generate revenue at zero ad cost. 15-25% win-back rate.',
       },
       hero: {
         badge: 'Package 1',
@@ -942,7 +942,7 @@ export const content = {
     'online-presence': {
       meta: {
         title: 'Online Presence',
-        description: 'Build a digital presence that converts visitors into customers.',
+        description: 'Online presence and business website for Nigerian companies. Brand identity, conversion-engineered design, SEO, lead capture, and analytics setup.',
       },
       hero: {
         badge: 'Package 2',
@@ -1029,7 +1029,7 @@ export const content = {
     'growth-engine': {
       meta: {
         title: 'Growth Engine',
-        description: 'Scale your business with campaigns that compound over time.',
+        description: 'Marketing automation and growth engine for Nigerian businesses. AI-powered campaigns, WhatsApp CRM, ad management, and conversion optimisation.',
       },
       hero: {
         badge: 'Package 3',
