@@ -162,8 +162,8 @@ export default function HomePage() {
             sizes="100vw"
           />
           {/* Dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#121228]/95 via-[#121228]/80 to-[#121228]/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#121228] via-transparent to-[#121228]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#121228]/80 via-[#121228]/60 to-[#121228]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121228]/90 via-transparent to-[#121228]/20" />
           {/* Spotlight gradient overlay */}
           <div className="absolute inset-0 bg-spotlight" />
         </div>

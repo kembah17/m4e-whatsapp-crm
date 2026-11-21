@@ -19,7 +19,7 @@ function formatDate(dateStr: string) {
 
 function CategoryBadge({ category }: { category: string }) {
   return (
-    <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-400 bg-accent-500/10 border border-accent-500/20 rounded-full">
+    <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-600 bg-accent-500/10 border border-accent-500/20 rounded-full">
       {category}
     </span>
   )
@@ -33,9 +33,9 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
       transition={{ duration: 0.4, delay: index * 0.1 }}
     >
       <Link href={`/blog/${post.frontmatter.slug}`} className="group block h-full">
-        <article className="h-full rounded-2xl border border-primary-800/50 bg-gradient-to-br from-primary-900/60 to-primary-950/80 p-6 transition-all duration-500 hover:-translate-y-2 hover:border-accent-500/30 hover:shadow-lg hover:shadow-primary-500/10">
+        <article className="h-full rounded-2xl border border-gray-200 bg-white shadow-sm p-6 transition-all duration-500 hover:-translate-y-2 hover:border-accent-500/30 hover:shadow-md">
           {post.frontmatter.image && (
-            <div className="relative mb-4 aspect-video overflow-hidden rounded-xl bg-primary-800/30">
+            <div className="relative mb-4 aspect-video overflow-hidden rounded-xl bg-gray-100">
               <Image
                 src={post.frontmatter.image}
                 alt={post.frontmatter.imageAlt || post.frontmatter.title}
@@ -46,13 +46,13 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
             </div>
           )}
           <CategoryBadge category={post.frontmatter.category} />
-          <h3 className="mt-3 font-heading text-xl font-bold text-white transition-colors group-hover:text-accent-400">
+          <h3 className="mt-3 font-heading text-xl font-bold text-gray-900 transition-colors group-hover:text-accent-600">
             {post.frontmatter.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-400 line-clamp-3">
+          <p className="mt-2 text-sm leading-relaxed text-gray-600 line-clamp-3">
             {post.frontmatter.description}
           </p>
-          <div className="mt-4 flex items-center gap-4 text-xs text-neutral-500">
+          <div className="mt-4 flex items-center gap-4 text-xs text-gray-500">
             <span className="flex items-center gap-1">
               <Calendar className="h-3.5 w-3.5" />
               {formatDate(post.frontmatter.date)}
@@ -62,7 +62,7 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
               {post.readingTime}
             </span>
           </div>
-          <p className="mt-3 text-xs text-neutral-500">
+          <p className="mt-3 text-xs text-gray-500">
             By {post.frontmatter.author}
           </p>
         </article>
@@ -79,9 +79,9 @@ function FeaturedCard({ post }: { post: BlogPost }) {
       transition={{ duration: 0.5 }}
     >
       <Link href={`/blog/${post.frontmatter.slug}`} className="group block">
-        <article className="overflow-hidden rounded-2xl border border-primary-800/50 bg-gradient-to-br from-primary-900/60 to-primary-950/80 transition-all duration-500 hover:-translate-y-2 hover:border-accent-500/30 hover:shadow-xl hover:shadow-primary-500/10 md:grid md:grid-cols-2 md:gap-0">
+        <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-accent-500/30 hover:shadow-xl md:grid md:grid-cols-2 md:gap-0">
           {post.frontmatter.image && (
-            <div className="relative aspect-video md:aspect-auto md:min-h-[320px] overflow-hidden bg-primary-800/30">
+            <div className="relative aspect-video md:aspect-auto md:min-h-[320px] overflow-hidden bg-gray-100">
               <Image
                 src={post.frontmatter.image}
                 alt={post.frontmatter.imageAlt || post.frontmatter.title}
@@ -95,15 +95,15 @@ function FeaturedCard({ post }: { post: BlogPost }) {
           <div className="p-8 flex flex-col justify-center">
             <div className="flex items-center gap-3 mb-4">
               <CategoryBadge category={post.frontmatter.category} />
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary-400">Featured</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-accent-500">Featured</span>
             </div>
-            <h2 className="font-heading text-2xl md:text-3xl font-bold text-white transition-colors group-hover:text-accent-400">
+            <h2 className="font-heading text-2xl md:text-3xl font-bold text-gray-900 transition-colors group-hover:text-accent-600">
               {post.frontmatter.title}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-neutral-400">
+            <p className="mt-3 text-base leading-relaxed text-gray-600">
               {post.frontmatter.description}
             </p>
-            <div className="mt-6 flex items-center gap-4 text-sm text-neutral-500">
+            <div className="mt-6 flex items-center gap-4 text-sm text-gray-500">
               <span className="flex items-center gap-1.5">
                 <Calendar className="h-4 w-4" />
                 {formatDate(post.frontmatter.date)}
@@ -113,7 +113,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
                 {post.readingTime}
               </span>
             </div>
-            <p className="mt-2 text-sm text-neutral-500">
+            <p className="mt-2 text-sm text-gray-500">
               By {post.frontmatter.author}
             </p>
           </div>
@@ -126,11 +126,11 @@ function FeaturedCard({ post }: { post: BlogPost }) {
 function EmptyState() {
   return (
     <div className="text-center py-20">
-      <BookOpen className="mx-auto h-16 w-16 text-primary-700" />
-      <h3 className="mt-6 font-heading text-2xl font-bold text-white">
+      <BookOpen className="mx-auto h-16 w-16 text-gray-300" />
+      <h3 className="mt-6 font-heading text-2xl font-bold text-gray-900">
         Articles Coming Soon
       </h3>
-      <p className="mt-3 text-neutral-400 max-w-md mx-auto">
+      <p className="mt-3 text-gray-600 max-w-md mx-auto">
         We’re preparing in-depth guides on WhatsApp business strategy, customer reactivation, and growth for Nigerian businesses. Check back soon.
       </p>
       <Link
@@ -177,10 +177,10 @@ export default function BlogPageClient({
   }
 
   return (
-    <div className="section-dark min-h-screen">
+    <div className="bg-white min-h-screen">
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary-900/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-50 to-transparent" />
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-16 text-center">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -193,7 +193,7 @@ export default function BlogPageClient({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white"
+            className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900"
           >
             Insights for Nigerian{' '}
             <span className="gradient-text-light">Business Growth</span>
@@ -202,7 +202,7 @@ export default function BlogPageClient({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mt-4 text-lg text-neutral-400 max-w-2xl mx-auto"
+            className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto"
           >
             Practical strategies for WhatsApp automation, customer reactivation, CRM, and AI-powered growth — written for established Nigerian businesses.
           </motion.p>
@@ -223,7 +223,7 @@ export default function BlogPageClient({
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                     activeCategory === cat
                       ? 'bg-accent-500 text-white shadow-lg shadow-accent-500/25'
-                      : 'bg-primary-800/50 text-neutral-400 hover:bg-primary-800 hover:text-white border border-primary-700/50'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900 border border-gray-200'
                   }`}
                 >
                   {cat}
@@ -247,7 +247,7 @@ export default function BlogPageClient({
               </div>
             ) : (
               <div className="text-center py-12">
-                <p className="text-neutral-500">No articles in this category yet.</p>
+                <p className="text-gray-500">No articles in this category yet.</p>
               </div>
             )}
 
@@ -257,7 +257,7 @@ export default function BlogPageClient({
                 <button
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium text-neutral-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-900 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   Previous
@@ -270,7 +270,7 @@ export default function BlogPageClient({
                       className={`h-10 w-10 rounded-lg text-sm font-medium transition-all duration-200 ${
                         currentPage === page
                           ? 'bg-accent-500 text-white'
-                          : 'text-neutral-400 hover:bg-primary-800 hover:text-white'
+                          : 'text-gray-500 hover:bg-gray-100 hover:text-gray-900'
                       }`}
                     >
                       {page}
@@ -280,7 +280,7 @@ export default function BlogPageClient({
                 <button
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages}
-                  className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium text-neutral-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-900 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                   Next
                   <ChevronRight className="h-4 w-4" />

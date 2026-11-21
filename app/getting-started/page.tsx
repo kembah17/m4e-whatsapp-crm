@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
@@ -198,8 +199,13 @@ export default function GettingStartedPage() {
       {/* ============================================================ */}
       {/* HERO                                                         */}
       {/* ============================================================ */}
-      <section className="section-dark pt-40 pb-20 md:pb-28 md:pt-32">
-        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+      <section className="section-dark pt-40 pb-20 md:pb-28 md:pt-32 relative overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src="/images/stock/getting-started-hero.jpg" alt="Business consultation meeting" fill className="object-cover" sizes="100vw" priority />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#121228]/80 via-[#121228]/60 to-[#121228]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121228]/90 via-transparent to-[#121228]/20" />
+        </div>
+        <div className="relative max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
               Getting Started
@@ -488,7 +494,35 @@ export default function GettingStartedPage() {
         </div>
       </section>
 
+            {/* ============================================================ */}
+      {/* DATA PROTECTION ASSURANCE                                    */}
       {/* ============================================================ */}
+      <section className="section-light py-12 md:py-16">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="bg-green-50 border border-green-200 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start gap-4">
+              <div className="shrink-0 w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold font-heading text-gray-900 mb-2">
+                  Your Data Is Protected
+                </h3>
+                <p className="text-sm text-gray-600 leading-relaxed mb-2">
+                  All customer data you share during onboarding is handled in full compliance with the Nigeria Data Protection Regulation (NDPR) and the Nigeria Data Protection Act 2023. We encrypt your data at rest and in transit, never share it with third parties, and you retain full ownership and portability rights at all times.
+                </p>
+                <Link href="/privacy" className="text-sm text-accent-600 hover:text-accent-700 font-medium underline underline-offset-2">
+                  Read our Privacy Policy &rarr;
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+{/* ============================================================ */}
       {/* CTA                                                          */}
       {/* ============================================================ */}
       <section className="section-dark py-20 md:py-28 bg-gradient-to-b from-indigo-950 to-neutral-950">

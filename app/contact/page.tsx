@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { content } from '@/app/content'
 import ScrollReveal from '@/components/ScrollReveal'
 
@@ -55,8 +56,13 @@ export default function ContactPage() {
       {/* ================================================================ */}
       {/* HERO — Dark, compact                                             */}
       {/* ================================================================ */}
-      <section className="section-dark pt-40 pb-20 md:pt-32">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+      <section className="section-dark pt-40 pb-20 md:pt-32 relative overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src="/images/stock/contact-hero.jpg" alt="Professional customer service" fill className="object-cover" sizes="100vw" priority />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#121228]/80 via-[#121228]/60 to-[#121228]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121228]/90 via-transparent to-[#121228]/20" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-xs uppercase tracking-[3px] font-medium mb-6">
               {c.hero.badge}
@@ -220,7 +226,16 @@ export default function ContactPage() {
                           c.form.submitButton
                         )}
                       </button>
-                    </form>
+                    
+                      {/* NDPR Data Protection Notice */}
+                      <p className="text-xs text-neutral-500 mt-4 leading-relaxed">
+                        <svg className="inline-block w-3.5 h-3.5 text-green-600 mr-1 -mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
+                        </svg>
+                        Your information is protected under the Nigeria Data Protection Regulation (NDPR). We use it only to respond to your enquiry and will never share it with third parties. See our{' '}
+                        <a href="/privacy" className="text-accent-600 hover:text-accent-700 underline underline-offset-2">Privacy Policy</a>.
+                      </p>
+</form>
                   </>
                 )}
               </div>

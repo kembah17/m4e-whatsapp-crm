@@ -82,7 +82,7 @@ export default function Header() {
             ))}
             <Link
               href="/book"
-              className="px-6 py-2.5 bg-accent-500 text-white rounded-full text-sm font-semibold hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-500/25 transition-all duration-300"
+              className="px-6 py-2.5 bg-accent-500 text-white rounded-full text-sm font-semibold text-center hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-500/25 transition-all duration-300"
             >
               {content.nav.cta}
             </Link>

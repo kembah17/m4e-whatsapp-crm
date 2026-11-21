@@ -18,8 +18,13 @@ export default function AboutPage() {
       {/* ================================================================ */}
       {/* HERO — All text + avatar in one unified section                  */}
       {/* ================================================================ */}
-      <section className="section-dark pt-40 pb-20 md:pb-28 md:pt-32">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <section className="section-dark pt-40 pb-20 md:pb-28 md:pt-32 relative overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src="/images/stock/about-hero.jpg" alt="Team collaboration in Lagos office" fill className="object-cover" sizes="100vw" priority />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#121228]/80 via-[#121228]/60 to-[#121228]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121228]/90 via-transparent to-[#121228]/20" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           {/* Top: Badge + Headline centered */}
           <ScrollReveal>
             <div className="text-center mb-12 md:mb-16">

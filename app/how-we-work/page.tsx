@@ -202,7 +202,7 @@ export default function HowWeWorkPage() {
             sizes="100vw"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#121228]/80 via-[#121228]/90 to-[#121228]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#121228]/60 via-[#121228]/90 to-[#121228]" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
