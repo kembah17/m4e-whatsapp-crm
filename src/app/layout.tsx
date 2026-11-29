@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Sans_3, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/hooks/use-theme";
@@ -13,16 +13,18 @@ import {
   THEME_IDS,
 } from "@/lib/themes";
 
-const sourceSans = Source_Sans_3({
+const sourceSans = localFont({
+  src: "../../public/fonts/source-sans-3-latin.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+  weight: "300 700",
 });
 
-const playfair = Playfair_Display({
+const playfair = localFont({
+  src: "../../public/fonts/playfair-display-latin.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  weight: "400 700",
 });
 
 export const metadata: Metadata = {
