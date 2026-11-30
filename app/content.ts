@@ -35,10 +35,10 @@ export const content = {
   nav: {
     links: [
       { href: '/', label: 'Home' },
+      { href: '/audit', label: 'WhatsApp Audit' },
       { href: '/platform', label: 'Platform' },
       { href: '/packages', label: 'Packages' },
       { href: '/pricing#pricing-cards', label: 'Pricing' },
-      { href: '/getting-started', label: 'Getting Started' },
       { href: '/blog', label: 'Blog' },
       { href: '/contact', label: 'Contact Us' },
     ],
@@ -1138,7 +1138,7 @@ export const content = {
       { label: 'Pricing', href: '/pricing' },
       { label: 'Our Technology', href: '/platform' },
       { label: 'FAQ', href: '/faq' },
-      { label: 'Revenue Calculator', href: '/calculator' },
+      { label: 'WhatsApp Audit', href: '/audit' },
       { label: 'AI Visibility', href: '/ai-visibility' },
       { label: 'Blog', href: '/blog' },
       { label: 'Contact Us', href: '/contact' },
