@@ -35,14 +35,14 @@ export const content = {
   nav: {
     links: [
       { href: '/', label: 'Home' },
-      { href: '/audit', label: 'WhatsApp Audit' },
       { href: '/platform', label: 'Platform' },
       { href: '/packages', label: 'Packages' },
       { href: '/pricing#pricing-cards', label: 'Pricing' },
+      { href: '/getting-started', label: 'Getting Started' },
       { href: '/blog', label: 'Blog' },
       { href: '/contact', label: 'Contact Us' },
     ],
-    cta: 'Get Your Free Business Technology Review',
+    cta: 'Free WhatsApp Audit',
     logoAlt: 'Marketing4Effect Logo',
     logoLine1: 'Marketing',
     logoLine2: 'Effect',
@@ -60,7 +60,7 @@ export const content = {
       headlineLine4: 'We Change That.',
       subtitle: 'We turn your WhatsApp conversations, voice notes, and customer data into intelligence that finds and keeps more customers, runs your business more smoothly, and grows revenue — without needing a technology team.',
       subtitleLine2: 'We assess your business, build the right intelligence systems, and run them for you.',
-      ctaPrimary: 'Get Your Free Business Technology Review',
+      ctaPrimary: 'Book a FREE Business Technology Review',
       ctaSecondary: 'See How This Works',
       imageAlt: 'African business professionals in modern office',
       // trustIndicators removed per user request (golden text above hero title)
@@ -342,7 +342,7 @@ export const content = {
       headlineHighlight: 'For Your Business?',
       description:
         'We will walk you through exactly how technology can help your specific business grow. No pitch deck. No pressure. Just a clear, honest review of what is possible.',
-      ctaPrimary: 'Get Your Free Business Technology Review',
+      ctaPrimary: 'Book a FREE Business Technology Review',
     },
   },
 
@@ -426,7 +426,7 @@ export const content = {
       headline: 'Ready To See What Technology Can Do For Your Business?',
       description:
         'Book a free business technology review and we will show you exactly how the right systems would work for your specific business and market.',
-      ctaPrimary: 'Get Your Free Business Technology Review',
+      ctaPrimary: 'Book a FREE Business Technology Review',
       ctaSecondary: 'View Pricing',
     },
   },
@@ -570,7 +570,7 @@ export const content = {
         'Quarterly strategic reviews',
         'Direct founder communication throughout',
       ],
-      cta: 'Get Your Free Business Technology Review',
+      cta: 'Book a FREE Business Technology Review',
     },
 
     unicorn: {
@@ -638,7 +638,7 @@ export const content = {
       headline: 'Not Sure Where To Start?',
       description:
         'Book a free business technology review. We will assess where your business stands today and recommend the package that would create the most immediate value — no obligation, no pressure.',
-      ctaPrimary: 'Get Your Free Business Technology Review',
+      ctaPrimary: 'Book a FREE Business Technology Review',
     },
   },
 
@@ -744,7 +744,7 @@ export const content = {
       headline: 'Curious Whether This Applies To Your Business?',
       description:
         'No pitch. No pressure. Just an honest conversation about where your business stands — customer growth, operations, and finances — and how the right technology could help your business grow.',
-      ctaPrimary: 'Get Your Free Business Technology Review',
+      ctaPrimary: 'Book a FREE Business Technology Review',
     },
   },
 
@@ -848,7 +848,7 @@ export const content = {
         headline: 'Turn Your Dormant Customers Into',
         headlineHighlight: 'Immediate Revenue',
         description: 'Your existing customer database is your most valuable — and most neglected — business asset. We reactivate dormant relationships, collect structured proof from satisfied buyers, and build a referral system that compounds. Revenue starts before any advertising spend.',
-        ctaPrimary: 'Get Your Free Business Technology Review',
+        ctaPrimary: 'Book a FREE Business Technology Review',
         ctaSecondary: 'View Pricing',
         heroImage: '/images/website-active/packages-reactivation.jpg',
         heroImageAlt: 'Customer engagement and WhatsApp business communication',
@@ -935,7 +935,7 @@ export const content = {
         headline: 'Ready To Unlock Revenue From Your',
         headlineHighlight: 'Existing Customers?',
         description: 'Book a business technology review and we will estimate the revenue hiding in your customer database. No obligation. No pressure.',
-        ctaPrimary: 'Get Your Free Business Technology Review',
+        ctaPrimary: 'Book a FREE Business Technology Review',
       },
     },
 
@@ -949,7 +949,7 @@ export const content = {
         headline: 'Build A Digital Presence That',
         headlineHighlight: 'Converts Visitors Into Customers',
         description: 'With revenue flowing and real customer proof in hand, we build the digital infrastructure to capture and convert the attention you are now generating. Deep market intelligence, a complete brand identity, and a website engineered for conversion.',
-        ctaPrimary: 'Get Your Free Business Technology Review',
+        ctaPrimary: 'Book a FREE Business Technology Review',
         ctaSecondary: 'View Pricing',
         heroImage: '/images/website-active/packages-online.jpg',
         heroImageAlt: 'Professional website design and digital presence',
@@ -1022,7 +1022,7 @@ export const content = {
         headline: 'Ready To Build A Digital Presence That',
         headlineHighlight: 'Actually Converts?',
         description: 'Book a business technology review and we will assess your current online presence and show you exactly what a conversion-engineered digital infrastructure would look like for your business.',
-        ctaPrimary: 'Get Your Free Business Technology Review',
+        ctaPrimary: 'Book a FREE Business Technology Review',
       },
     },
 
@@ -1036,7 +1036,7 @@ export const content = {
         headline: 'Scale Your Business With',
         headlineHighlight: 'Campaigns That Compound',
         description: 'Targeted campaigns powered by real testimonials from your reactivated customers, strategic ad creative, campaign-specific landing pages, and continuous optimisation. Every naira of ad spend is funded by the revenue the first two packages already generated.',
-        ctaPrimary: 'Get Your Free Business Technology Review',
+        ctaPrimary: 'Book a FREE Business Technology Review',
         ctaSecondary: 'View Pricing',
         heroImage: '/images/website-active/packages-growth.jpg',
         heroImageAlt: 'Business growth and digital marketing strategy',
@@ -1109,7 +1109,7 @@ export const content = {
         headline: 'Ready To Scale With Campaigns That',
         headlineHighlight: 'Actually Compound?',
         description: 'Book a business technology review and we will show you how a properly-founded growth engine would work for your specific business and market.',
-        ctaPrimary: 'Get Your Free Business Technology Review',
+        ctaPrimary: 'Book a FREE Business Technology Review',
       },
     },
   },

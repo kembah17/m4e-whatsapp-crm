@@ -4,13 +4,13 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 
 export const metadata: Metadata = {
-  title: 'Getting Started — What You Need to Begin',
+  title: 'Getting Started — Your Growth Journey Starts Here',
   description:
-    'Everything you need to start your business growth journey with Marketing4Effect. Requirements checklist, onboarding timeline, and what to expect in your first 10 days — from CRM setup and invoicing to your first campaign.',
+    'Three steps to transform your business: Take a free WhatsApp audit, book a business technology review, and prepare for onboarding. See your 10-day timeline and what to expect.',
   openGraph: {
     title: 'Getting Started with Marketing4Effect',
     description:
-      'Ready to transform your business operations and bring back your customers? Here is exactly what you need and what to expect during onboarding.',
+      'Your growth journey in three steps: Audit, Review, Onboard. Discover what WhatsApp is costing you, get a personalised growth plan, and launch in 10 days.',
   },
 }
 
@@ -42,7 +42,7 @@ const howToSchema = {
   '@type': 'HowTo',
   name: 'How to Get Started with Marketing4Effect',
   description:
-    'A 10-day onboarding process to set up your Business Growth Engine — invoicing, debt tracking, customer management — and launch your first reactivation campaign with Marketing4Effect.',
+    'A 10-day onboarding process to set up your Business Growth Engine \u2014 invoicing, debt tracking, customer management \u2014 and launch your first reactivation campaign with Marketing4Effect.',
   totalTime: 'P10D',
   step: [
     {
@@ -106,7 +106,7 @@ const requirements = [
   },
   {
     title: 'Customer Database',
-    description: 'Your existing customer contacts in any format — spreadsheet, phone contacts, WhatsApp list, or even a photo of your customer notebook.',
+    description: 'Your existing customer contacts in any format \u2014 spreadsheet, phone contacts, WhatsApp list, or even a photo of your customer notebook.',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
@@ -135,27 +135,27 @@ const requirements = [
 
 const timelineSteps = [
   {
-    days: 'Day 1–2',
+    days: 'Day 1\u20132',
     title: 'Welcome & Discovery',
     description: 'Strategy call, business deep-dive, access setup, and onboarding kickoff. We learn your business inside out.',
     color: 'from-primary-500 to-primary-600',
   },
   {
-    days: 'Day 3–5',
+    days: 'Day 3\u20135',
     title: 'Data & Configuration',
     description: 'Customer database import, CRM setup, invoice system and debt book configuration, inventory tracking setup, WhatsApp Business API configuration, and campaign template selection.',
     color: 'from-secondary-500 to-primary-500',
   },
   {
-    days: 'Day 6–8',
+    days: 'Day 6\u20138',
     title: 'Testing & Refinement',
     description: 'Test messages sent, chatbot trained on your business, invoice templates reviewed, campaign flows tested, and final adjustments made.',
     color: 'from-accent-500 to-secondary-500',
   },
   {
-    days: 'Day 9–10',
+    days: 'Day 9\u201310',
     title: 'Launch',
-    description: 'Your first reactivation campaign goes live. Real-time monitoring begins. Your business dashboard — campaigns, invoices, debts, and customer activity — is fully activated.',
+    description: 'Your first reactivation campaign goes live. Real-time monitoring begins. Your business dashboard \u2014 campaigns, invoices, debts, and customer activity \u2014 is fully activated.',
     color: 'from-green-500 to-accent-500',
   },
 ]
@@ -197,7 +197,7 @@ export default function GettingStartedPage() {
       />
 
       {/* ============================================================ */}
-      {/* HERO                                                         */}
+      {/* 1. HERO (dark)                                               */}
       {/* ============================================================ */}
       <section className="section-dark pt-40 pb-20 md:pb-28 md:pt-32 relative overflow-hidden">
         <div className="absolute inset-0">
@@ -211,20 +211,41 @@ export default function GettingStartedPage() {
               Getting Started
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none font-heading text-white mb-6">
-              Ready to Transform Your Business?{' '}
-              <span className="gradient-text-light">Here&apos;s What You Need.</span>
+              Your Growth Journey{' '}
+              <span className="gradient-text-light">Starts Here</span>
             </h1>
-            <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto mb-8">
-              Getting started with Marketing4Effect is straightforward. We set up your
-              entire business system — marketing, invoicing, inventory, and customer management —
-              in just 10 business days. You just need a few essentials.
+            <p className="text-lg md:text-xl leading-relaxed text-neutral-300 max-w-2xl mx-auto mb-4">
+              Three simple steps to transform how your business operates and grows:
             </p>
+
+            {/* 3-step overview */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mb-10">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-full bg-accent-500/20 border border-accent-500/30 flex items-center justify-center text-accent-400 text-sm font-bold">1</span>
+                <span className="text-neutral-200 font-medium">Audit</span>
+              </div>
+              <svg className="hidden sm:block w-6 h-6 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-full bg-accent-500/20 border border-accent-500/30 flex items-center justify-center text-accent-400 text-sm font-bold">2</span>
+                <span className="text-neutral-200 font-medium">Review</span>
+              </div>
+              <svg className="hidden sm:block w-6 h-6 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-full bg-accent-500/20 border border-accent-500/30 flex items-center justify-center text-accent-400 text-sm font-bold">3</span>
+                <span className="text-neutral-200 font-medium">Onboard</span>
+              </div>
+            </div>
+
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/book" className="btn-gold">
-                Get Your Free Business Technology Review
+              <Link href="/audit" className="btn-gold">
+                Take the Free WhatsApp Audit
               </Link>
-              <Link href="/faq" className="btn-outline">
-                Read the FAQ
+              <Link href="/book" className="btn-outline">
+                Book a FREE Business Technology Review
               </Link>
             </div>
           </ScrollReveal>
@@ -232,22 +253,129 @@ export default function GettingStartedPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* REQUIREMENTS CHECKLIST                                       */}
+      {/* 2. STEP 1: WhatsApp Audit (light)                            */}
+      {/* ============================================================ */}
+      <section className="section-light py-20 md:py-28">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="flex items-center gap-4 mb-6">
+              <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white font-bold text-lg shadow-lg">1</span>
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700">Step 1</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900 mb-4">
+              Discover What WhatsApp Is{' '}
+              <span className="gradient-text">Costing You</span>
+            </h2>
+            <p className="text-lg text-neutral-600 leading-relaxed mb-8 max-w-3xl">
+              Our free self-service WhatsApp audit takes less than 3 minutes and reveals exactly where your business is leaking revenue through WhatsApp. No signup required.
+            </p>
+
+            <div className="bg-white border border-neutral-200/60 rounded-2xl p-8 shadow-sm mb-8">
+              <h3 className="text-lg font-bold text-neutral-900 mb-4 font-heading">The audit checks for 7 types of revenue leakage:</h3>
+              <div className="grid sm:grid-cols-2 gap-3">
+                {[
+                  'Unanswered messages and missed enquiries',
+                  'Lost voice note intelligence',
+                  'Scattered customer data across devices',
+                  'Manual follow-up failures',
+                  'Dormant customer neglect',
+                  'Invoice and payment tracking gaps',
+                  'Staff departure data loss risk',
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3 text-neutral-700">
+                    <svg className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                    <span className="text-sm">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p className="text-neutral-500 italic mb-6">
+              Your audit results will show you exactly where revenue is leaking \u2014 and what to do about it.
+            </p>
+
+            <Link href="/audit" className="btn-gold">
+              Start Your Free Audit
+            </Link>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 3. STEP 2: Business Technology Review (dark)                  */}
+      {/* ============================================================ */}
+      <section className="section-dark py-20 md:py-28">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="flex items-center gap-4 mb-6">
+              <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-secondary-500 to-primary-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">2</span>
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-500">Step 2</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white mb-4">
+              Book a FREE{' '}
+              <span className="gradient-text-light">Business Technology Review</span>
+            </h2>
+            <p className="text-lg text-neutral-300 leading-relaxed mb-8 max-w-3xl">
+              A 30-minute consultation where we verify your audit findings, assess your business readiness, and recommend the right package for your situation. No pitch. No pressure. Just strategy.
+            </p>
+
+            <div className="grid md:grid-cols-3 gap-6 mb-8">
+              {[
+                {
+                  icon: '\ud83d\udd0d',
+                  title: 'Business Deep-Dive',
+                  description: 'We understand your current situation, challenges, and goals.',
+                },
+                {
+                  icon: '\ud83d\uddfa\ufe0f',
+                  title: 'Custom Strategy Map',
+                  description: 'A tailored roadmap showing how to streamline operations and reactivate dormant customers.',
+                },
+                {
+                  icon: '\ud83d\udcb0',
+                  title: 'ROI Projection',
+                  description: 'We estimate the revenue hiding in your existing customer database.',
+                },
+              ].map((card, i) => (
+                <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-all duration-300">
+                  <span className="text-3xl mb-4 block">{card.icon}</span>
+                  <h3 className="text-lg font-bold text-white mb-2 font-heading">{card.title}</h3>
+                  <p className="text-neutral-400 text-sm leading-relaxed">{card.description}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-neutral-400 italic mb-6">
+              After your audit, this is where we turn findings into a concrete growth plan for your business.
+            </p>
+
+            <Link href="/book" className="btn-gold">
+              Book a FREE Business Technology Review
+            </Link>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ============================================================ */}
+      {/* 4. STEP 3: Requirements Checklist (light)                    */}
       {/* ============================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
+            <div className="flex items-center gap-4 mb-6 justify-center">
+              <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent-500 to-secondary-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">3</span>
+              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700">Step 3</span>
+            </div>
             <div className="text-center mb-16">
-              <span className="text-xs uppercase tracking-[3px] font-medium text-accent-700 mb-4 block">
-                Requirements Checklist
-              </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
-                Six Things You&apos;ll{' '}
-                <span className="gradient-text">Need Ready</span>
+                Prepare for{' '}
+                <span className="gradient-text">Onboarding</span>
               </h2>
               <p className="text-lg text-neutral-600 mt-4 max-w-2xl mx-auto">
-                Don&apos;t worry if you don&apos;t have everything polished — we help you
-                prepare each item during onboarding.
+                Once your review is complete and you choose a package, here is what you will need ready.
+                Don&apos;t worry if you don&apos;t have everything polished \u2014 we help you prepare each item during onboarding.
               </p>
             </div>
           </ScrollReveal>
@@ -273,7 +401,7 @@ export default function GettingStartedPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* ONBOARDING PATHS                                             */}
+      {/* 5. Two Paths to Get Connected (dark)                         */}
       {/* ============================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
@@ -283,8 +411,8 @@ export default function GettingStartedPage() {
                 WhatsApp Number Options
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white">
-                Two Paths to{' '}
-                <span className="gradient-text-light">Get Connected</span>
+                Choose Your{' '}
+                <span className="gradient-text-light">WhatsApp Connection</span>
               </h2>
               <p className="text-lg text-neutral-300 mt-4 max-w-2xl mx-auto">
                 Choose the option that works best for your business. Both deliver
@@ -312,7 +440,7 @@ export default function GettingStartedPage() {
                   {[
                     'Customers recognise your number instantly',
                     'Existing WhatsApp Business App keeps working',
-                    'Seamless transition — no disruption',
+                    'Seamless transition \u2014 no disruption',
                     'We handle the API migration for you',
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3 text-sm text-neutral-300">
@@ -372,7 +500,7 @@ export default function GettingStartedPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 10-DAY TIMELINE                                              */}
+      {/* 6. 10-Day Timeline (light)                                   */}
       {/* ============================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
@@ -382,12 +510,11 @@ export default function GettingStartedPage() {
                 Onboarding Timeline
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
-                From Signup to{' '}
-                <span className="gradient-text">First Campaign</span> in 10 Days
+                Your{' '}
+                <span className="gradient-text">10-Day Onboarding</span> Timeline
               </h2>
               <p className="text-lg text-neutral-600 mt-4 max-w-2xl mx-auto">
-                Our streamlined onboarding process gets you from zero to your first
-                live reactivation campaign in just 10 business days.
+                From signup to your first live reactivation campaign in just 10 business days.
               </p>
             </div>
           </ScrollReveal>
@@ -425,7 +552,7 @@ export default function GettingStartedPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* WHAT M4E HANDLES vs WHAT YOU PROVIDE                         */}
+      {/* 7. What We Handle vs What You Provide (dark)                 */}
       {/* ============================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
@@ -494,12 +621,18 @@ export default function GettingStartedPage() {
         </div>
       </section>
 
-            {/* ============================================================ */}
-      {/* DATA PROTECTION ASSURANCE                                    */}
+      {/* ============================================================ */}
+      {/* 8. Data Protection (light)                                   */}
       {/* ============================================================ */}
       <section className="section-light py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
           <ScrollReveal>
+            <div className="text-center mb-8">
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight leading-tight font-heading text-neutral-900">
+                Your Data Is{' '}
+                <span className="gradient-text">Protected</span>
+              </h2>
+            </div>
             <div className="bg-green-50 border border-green-200 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start gap-4">
               <div className="shrink-0 w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
                 <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
@@ -507,9 +640,6 @@ export default function GettingStartedPage() {
                 </svg>
               </div>
               <div>
-                <h3 className="text-lg font-bold font-heading text-gray-900 mb-2">
-                  Your Data Is Protected
-                </h3>
                 <p className="text-sm text-gray-600 leading-relaxed mb-2">
                   All customer data you share during onboarding is handled in full compliance with the Nigeria Data Protection Regulation (NDPR) and the Nigeria Data Protection Act 2023. We encrypt your data at rest and in transit, never share it with third parties, and you retain full ownership and portability rights at all times.
                 </p>
@@ -522,26 +652,25 @@ export default function GettingStartedPage() {
         </div>
       </section>
 
-{/* ============================================================ */}
-      {/* CTA                                                          */}
+      {/* ============================================================ */}
+      {/* 9. Bottom CTA (dark gradient)                                */}
       {/* ============================================================ */}
       <section className="section-dark py-20 md:py-28 bg-gradient-to-b from-indigo-950 to-neutral-950">
         <div className="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 text-center">
           <ScrollReveal>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-heading text-white mb-6">
               Ready to{' '}
-              <span className="gradient-text-light">Get Started?</span>
+              <span className="gradient-text-light">Start?</span>
             </h2>
             <p className="text-lg leading-relaxed text-neutral-300 mb-10 max-w-xl mx-auto">
-              Book a free 30-minute consultation. We&apos;ll assess your readiness,
-              answer your questions, and map out your personalised onboarding plan.
+              Begin with a free WhatsApp audit to see what is possible, or book a FREE Business Technology Review to get a personalised growth plan.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/book" className="btn-gold">
-                Get Your Free Business Technology Review
+              <Link href="/audit" className="btn-gold">
+                Take the Free WhatsApp Audit
               </Link>
-              <Link href="/contact" className="btn-outline">
-                Or send us a message
+              <Link href="/book" className="btn-outline">
+                Book a FREE Business Technology Review
               </Link>
             </div>
           </ScrollReveal>
