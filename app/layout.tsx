@@ -4,6 +4,7 @@ import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ChatWidget from '@/components/ChatWidget'
+import GoogleAnalytics from '@/components/GoogleAnalytics'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -33,6 +34,9 @@ export const metadata: Metadata = {
     'business growth systems',
     'Marketing4Effect',
   ],
+  verification: {
+    google: 'IEOrrCXlKT0sZ8R5aiZAoNISn0Arc302yoiUZPvHhsc',
+  },
   openGraph: {
     title: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',
     description:
@@ -50,6 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${sourceSans.variable}`}>
       <body className="font-body antialiased">
+        <GoogleAnalytics />
         <Header />
         <main>{children}</main>
         <Footer />
