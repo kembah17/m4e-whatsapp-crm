@@ -101,7 +101,7 @@ export default function PackagePage({ data, relatedArticles }: { data: PackagePa
               {d.hero.description}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 {d.hero.ctaPrimary}
               </Link>
               <Link href="/pricing#pricing-cards" className="btn-outline">
@@ -382,7 +382,7 @@ export default function PackagePage({ data, relatedArticles }: { data: PackagePa
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               {d.cta.description}
             </p>
-            <Link href="/book" className="btn-gold">
+            <Link href="/audit" className="btn-gold">
               {d.cta.ctaPrimary}
             </Link>
           </ScrollReveal>

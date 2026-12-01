@@ -35,7 +35,7 @@ export default function FeaturePage() {
                 Track who owes you, create professional invoices, manage your inventory, and set up installment plans — all from the same platform you use to message customers. No separate accounting software needed.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/book" className="btn-gold">Start Free Trial</Link>
+                <Link href="/audit" className="btn-gold">Start Free Trial</Link>
                 <Link href="/platform#crm-pricing" className="btn-outline">See Pricing</Link>
               </div>
             </div>
@@ -260,7 +260,7 @@ export default function FeaturePage() {
               Start your free trial today and see how simple financial management can be when it lives inside your CRM.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/book" className="btn-gold">Start Free Trial</Link>
+              <Link href="/audit" className="btn-gold">Start Free Trial</Link>
               <Link href="/platform" className="btn-outline">Explore All Features</Link>
             </div>
           </ScrollReveal>

@@ -35,7 +35,7 @@ export default function FeaturePage() {
                 Your CRM does not just store data — it thinks. This is the intelligence engine that powers our wide-breadth analytics. It reads every conversation and voice note, detects sentiment in English and Pidgin, scores customer trust from seven data points, and generates cross-domain insights by connecting conversations, payments, inventory, and behaviour patterns. The result: a dashboard that tells you not just what happened, but why — and what to do next.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/book" className="btn-gold">Start Free Trial</Link>
+                <Link href="/audit" className="btn-gold">Start Free Trial</Link>
                 <Link href="/platform#crm-pricing" className="btn-outline">See Pricing</Link>
               </div>
             </div>
@@ -260,7 +260,7 @@ export default function FeaturePage() {
               Start your free trial today and discover insights hiding in your business data.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/book" className="btn-gold">Start Free Trial</Link>
+              <Link href="/audit" className="btn-gold">Start Free Trial</Link>
               <Link href="/platform" className="btn-outline">Explore All Features</Link>
             </div>
           </ScrollReveal>

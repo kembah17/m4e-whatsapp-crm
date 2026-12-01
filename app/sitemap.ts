@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/faq`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/ai-visibility`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/getting-started`, changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${baseUrl}/book`, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${baseUrl}/audit`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/calculator`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/subscribe`, changeFrequency: 'monthly' as const, priority: 0.9 },
   ]

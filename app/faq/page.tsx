@@ -73,7 +73,7 @@ const processFAQs = [
   {
     question: 'What happens during the free strategy call?',
     answer:
-      `It's a focused 30-minute conversation where we understand your business, current marketing situation, and growth goals. We'll assess whether our approach is right for your business and, if so, recommend which package to start with. You'll leave with actionable insights regardless of whether you engage us. No pitch. No pressure. Book at marketing4effect.vercel.app/book.`,
+      `It's a focused 30-minute conversation where we understand your business, current marketing situation, and growth goals. We'll assess whether our approach is right for your business and, if so, recommend which package to start with. You'll leave with actionable insights regardless of whether you engage us. No pitch. No pressure. Book at marketing4effect.com/getting-started.`,
   },
   {
     question: 'How much of my time will this require?',
@@ -567,7 +567,7 @@ export default function FAQPage() {
               your business.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 Get Your Free Business Technology Review
               </Link>
               <Link

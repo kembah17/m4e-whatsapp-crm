@@ -35,7 +35,7 @@ export default function FeaturePage() {
                 Send contacts via WhatsApp, take a photo of your customer notebook, upload a spreadsheet, or paste a Google Sheets link. Our Artificial Intelligence handles the rest — cleaning, deduplicating, and organising your customer data automatically.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/book" className="btn-gold">Start Free Trial</Link>
+                <Link href="/audit" className="btn-gold">Start Free Trial</Link>
                 <Link href="/platform#crm-pricing" className="btn-outline">See Pricing</Link>
               </div>
             </div>
@@ -240,7 +240,7 @@ export default function FeaturePage() {
               Start your free trial today or book a business technology review to see how it works for your business.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/book" className="btn-gold">Start Free Trial</Link>
+              <Link href="/audit" className="btn-gold">Start Free Trial</Link>
               <Link href="/platform" className="btn-outline">Explore All Features</Link>
             </div>
           </ScrollReveal>

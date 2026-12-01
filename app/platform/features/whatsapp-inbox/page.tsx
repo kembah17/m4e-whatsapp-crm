@@ -34,7 +34,7 @@ export default function FeaturePage() {
                 Manage every WhatsApp conversation from one powerful inbox. Quick replies, message templates, media sharing, and team collaboration — designed for how Nigerian businesses actually communicate with their customers.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/book" className="btn-gold">
+                <Link href="/audit" className="btn-gold">
                   Start Free Trial
                 </Link>
                 <Link href="/platform#crm-pricing" className="btn-outline">
@@ -304,7 +304,7 @@ export default function FeaturePage() {
               Start your free trial today or book a business technology review to see how it works for your business.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 Start Free Trial
               </Link>
               <Link href="/platform" className="btn-outline">

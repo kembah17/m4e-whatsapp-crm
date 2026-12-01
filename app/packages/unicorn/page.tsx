@@ -69,7 +69,7 @@ export default function Page() {
                 <div className="text-sm text-accent-500 mt-1">{data.share}</div>
               </div>
             </div>
-            <Link href="/book" className="btn-gold">
+            <Link href="/audit" className="btn-gold">
               {data.cta}
             </Link>
           </ScrollReveal>
@@ -171,7 +171,7 @@ export default function Page() {
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               The Unicorn Programme is selective by design. We invest significant resources into every business we accept. Book a conversation and we will assess whether this is the right fit.
             </p>
-            <Link href="/book" className="btn-gold">
+            <Link href="/audit" className="btn-gold">
               {data.cta}
             </Link>
           </ScrollReveal>

@@ -210,7 +210,7 @@ export default function IntakePage() {
               <Link href="/packages/customer-reactivation" className="btn-outline">
                 Back to Package Details
               </Link>
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 Get Your Free Business Technology Review
               </Link>
             </div>

@@ -279,8 +279,8 @@ export default function ArticleLayout({
           <p className="mt-4 text-neutral-400 max-w-xl mx-auto">
             Get a free, no-obligation review of your business technology. We\u2019ll show you exactly where you\u2019re losing customers and revenue — and how to fix it.
           </p>
-          <Link href="/book" className="btn-gold mt-8 inline-flex">
-            Get Your Free Business Technology Review
+          <Link href="/audit" className="btn-gold mt-8 inline-flex">
+            Free WhatsApp Audit
           </Link>
         </div>
       </section>

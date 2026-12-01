@@ -35,7 +35,7 @@ export default function FeaturePage() {
                 An intelligent chatbot that understands Nigerian Pidgin English, handles customer enquiries around the clock, and knows when to escalate to your team. Your customers get instant responses — even at 2 AM.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/book" className="btn-gold">Start Free Trial</Link>
+                <Link href="/audit" className="btn-gold">Start Free Trial</Link>
                 <Link href="/platform#crm-pricing" className="btn-outline">See Pricing</Link>
               </div>
             </div>
@@ -240,7 +240,7 @@ export default function FeaturePage() {
               Start your free trial today or book a business technology review to see how it works for your business.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/book" className="btn-gold">Start Free Trial</Link>
+              <Link href="/audit" className="btn-gold">Start Free Trial</Link>
               <Link href="/platform" className="btn-outline">Explore All Features</Link>
             </div>
           </ScrollReveal>

@@ -572,7 +572,7 @@ export default function AIVisibilityPage() {
                 description:
                   'A free 30-minute call where we learn about your business, review your current marketing, and identify the biggest growth opportunities.',
                 action: 'Book Now',
-                href: '/book',
+                href: '/audit',
               },
               {
                 step: '02',
@@ -634,7 +634,7 @@ export default function AIVisibilityPage() {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <Link
-                  href="/book"
+                  href="/audit"
                   className="flex items-center justify-center gap-3 rounded-xl p-4 bg-accent-500/10 border border-accent-500/20 hover:bg-accent-500/20 transition-colors"
                 >
                   <svg
@@ -797,7 +797,7 @@ export default function AIVisibilityPage() {
               growth opportunities, and recommend the right starting point.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/book" className="btn-gold text-lg">
+              <Link href="/audit" className="btn-gold text-lg">
                 Get Your Free Business Technology Review
               </Link>
               <Link href="/pricing" className="btn-outline">

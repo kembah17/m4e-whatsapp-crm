@@ -213,7 +213,7 @@ export default function IndustriesPage() {
                     grow systematically, we can help.
                   </p>
                   <p className="text-sm leading-relaxed text-neutral-600">
-                    <Link href="/book" className="text-accent-600 font-medium hover:underline">
+                    <Link href="/audit" className="text-accent-600 font-medium hover:underline">
                       Book a free business technology review
                     </Link>{' '}
                     and we&apos;ll assess how our methodology fits your specific business.
@@ -377,7 +377,7 @@ export default function IndustriesPage() {
               Book a free business technology review. We'll assess whether our methodology is
               right for your industry and business stage.
             </p>
-            <Link href="/book" className="btn-gold">
+            <Link href="/audit" className="btn-gold">
               Get Your Free Business Technology Review
             </Link>
           </ScrollReveal>

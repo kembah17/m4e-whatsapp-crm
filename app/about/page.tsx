@@ -86,7 +86,7 @@ export default function AboutPage() {
                   ))}
                 </div>
                 <div className="mt-8">
-                  <Link href="/book" className="btn-gold">
+                  <Link href="/audit" className="btn-gold">
                     {c.founder.ctaText}
                   </Link>
                 </div>
@@ -214,7 +214,7 @@ export default function AboutPage() {
                 <p className="text-base md:text-lg leading-relaxed text-neutral-400 mb-8 max-w-xl">
                   {c.cta.description}
                 </p>
-                <Link href="/book" className="btn-gold">
+                <Link href="/audit" className="btn-gold">
                   {c.cta.ctaPrimary}
                 </Link>
               </div>

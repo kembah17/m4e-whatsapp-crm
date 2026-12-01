@@ -295,7 +295,7 @@ export default function PricingPage() {
               </div>
 
               <div className="text-center">
-                <Link href="/book" className="btn-gold text-lg">
+                <Link href="/audit" className="btn-gold text-lg">
                   {c.fullEngagement.cta}
                 </Link>
               </div>
@@ -371,7 +371,7 @@ export default function PricingPage() {
               </div>
 
               <div className="text-center">
-                <Link href="/book" className="btn-gold">
+                <Link href="/audit" className="btn-gold">
                   {c.unicorn.cta}
                 </Link>
               </div>
@@ -577,7 +577,7 @@ export default function PricingPage() {
                     ))}
                   </ul>
                   <Link
-                    href="/book"
+                    href="/audit"
                     className={`block text-center py-3 px-6 rounded-lg font-medium transition-all ${
                       tier.popular
                         ? 'btn-gold'
@@ -623,7 +623,7 @@ export default function PricingPage() {
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               {c.cta.description}
             </p>
-            <Link href="/book" className="btn-gold text-lg">
+            <Link href="/audit" className="btn-gold text-lg">
               {c.cta.ctaPrimary}
             </Link>
           </ScrollReveal>
@@ -826,7 +826,7 @@ export default function PricingPage() {
               <p className="text-base text-neutral-400 mb-6">
                 Not sure where to start? We'll help you decide during a free strategy call.
               </p>
-              <Link href="/book" className="btn-outline">
+              <Link href="/audit" className="btn-outline">
                 Get Your Free Business Technology Review
               </Link>
             </div>
@@ -970,7 +970,7 @@ export default function PricingPage() {
               <p className="text-base text-neutral-400 mb-6">
                 Still have questions? Let's talk through your specific situation.
               </p>
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 Get Your Free Business Technology Review
               </Link>
             </div>

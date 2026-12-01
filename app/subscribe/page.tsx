@@ -265,7 +265,7 @@ export default function SubscribePage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
-                href="/book"
+                href="/audit"
                 className="btn-gold"
               >
                 Start Your 30-Day Free Trial
@@ -492,7 +492,7 @@ export default function SubscribePage() {
                   </ul>
                   <p className="text-xs text-neutral-500 mb-4">Best for: {tier.bestFor}</p>
                   <Link
-                    href="/book"
+                    href="/audit"
                     className={`block text-center py-3 px-6 rounded-lg font-semibold transition-colors ${
                       tier.popular
                         ? 'btn-gold'
@@ -608,7 +608,7 @@ export default function SubscribePage() {
             <p className="text-lg text-neutral-300 max-w-2xl mx-auto mb-10">
               Your competitors are not better than you. They just have systems that don't leak. Get yours today.
             </p>
-            <Link href="/book" className="btn-gold text-lg px-10 py-4">
+            <Link href="/audit" className="btn-gold text-lg px-10 py-4">
               Start Your 30-Day Free Trial
             </Link>
             <p className="text-sm text-neutral-500 mt-4">

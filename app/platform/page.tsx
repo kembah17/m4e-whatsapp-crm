@@ -372,7 +372,7 @@ export default function PlatformPage() {
                 Built by Marketing4Effect. Powered by Artificial Intelligence. Made for Nigerian businesses.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Link href="/book" className="btn-gold">
+                <Link href="/audit" className="btn-gold">
                   Start Free Trial
                 </Link>
                 <Link href="#crm-pricing" className="btn-outline">
@@ -734,7 +734,7 @@ export default function PlatformPage() {
                   </ul>
 
                   <Link
-                    href="/book"
+                    href="/audit"
                     className={`block w-full text-center rounded-full py-3.5 font-semibold text-sm transition-all duration-300 mt-auto ${
                       tier.popular
                         ? 'btn-gold'
@@ -1034,7 +1034,7 @@ export default function PlatformPage() {
               Book a business technology review and we will show you exactly how the M4E Business Growth Engine can work for your business. No obligation. No pressure.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 Start Free Trial
               </Link>
               <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neutral-300 text-neutral-700 font-semibold text-sm hover:bg-neutral-100 hover:-translate-y-0.5 transition-all duration-300">

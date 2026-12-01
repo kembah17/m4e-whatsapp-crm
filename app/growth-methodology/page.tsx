@@ -357,7 +357,7 @@ export default function GrowthMethodologyPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/book"
+                href="/audit"
                 className="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-gradient-to-r from-accent-600 to-accent-500 text-white font-semibold hover:from-accent-500 hover:to-accent-400 transition-all duration-300 shadow-lg shadow-accent-500/25"
               >
                 Get Your Free Business Technology Review

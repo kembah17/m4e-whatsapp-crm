@@ -464,7 +464,7 @@ export default function AuditPage() {
             <h2 className="text-lg font-semibold font-heading text-neutral-800 mb-4">
               Quick start: Select your industry for pre-filled estimates
             </h2>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 justify-center">
               {Object.keys(INDUSTRY_PRESETS).map((industry) => (
                 <button
                   key={industry}
@@ -489,7 +489,7 @@ export default function AuditPage() {
               onClick={() => setStep(1)}
               className="btn-gold text-base px-10 py-4 rounded-full font-semibold"
             >
-              Start Your Audit \u2192
+              Start Your Audit →
             </button>
           </div>
         </div>
@@ -529,7 +529,7 @@ export default function AuditPage() {
               onClick={() => setStep(step + 1)}
               className="btn-gold text-sm px-8 py-3 rounded-full font-semibold"
             >
-              {step === 7 ? "See My Results \u2192" : "Next \u2192"}
+              {step === 7 ? "See My Results →" : "Next →"}
             </button>
           </div>
         </div>
@@ -601,7 +601,7 @@ export default function AuditPage() {
               onClick={handleSubmitLead}
               className="btn-gold text-base px-8 py-4 rounded-full font-semibold"
             >
-              Show My Results \u2192
+              Show My Results →
             </button>
           </div>
           <p className="text-xs text-neutral-400 text-center max-w-md mx-auto">

@@ -390,7 +390,7 @@ export async function POST(request: NextRequest) {
     doc.text('Book Your Free Business Technology Review', margin + 10, ctaY + 13)
     doc.setFontSize(10)
     doc.setFont('helvetica', 'normal')
-    doc.text('Visit: marketing4effect.com/book', margin + 10, ctaY + 22)
+    doc.text('Visit: marketing4effect.com/audit', margin + 10, ctaY + 22)
 
     ctaY += 45
     doc.setTextColor(200, 200, 210)

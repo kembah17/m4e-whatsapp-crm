@@ -35,7 +35,7 @@ export default function FeaturePage() {
                 Turn happy customers into your best salespeople. Reward loyalty automatically, track referrals, and know your customers better with Nigerian-specific contact fields. Growth that compounds.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/book" className="btn-gold">Start Free Trial</Link>
+                <Link href="/audit" className="btn-gold">Start Free Trial</Link>
                 <Link href="/platform#crm-pricing" className="btn-outline">See Pricing</Link>
               </div>
             </div>
@@ -260,7 +260,7 @@ export default function FeaturePage() {
               Start your free trial today and build a loyalty programme that grows your business on autopilot.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/book" className="btn-gold">Start Free Trial</Link>
+              <Link href="/audit" className="btn-gold">Start Free Trial</Link>
               <Link href="/platform" className="btn-outline">Explore All Features</Link>
             </div>
           </ScrollReveal>

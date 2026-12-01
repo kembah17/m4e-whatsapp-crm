@@ -35,7 +35,7 @@ export default function FeaturePage() {
                 Most WhatsApp CRMs show you message delivery rates. We show you what your customers actually said, what they ordered, what they complained about, who you can trust with credit, and where your money is going &mdash; all from one screen. This is what happens when analytics pulls from conversations, voice notes, payments, inventory, trust scores, and sentiment instead of just campaign metrics.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/book" className="btn-gold">Start Free Trial</Link>
+                <Link href="/audit" className="btn-gold">Start Free Trial</Link>
                 <Link href="/platform#crm-pricing" className="btn-outline">See Pricing</Link>
               </div>
             </div>
@@ -318,7 +318,7 @@ export default function FeaturePage() {
               Start your free trial and discover the insights hiding in your conversations, voice notes, payments, and customer interactions. Six data domains. One dashboard. Intelligence no single-domain tool can match.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/book" className="btn-gold">Start Free Trial</Link>
+              <Link href="/audit" className="btn-gold">Start Free Trial</Link>
               <Link href="/platform" className="btn-outline">Explore All Features</Link>
             </div>
           </ScrollReveal>

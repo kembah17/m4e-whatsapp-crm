@@ -34,7 +34,7 @@ export default function FeaturePage() {
                 Stop starting from scratch. Choose from 14 proven campaign templates — each pre-built with messaging that works for Nigerian customers. Customise the details, set your audience, and launch in minutes.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/book" className="btn-gold">
+                <Link href="/audit" className="btn-gold">
                   Start Free Trial
                 </Link>
                 <Link href="/platform#crm-pricing" className="btn-outline">
@@ -320,7 +320,7 @@ export default function FeaturePage() {
               Start your free trial today or book a business technology review to see how it works for your business.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 Start Free Trial
               </Link>
               <Link href="/platform" className="btn-outline">

@@ -167,7 +167,7 @@ export default function PackagesPage() {
               {c.hero.description}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 Get Your Free Business Technology Review
               </Link>
               <Link href="/pricing" className="btn-outline">
@@ -446,7 +446,7 @@ export default function PackagesPage() {
               <p className="text-sm text-neutral-500 mb-6">
                 Not sure which path is right for you? The Business Technology Review will help you decide.
               </p>
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 Book Your Free Review
               </Link>
             </div>
@@ -575,7 +575,7 @@ export default function PackagesPage() {
               Free. No commitment. You\u2019ll walk away with actionable insights regardless of whether you work with us.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 {c.cta.ctaPrimary}
               </Link>
               <Link href="/pricing" className="btn-outline">

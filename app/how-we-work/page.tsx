@@ -415,7 +415,7 @@ export default function HowWeWorkPage() {
               exactly how this process would work for your specific business.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/book" className="btn-gold">
+              <Link href="/audit" className="btn-gold">
                 Get Your Free Business Technology Review
               </Link>
               <Link

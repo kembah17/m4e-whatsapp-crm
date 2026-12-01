@@ -201,7 +201,7 @@ export default function HomePage() {
             {/* CTAs */}
             <ScrollReveal delay={300}>
               <div className="flex flex-wrap gap-4 mt-10">
-                <Link href="/book" className="btn-gold">
+                <Link href="/audit" className="btn-gold">
                   {c.hero.ctaPrimary}
                 </Link>
                 <Link href="/how-we-work" className="btn-outline">
@@ -871,7 +871,7 @@ export default function HomePage() {
             <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto mb-10">
               {c.cta.description}
             </p>
-            <Link href="/book" className="btn-gold text-lg">
+            <Link href="/audit" className="btn-gold text-lg">
               {c.cta.ctaPrimary}
             </Link>
           </ScrollReveal>
