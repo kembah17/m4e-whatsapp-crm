@@ -7,6 +7,8 @@ import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import ShareButtons from './ShareButtons'
 import type { BlogPost } from '../lib'
+import FAQSection from '@/components/FAQSection'
+import type { FAQItem } from '@/components/FAQSection'
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString('en-NG', {
@@ -142,9 +144,11 @@ const mdxComponents = {
 export default function ArticleLayout({
   post,
   relatedPosts,
+  faqs,
 }: {
   post: BlogPost
   relatedPosts: BlogPost[]
+  faqs?: FAQItem[]
 }) {
   const { frontmatter: fm } = post
   const toc = extractToc(post.content)
@@ -226,6 +230,11 @@ export default function ArticleLayout({
                 }}
               />
             </div>
+
+            {/* FAQ Section */}
+            {faqs && faqs.length > 0 && (
+              <FAQSection faqs={faqs} articleTitle={fm.title} />
+            )}
 
             {/* Share Buttons */}
             <div className="mt-10 pt-8 border-t border-gray-200">

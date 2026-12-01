@@ -159,7 +159,7 @@ const LEAKAGE_TYPES = [
     id: 1,
     title: "Response Leakage",
     subtitle: "Messages that go unanswered or answered too late",
-    icon: "\u23F1",
+    icon: "⏱",
     description: "When a customer sends an inquiry and your team takes hours to respond, that customer has likely already bought from whoever replied first.",
     fields: [
       { key: "dailyMessages", label: "Average daily incoming messages", type: "number" as const, suffix: "messages", help: "How many WhatsApp messages does your business receive per day?" },
@@ -172,7 +172,7 @@ const LEAKAGE_TYPES = [
     id: 2,
     title: "Knowledge Leakage",
     subtitle: "Customer relationships that walk out the door",
-    icon: "\uD83E\uDDE0",
+    icon: "🧠",
     description: "When staff handle customers on personal WhatsApp, every relationship lives on their phone. When they leave, those relationships leave with them.",
     fields: [
       { key: "staffCount", label: "Number of staff handling WhatsApp", type: "number" as const, suffix: "staff", help: "How many team members use WhatsApp for customer communication?" },
@@ -186,7 +186,7 @@ const LEAKAGE_TYPES = [
     id: 3,
     title: "Follow-Up Leakage",
     subtitle: "Interested customers who slip through the cracks",
-    icon: "\uD83D\uDD04",
+    icon: "🔄",
     description: "A customer says \"Let me think about it.\" Without systematic follow-up, these warm leads go cold and buy elsewhere.",
     fields: [
       { key: "weeklyWarmLeads", label: "Weekly \"I\'ll think about it\" responses", type: "number" as const, suffix: "leads/week", help: "How many potential customers express interest but don\'t commit each week?" },
@@ -198,7 +198,7 @@ const LEAKAGE_TYPES = [
     id: 4,
     title: "Data Leakage",
     subtitle: "Business intelligence you generate but never capture",
-    icon: "\uD83D\uDCCA",
+    icon: "📊",
     description: "Every WhatsApp conversation contains valuable data about what customers want. Without a system to capture it, you make decisions based on gut feeling.",
     fields: [
       { key: "dailyConversations", label: "Daily WhatsApp conversations", type: "number" as const, suffix: "conversations", help: "How many customer conversations happen on WhatsApp each day?" },
@@ -210,7 +210,7 @@ const LEAKAGE_TYPES = [
     id: 5,
     title: "Dormant Customer Leakage",
     subtitle: "Existing customers who have stopped buying",
-    icon: "\uD83D\uDCA4",
+    icon: "💤",
     description: "Your most valuable asset is your existing customer database. Most Nigerian businesses have never systematically contacted customers who stopped buying.",
     fields: [
       { key: "totalCustomers", label: "Total customer database size", type: "number" as const, suffix: "customers", help: "How many customers have ever bought from you?" },
@@ -223,7 +223,7 @@ const LEAKAGE_TYPES = [
     id: 6,
     title: "Payment Leakage",
     subtitle: "\"I\'ll transfer later\" and other revenue that disappears",
-    icon: "\uD83D\uDCB8",
+    icon: "💸",
     description: "In Nigeria\'s cash-and-transfer economy, the gap between \"I want to buy\" and \"I have paid\" is where significant revenue disappears.",
     fields: [
       { key: "weeklyPromises", label: "Weekly \"I\'ll transfer later\" promises", type: "number" as const, suffix: "promises/week", help: "How many customers commit to buying but don\'t pay immediately each week?" },
@@ -235,7 +235,7 @@ const LEAKAGE_TYPES = [
     id: 7,
     title: "Intelligence Leakage",
     subtitle: "Competitive and market intelligence you are missing",
-    icon: "\uD83D\uDD0D",
+    icon: "🔍",
     description: "Your WhatsApp conversations contain competitor intelligence that most businesses never extract. When customers mention competitors, that information has strategic value.",
     fields: [
       { key: "monthlyRevenue", label: "Monthly revenue", type: "naira" as const, help: "What is your approximate monthly revenue?" },
@@ -414,7 +414,7 @@ export default function AuditPage() {
         <label className="block text-sm font-semibold text-neutral-700">{field.label}</label>
         <div className="relative">
           {field.type === "naira" && (
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 font-medium">\u20A6</span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 font-medium">₦</span>
           )}
           {field.type === "percent" ? (
             <div>
@@ -477,11 +477,34 @@ export default function AuditPage() {
                   {industry.charAt(0).toUpperCase() + industry.slice(1).replace("-", " ")}
                 </button>
               ))}
+              <button
+                onClick={() => { setSelectedIndustry("custom"); setInputs(DEFAULT_INPUTS); }}
+                className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 border-2 border-dashed ${selectedIndustry === "custom"
+                  ? "bg-primary-600 text-white shadow-md border-primary-600"
+                  : "bg-white text-primary-600 hover:bg-primary-50 border-primary-300"
+                }`}
+              >
+                Other / Custom
+              </button>
             </div>
-            {selectedIndustry && (
+            {selectedIndustry && selectedIndustry !== "custom" && (
               <p className="mt-3 text-sm text-green-600 font-medium">
-                \u2713 Industry estimates loaded for {selectedIndustry.charAt(0).toUpperCase() + selectedIndustry.slice(1).replace("-", " ")}. You can adjust any number as you go.
+                ✓ Industry estimates loaded for {selectedIndustry.charAt(0).toUpperCase() + selectedIndustry.slice(1).replace("-", " ")}. You can adjust any number as you go.
               </p>
+            )}
+            {selectedIndustry === "custom" && (
+              <div className="mt-3 space-y-2">
+                <p className="text-sm text-primary-600 font-medium">
+                  ✓ Default estimates loaded. Enter your industry below and adjust the numbers to match your business.
+                </p>
+                <input
+                  type="text"
+                  placeholder="Enter your industry (e.g., Logistics, Fashion, Fintech)"
+                  value={leadInfo.industry}
+                  onChange={(e) => handleLeadChange("industry", e.target.value)}
+                  className="w-full max-w-md px-4 py-2.5 rounded-xl border border-primary-200 bg-white text-neutral-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition-all"
+                />
+              </div>
             )}
           </div>
           <div className="text-center pt-4">
@@ -523,7 +546,7 @@ export default function AuditPage() {
               onClick={() => setStep(step - 1)}
               className="px-6 py-3 rounded-full text-sm font-semibold text-neutral-600 border border-neutral-200 hover:bg-neutral-50 transition-all"
             >
-              \u2190 Back
+              ← Back
             </button>
             <button
               onClick={() => setStep(step + 1)}
@@ -595,7 +618,7 @@ export default function AuditPage() {
               onClick={() => setStep(7)}
               className="px-6 py-3 rounded-full text-sm font-semibold text-neutral-600 border border-neutral-200 hover:bg-neutral-50 transition-all"
             >
-              \u2190 Back
+              ← Back
             </button>
             <button
               onClick={handleSubmitLead}

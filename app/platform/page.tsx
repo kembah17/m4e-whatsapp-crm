@@ -127,6 +127,18 @@ const features = [
     ),
   },
   {
+    title: 'Customer Issues Resolved, Not Forgotten',
+    tier: 'core' as const,
+    description:
+      'A built-in support desk with ticket tracking, SLA timers, priority routing, and resolution analytics. Every customer complaint becomes a tracked case — not a lost WhatsApp message.',
+    href: '/platform/features/whatsapp-inbox',
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M16.712 4.33a9.027 9.027 0 011.652 1.306c.51.51.944 1.064 1.306 1.652M16.712 4.33l-3.448 4.138m3.448-4.138a9.014 9.014 0 00-9.424 0M19.67 7.288l-4.138 3.448m4.138-3.448a9.014 9.014 0 010 9.424m-1.306 1.652a9.027 9.027 0 01-1.652 1.306m0 0l-3.448-4.138m3.448 4.138a9.014 9.014 0 01-9.424 0m-1.652-1.306a9.027 9.027 0 01-1.306-1.652m0 0l4.138-3.448m-4.138 3.448a9.014 9.014 0 010-9.424m1.306-1.652A9.027 9.027 0 017.288 4.33m0 0l3.448 4.138M4.33 7.288l4.138 3.448" />
+      </svg>
+    ),
+  },
+  {
     title: 'Know Which Customers Deserve Credit',
     tier: 'unique' as const,
     description:

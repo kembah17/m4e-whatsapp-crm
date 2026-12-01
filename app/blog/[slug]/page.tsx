@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getAllSlugs, getPostBySlug, getPostsByCategory } from '../lib'
 import type { BlogPost } from '../lib'
 import ArticleLayout from './ArticleLayout'
+import { blogFAQs } from '@/content/blog/faq-data'
 
 interface PageProps {
   params: { slug: string }
@@ -71,7 +72,7 @@ export default function ArticlePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ArticleLayout post={post} relatedPosts={related} />
+      <ArticleLayout post={post} relatedPosts={related} faqs={blogFAQs[params.slug] || []} />
     </>
   )
 }
