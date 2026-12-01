@@ -15,7 +15,7 @@ type WidgetView = "chat" | "lead-form"
 // ---------------------------------------------------------------------------
 // WhatsApp config
 // ---------------------------------------------------------------------------
-const WA_PHONE = "2348157167093"
+const WA_PHONE = "2348140092215"
 const WA_DEFAULT_MSG = "Hi Marketing4Effect! I'd like to learn more about your services."
 
 function waLink(msg: string, name?: string) {

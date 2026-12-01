@@ -94,7 +94,7 @@ export default function HomePage() {
     "name": "Marketing4Effect",
     "image": "https://marketing4effect.com/m4e-logo.svg",
     "url": "https://marketing4effect.com",
-    "telephone": "+234-815-716-7093",
+    "telephone": "+234-814-009-2215",
     "email": "info@marketing4effect.com",
     "address": {
       "@type": "PostalAddress",

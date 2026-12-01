@@ -770,8 +770,8 @@ export const content = {
         },
         {
           label: 'Phone',
-          value: '+234 815 716 7093',
-          href: 'tel:+2348157167093',
+          value: '+234 814 009 2215',
+          href: 'tel:+2348140092215',
         },
         {
           label: 'Location',
@@ -802,7 +802,7 @@ export const content = {
       emailLabel: 'Email Address *',
       emailPlaceholder: 'john@company.com',
       phoneLabel: 'Phone Number',
-      phonePlaceholder: '+234 815 716 7093',
+      phonePlaceholder: '+234 814 009 2215',
       companyLabel: 'Company Name',
       companyPlaceholder: 'Your Company Ltd',
       budgetLabel: 'Investment Range',
@@ -829,7 +829,7 @@ export const content = {
         'Sometimes a conversation is easier. Call us directly or send a WhatsApp message and we will respond within a few hours.',
       ctaPrimary: 'Call Us Now',
       ctaSecondary: 'Send an Email',
-      phoneHref: 'tel:+2348157167093',
+      phoneHref: 'tel:+2348140092215',
       emailHref: 'mailto:info@marketing4effect.com',
     },
   },
@@ -1149,8 +1149,8 @@ export const content = {
       href: 'mailto:info@marketing4effect.com',
     },
     phone: {
-      value: '+234 815 716 7093',
-      href: 'tel:+2348157167093',
+      value: '+234 814 009 2215',
+      href: 'tel:+2348140092215',
     },
     location: 'Abuja, Nigeria',
     copyright: 'Marketing4Effect. All rights reserved.',
@@ -1204,7 +1204,7 @@ export const content = {
       options: [
         {
           label: 'Message us on WhatsApp',
-          href: 'https://wa.me/2348157167093',
+          href: 'https://wa.me/2348140092215',
           type: 'whatsapp',
         },
         {

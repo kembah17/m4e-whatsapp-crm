@@ -397,7 +397,7 @@ export async function POST(request: NextRequest) {
     doc.setFontSize(10)
     doc.text('Contact us:', margin, ctaY)
     ctaY += 7
-    doc.text('WhatsApp: +234 815 716 7093', margin, ctaY)
+    doc.text('WhatsApp: +234 814 009 2215', margin, ctaY)
     ctaY += 7
     doc.text('Email: info@marketing4effect.com', margin, ctaY)
     ctaY += 7

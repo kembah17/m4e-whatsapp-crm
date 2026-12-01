@@ -25,14 +25,14 @@ const aiVisibilitySchema = [
       "addressLocality": "Abuja",
       "addressCountry": "NG",
     },
-    "telephone": "+2348157167093",
+    "telephone": "+2348140092215",
     "email": "info@marketing4effect.com",
     "priceRange": "₦₦₦",
     "areaServed": {
       "@type": "Country",
       "name": "Nigeria",
     },
-    "sameAs": ["https://wa.me/2348157167093"],
+    "sameAs": ["https://wa.me/2348140092215"],
     "knowsAbout": [
       "Digital Marketing",
       "Customer Reactivation",
@@ -113,7 +113,7 @@ const aiVisibilitySchema = [
     "logo": "https://marketing4effect.vercel.app/images/logo-m4e.jpg",
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+2348157167093",
+      "telephone": "+2348140092215",
       "contactType": "sales",
       "email": "info@marketing4effect.com",
       "areaServed": "NG",
@@ -653,7 +653,7 @@ export default function AIVisibilityPage() {
                   <span className="text-sm font-medium text-accent-700">Get Your Free Business Technology Review</span>
                 </Link>
                 <a
-                  href="https://wa.me/2348157167093"
+                  href="https://wa.me/2348140092215"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-3 rounded-xl p-4 bg-green-500/10 border border-green-500/20 hover:bg-green-500/20 transition-colors"
