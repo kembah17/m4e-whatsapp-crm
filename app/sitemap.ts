@@ -14,12 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/growth-methodology`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/about`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/industries`, changeFrequency: 'monthly' as const, priority: 0.8 },
-    { url: `${baseUrl}/services`, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/faq`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/ai-visibility`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/getting-started`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/audit`, changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${baseUrl}/calculator`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/subscribe`, changeFrequency: 'monthly' as const, priority: 0.9 },
   ]
 
