@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     'Marketing4Effect',
   ],
   verification: {
-    google: 'IEOrrCXlKT0sZ8R5aiZAoNISn0Arc302yoiUZPvHhsc',
+    google: 'C0R-XDLyLh8K8JJr0ta5rhtbw0QOfLw9ctF7S2xo-7U',
   },
   openGraph: {
     title: 'Marketing4Effect — AI-Powered Business Growth for Established Nigerian Businesses',

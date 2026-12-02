@@ -159,12 +159,12 @@ const LEAKAGE_TYPES = [
     id: 1,
     title: "Response Leakage",
     subtitle: "Messages that go unanswered or answered too late",
-    icon: "\u23F1",
+    icon: "⏱",
     description: "When a customer sends an inquiry and your team takes hours to respond, that customer has likely already bought from whoever replied first.",
     fields: [
       { key: "monthlyMessages", label: "How many WhatsApp messages does your business get in a month?", type: "number" as const, suffix: "messages", help: "Count all incoming customer messages across all your WhatsApp lines for a typical month." },
       { key: "missRate", label: "Out of 100 messages, how many do you miss or reply late?", type: "percent" as const, help: "Think about messages that go unanswered for hours, or ones your team never sees at all." },
-      { key: "avgOrderValue1", label: "How much does a typical customer spend per order?", type: "naira" as const, help: "Your average sale amount \u2014 what a customer typically pays when they buy from you." },
+      { key: "avgOrderValue1", label: "How much does a typical customer spend per order?", type: "naira" as const, help: "Your average sale amount — what a customer typically pays when they buy from you." },
       { key: "conversionRate", label: "Out of 100 quick replies, how many turn into a sale?", type: "percent" as const, help: "When your team replies fast, what percentage of those conversations end with the customer buying?" },
     ],
   },
@@ -172,11 +172,11 @@ const LEAKAGE_TYPES = [
     id: 2,
     title: "Knowledge Leakage",
     subtitle: "Customer relationships that walk out the door",
-    icon: "\uD83E\uDDE0",
+    icon: "🧠",
     description: "When staff handle customers on personal WhatsApp, every relationship lives on their phone. When they leave, those relationships leave with them.",
     fields: [
-      { key: "staffCount", label: "How many of your staff use WhatsApp to talk to customers?", type: "number" as const, suffix: "staff", help: "Count everyone who chats with customers on WhatsApp \u2014 sales, support, delivery, anyone." },
-      { key: "turnoverRate", label: "Out of your WhatsApp staff, what percentage leave in a typical year?", type: "percent" as const, help: "Think about the last 12 months \u2014 how many of these staff resigned, were let go, or moved on?" },
+      { key: "staffCount", label: "How many of your staff use WhatsApp to talk to customers?", type: "number" as const, suffix: "staff", help: "Count everyone who chats with customers on WhatsApp — sales, support, delivery, anyone." },
+      { key: "turnoverRate", label: "Out of your WhatsApp staff, what percentage leave in a typical year?", type: "percent" as const, help: "Think about the last 12 months — how many of these staff resigned, were let go, or moved on?" },
       { key: "totalManagedCustomers", label: "How many customers do your staff manage on WhatsApp in total?", type: "number" as const, suffix: "customers", help: "The total number of customer relationships your team handles through WhatsApp across all staff." },
       { key: "totalCustomerSpend", label: "Over their whole relationship with you, how much does one customer spend in total?", type: "naira" as const, help: "Add up everything a typical customer pays you from their first purchase to their last. If unsure, multiply your average order by how many times they buy." },
       { key: "lossPercentage", label: "When a staff member leaves, out of 100 of their customers, how many stop buying from you?", type: "percent" as const, help: "After a staff member leaves, how many of their customers do you never hear from again?" },
@@ -186,11 +186,11 @@ const LEAKAGE_TYPES = [
     id: 3,
     title: "Follow-Up Leakage",
     subtitle: "Interested customers who slip through the cracks",
-    icon: "\uD83D\uDD04",
+    icon: "🔄",
     description: "A customer says \"Let me think about it.\" Without systematic follow-up, these warm leads go cold and buy elsewhere.",
     fields: [
-      { key: "monthlyWarmLeads", label: "How many times per month does a customer say \"Let me think about it\" or \"I\u2019ll get back to you\"?", type: "number" as const, suffix: "leads/month", help: "Count all the almost-sales \u2014 customers who showed interest but didn\u2019t commit on the spot." },
-      { key: "avgOrderValue3", label: "How much does a typical customer spend per order?", type: "naira" as const, help: "Your average sale amount \u2014 what a customer typically pays when they buy from you." },
+      { key: "monthlyWarmLeads", label: "How many times per month does a customer say \"Let me think about it\" or \"I’ll get back to you\"?", type: "number" as const, suffix: "leads/month", help: "Count all the almost-sales — customers who showed interest but didn’t commit on the spot." },
+      { key: "avgOrderValue3", label: "How much does a typical customer spend per order?", type: "naira" as const, help: "Your average sale amount — what a customer typically pays when they buy from you." },
       { key: "followUpConversion", label: "Out of 100 \"thinking about it\" customers, how many would buy if you followed up?", type: "percent" as const, help: "If you sent a friendly reminder or follow-up message, how many of these would actually complete the purchase?" },
     ],
   },
@@ -198,47 +198,47 @@ const LEAKAGE_TYPES = [
     id: 4,
     title: "Data Leakage",
     subtitle: "Business intelligence you generate but never capture",
-    icon: "\uD83D\uDCCA",
+    icon: "📊",
     description: "Every WhatsApp conversation contains valuable data about what customers want. Without a system to capture it, you make decisions based on gut feeling.",
     fields: [
       { key: "monthlyConversations", label: "How many WhatsApp conversations does your business have in a month?", type: "number" as const, suffix: "conversations", help: "Total customer chats across all your WhatsApp lines in a typical month." },
-      { key: "insightRate", label: "Out of 100 conversations, how many contain useful information you could act on?", type: "percent" as const, help: "Think about chats where customers mention what they want, complain about something, or ask for products you don\u2019t stock yet." },
-      { key: "insightValue", label: "If you acted on that useful information, how much could each one be worth?", type: "naira" as const, help: "For example, if a customer tells you they want a product you don\u2019t carry \u2014 how much could stocking it earn you?" },
+      { key: "insightRate", label: "Out of 100 conversations, how many contain useful information you could act on?", type: "percent" as const, help: "Think about chats where customers mention what they want, complain about something, or ask for products you don’t stock yet." },
+      { key: "insightValue", label: "If you acted on that useful information, how much could each one be worth?", type: "naira" as const, help: "For example, if a customer tells you they want a product you don’t carry — how much could stocking it earn you?" },
     ],
   },
   {
     id: 5,
     title: "Dormant Customer Leakage",
     subtitle: "Existing customers who have stopped buying",
-    icon: "\uD83D\uDCA4",
+    icon: "💤",
     description: "Your most valuable asset is your existing customer database. Most Nigerian businesses have never systematically contacted customers who stopped buying.",
     fields: [
-      { key: "totalCustomers", label: "How many customers have ever bought from you?", type: "number" as const, suffix: "customers", help: "Your total customer count \u2014 everyone who has ever made a purchase, whether recently or long ago." },
+      { key: "totalCustomers", label: "How many customers have ever bought from you?", type: "number" as const, suffix: "customers", help: "Your total customer count — everyone who has ever made a purchase, whether recently or long ago." },
       { key: "dormantPercent", label: "Out of 100 past customers, how many have not bought anything in 6 months or more?", type: "percent" as const, help: "Think about customers who used to buy but have gone quiet. What percentage of your total customers is that?" },
-      { key: "avgOrderValue5", label: "How much does a typical customer spend per order?", type: "naira" as const, help: "Your average sale amount \u2014 what a customer typically pays when they buy from you." },
-      { key: "monthlyPurchaseFrequency", label: "How many times does a typical active customer buy from you per month?", type: "number" as const, suffix: "times/month", help: "If they buy once a week, that\u2019s about 4. If they buy once every 3 months, that\u2019s about 0.33. Just estimate." },
+      { key: "avgOrderValue5", label: "How much does a typical customer spend per order?", type: "naira" as const, help: "Your average sale amount — what a customer typically pays when they buy from you." },
+      { key: "monthlyPurchaseFrequency", label: "How many times does a typical active customer buy from you per month?", type: "number" as const, suffix: "times/month", help: "If they buy once a week, that’s about 4. If they buy once every 3 months, that’s about 0.33. Just estimate." },
     ],
   },
   {
     id: 6,
     title: "Payment Leakage",
-    subtitle: "\"I\u2019ll transfer later\" and other revenue that disappears",
-    icon: "\uD83D\uDCB8",
-    description: "In Nigeria\u2019s cash-and-transfer economy, the gap between \"I want to buy\" and \"I have paid\" is where significant revenue disappears.",
+    subtitle: "\"I’ll transfer later\" and other revenue that disappears",
+    icon: "💸",
+    description: "In Nigeria’s cash-and-transfer economy, the gap between \"I want to buy\" and \"I have paid\" is where significant revenue disappears.",
     fields: [
-      { key: "monthlyPromises", label: "How many times per month does a customer say \"I\u2019ll transfer later\" but doesn\u2019t pay?", type: "number" as const, suffix: "promises/month", help: "Count all the times a customer commits to paying but you end up chasing them or they never pay." },
-      { key: "avgTransactionValue", label: "What is the typical amount for these unpaid promises?", type: "naira" as const, help: "The average amount customers promise to transfer but don\u2019t follow through on." },
-      { key: "nonCompletionRate", label: "Out of 100 \"I\u2019ll transfer later\" promises, how many never actually pay?", type: "percent" as const, help: "What percentage of these payment promises end up as lost sales?" },
+      { key: "monthlyPromises", label: "How many times per month does a customer say \"I’ll transfer later\" but doesn’t pay?", type: "number" as const, suffix: "promises/month", help: "Count all the times a customer commits to paying but you end up chasing them or they never pay." },
+      { key: "avgTransactionValue", label: "What is the typical amount for these unpaid promises?", type: "naira" as const, help: "The average amount customers promise to transfer but don’t follow through on." },
+      { key: "nonCompletionRate", label: "Out of 100 \"I’ll transfer later\" promises, how many never actually pay?", type: "percent" as const, help: "What percentage of these payment promises end up as lost sales?" },
     ],
   },
   {
     id: 7,
     title: "Intelligence Leakage",
     subtitle: "Competitive and market intelligence you are missing",
-    icon: "\uD83D\uDD0D",
+    icon: "🔍",
     description: "Your WhatsApp conversations contain competitor intelligence that most businesses never extract. When customers mention competitors, that information has strategic value.",
     fields: [
-      { key: "monthlyRevenue", label: "What is your approximate monthly revenue?", type: "naira" as const, help: "A rough estimate of how much your business brings in each month. It doesn\u2019t need to be exact." },
+      { key: "monthlyRevenue", label: "What is your approximate monthly revenue?", type: "naira" as const, help: "A rough estimate of how much your business brings in each month. It doesn’t need to be exact." },
       { key: "competitorComparisonRate", label: "Out of 100 customers, how many mention or compare you with a competitor?", type: "percent" as const, help: "Think about how often customers say things like \"Brand X charges less\" or \"I saw this at another shop.\"" },
       { key: "switchingRiskRate", label: "Out of those comparing, how many might actually switch to a competitor?", type: "percent" as const, help: "Of the customers who mention competitors, what percentage do you think could actually leave you for them?" },
     ],
@@ -407,7 +407,7 @@ export default function AuditPage() {
         <label className="block text-sm font-semibold text-neutral-700">{field.label}</label>
         <div className="relative">
           {field.type === "naira" && (
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 font-medium">{"\u20A6"}</span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 font-medium">{"₦"}</span>
           )}
           {field.type === "percent" ? (
             <div>
@@ -450,14 +450,14 @@ export default function AuditPage() {
           <div className="text-center">
             <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
               This audit examines 7 areas where Nigerian businesses lose revenue through unmanaged WhatsApp operations.
-              It takes about 3 minutes. Your numbers stay private \u2014 we use them only to calculate your results.
+              It takes about 3 minutes. Your numbers stay private — we use them only to calculate your results.
             </p>
           </div>
           {/* Estimates Disclaimer */}
           <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 max-w-2xl mx-auto">
             <p className="text-sm text-blue-800 leading-relaxed">
-              <span className="text-lg mr-2">{"\uD83D\uDCA1"}</span>
-              <strong>Quick note:</strong> The numbers you enter here are just estimates \u2014 they don\u2019t need to be exact.
+              <span className="text-lg mr-2">{"💡"}</span>
+              <strong>Quick note:</strong> The numbers you enter here are just estimates — they don’t need to be exact.
               We use them to identify patterns in how your WhatsApp operations affect your revenue.
               Think of it as a rough health check, not an accounting exercise.
               Better estimates give better results, but close enough is good enough.
@@ -492,13 +492,13 @@ export default function AuditPage() {
             </div>
             {selectedIndustry && selectedIndustry !== "custom" && (
               <p className="mt-3 text-sm text-green-600 font-medium">
-                {"\u2713"} Industry estimates loaded for {selectedIndustry.charAt(0).toUpperCase() + selectedIndustry.slice(1).replace("-", " ")}. You can adjust any number as you go.
+                {"✓"} Industry estimates loaded for {selectedIndustry.charAt(0).toUpperCase() + selectedIndustry.slice(1).replace("-", " ")}. You can adjust any number as you go.
               </p>
             )}
             {selectedIndustry === "custom" && (
               <div className="mt-3 space-y-2">
                 <p className="text-sm text-primary-600 font-medium">
-                  {"\u2713"} Default estimates loaded. Enter your industry below and adjust the numbers to match your business.
+                  {"✓"} Default estimates loaded. Enter your industry below and adjust the numbers to match your business.
                 </p>
                 <input
                   type="text"
@@ -515,7 +515,7 @@ export default function AuditPage() {
               onClick={() => setStep(1)}
               className="btn-gold text-base px-10 py-4 rounded-full font-semibold"
             >
-              Start Your Audit {"\u2192"}
+              Start Your Audit {"→"}
             </button>
           </div>
         </div>
@@ -549,13 +549,13 @@ export default function AuditPage() {
               onClick={() => setStep(step - 1)}
               className="px-6 py-3 rounded-full text-sm font-semibold text-neutral-600 border border-neutral-200 hover:bg-neutral-50 transition-all"
             >
-              {"\u2190"} Back
+              {"←"} Back
             </button>
             <button
               onClick={() => setStep(step + 1)}
               className="btn-gold text-sm px-8 py-3 rounded-full font-semibold"
             >
-              {step === 7 ? "See My Results \u2192" : "Next \u2192"}
+              {step === 7 ? "See My Results →" : "Next →"}
             </button>
           </div>
         </div>
@@ -621,13 +621,13 @@ export default function AuditPage() {
               onClick={() => setStep(7)}
               className="px-6 py-3 rounded-full text-sm font-semibold text-neutral-600 border border-neutral-200 hover:bg-neutral-50 transition-all"
             >
-              {"\u2190"} Back
+              {"←"} Back
             </button>
             <button
               onClick={handleSubmitLead}
               className="btn-gold text-base px-8 py-4 rounded-full font-semibold"
             >
-              Show My Results {"\u2192"}
+              Show My Results {"→"}
             </button>
           </div>
           <p className="text-xs text-neutral-400 text-center max-w-md mx-auto">
@@ -806,7 +806,7 @@ export default function AuditPage() {
           </h1>
           <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
             Most Nigerian businesses lose millions through unmanaged WhatsApp operations without knowing it.
-            This 3-minute audit reveals exactly where your revenue is leaking \u2014 and how much.
+            This 3-minute audit reveals exactly where your revenue is leaking — and how much.
           </p>
         </div>
       </section>
@@ -817,7 +817,7 @@ export default function AuditPage() {
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-3">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-medium text-neutral-500">
-                {step <= 7 ? `Step ${step} of 7 \u2014 ${LEAKAGE_TYPES[step - 1].title}` : "Almost done!"}
+                {step <= 7 ? `Step ${step} of 7 — ${LEAKAGE_TYPES[step - 1].title}` : "Almost done!"}
               </span>
               <span className="text-xs font-medium text-primary-600">{progressPercent}%</span>
             </div>
