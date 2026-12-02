@@ -8,31 +8,31 @@ import Link from "next/link"
 // ============================================================================
 interface LeakageInputs {
   // Type 1: Response Leakage
-  dailyMessages: number
+  monthlyMessages: number
   missRate: number
   avgOrderValue1: number
   conversionRate: number
   // Type 2: Knowledge Leakage
   staffCount: number
   turnoverRate: number
-  customersPerStaff: number
-  clv: number
+  totalManagedCustomers: number
+  totalCustomerSpend: number
   lossPercentage: number
   // Type 3: Follow-Up Leakage
-  weeklyWarmLeads: number
+  monthlyWarmLeads: number
   avgOrderValue3: number
   followUpConversion: number
   // Type 4: Data Leakage
-  dailyConversations: number
+  monthlyConversations: number
   insightRate: number
   insightValue: number
   // Type 5: Dormant Customer Leakage
   totalCustomers: number
   dormantPercent: number
   avgOrderValue5: number
-  purchaseFrequency: number
+  monthlyPurchaseFrequency: number
   // Type 6: Payment Leakage
-  weeklyPromises: number
+  monthlyPromises: number
   avgTransactionValue: number
   nonCompletionRate: number
   // Type 7: Intelligence Leakage
@@ -62,95 +62,95 @@ const REACTIVATION_RATE = 0.15
 
 const INDUSTRY_PRESETS: Record<string, Partial<LeakageInputs>> = {
   retail: {
-    dailyMessages: 40, missRate: 30, avgOrderValue1: 15000, conversionRate: 25,
-    staffCount: 3, turnoverRate: 25, customersPerStaff: 200, clv: 60000, lossPercentage: 30,
-    weeklyWarmLeads: 15, avgOrderValue3: 15000, followUpConversion: 20,
-    dailyConversations: 40, insightRate: 15, insightValue: 5000,
-    totalCustomers: 500, dormantPercent: 45, avgOrderValue5: 15000, purchaseFrequency: 4,
-    weeklyPromises: 10, avgTransactionValue: 15000, nonCompletionRate: 25,
+    monthlyMessages: 1200, missRate: 30, avgOrderValue1: 15000, conversionRate: 25,
+    staffCount: 3, turnoverRate: 25, totalManagedCustomers: 600, totalCustomerSpend: 60000, lossPercentage: 30,
+    monthlyWarmLeads: 65, avgOrderValue3: 15000, followUpConversion: 20,
+    monthlyConversations: 1200, insightRate: 15, insightValue: 5000,
+    totalCustomers: 500, dormantPercent: 45, avgOrderValue5: 15000, monthlyPurchaseFrequency: 0.33,
+    monthlyPromises: 43, avgTransactionValue: 15000, nonCompletionRate: 25,
     monthlyRevenue: 3000000, competitorComparisonRate: 20, switchingRiskRate: 10,
   },
   restaurant: {
-    dailyMessages: 60, missRate: 35, avgOrderValue1: 5000, conversionRate: 30,
-    staffCount: 4, turnoverRate: 40, customersPerStaff: 150, clv: 30000, lossPercentage: 35,
-    weeklyWarmLeads: 20, avgOrderValue3: 5000, followUpConversion: 25,
-    dailyConversations: 60, insightRate: 20, insightValue: 3000,
-    totalCustomers: 800, dormantPercent: 55, avgOrderValue5: 5000, purchaseFrequency: 12,
-    weeklyPromises: 15, avgTransactionValue: 5000, nonCompletionRate: 20,
+    monthlyMessages: 1800, missRate: 35, avgOrderValue1: 5000, conversionRate: 30,
+    staffCount: 4, turnoverRate: 40, totalManagedCustomers: 600, totalCustomerSpend: 30000, lossPercentage: 35,
+    monthlyWarmLeads: 86, avgOrderValue3: 5000, followUpConversion: 25,
+    monthlyConversations: 1800, insightRate: 20, insightValue: 3000,
+    totalCustomers: 800, dormantPercent: 55, avgOrderValue5: 5000, monthlyPurchaseFrequency: 1,
+    monthlyPromises: 65, avgTransactionValue: 5000, nonCompletionRate: 20,
     monthlyRevenue: 5000000, competitorComparisonRate: 25, switchingRiskRate: 15,
   },
   "real-estate": {
-    dailyMessages: 20, missRate: 25, avgOrderValue1: 500000, conversionRate: 10,
-    staffCount: 5, turnoverRate: 20, customersPerStaff: 50, clv: 2000000, lossPercentage: 40,
-    weeklyWarmLeads: 8, avgOrderValue3: 500000, followUpConversion: 15,
-    dailyConversations: 20, insightRate: 25, insightValue: 50000,
-    totalCustomers: 200, dormantPercent: 70, avgOrderValue5: 500000, purchaseFrequency: 1,
-    weeklyPromises: 5, avgTransactionValue: 500000, nonCompletionRate: 35,
+    monthlyMessages: 600, missRate: 25, avgOrderValue1: 500000, conversionRate: 10,
+    staffCount: 5, turnoverRate: 20, totalManagedCustomers: 250, totalCustomerSpend: 2000000, lossPercentage: 40,
+    monthlyWarmLeads: 34, avgOrderValue3: 500000, followUpConversion: 15,
+    monthlyConversations: 600, insightRate: 25, insightValue: 50000,
+    totalCustomers: 200, dormantPercent: 70, avgOrderValue5: 500000, monthlyPurchaseFrequency: 0.08,
+    monthlyPromises: 22, avgTransactionValue: 500000, nonCompletionRate: 35,
     monthlyRevenue: 10000000, competitorComparisonRate: 30, switchingRiskRate: 15,
   },
   healthcare: {
-    dailyMessages: 35, missRate: 20, avgOrderValue1: 25000, conversionRate: 30,
-    staffCount: 3, turnoverRate: 15, customersPerStaff: 300, clv: 100000, lossPercentage: 25,
-    weeklyWarmLeads: 12, avgOrderValue3: 25000, followUpConversion: 20,
-    dailyConversations: 35, insightRate: 20, insightValue: 10000,
-    totalCustomers: 600, dormantPercent: 40, avgOrderValue5: 25000, purchaseFrequency: 3,
-    weeklyPromises: 8, avgTransactionValue: 25000, nonCompletionRate: 20,
+    monthlyMessages: 1050, missRate: 20, avgOrderValue1: 25000, conversionRate: 30,
+    staffCount: 3, turnoverRate: 15, totalManagedCustomers: 900, totalCustomerSpend: 100000, lossPercentage: 25,
+    monthlyWarmLeads: 52, avgOrderValue3: 25000, followUpConversion: 20,
+    monthlyConversations: 1050, insightRate: 20, insightValue: 10000,
+    totalCustomers: 600, dormantPercent: 40, avgOrderValue5: 25000, monthlyPurchaseFrequency: 0.25,
+    monthlyPromises: 34, avgTransactionValue: 25000, nonCompletionRate: 20,
     monthlyRevenue: 5000000, competitorComparisonRate: 15, switchingRiskRate: 8,
   },
   professional: {
-    dailyMessages: 15, missRate: 20, avgOrderValue1: 150000, conversionRate: 20,
-    staffCount: 4, turnoverRate: 20, customersPerStaff: 80, clv: 500000, lossPercentage: 35,
-    weeklyWarmLeads: 6, avgOrderValue3: 150000, followUpConversion: 15,
-    dailyConversations: 15, insightRate: 30, insightValue: 25000,
-    totalCustomers: 300, dormantPercent: 50, avgOrderValue5: 150000, purchaseFrequency: 2,
-    weeklyPromises: 4, avgTransactionValue: 150000, nonCompletionRate: 30,
+    monthlyMessages: 450, missRate: 20, avgOrderValue1: 150000, conversionRate: 20,
+    staffCount: 4, turnoverRate: 20, totalManagedCustomers: 320, totalCustomerSpend: 500000, lossPercentage: 35,
+    monthlyWarmLeads: 26, avgOrderValue3: 150000, followUpConversion: 15,
+    monthlyConversations: 450, insightRate: 30, insightValue: 25000,
+    totalCustomers: 300, dormantPercent: 50, avgOrderValue5: 150000, monthlyPurchaseFrequency: 0.17,
+    monthlyPromises: 17, avgTransactionValue: 150000, nonCompletionRate: 30,
     monthlyRevenue: 8000000, competitorComparisonRate: 25, switchingRiskRate: 12,
   },
   education: {
-    dailyMessages: 30, missRate: 25, avgOrderValue1: 200000, conversionRate: 15,
-    staffCount: 3, turnoverRate: 15, customersPerStaff: 100, clv: 600000, lossPercentage: 20,
-    weeklyWarmLeads: 10, avgOrderValue3: 200000, followUpConversion: 15,
-    dailyConversations: 30, insightRate: 15, insightValue: 15000,
-    totalCustomers: 400, dormantPercent: 35, avgOrderValue5: 200000, purchaseFrequency: 2,
-    weeklyPromises: 6, avgTransactionValue: 200000, nonCompletionRate: 25,
+    monthlyMessages: 900, missRate: 25, avgOrderValue1: 200000, conversionRate: 15,
+    staffCount: 3, turnoverRate: 15, totalManagedCustomers: 300, totalCustomerSpend: 600000, lossPercentage: 20,
+    monthlyWarmLeads: 43, avgOrderValue3: 200000, followUpConversion: 15,
+    monthlyConversations: 900, insightRate: 15, insightValue: 15000,
+    totalCustomers: 400, dormantPercent: 35, avgOrderValue5: 200000, monthlyPurchaseFrequency: 0.17,
+    monthlyPromises: 26, avgTransactionValue: 200000, nonCompletionRate: 25,
     monthlyRevenue: 6000000, competitorComparisonRate: 20, switchingRiskRate: 10,
   },
   agriculture: {
-    dailyMessages: 25, missRate: 35, avgOrderValue1: 50000, conversionRate: 20,
-    staffCount: 2, turnoverRate: 30, customersPerStaff: 150, clv: 200000, lossPercentage: 30,
-    weeklyWarmLeads: 8, avgOrderValue3: 50000, followUpConversion: 20,
-    dailyConversations: 25, insightRate: 15, insightValue: 8000,
-    totalCustomers: 350, dormantPercent: 40, avgOrderValue5: 50000, purchaseFrequency: 6,
-    weeklyPromises: 8, avgTransactionValue: 50000, nonCompletionRate: 30,
+    monthlyMessages: 750, missRate: 35, avgOrderValue1: 50000, conversionRate: 20,
+    staffCount: 2, turnoverRate: 30, totalManagedCustomers: 300, totalCustomerSpend: 200000, lossPercentage: 30,
+    monthlyWarmLeads: 34, avgOrderValue3: 50000, followUpConversion: 20,
+    monthlyConversations: 750, insightRate: 15, insightValue: 8000,
+    totalCustomers: 350, dormantPercent: 40, avgOrderValue5: 50000, monthlyPurchaseFrequency: 0.5,
+    monthlyPromises: 34, avgTransactionValue: 50000, nonCompletionRate: 30,
     monthlyRevenue: 4000000, competitorComparisonRate: 15, switchingRiskRate: 10,
   },
   manufacturing: {
-    dailyMessages: 20, missRate: 25, avgOrderValue1: 250000, conversionRate: 15,
-    staffCount: 4, turnoverRate: 20, customersPerStaff: 60, clv: 1000000, lossPercentage: 35,
-    weeklyWarmLeads: 5, avgOrderValue3: 250000, followUpConversion: 15,
-    dailyConversations: 20, insightRate: 25, insightValue: 30000,
-    totalCustomers: 250, dormantPercent: 45, avgOrderValue5: 250000, purchaseFrequency: 3,
-    weeklyPromises: 4, avgTransactionValue: 250000, nonCompletionRate: 30,
+    monthlyMessages: 600, missRate: 25, avgOrderValue1: 250000, conversionRate: 15,
+    staffCount: 4, turnoverRate: 20, totalManagedCustomers: 240, totalCustomerSpend: 1000000, lossPercentage: 35,
+    monthlyWarmLeads: 22, avgOrderValue3: 250000, followUpConversion: 15,
+    monthlyConversations: 600, insightRate: 25, insightValue: 30000,
+    totalCustomers: 250, dormantPercent: 45, avgOrderValue5: 250000, monthlyPurchaseFrequency: 0.25,
+    monthlyPromises: 17, avgTransactionValue: 250000, nonCompletionRate: 30,
     monthlyRevenue: 12000000, competitorComparisonRate: 20, switchingRiskRate: 12,
   },
   hospitality: {
-    dailyMessages: 50, missRate: 30, avgOrderValue1: 35000, conversionRate: 25,
-    staffCount: 5, turnoverRate: 35, customersPerStaff: 120, clv: 80000, lossPercentage: 30,
-    weeklyWarmLeads: 18, avgOrderValue3: 35000, followUpConversion: 20,
-    dailyConversations: 50, insightRate: 20, insightValue: 5000,
-    totalCustomers: 600, dormantPercent: 50, avgOrderValue5: 35000, purchaseFrequency: 4,
-    weeklyPromises: 12, avgTransactionValue: 35000, nonCompletionRate: 25,
+    monthlyMessages: 1500, missRate: 30, avgOrderValue1: 35000, conversionRate: 25,
+    staffCount: 5, turnoverRate: 35, totalManagedCustomers: 600, totalCustomerSpend: 80000, lossPercentage: 30,
+    monthlyWarmLeads: 77, avgOrderValue3: 35000, followUpConversion: 20,
+    monthlyConversations: 1500, insightRate: 20, insightValue: 5000,
+    totalCustomers: 600, dormantPercent: 50, avgOrderValue5: 35000, monthlyPurchaseFrequency: 0.33,
+    monthlyPromises: 52, avgTransactionValue: 35000, nonCompletionRate: 25,
     monthlyRevenue: 6000000, competitorComparisonRate: 25, switchingRiskRate: 15,
   },
 }
 
 const DEFAULT_INPUTS: LeakageInputs = {
-  dailyMessages: 30, missRate: 30, avgOrderValue1: 25000, conversionRate: 20,
-  staffCount: 3, turnoverRate: 25, customersPerStaff: 150, clv: 100000, lossPercentage: 30,
-  weeklyWarmLeads: 10, avgOrderValue3: 25000, followUpConversion: 20,
-  dailyConversations: 30, insightRate: 20, insightValue: 10000,
-  totalCustomers: 500, dormantPercent: 45, avgOrderValue5: 25000, purchaseFrequency: 4,
-  weeklyPromises: 8, avgTransactionValue: 25000, nonCompletionRate: 25,
+  monthlyMessages: 900, missRate: 30, avgOrderValue1: 25000, conversionRate: 20,
+  staffCount: 3, turnoverRate: 25, totalManagedCustomers: 450, totalCustomerSpend: 100000, lossPercentage: 30,
+  monthlyWarmLeads: 43, avgOrderValue3: 25000, followUpConversion: 20,
+  monthlyConversations: 900, insightRate: 20, insightValue: 10000,
+  totalCustomers: 500, dormantPercent: 45, avgOrderValue5: 25000, monthlyPurchaseFrequency: 0.33,
+  monthlyPromises: 34, avgTransactionValue: 25000, nonCompletionRate: 25,
   monthlyRevenue: 5000000, competitorComparisonRate: 20, switchingRiskRate: 10,
 }
 
@@ -159,88 +159,88 @@ const LEAKAGE_TYPES = [
     id: 1,
     title: "Response Leakage",
     subtitle: "Messages that go unanswered or answered too late",
-    icon: "⏱",
+    icon: "\u23F1",
     description: "When a customer sends an inquiry and your team takes hours to respond, that customer has likely already bought from whoever replied first.",
     fields: [
-      { key: "dailyMessages", label: "Average daily incoming messages", type: "number" as const, suffix: "messages", help: "How many WhatsApp messages does your business receive per day?" },
-      { key: "missRate", label: "Estimated miss/late response rate", type: "percent" as const, help: "What percentage of messages go unanswered or get a late reply?" },
-      { key: "avgOrderValue1", label: "Average order value", type: "naira" as const, help: "How much does a typical customer spend per transaction?" },
-      { key: "conversionRate", label: "Conversion rate of timely responses", type: "percent" as const, help: "What percentage of timely responses result in a sale?" },
+      { key: "monthlyMessages", label: "How many WhatsApp messages does your business get in a month?", type: "number" as const, suffix: "messages", help: "Count all incoming customer messages across all your WhatsApp lines for a typical month." },
+      { key: "missRate", label: "Out of 100 messages, how many do you miss or reply late?", type: "percent" as const, help: "Think about messages that go unanswered for hours, or ones your team never sees at all." },
+      { key: "avgOrderValue1", label: "How much does a typical customer spend per order?", type: "naira" as const, help: "Your average sale amount \u2014 what a customer typically pays when they buy from you." },
+      { key: "conversionRate", label: "Out of 100 quick replies, how many turn into a sale?", type: "percent" as const, help: "When your team replies fast, what percentage of those conversations end with the customer buying?" },
     ],
   },
   {
     id: 2,
     title: "Knowledge Leakage",
     subtitle: "Customer relationships that walk out the door",
-    icon: "🧠",
+    icon: "\uD83E\uDDE0",
     description: "When staff handle customers on personal WhatsApp, every relationship lives on their phone. When they leave, those relationships leave with them.",
     fields: [
-      { key: "staffCount", label: "Number of staff handling WhatsApp", type: "number" as const, suffix: "staff", help: "How many team members use WhatsApp for customer communication?" },
-      { key: "turnoverRate", label: "Annual staff turnover rate", type: "percent" as const, help: "What percentage of your WhatsApp-handling staff leave each year?" },
-      { key: "customersPerStaff", label: "Average customers per staff member", type: "number" as const, suffix: "customers", help: "How many customer relationships does each staff member manage?" },
-      { key: "clv", label: "Customer Lifetime Value (CLV)", type: "naira" as const, help: "How much does a customer spend with you over their entire relationship?" },
-      { key: "lossPercentage", label: "Percentage of customers lost when staff leave", type: "percent" as const, help: "What percentage of a departing staff member\'s customers do you lose?" },
+      { key: "staffCount", label: "How many of your staff use WhatsApp to talk to customers?", type: "number" as const, suffix: "staff", help: "Count everyone who chats with customers on WhatsApp \u2014 sales, support, delivery, anyone." },
+      { key: "turnoverRate", label: "Out of your WhatsApp staff, what percentage leave in a typical year?", type: "percent" as const, help: "Think about the last 12 months \u2014 how many of these staff resigned, were let go, or moved on?" },
+      { key: "totalManagedCustomers", label: "How many customers do your staff manage on WhatsApp in total?", type: "number" as const, suffix: "customers", help: "The total number of customer relationships your team handles through WhatsApp across all staff." },
+      { key: "totalCustomerSpend", label: "Over their whole relationship with you, how much does one customer spend in total?", type: "naira" as const, help: "Add up everything a typical customer pays you from their first purchase to their last. If unsure, multiply your average order by how many times they buy." },
+      { key: "lossPercentage", label: "When a staff member leaves, out of 100 of their customers, how many stop buying from you?", type: "percent" as const, help: "After a staff member leaves, how many of their customers do you never hear from again?" },
     ],
   },
   {
     id: 3,
     title: "Follow-Up Leakage",
     subtitle: "Interested customers who slip through the cracks",
-    icon: "🔄",
+    icon: "\uD83D\uDD04",
     description: "A customer says \"Let me think about it.\" Without systematic follow-up, these warm leads go cold and buy elsewhere.",
     fields: [
-      { key: "weeklyWarmLeads", label: "Weekly \"I\'ll think about it\" responses", type: "number" as const, suffix: "leads/week", help: "How many potential customers express interest but don\'t commit each week?" },
-      { key: "avgOrderValue3", label: "Average order value", type: "naira" as const, help: "How much does a typical customer spend per transaction?" },
-      { key: "followUpConversion", label: "Percentage that would convert with follow-up", type: "percent" as const, help: "What percentage of warm leads would buy if you followed up systematically?" },
+      { key: "monthlyWarmLeads", label: "How many times per month does a customer say \"Let me think about it\" or \"I\u2019ll get back to you\"?", type: "number" as const, suffix: "leads/month", help: "Count all the almost-sales \u2014 customers who showed interest but didn\u2019t commit on the spot." },
+      { key: "avgOrderValue3", label: "How much does a typical customer spend per order?", type: "naira" as const, help: "Your average sale amount \u2014 what a customer typically pays when they buy from you." },
+      { key: "followUpConversion", label: "Out of 100 \"thinking about it\" customers, how many would buy if you followed up?", type: "percent" as const, help: "If you sent a friendly reminder or follow-up message, how many of these would actually complete the purchase?" },
     ],
   },
   {
     id: 4,
     title: "Data Leakage",
     subtitle: "Business intelligence you generate but never capture",
-    icon: "📊",
+    icon: "\uD83D\uDCCA",
     description: "Every WhatsApp conversation contains valuable data about what customers want. Without a system to capture it, you make decisions based on gut feeling.",
     fields: [
-      { key: "dailyConversations", label: "Daily WhatsApp conversations", type: "number" as const, suffix: "conversations", help: "How many customer conversations happen on WhatsApp each day?" },
-      { key: "insightRate", label: "Percentage with actionable insights", type: "percent" as const, help: "What percentage of conversations contain useful business intelligence?" },
-      { key: "insightValue", label: "Estimated value of each insight acted upon", type: "naira" as const, help: "How much is each actionable insight worth if you acted on it?" },
+      { key: "monthlyConversations", label: "How many WhatsApp conversations does your business have in a month?", type: "number" as const, suffix: "conversations", help: "Total customer chats across all your WhatsApp lines in a typical month." },
+      { key: "insightRate", label: "Out of 100 conversations, how many contain useful information you could act on?", type: "percent" as const, help: "Think about chats where customers mention what they want, complain about something, or ask for products you don\u2019t stock yet." },
+      { key: "insightValue", label: "If you acted on that useful information, how much could each one be worth?", type: "naira" as const, help: "For example, if a customer tells you they want a product you don\u2019t carry \u2014 how much could stocking it earn you?" },
     ],
   },
   {
     id: 5,
     title: "Dormant Customer Leakage",
     subtitle: "Existing customers who have stopped buying",
-    icon: "💤",
+    icon: "\uD83D\uDCA4",
     description: "Your most valuable asset is your existing customer database. Most Nigerian businesses have never systematically contacted customers who stopped buying.",
     fields: [
-      { key: "totalCustomers", label: "Total customer database size", type: "number" as const, suffix: "customers", help: "How many customers have ever bought from you?" },
-      { key: "dormantPercent", label: "Estimated dormant percentage", type: "percent" as const, help: "What percentage of your customers have not purchased in 6+ months?" },
-      { key: "avgOrderValue5", label: "Average order value", type: "naira" as const, help: "How much does a typical customer spend per transaction?" },
-      { key: "purchaseFrequency", label: "Purchase frequency (times per year)", type: "number" as const, suffix: "times/year", help: "How often does a typical customer buy from you per year?" },
+      { key: "totalCustomers", label: "How many customers have ever bought from you?", type: "number" as const, suffix: "customers", help: "Your total customer count \u2014 everyone who has ever made a purchase, whether recently or long ago." },
+      { key: "dormantPercent", label: "Out of 100 past customers, how many have not bought anything in 6 months or more?", type: "percent" as const, help: "Think about customers who used to buy but have gone quiet. What percentage of your total customers is that?" },
+      { key: "avgOrderValue5", label: "How much does a typical customer spend per order?", type: "naira" as const, help: "Your average sale amount \u2014 what a customer typically pays when they buy from you." },
+      { key: "monthlyPurchaseFrequency", label: "How many times does a typical active customer buy from you per month?", type: "number" as const, suffix: "times/month", help: "If they buy once a week, that\u2019s about 4. If they buy once every 3 months, that\u2019s about 0.33. Just estimate." },
     ],
   },
   {
     id: 6,
     title: "Payment Leakage",
-    subtitle: "\"I\'ll transfer later\" and other revenue that disappears",
-    icon: "💸",
-    description: "In Nigeria\'s cash-and-transfer economy, the gap between \"I want to buy\" and \"I have paid\" is where significant revenue disappears.",
+    subtitle: "\"I\u2019ll transfer later\" and other revenue that disappears",
+    icon: "\uD83D\uDCB8",
+    description: "In Nigeria\u2019s cash-and-transfer economy, the gap between \"I want to buy\" and \"I have paid\" is where significant revenue disappears.",
     fields: [
-      { key: "weeklyPromises", label: "Weekly \"I\'ll transfer later\" promises", type: "number" as const, suffix: "promises/week", help: "How many customers commit to buying but don\'t pay immediately each week?" },
-      { key: "avgTransactionValue", label: "Average transaction value", type: "naira" as const, help: "What is the average value of these pending transactions?" },
-      { key: "nonCompletionRate", label: "Percentage that never complete payment", type: "percent" as const, help: "What percentage of these promises never result in actual payment?" },
+      { key: "monthlyPromises", label: "How many times per month does a customer say \"I\u2019ll transfer later\" but doesn\u2019t pay?", type: "number" as const, suffix: "promises/month", help: "Count all the times a customer commits to paying but you end up chasing them or they never pay." },
+      { key: "avgTransactionValue", label: "What is the typical amount for these unpaid promises?", type: "naira" as const, help: "The average amount customers promise to transfer but don\u2019t follow through on." },
+      { key: "nonCompletionRate", label: "Out of 100 \"I\u2019ll transfer later\" promises, how many never actually pay?", type: "percent" as const, help: "What percentage of these payment promises end up as lost sales?" },
     ],
   },
   {
     id: 7,
     title: "Intelligence Leakage",
     subtitle: "Competitive and market intelligence you are missing",
-    icon: "🔍",
+    icon: "\uD83D\uDD0D",
     description: "Your WhatsApp conversations contain competitor intelligence that most businesses never extract. When customers mention competitors, that information has strategic value.",
     fields: [
-      { key: "monthlyRevenue", label: "Monthly revenue", type: "naira" as const, help: "What is your approximate monthly revenue?" },
-      { key: "competitorComparisonRate", label: "Percentage of customers comparing competitors", type: "percent" as const, help: "What percentage of your customers mention or compare you with competitors?" },
-      { key: "switchingRiskRate", label: "Revenue at risk from competitive switching", type: "percent" as const, help: "What percentage of at-risk revenue could you lose to competitors?" },
+      { key: "monthlyRevenue", label: "What is your approximate monthly revenue?", type: "naira" as const, help: "A rough estimate of how much your business brings in each month. It doesn\u2019t need to be exact." },
+      { key: "competitorComparisonRate", label: "Out of 100 customers, how many mention or compare you with a competitor?", type: "percent" as const, help: "Think about how often customers say things like \"Brand X charges less\" or \"I saw this at another shop.\"" },
+      { key: "switchingRiskRate", label: "Out of those comparing, how many might actually switch to a competitor?", type: "percent" as const, help: "Of the customers who mention competitors, what percentage do you think could actually leave you for them?" },
     ],
   },
 ]
@@ -258,34 +258,27 @@ function formatNaira(amount: number): string {
 }
 
 function calculateLeakages(inputs: LeakageInputs): LeakageResult[] {
-  // Type 1: Response Leakage
-  // Formula: Daily messages x Miss rate x Order value x Conversion rate x 30 days
-  const response_monthly = inputs.dailyMessages * (inputs.missRate / 100) * inputs.avgOrderValue1 * (inputs.conversionRate / 100) * 30
+  // Type 1: Response Leakage (all inputs are monthly)
+  const response_monthly = inputs.monthlyMessages * (inputs.missRate / 100) * inputs.avgOrderValue1 * (inputs.conversionRate / 100)
 
-  // Type 2: Knowledge Leakage
-  // Formula: Staff x Turnover rate x Customers per staff x CLV x Loss percentage
-  const knowledge_annual = inputs.staffCount * (inputs.turnoverRate / 100) * inputs.customersPerStaff * inputs.clv * (inputs.lossPercentage / 100)
+  // Type 2: Knowledge Leakage (turnoverRate is annual %, output is monthly)
+  const customersPerStaff = inputs.totalManagedCustomers / Math.max(inputs.staffCount, 1)
+  const knowledge_annual = inputs.staffCount * (inputs.turnoverRate / 100) * customersPerStaff * inputs.totalCustomerSpend * (inputs.lossPercentage / 100)
   const knowledge_monthly = knowledge_annual / 12
 
-  // Type 3: Follow-Up Leakage
-  // Formula: Weekly warm leads x 4.3 weeks x Order value x Follow-up conversion rate
-  const followup_monthly = inputs.weeklyWarmLeads * 4.3 * inputs.avgOrderValue3 * (inputs.followUpConversion / 100)
+  // Type 3: Follow-Up Leakage (monthly inputs)
+  const followup_monthly = inputs.monthlyWarmLeads * inputs.avgOrderValue3 * (inputs.followUpConversion / 100)
 
-  // Type 4: Data Leakage
-  // Formula: Daily conversations x Insight rate x Insight value x 30 days
-  const data_monthly = inputs.dailyConversations * (inputs.insightRate / 100) * inputs.insightValue * 30
+  // Type 4: Data Leakage (monthly inputs)
+  const data_monthly = inputs.monthlyConversations * (inputs.insightRate / 100) * inputs.insightValue
 
-  // Type 5: Dormant Customer Leakage
-  // Formula: Total customers x Dormant % x Order value x Frequency x 15% reactivation rate
-  const dormant_annual = inputs.totalCustomers * (inputs.dormantPercent / 100) * inputs.avgOrderValue5 * inputs.purchaseFrequency * REACTIVATION_RATE
-  const dormant_monthly = dormant_annual / 12
+  // Type 5: Dormant Customer Leakage (monthly purchase frequency)
+  const dormant_monthly = inputs.totalCustomers * (inputs.dormantPercent / 100) * inputs.avgOrderValue5 * inputs.monthlyPurchaseFrequency * REACTIVATION_RATE
 
-  // Type 6: Payment Leakage
-  // Formula: Weekly promises x 4.3 weeks x Transaction value x Non-completion rate
-  const payment_monthly = inputs.weeklyPromises * 4.3 * inputs.avgTransactionValue * (inputs.nonCompletionRate / 100)
+  // Type 6: Payment Leakage (monthly inputs)
+  const payment_monthly = inputs.monthlyPromises * inputs.avgTransactionValue * (inputs.nonCompletionRate / 100)
 
-  // Type 7: Intelligence Leakage
-  // Formula: Monthly revenue x Competitor comparison rate x Switching risk rate
+  // Type 7: Intelligence Leakage (already monthly)
   const intelligence_monthly = inputs.monthlyRevenue * (inputs.competitorComparisonRate / 100) * (inputs.switchingRiskRate / 100)
 
   return [
@@ -293,7 +286,7 @@ function calculateLeakages(inputs: LeakageInputs): LeakageResult[] {
     { label: "Knowledge Leakage", monthly: Math.round(knowledge_monthly), annual: Math.round(knowledge_annual) },
     { label: "Follow-Up Leakage", monthly: Math.round(followup_monthly), annual: Math.round(followup_monthly * 12) },
     { label: "Data Leakage", monthly: Math.round(data_monthly), annual: Math.round(data_monthly * 12) },
-    { label: "Dormant Customer Leakage", monthly: Math.round(dormant_monthly), annual: Math.round(dormant_annual) },
+    { label: "Dormant Customer Leakage", monthly: Math.round(dormant_monthly), annual: Math.round(dormant_monthly * 12) },
     { label: "Payment Leakage", monthly: Math.round(payment_monthly), annual: Math.round(payment_monthly * 12) },
     { label: "Intelligence Leakage", monthly: Math.round(intelligence_monthly), annual: Math.round(intelligence_monthly * 12) },
   ]
@@ -414,7 +407,7 @@ export default function AuditPage() {
         <label className="block text-sm font-semibold text-neutral-700">{field.label}</label>
         <div className="relative">
           {field.type === "naira" && (
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 font-medium">₦</span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 font-medium">{"\u20A6"}</span>
           )}
           {field.type === "percent" ? (
             <div>
@@ -440,7 +433,7 @@ export default function AuditPage() {
               onChange={(e) => handleInputChange(field.key, e.target.value)}
               className={`w-full px-4 py-3 rounded-xl border border-neutral-200 bg-white text-neutral-800 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition-all ${field.type === "naira" ? "pl-10" : ""}`}
               min={0}
-              step={field.type === "naira" ? 1000 : 1}
+              step={field.type === "naira" ? 1000 : field.key === "monthlyPurchaseFrequency" ? 0.01 : 1}
             />
           )}
         </div>
@@ -457,7 +450,17 @@ export default function AuditPage() {
           <div className="text-center">
             <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
               This audit examines 7 areas where Nigerian businesses lose revenue through unmanaged WhatsApp operations.
-              It takes about 3 minutes. Your numbers stay private — we use them only to calculate your results.
+              It takes about 3 minutes. Your numbers stay private \u2014 we use them only to calculate your results.
+            </p>
+          </div>
+          {/* Estimates Disclaimer */}
+          <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 max-w-2xl mx-auto">
+            <p className="text-sm text-blue-800 leading-relaxed">
+              <span className="text-lg mr-2">{"\uD83D\uDCA1"}</span>
+              <strong>Quick note:</strong> The numbers you enter here are just estimates \u2014 they don\u2019t need to be exact.
+              We use them to identify patterns in how your WhatsApp operations affect your revenue.
+              Think of it as a rough health check, not an accounting exercise.
+              Better estimates give better results, but close enough is good enough.
             </p>
           </div>
           <div>
@@ -489,13 +492,13 @@ export default function AuditPage() {
             </div>
             {selectedIndustry && selectedIndustry !== "custom" && (
               <p className="mt-3 text-sm text-green-600 font-medium">
-                ✓ Industry estimates loaded for {selectedIndustry.charAt(0).toUpperCase() + selectedIndustry.slice(1).replace("-", " ")}. You can adjust any number as you go.
+                {"\u2713"} Industry estimates loaded for {selectedIndustry.charAt(0).toUpperCase() + selectedIndustry.slice(1).replace("-", " ")}. You can adjust any number as you go.
               </p>
             )}
             {selectedIndustry === "custom" && (
               <div className="mt-3 space-y-2">
                 <p className="text-sm text-primary-600 font-medium">
-                  ✓ Default estimates loaded. Enter your industry below and adjust the numbers to match your business.
+                  {"\u2713"} Default estimates loaded. Enter your industry below and adjust the numbers to match your business.
                 </p>
                 <input
                   type="text"
@@ -512,7 +515,7 @@ export default function AuditPage() {
               onClick={() => setStep(1)}
               className="btn-gold text-base px-10 py-4 rounded-full font-semibold"
             >
-              Start Your Audit →
+              Start Your Audit {"\u2192"}
             </button>
           </div>
         </div>
@@ -546,13 +549,13 @@ export default function AuditPage() {
               onClick={() => setStep(step - 1)}
               className="px-6 py-3 rounded-full text-sm font-semibold text-neutral-600 border border-neutral-200 hover:bg-neutral-50 transition-all"
             >
-              ← Back
+              {"\u2190"} Back
             </button>
             <button
               onClick={() => setStep(step + 1)}
               className="btn-gold text-sm px-8 py-3 rounded-full font-semibold"
             >
-              {step === 7 ? "See My Results →" : "Next →"}
+              {step === 7 ? "See My Results \u2192" : "Next \u2192"}
             </button>
           </div>
         </div>
@@ -618,13 +621,13 @@ export default function AuditPage() {
               onClick={() => setStep(7)}
               className="px-6 py-3 rounded-full text-sm font-semibold text-neutral-600 border border-neutral-200 hover:bg-neutral-50 transition-all"
             >
-              ← Back
+              {"\u2190"} Back
             </button>
             <button
               onClick={handleSubmitLead}
               className="btn-gold text-base px-8 py-4 rounded-full font-semibold"
             >
-              Show My Results →
+              Show My Results {"\u2192"}
             </button>
           </div>
           <p className="text-xs text-neutral-400 text-center max-w-md mx-auto">
@@ -764,8 +767,8 @@ export default function AuditPage() {
               Book a free Business Technology Review with Marketing Effect. In 45 minutes, we will verify these numbers against your actual business data and show you a customized recovery plan.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link href="/book" className="btn-gold text-base px-8 py-4">
-                Book Your Free Business Technology Review
+              <Link href="/getting-started" className="btn-gold text-base px-8 py-4">
+                Book Your FREE Business Technology Review
               </Link>
               <Link href="/how-we-work" className="btn-outline">
                 See How We Work
@@ -803,7 +806,7 @@ export default function AuditPage() {
           </h1>
           <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-2xl mx-auto">
             Most Nigerian businesses lose millions through unmanaged WhatsApp operations without knowing it.
-            This 3-minute audit reveals exactly where your revenue is leaking — and how much.
+            This 3-minute audit reveals exactly where your revenue is leaking \u2014 and how much.
           </p>
         </div>
       </section>
@@ -814,7 +817,7 @@ export default function AuditPage() {
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-3">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-medium text-neutral-500">
-                {step <= 7 ? `Step ${step} of 7 — ${LEAKAGE_TYPES[step - 1].title}` : "Almost done!"}
+                {step <= 7 ? `Step ${step} of 7 \u2014 ${LEAKAGE_TYPES[step - 1].title}` : "Almost done!"}
               </span>
               <span className="text-xs font-medium text-primary-600">{progressPercent}%</span>
             </div>
