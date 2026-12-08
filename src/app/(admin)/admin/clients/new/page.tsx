@@ -140,7 +140,7 @@ export default function NewClientWizardPage() {
       case 0:
         return !!(form.businessName && form.ownerName && form.ownerEmail && form.industry)
       case 1:
-        return !!(form.subscriptionTier && form.packageKey !== undefined && form.cacStatus)
+        return !!((form.subscriptionTier || form.packageKey) && form.cacStatus)
       case 2:
         return true // Bundle is optional
       case 3:
@@ -345,7 +345,7 @@ export default function NewClientWizardPage() {
                   <Crown className="h-5 w-5 text-amber-400" />
                   Subscription Tier
                 </CardTitle>
-                <CardDescription>Select the subscription tier for this client <span className="text-red-400">*Required</span></CardDescription>
+                <CardDescription>Select a subscription tier, a package, or both</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -374,8 +374,8 @@ export default function NewClientWizardPage() {
                     )
                   })}
                 </div>
-                {!form.subscriptionTier && (form.cacStatus || form.packageKey) && (
-                  <p className="mt-2 text-sm text-amber-400">⚠ Please select a subscription tier to continue</p>
+                {!form.subscriptionTier && !form.packageKey && form.cacStatus && (
+                  <p className="mt-2 text-sm text-amber-400">⚠ Please select a subscription tier or a package to continue</p>
                 )}
               </CardContent>
             </Card>
@@ -657,7 +657,7 @@ export default function NewClientWizardPage() {
               <div className="flex items-center gap-3">
                 {step === 1 && !canProceed() && (
                   <span className="text-xs text-muted-foreground">
-                    {!form.subscriptionTier ? 'Select a tier' : !form.cacStatus ? 'Select CAC status' : ''}
+                    {!(form.subscriptionTier || form.packageKey) ? 'Select a tier or package' : !form.cacStatus ? 'Select CAC status' : ''}
                   </span>
                 )}
                 <Button

@@ -16,7 +16,7 @@ export interface ProvisionClientParams {
   ownerPhone?: string
   industry: string
   businessSize?: string
-  subscriptionTier: SubscriptionTier
+  subscriptionTier?: SubscriptionTier
   packageKey?: PackageKey
   industryBundleId?: string
   cacStatus: 'provided' | 'alternative_docs' | 'm4e_provisioned'
@@ -304,7 +304,7 @@ export async function provisionClient(
       .update({
         name: params.businessName,
         business_name: params.businessName,
-        subscription_tier: params.subscriptionTier,
+        subscription_tier: params.subscriptionTier || 'free',
         subscription_status: 'active',
         industry: params.industry,
         business_size: params.businessSize || null,
@@ -398,7 +398,7 @@ export async function provisionClient(
       details: {
         business_name: params.businessName,
         owner_email: params.ownerEmail,
-        subscription_tier: params.subscriptionTier,
+        subscription_tier: params.subscriptionTier || 'free',
         package_key: params.packageKey || null,
         industry: params.industry,
         cac_status: params.cacStatus,

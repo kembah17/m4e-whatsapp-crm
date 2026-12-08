@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
 
     // Validate required fields
-    const required = ['businessName', 'ownerName', 'ownerEmail', 'industry', 'subscriptionTier', 'cacStatus']
+    const required = ['businessName', 'ownerName', 'ownerEmail', 'industry', 'cacStatus']
     for (const field of required) {
       if (!body[field]) {
         return NextResponse.json({ error: `Missing required field: ${field}` }, { status: 400 })
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       ownerPhone: body.ownerPhone || undefined,
       industry: body.industry,
       businessSize: body.businessSize || undefined,
-      subscriptionTier: body.subscriptionTier as SubscriptionTier,
+      subscriptionTier: (body.subscriptionTier || undefined) as SubscriptionTier | undefined,
       packageKey: body.packageKey as PackageKey | undefined,
       industryBundleId: body.industryBundleId || undefined,
       cacStatus: body.cacStatus,
