@@ -178,6 +178,20 @@ export async function DELETE(
       return NextResponse.json({ error: 'Client not found' }, { status: 404 })
     }
 
+    // SAFETY GUARD: Prevent deletion of super_admin or agency owner accounts
+    const { data: ownerCheck } = await admin
+      .from('profiles')
+      .select('user_id, is_super_admin, account_role')
+      .eq('account_id', id)
+      .maybeSingle()
+
+    if (ownerCheck?.is_super_admin) {
+      return NextResponse.json(
+        { error: 'Cannot delete the agency owner account. This account has super admin privileges and is required for platform operation.' },
+        { status: 403 }
+      )
+    }
+
     // Get the owner profile to find the auth user ID
     const { data: ownerProfile } = await admin
       .from('profiles')
