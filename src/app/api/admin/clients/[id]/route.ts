@@ -154,3 +154,97 @@ export async function PUT(
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
+
+
+export async function DELETE(
+  _req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const auth = await verifySuperAdmin()
+    if (auth instanceof NextResponse) return auth
+
+    const { id } = await params
+    const admin = supabaseAdmin()
+
+    // Verify the account exists
+    const { data: account, error: accountErr } = await admin
+      .from('accounts')
+      .select('id, name, business_name')
+      .eq('id', id)
+      .maybeSingle()
+
+    if (accountErr || !account) {
+      return NextResponse.json({ error: 'Client not found' }, { status: 404 })
+    }
+
+    // Get the owner profile to find the auth user ID
+    const { data: ownerProfile } = await admin
+      .from('profiles')
+      .select('user_id')
+      .eq('account_id', id)
+      .eq('account_role', 'owner')
+      .maybeSingle()
+
+    // Delete related records that may not have ON DELETE CASCADE
+    // Order matters: delete dependent records first
+    const tablesToClean = [
+      'client_onboarding_tasks',
+      'client_provisioning_log',
+      'contact_consents',
+      'package_campaign_schedule',
+      'package_milestones',
+      'campaign_triggers',
+      'campaigns',
+    ]
+
+    for (const table of tablesToClean) {
+      const { error } = await admin
+        .from(table)
+        .delete()
+        .eq('account_id', id)
+      if (error) {
+        console.warn(`[admin/clients/[id]] DELETE: Failed to clean ${table}:`, error.message)
+        // Continue - table might not exist or have no matching rows
+      }
+    }
+
+    // Delete the account record (cascades to contacts, whatsapp_config, profiles, etc.)
+    const { error: deleteErr } = await admin
+      .from('accounts')
+      .delete()
+      .eq('id', id)
+
+    if (deleteErr) {
+      console.error('[admin/clients/[id]] DELETE: Failed to delete account:', deleteErr)
+      return NextResponse.json(
+        { error: `Failed to delete account: ${deleteErr.message}` },
+        { status: 500 }
+      )
+    }
+
+    // Delete the auth user if we found one
+    if (ownerProfile?.user_id) {
+      const { error: authErr } = await admin.auth.admin.deleteUser(
+        ownerProfile.user_id
+      )
+      if (authErr) {
+        console.warn('[admin/clients/[id]] DELETE: Failed to delete auth user:', authErr.message)
+        // Don't fail the request - account data is already deleted
+      }
+    }
+
+    // Log the deletion (to server logs since the provisioning log table rows are deleted)
+    console.log(
+      `[admin/clients/[id]] DELETE: Client "${account.business_name || account.name}" (${id}) deleted by super admin ${auth.userId}`
+    )
+
+    return NextResponse.json({
+      success: true,
+      message: `Client "${account.business_name || account.name}" and all associated data permanently deleted`,
+    })
+  } catch (err) {
+    console.error('[admin/clients/[id]] DELETE error:', err)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}

@@ -10,6 +10,17 @@ import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { toast } from 'sonner'
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import {
   Building2,
   User,
   Mail,
@@ -31,6 +42,7 @@ import {
   SkipForward,
   Play,
   RotateCcw,
+  Trash2,
 } from 'lucide-react'
 
 interface ClientDetail {
@@ -110,6 +122,7 @@ export default function ClientDetailPage() {
   const [activeTab, setActiveTab] = useState(initialTab)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [deleting, setDeleting] = useState(false)
   const [client, setClient] = useState<ClientDetail | null>(null)
   const [tasks, setTasks] = useState<OnboardingTask[]>([])
   const [logs, setLogs] = useState<LogEntry[]>([])
@@ -193,6 +206,26 @@ export default function ClientDetailPage() {
     }
   }
 
+  const deleteClient = async () => {
+    setDeleting(true)
+    try {
+      const res = await fetch(`/api/admin/clients/${clientId}`, {
+        method: 'DELETE',
+      })
+      if (!res.ok) {
+        const data = await res.json()
+        throw new Error(data.error || 'Failed to delete client')
+      }
+      toast.success('Client permanently deleted')
+      router.push('/admin/clients')
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to delete client')
+      console.error(err)
+    } finally {
+      setDeleting(false)
+    }
+  }
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
@@ -239,12 +272,52 @@ export default function ClientDetailPage() {
                 )}
               </div>
             </div>
-            <div className="text-right">
-              <p className="text-sm text-muted-foreground">Onboarding</p>
-              <div className="flex items-center gap-2">
-                <Progress value={client.onboarding_progress} className="h-2 w-24" />
-                <span className="text-sm font-medium text-foreground">{client.onboarding_progress}%</span>
+            <div className="flex items-center gap-4">
+              <div className="text-right">
+                <p className="text-sm text-muted-foreground">Onboarding</p>
+                <div className="flex items-center gap-2">
+                  <Progress value={client.onboarding_progress} className="h-2 w-24" />
+                  <span className="text-sm font-medium text-foreground">{client.onboarding_progress}%</span>
+                </div>
               </div>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="border-red-500/30 text-red-500 hover:bg-red-500/10 hover:text-red-400"
+                    disabled={deleting}
+                    title="Delete client"
+                  >
+                    {deleting ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Trash2 className="h-4 w-4" />
+                    )}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent className="bg-card border-border">
+                  <AlertDialogHeader>
+                    <AlertDialogTitle className="text-foreground">Delete Client Permanently</AlertDialogTitle>
+                    <AlertDialogDescription className="text-muted-foreground">
+                      Are you sure you want to permanently delete <strong className="text-foreground">{client.business_name || client.name}</strong> and all their data? This includes contacts, conversations, campaigns, WhatsApp configuration, and all associated records. <strong>This cannot be undone.</strong>
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel className="border-border">Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={deleteClient}
+                      className="bg-red-600 text-white hover:bg-red-700"
+                    >
+                      {deleting ? (
+                        <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Deleting...</>
+                      ) : (
+                        <><Trash2 className="mr-2 h-4 w-4" /> Delete Permanently</>
+                      )}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             </div>
           </div>
         </div>

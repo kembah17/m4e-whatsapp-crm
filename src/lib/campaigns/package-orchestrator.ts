@@ -87,8 +87,8 @@ interface CampaignTemplateRow {
 // These are used when milestone_template parsing does not yield a clear week
 
 const PKG1_WEEK_MAP: Record<string, number> = {
-  'win_back': 4,
-  'reactivation_sequence': 4,
+  'win_back': 5,
+  'reactivation_sequence': 5,
   'review_collection': 4,
   'birthday_campaign': 6,
   'referral_program': 7,
