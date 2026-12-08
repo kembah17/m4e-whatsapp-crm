@@ -60,7 +60,7 @@ export interface FlowTemplate {
   name: string;
   description: string;
   /** Used by the gallery to surface a relevant icon. lucide-react name. */
-  icon: "MessageSquare" | "HelpCircle" | "UserPlus" | "Home" | "UtensilsCrossed" | "Hotel" | "Calendar" | "Truck" | "CreditCard" | "AlertCircle" | "PartyPopper" | "Key" | "GraduationCap";
+  icon: "MessageSquare" | "HelpCircle" | "UserPlus" | "Home" | "UtensilsCrossed" | "Hotel" | "Calendar" | "Truck" | "CreditCard" | "AlertCircle" | "PartyPopper" | "Key" | "GraduationCap" | "ClipboardList" | "FileCheck" | "BarChart3" | "ThumbsUp" | "Share2";
   trigger_type: "keyword" | "first_inbound_message" | "manual";
   trigger_config: KeywordTriggerConfig | Record<string, unknown>;
   entry_node_id: string;
@@ -1448,6 +1448,630 @@ const ADMISSION_ENQUIRY_FLOW: FlowTemplate = {
   ],
 };
 
+
+// ============================================================
+// 19. Client intake — marketing agency
+// ============================================================
+const CLIENT_INTAKE: FlowTemplate = {
+  slug: "client_intake",
+  name: "Client Intake",
+  description:
+    "Collect business information from new marketing agency prospects: business name, industry, current WhatsApp usage, customer volume, and main challenges.",
+  icon: "ClipboardList",
+  trigger_type: "keyword",
+  trigger_config: { keywords: ["audit", "interested", "marketing", "grow", "help"], match_type: "contains" },
+  entry_node_id: "start",
+  nodes: [
+    {
+      node_key: "start",
+      node_type: "start",
+      config: { next_node_key: "greeting" },
+    },
+    {
+      node_key: "greeting",
+      node_type: "send_message",
+      config: {
+        text: "Welcome! \uD83D\uDE80 Thank you for your interest in growing your business with WhatsApp marketing. Let me collect a few details so we can prepare your free Business Technology Review.",
+        next_node_key: "ask_business_name",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "ask_business_name",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "What is your business name?",
+        var_key: "business_name",
+        next_node_key: "ask_industry",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "ask_industry",
+      node_type: "send_list",
+      config: {
+        text: "What industry is {{vars.business_name}} in?",
+        button_label: "Select industry",
+        sections: [
+          {
+            title: "Industries",
+            rows: [
+              { reply_id: "retail", title: "Retail / E-commerce", next_node_key: "ask_whatsapp_usage" },
+              { reply_id: "real_estate", title: "Real Estate", next_node_key: "ask_whatsapp_usage" },
+              { reply_id: "restaurant", title: "Restaurant / Food", next_node_key: "ask_whatsapp_usage" },
+              { reply_id: "professional", title: "Professional Services", next_node_key: "ask_whatsapp_usage" },
+              { reply_id: "healthcare", title: "Healthcare", next_node_key: "ask_whatsapp_usage" },
+              { reply_id: "education", title: "Education", next_node_key: "ask_whatsapp_usage" },
+              { reply_id: "other", title: "Other", next_node_key: "ask_whatsapp_usage" },
+            ],
+          },
+        ],
+      } as SendListNodeConfig,
+    },
+    {
+      node_key: "ask_whatsapp_usage",
+      node_type: "send_buttons",
+      config: {
+        text: "How does {{vars.business_name}} currently use WhatsApp for business?",
+        footer_text: "Select the closest match",
+        buttons: [
+          { reply_id: "personal", title: "Personal WhatsApp", next_node_key: "ask_customers" },
+          { reply_id: "business_app", title: "WhatsApp Business App", next_node_key: "ask_customers" },
+          { reply_id: "not_using", title: "Not using WhatsApp", next_node_key: "ask_customers" },
+        ],
+      } as SendButtonsNodeConfig,
+    },
+    {
+      node_key: "ask_customers",
+      node_type: "send_buttons",
+      config: {
+        text: "Approximately how many customers does {{vars.business_name}} interact with monthly?",
+        footer_text: "Select range",
+        buttons: [
+          { reply_id: "under_100", title: "Under 100", next_node_key: "ask_challenges" },
+          { reply_id: "100_500", title: "100 - 500", next_node_key: "ask_challenges" },
+          { reply_id: "over_500", title: "Over 500", next_node_key: "ask_challenges" },
+        ],
+      } as SendButtonsNodeConfig,
+    },
+    {
+      node_key: "ask_challenges",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "What are the biggest challenges you face with customer communication and marketing right now?",
+        var_key: "main_challenges",
+        next_node_key: "intake_complete",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "intake_complete",
+      node_type: "send_message",
+      config: {
+        text: "Thank you! \u2705 We have everything we need to prepare your free Business Technology Review. A consultant will reach out within 24 hours to schedule your BTR session.\n\nIn the meantime, feel free to ask any questions!",
+        next_node_key: "intake_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "intake_handoff",
+      node_type: "handoff",
+      config: {
+        note: "Client intake completed — Business: {{vars.business_name}}, Challenges: {{vars.main_challenges}}. Schedule BTR within 24 hours.",
+      } as HandoffNodeConfig,
+    },
+  ],
+};
+
+// ============================================================
+// 20. BTR scheduling — marketing agency
+// ============================================================
+const BTR_SCHEDULING: FlowTemplate = {
+  slug: "btr_scheduling",
+  name: "BTR Scheduling",
+  description:
+    "Let prospects pick a date and time for their Business Technology Review session with a marketing consultant.",
+  icon: "Calendar",
+  trigger_type: "manual",
+  trigger_config: {},
+  entry_node_id: "start",
+  nodes: [
+    {
+      node_key: "start",
+      node_type: "start",
+      config: { next_node_key: "intro" },
+    },
+    {
+      node_key: "intro",
+      node_type: "send_message",
+      config: {
+        text: "Hi! \uD83D\uDCC5 It\u2019s time to schedule your free Business Technology Review. This is a 30-minute session where we\u2019ll audit your current WhatsApp and marketing setup and identify revenue opportunities.",
+        next_node_key: "ask_day",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "ask_day",
+      node_type: "send_buttons",
+      config: {
+        text: "Which day works best for you this week?",
+        footer_text: "Select preferred day",
+        buttons: [
+          { reply_id: "mon_wed", title: "Monday - Wednesday", next_node_key: "ask_time" },
+          { reply_id: "thu_fri", title: "Thursday - Friday", next_node_key: "ask_time" },
+          { reply_id: "next_week", title: "Next week", next_node_key: "ask_time" },
+        ],
+      } as SendButtonsNodeConfig,
+    },
+    {
+      node_key: "ask_time",
+      node_type: "send_buttons",
+      config: {
+        text: "What time slot do you prefer?",
+        footer_text: "All times are WAT (West Africa Time)",
+        buttons: [
+          { reply_id: "morning", title: "Morning (9am-12pm)", next_node_key: "ask_format" },
+          { reply_id: "afternoon", title: "Afternoon (1pm-4pm)", next_node_key: "ask_format" },
+          { reply_id: "evening", title: "Evening (4pm-6pm)", next_node_key: "ask_format" },
+        ],
+      } as SendButtonsNodeConfig,
+    },
+    {
+      node_key: "ask_format",
+      node_type: "send_buttons",
+      config: {
+        text: "How would you prefer to have the BTR session?",
+        footer_text: "Select format",
+        buttons: [
+          { reply_id: "video", title: "Video call (Zoom)", next_node_key: "confirm" },
+          { reply_id: "phone", title: "Phone call", next_node_key: "confirm" },
+          { reply_id: "whatsapp", title: "WhatsApp call", next_node_key: "confirm" },
+        ],
+      } as SendButtonsNodeConfig,
+    },
+    {
+      node_key: "confirm",
+      node_type: "send_message",
+      config: {
+        text: "Perfect! \u2705 We\u2019ll confirm your exact BTR date and time within a few hours. You\u2019ll receive a calendar invite with all the details.\n\nBefore the session, please have access to:\n\u2022 Your WhatsApp Business account\n\u2022 Your social media pages\n\u2022 Any marketing materials you currently use\n\nSee you soon!",
+        next_node_key: "btr_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "btr_handoff",
+      node_type: "handoff",
+      config: {
+        note: "BTR scheduling request received. Confirm exact date/time and send calendar invite.",
+      } as HandoffNodeConfig,
+    },
+  ],
+};
+
+// ============================================================
+// 21. Campaign approval — marketing agency
+// ============================================================
+const CAMPAIGN_APPROVAL: FlowTemplate = {
+  slug: "campaign_approval",
+  name: "Campaign Approval",
+  description:
+    "Send campaign preview to client and collect approve, reject, or revision response for marketing campaigns.",
+  icon: "FileCheck",
+  trigger_type: "manual",
+  trigger_config: {},
+  entry_node_id: "start",
+  nodes: [
+    {
+      node_key: "start",
+      node_type: "start",
+      config: { next_node_key: "preview" },
+    },
+    {
+      node_key: "preview",
+      node_type: "send_message",
+      config: {
+        text: "Hi! \uD83D\uDCCB Your campaign is ready for review. We\u2019ve prepared the messaging, creative assets, and targeting strategy based on our discussions.\n\nPlease review the campaign details shared above and let us know your decision.",
+        next_node_key: "ask_decision",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "ask_decision",
+      node_type: "send_buttons",
+      config: {
+        text: "What is your decision on this campaign?",
+        footer_text: "Your response will be recorded as official approval",
+        buttons: [
+          { reply_id: "approve", title: "\u2705 Approve", next_node_key: "approved" },
+          { reply_id: "revise", title: "\u270F\uFE0F Request changes", next_node_key: "ask_revisions" },
+          { reply_id: "reject", title: "\u274C Reject", next_node_key: "ask_rejection_reason" },
+        ],
+      } as SendButtonsNodeConfig,
+    },
+    {
+      node_key: "approved",
+      node_type: "send_message",
+      config: {
+        text: "Excellent! \uD83C\uDF89 Campaign approved! We\u2019ll proceed with the launch as scheduled. You\u2019ll receive a confirmation once the campaign goes live.\n\nThank you for your prompt review!",
+        next_node_key: "approval_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "approval_handoff",
+      node_type: "handoff",
+      config: {
+        note: "Campaign APPROVED by client. Proceed with launch as scheduled.",
+      } as HandoffNodeConfig,
+    },
+    {
+      node_key: "ask_revisions",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "Please describe the changes you\u2019d like us to make. Be as specific as possible (e.g., change the headline, adjust the image, modify the offer):",
+        var_key: "revision_notes",
+        next_node_key: "revision_confirmed",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "revision_confirmed",
+      node_type: "send_message",
+      config: {
+        text: "Got it! \uD83D\uDCDD We\u2019ll make the requested changes and send you an updated preview within 48 hours. Thank you for the detailed feedback!",
+        next_node_key: "revision_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "revision_handoff",
+      node_type: "handoff",
+      config: {
+        note: "Campaign REVISION requested. Client notes: {{vars.revision_notes}}. Update and resend for approval within 48 hours.",
+      } as HandoffNodeConfig,
+    },
+    {
+      node_key: "ask_rejection_reason",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "We\u2019re sorry the campaign didn\u2019t meet your expectations. Could you share what the main concerns are so we can address them?",
+        var_key: "rejection_reason",
+        next_node_key: "rejection_confirmed",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "rejection_confirmed",
+      node_type: "send_message",
+      config: {
+        text: "Thank you for the feedback. Your account manager will reach out to discuss a revised approach that better aligns with your goals.",
+        next_node_key: "rejection_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "rejection_handoff",
+      node_type: "handoff",
+      config: {
+        note: "Campaign REJECTED. Reason: {{vars.rejection_reason}}. Account manager must schedule call to discuss revised approach.",
+      } as HandoffNodeConfig,
+    },
+  ],
+};
+
+// ============================================================
+// 22. Monthly report delivery — marketing agency
+// ============================================================
+const MONTHLY_REPORT_DELIVERY: FlowTemplate = {
+  slug: "monthly_report_delivery",
+  name: "Monthly Report Delivery",
+  description:
+    "Send monthly performance summary with key metrics to clients and collect their feedback on results and priorities.",
+  icon: "BarChart3",
+  trigger_type: "manual",
+  trigger_config: {},
+  entry_node_id: "start",
+  nodes: [
+    {
+      node_key: "start",
+      node_type: "start",
+      config: { next_node_key: "report_intro" },
+    },
+    {
+      node_key: "report_intro",
+      node_type: "send_message",
+      config: {
+        text: "Hi! \uD83D\uDCCA Your monthly marketing performance report is ready. Here\u2019s a quick summary of the key highlights:\n\n\u2022 Messages sent: [X]\n\u2022 Response rate: [X]%\n\u2022 New leads captured: [X]\n\u2022 Customers reactivated: [X]\n\u2022 Estimated revenue impact: \u20A6[X]\n\nThe full detailed report has been shared with you. Let us know what you think!",
+        next_node_key: "ask_satisfaction",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "ask_satisfaction",
+      node_type: "send_buttons",
+      config: {
+        text: "How satisfied are you with this month\u2019s results?",
+        footer_text: "Your feedback helps us optimise",
+        buttons: [
+          { reply_id: "very_satisfied", title: "Very satisfied", next_node_key: "ask_priorities" },
+          { reply_id: "somewhat", title: "Somewhat satisfied", next_node_key: "ask_improvement" },
+          { reply_id: "not_satisfied", title: "Not satisfied", next_node_key: "ask_concerns" },
+        ],
+      } as SendButtonsNodeConfig,
+    },
+    {
+      node_key: "ask_priorities",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "Great to hear! What should we focus on or prioritise for next month?",
+        var_key: "next_month_priorities",
+        next_node_key: "report_thanks",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "ask_improvement",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "What areas would you like to see improved next month?",
+        var_key: "improvement_areas",
+        next_node_key: "report_thanks",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "ask_concerns",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "We\u2019re sorry to hear that. Please share your specific concerns so we can address them in our next review meeting:",
+        var_key: "client_concerns",
+        next_node_key: "concern_escalation",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "concern_escalation",
+      node_type: "send_message",
+      config: {
+        text: "Thank you for sharing. Your account manager will schedule a call within 24 hours to discuss your concerns and create an action plan.",
+        next_node_key: "concern_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "concern_handoff",
+      node_type: "handoff",
+      config: {
+        note: "Client NOT SATISFIED with monthly results. Concerns: {{vars.client_concerns}}. Schedule urgent review call within 24 hours.",
+      } as HandoffNodeConfig,
+    },
+    {
+      node_key: "report_thanks",
+      node_type: "send_message",
+      config: {
+        text: "Thank you for the feedback! \uD83D\uDE4F We\u2019ll incorporate your input into next month\u2019s strategy. Your monthly review meeting will be scheduled shortly.",
+        next_node_key: "report_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "report_handoff",
+      node_type: "handoff",
+      config: {
+        note: "Monthly report feedback received. Schedule review meeting and incorporate feedback into next month strategy.",
+      } as HandoffNodeConfig,
+    },
+  ],
+};
+
+// ============================================================
+// 23. Satisfaction check — marketing agency
+// ============================================================
+const SATISFACTION_CHECK: FlowTemplate = {
+  slug: "satisfaction_check",
+  name: "Satisfaction Check",
+  description:
+    "Post-campaign satisfaction survey collecting a 1-5 rating and open feedback. Routes unhappy clients to service recovery.",
+  icon: "ThumbsUp",
+  trigger_type: "manual",
+  trigger_config: {},
+  entry_node_id: "start",
+  nodes: [
+    {
+      node_key: "start",
+      node_type: "start",
+      config: { next_node_key: "intro" },
+    },
+    {
+      node_key: "intro",
+      node_type: "send_message",
+      config: {
+        text: "Hi! \uD83D\uDE4F We\u2019d love to hear how you feel about the recent campaign we delivered for your business. Your honest feedback helps us serve you better.",
+        next_node_key: "ask_rating",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "ask_rating",
+      node_type: "send_list",
+      config: {
+        text: "On a scale of 1-5, how would you rate your overall experience?",
+        button_label: "Select rating",
+        sections: [
+          {
+            title: "Rating",
+            rows: [
+              { reply_id: "5", title: "5 - Excellent", description: "Exceeded expectations", next_node_key: "high_rating" },
+              { reply_id: "4", title: "4 - Very Good", description: "Met expectations well", next_node_key: "high_rating" },
+              { reply_id: "3", title: "3 - Good", description: "Met basic expectations", next_node_key: "mid_rating" },
+              { reply_id: "2", title: "2 - Fair", description: "Below expectations", next_node_key: "low_rating" },
+              { reply_id: "1", title: "1 - Poor", description: "Did not meet expectations", next_node_key: "low_rating" },
+            ],
+          },
+        ],
+      } as SendListNodeConfig,
+    },
+    {
+      node_key: "high_rating",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "Wonderful! \uD83C\uDF1F What did you like most about working with us?",
+        var_key: "positive_feedback",
+        next_node_key: "high_thanks",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "high_thanks",
+      node_type: "send_message",
+      config: {
+        text: "Thank you so much! Your kind words mean a lot to our team. We\u2019re committed to maintaining this standard. \uD83D\uDE4F",
+        next_node_key: "high_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "high_handoff",
+      node_type: "handoff",
+      config: {
+        note: "HIGH satisfaction (4-5). Positive feedback: {{vars.positive_feedback}}. Good candidate for testimonial and referral request.",
+      } as HandoffNodeConfig,
+    },
+    {
+      node_key: "mid_rating",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "Thank you for the honest feedback. What could we do differently to earn a higher rating next time?",
+        var_key: "improvement_feedback",
+        next_node_key: "mid_thanks",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "mid_thanks",
+      node_type: "send_message",
+      config: {
+        text: "We appreciate your feedback! We\u2019ll work on these areas for your next campaign. \uD83D\uDCAA",
+        next_node_key: "mid_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "mid_handoff",
+      node_type: "handoff",
+      config: {
+        note: "MID satisfaction (3). Improvement feedback: {{vars.improvement_feedback}}. Address concerns before next campaign.",
+      } as HandoffNodeConfig,
+    },
+    {
+      node_key: "low_rating",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "We\u2019re sorry we didn\u2019t meet your expectations. Please share what went wrong so we can make it right:",
+        var_key: "complaint_details",
+        next_node_key: "low_escalation",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "low_escalation",
+      node_type: "send_message",
+      config: {
+        text: "Thank you for sharing this. We take your feedback very seriously. A senior consultant will contact you within 24 hours to discuss how we can resolve this and improve your experience.",
+        next_node_key: "low_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "low_handoff",
+      node_type: "handoff",
+      config: {
+        note: "LOW satisfaction (1-2). URGENT service recovery needed. Complaint: {{vars.complaint_details}}. Senior consultant must contact within 24 hours.",
+      } as HandoffNodeConfig,
+    },
+  ],
+};
+
+// ============================================================
+// 24. Referral request — marketing agency
+// ============================================================
+const REFERRAL_REQUEST: FlowTemplate = {
+  slug: "referral_request",
+  name: "Referral Request",
+  description:
+    "Ask satisfied clients to refer other businesses. Only triggered after positive satisfaction check. Collects referral details.",
+  icon: "Share2",
+  trigger_type: "manual",
+  trigger_config: {},
+  entry_node_id: "start",
+  nodes: [
+    {
+      node_key: "start",
+      node_type: "start",
+      config: { next_node_key: "intro" },
+    },
+    {
+      node_key: "intro",
+      node_type: "send_message",
+      config: {
+        text: "Hi! \uD83D\uDE4F Thank you for being a valued client. We\u2019re glad you\u2019re seeing great results from our work together.",
+        next_node_key: "ask_referral",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "ask_referral",
+      node_type: "send_buttons",
+      config: {
+        text: "Do you know any other business owners who could benefit from WhatsApp marketing? We\u2019d love to help them too — and we offer a referral bonus for successful introductions!",
+        footer_text: "Referral bonus: 10% off your next month",
+        buttons: [
+          { reply_id: "yes", title: "Yes, I know someone!", next_node_key: "ask_referral_name" },
+          { reply_id: "later", title: "Maybe later", next_node_key: "noted" },
+          { reply_id: "no", title: "Not right now", next_node_key: "no_problem" },
+        ],
+      } as SendButtonsNodeConfig,
+    },
+    {
+      node_key: "ask_referral_name",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "Great! What is the business owner\u2019s name?",
+        var_key: "referral_name",
+        next_node_key: "ask_referral_business",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "ask_referral_business",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "What is their business name and industry?",
+        var_key: "referral_business",
+        next_node_key: "ask_referral_phone",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "ask_referral_phone",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "What is their phone number? (We\u2019ll mention you referred them)",
+        var_key: "referral_phone",
+        next_node_key: "referral_thanks",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "referral_thanks",
+      node_type: "send_message",
+      config: {
+        text: "Thank you! \uD83C\uDF1F We\u2019ll reach out to {{vars.referral_name}} and mention your recommendation. Your referral bonus will be applied once they come on board.\n\nWe really appreciate your trust in us!",
+        next_node_key: "referral_handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "referral_handoff",
+      node_type: "handoff",
+      config: {
+        note: "Referral received — Name: {{vars.referral_name}}, Business: {{vars.referral_business}}, Phone: {{vars.referral_phone}}. Contact within 48 hours mentioning the referrer.",
+      } as HandoffNodeConfig,
+    },
+    {
+      node_key: "noted",
+      node_type: "send_message",
+      config: {
+        text: "No problem! The offer is always open. Just let us know whenever you think of someone. Have a great day! \uD83D\uDE0A",
+        next_node_key: "end",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "no_problem",
+      node_type: "send_message",
+      config: {
+        text: "Absolutely fine! We\u2019re just happy you\u2019re getting great results. Keep up the momentum! \uD83D\uDCAA",
+        next_node_key: "end",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "end",
+      node_type: "end",
+      config: {},
+    },
+  ],
+};
+
 // ============================================================
 // Registry
 // ============================================================
@@ -1472,6 +2096,13 @@ const TEMPLATES: Record<string, FlowTemplate> = {
   catering_enquiry_flow: CATERING_ENQUIRY_FLOW,
   tenant_application_flow: TENANT_APPLICATION_FLOW,
   admission_enquiry_flow: ADMISSION_ENQUIRY_FLOW,
+  // Marketing agency flows
+  client_intake: CLIENT_INTAKE,
+  btr_scheduling: BTR_SCHEDULING,
+  campaign_approval: CAMPAIGN_APPROVAL,
+  monthly_report_delivery: MONTHLY_REPORT_DELIVERY,
+  satisfaction_check: SATISFACTION_CHECK,
+  referral_request: REFERRAL_REQUEST,
 };
 
 export function getFlowTemplate(slug: string): FlowTemplate | null {

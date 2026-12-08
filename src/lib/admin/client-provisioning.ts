@@ -6,6 +6,18 @@
 import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
 import { sendTransactionalEmail } from '@/lib/email/brevo-api'
 import type { SubscriptionTier, PackageKey } from '@/lib/billing/plans'
+import { autoApplyIndustryBundles } from '@/lib/bundles/auto-apply'
+
+
+// ── Bundle Auto-Apply Feature Flag ──────────────────────────
+// When enabled, newly provisioned accounts automatically receive
+// industry-specific pipelines, automations, segments, tags, support
+// categories, and flow templates via autoApplyIndustryBundles().
+// Currently DISABLED pending UX study — we want clients to see the
+// bundle selection UI during onboarding rather than having everything
+// silently pre-populated. Enable once the onboarding wizard has a
+// "Review your setup" step that shows what was auto-created.
+const AUTO_APPLY_BUNDLES_ON_PROVISION = false
 
 // ── Types ────────────────────────────────────────────────────
 
@@ -407,7 +419,20 @@ export async function provisionClient(
       },
     })
 
-    // 9. Send welcome email if requested
+    // 9a. Auto-apply industry bundles (if feature flag enabled)
+    if (AUTO_APPLY_BUNDLES_ON_PROVISION && params.industry) {
+      try {
+        const bundleResult = await autoApplyIndustryBundles(accountId, userId)
+        if (bundleResult.errors.length > 0) {
+          console.warn('[provisioning] Bundle auto-apply partial errors:', bundleResult.errors)
+        }
+      } catch (err) {
+        // Non-fatal — account is still usable without bundles
+        console.error('[provisioning] Bundle auto-apply failed (non-fatal):', err)
+      }
+    }
+
+        // 9. Send welcome email if requested
     if (params.sendWelcomeEmail !== false) {
       await sendWelcomeEmail({
         businessName: params.businessName,

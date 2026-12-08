@@ -9,6 +9,7 @@ import { AGRICULTURE_SALES_BUNDLE, AGRICULTURE_PROCUREMENT_BUNDLE } from './indu
 import { MANUFACTURING_SALES_BUNDLE, MANUFACTURING_PRODUCTION_BUNDLE } from './industries/manufacturing'
 import { LOGISTICS_SHIPMENT_BUNDLE, LOGISTICS_CLAIMS_BUNDLE } from './industries/logistics'
 import { EDUCATION_ADMISSIONS_BUNDLE, EDUCATION_FEES_BUNDLE } from './industries/education'
+import { MARKETING_AGENCY_SALES_BUNDLE, MARKETING_AGENCY_OPERATIONS_BUNDLE } from './industries/marketing-agency'
 
 export const ALL_BUNDLES: IndustryWorkflowBundle[] = [
   // Priority 1 — Core Industries
@@ -33,6 +34,9 @@ export const ALL_BUNDLES: IndustryWorkflowBundle[] = [
   LOGISTICS_CLAIMS_BUNDLE,
   EDUCATION_ADMISSIONS_BUNDLE,
   EDUCATION_FEES_BUNDLE,
+  // Priority 3 — Agency / Meta Industries
+  MARKETING_AGENCY_SALES_BUNDLE,
+  MARKETING_AGENCY_OPERATIONS_BUNDLE,
 ]
 
 /** Look up a single bundle by its unique ID */
