@@ -42,7 +42,7 @@ const howToSchema = {
   '@type': 'HowTo',
   name: 'How to Get Started with Marketing4Effect',
   description:
-    'A 10-day onboarding process to set up your Business Growth Engine \u2014 invoicing, debt tracking, customer management \u2014 and launch your first reactivation campaign with Marketing4Effect.',
+    'A 10-day onboarding process to set up your Business Growth Engine — invoicing, debt tracking, customer management — and launch your first reactivation campaign with Marketing4Effect.',
   totalTime: 'P10D',
   step: [
     {
@@ -106,7 +106,7 @@ const requirements = [
   },
   {
     title: 'Customer Database',
-    description: 'Your existing customer contacts in any format \u2014 spreadsheet, phone contacts, WhatsApp list, or even a photo of your customer notebook.',
+    description: 'Your existing customer contacts in any format — spreadsheet, phone contacts, WhatsApp list, or even a photo of your customer notebook.',
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
@@ -135,27 +135,27 @@ const requirements = [
 
 const timelineSteps = [
   {
-    days: 'Day 1\u20132',
+    days: 'Day 1–2',
     title: 'Welcome & Discovery',
     description: 'Strategy call, business deep-dive, access setup, and onboarding kickoff. We learn your business inside out.',
     color: 'from-primary-500 to-primary-600',
   },
   {
-    days: 'Day 3\u20135',
+    days: 'Day 3–5',
     title: 'Data & Configuration',
     description: 'Customer database import, CRM setup, invoice system and debt book configuration, inventory tracking setup, WhatsApp Business API configuration, and campaign template selection.',
     color: 'from-secondary-500 to-primary-500',
   },
   {
-    days: 'Day 6\u20138',
+    days: 'Day 6–8',
     title: 'Testing & Refinement',
     description: 'Test messages sent, chatbot trained on your business, invoice templates reviewed, campaign flows tested, and final adjustments made.',
     color: 'from-accent-500 to-secondary-500',
   },
   {
-    days: 'Day 9\u201310',
+    days: 'Day 9–10',
     title: 'Launch',
-    description: 'Your first reactivation campaign goes live. Real-time monitoring begins. Your business dashboard \u2014 campaigns, invoices, debts, and customer activity \u2014 is fully activated.',
+    description: 'Your first reactivation campaign goes live. Real-time monitoring begins. Your business dashboard — campaigns, invoices, debts, and customer activity — is fully activated.',
     color: 'from-green-500 to-accent-500',
   },
 ]
@@ -293,7 +293,7 @@ export default function GettingStartedPage() {
             </div>
 
             <p className="text-neutral-500 italic mb-6">
-              Your audit results will show you exactly where revenue is leaking \u2014 and what to do about it.
+              Your audit results will show you exactly where revenue is leaking — and what to do about it.
             </p>
 
             <Link href="/audit" className="btn-gold">
@@ -375,7 +375,7 @@ export default function GettingStartedPage() {
               </h2>
               <p className="text-lg text-neutral-600 mt-4 max-w-2xl mx-auto">
                 Once your review is complete and you choose a package, here is what you will need ready.
-                Don&apos;t worry if you don&apos;t have everything polished \u2014 we help you prepare each item during onboarding.
+                Don&apos;t worry if you don&apos;t have everything polished — we help you prepare each item during onboarding.
               </p>
             </div>
           </ScrollReveal>
@@ -440,7 +440,7 @@ export default function GettingStartedPage() {
                   {[
                     'Customers recognise your number instantly',
                     'Existing WhatsApp Business App keeps working',
-                    'Seamless transition \u2014 no disruption',
+                    'Seamless transition — no disruption',
                     'We handle the API migration for you',
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3 text-sm text-neutral-300">

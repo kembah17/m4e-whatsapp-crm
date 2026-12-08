@@ -43,7 +43,7 @@ export default function HomePage() {
     "alternateName": "M4E",
     "url": "https://marketing4effect.com",
     "logo": "https://marketing4effect.com/m4e-logo.svg",
-    "description": "WhatsApp Customer Intelligence Platform for Nigerian businesses. Voice note transcription, Pidgin-aware sentiment analysis, customer trust scoring, debt tracking, invoicing, inventory, and loyalty programmes \u2014 capabilities no other WhatsApp CRM offers.",
+    "description": "WhatsApp Customer Intelligence Platform for Nigerian businesses. Voice note transcription, Pidgin-aware sentiment analysis, customer trust scoring, debt tracking, invoicing, inventory, and loyalty programmes — capabilities no other WhatsApp CRM offers.",
     "foundingDate": "2024",
     "areaServed": {
       "@type": "Country",
@@ -148,7 +148,7 @@ export default function HomePage() {
       />
 
       {/* ================================================================ */}
-      {/* HERO SECTION \u2014 Full-screen image + overlay                       */}
+      {/* HERO SECTION — Full-screen image + overlay                       */}
       {/* ================================================================ */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
         {/* Background image */}
@@ -230,7 +230,7 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================ */}
-      {/* BRIDGE SECTION \u2014 Dark band (compact)                             */}
+      {/* BRIDGE SECTION — Dark band (compact)                             */}
       {/* ================================================================ */}
       <section className="section-dark py-10 md:py-14 border-t border-white/5">
         <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8">
@@ -262,11 +262,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Divider: Bridge (dark) \u2192 Features (light) */}
+      {/* Divider: Bridge (dark) → Features (light) */}
       <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* FEATURES SECTION \u2014 Light                                         */}
+      {/* FEATURES SECTION — Light                                         */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -305,11 +305,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Divider: Features (light) \u2192 Conversation Intelligence (dark) */}
+      {/* Divider: Features (light) → Conversation Intelligence (dark) */}
       <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* CONVERSATION INTELLIGENCE \u2014 Dark                                  */}
+      {/* CONVERSATION INTELLIGENCE — Dark                                  */}
       {/* ================================================================ */}
       <GridBackground variant="dots" fade="radial" opacity={0.08}>
         <section className="section-dark py-20 md:py-28">
@@ -424,11 +424,11 @@ export default function HomePage() {
         </section>
       </GridBackground>
 
-      {/* Divider: Conversation Intelligence (dark) \u2192 Escalation (light) */}
+      {/* Divider: Conversation Intelligence (dark) → Escalation (light) */}
       <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* ESCALATION SECTION \u2014 Light                                       */}
+      {/* ESCALATION SECTION — Light                                       */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -464,11 +464,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Divider: Escalation (light) \u2192 Technology (dark) */}
+      {/* Divider: Escalation (light) → Technology (dark) */}
       <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* TECHNOLOGY SECTION \u2014 Dark                                        */}
+      {/* TECHNOLOGY SECTION — Dark                                        */}
       {/* ================================================================ */}
       <GridBackground variant="dots" fade="radial" opacity={0.08}>
         <section className="section-dark py-20 md:py-28">
@@ -560,11 +560,11 @@ export default function HomePage() {
         </section>
       </GridBackground>
 
-      {/* Divider: Technology (dark) \u2192 How It Works (light) */}
+      {/* Divider: Technology (dark) → How It Works (light) */}
       <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* HOW IT WORKS \u2014 Light                                             */}
+      {/* HOW IT WORKS — Light                                             */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -639,11 +639,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Divider: How It Works (light) \u2192 Belief (dark) \u2014 Gold */}
+      {/* Divider: How It Works (light) → Belief (dark) — Gold */}
       <SectionDivider variant="gradient" color="rgba(212, 148, 10, 0.3)" />
 
       {/* ================================================================ */}
-      {/* BELIEF SECTION \u2014 Dark                                            */}
+      {/* BELIEF SECTION — Dark                                            */}
       {/* ================================================================ */}
       <GridBackground variant="dots" fade="radial" opacity={0.06}>
         <section className="section-dark py-20 md:py-28">
@@ -664,11 +664,11 @@ export default function HomePage() {
         </section>
       </GridBackground>
 
-      {/* Divider: Belief (dark) \u2192 Testimonials (light) \u2014 Gold */}
+      {/* Divider: Belief (dark) → Testimonials (light) — Gold */}
       <SectionDivider variant="gradient" color="rgba(212, 148, 10, 0.3)" />
 
       {/* ================================================================ */}
-      {/* TESTIMONIALS \u2014 Light                                             */}
+      {/* TESTIMONIALS — Light                                             */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -717,11 +717,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Divider: Testimonials (light) \u2192 Objections (dark) */}
+      {/* Divider: Testimonials (light) → Objections (dark) */}
       <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* OBJECTIONS SECTION \u2014 Dark                                        */}
+      {/* OBJECTIONS SECTION — Dark                                        */}
       {/* ================================================================ */}
       <GridBackground variant="dots" fade="radial" opacity={0.08}>
         <section className="section-dark py-20 md:py-28">
@@ -756,11 +756,11 @@ export default function HomePage() {
         </section>
       </GridBackground>
 
-      {/* Divider: Objections (dark) \u2192 Positioning (light) */}
+      {/* Divider: Objections (dark) → Positioning (light) */}
       <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* POSITIONING SECTION \u2014 Light                                      */}
+      {/* POSITIONING SECTION — Light                                      */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -805,11 +805,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Divider: Positioning (light) \u2192 Video (dark) */}
+      {/* Divider: Positioning (light) → Video (dark) */}
       <SectionDivider variant="gradient" color="rgba(79, 70, 229, 0.3)" />
 
       {/* ================================================================ */}
-      {/* VIDEO SECTION \u2014 Dark (before CTA)                    */}
+      {/* VIDEO SECTION — Dark (before CTA)                    */}
       {/* ================================================================ */}
       <GridBackground variant="dots" fade="radial" opacity={0.08}>
         <section className="section-dark py-20 md:py-28">
@@ -853,7 +853,7 @@ export default function HomePage() {
       </GridBackground>
 
       {/* ================================================================ */}
-      {/* CTA SECTION \u2014 Dark gradient                                      */}
+      {/* CTA SECTION — Dark gradient                                      */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#121228] via-primary-900 to-[#121228]" />

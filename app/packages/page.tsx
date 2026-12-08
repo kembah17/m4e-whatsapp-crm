@@ -20,28 +20,28 @@ const journeySteps = [
     step: '01',
     title: 'Book a Business Technology Review',
     description:
-      'A free, no-obligation conversation where we audit your current operations — WhatsApp usage, customer database, payment tracking, and growth bottlenecks. You walk away with a clear picture of where you\u2019re losing money, whether you work with us or not.',
+      'A free, no-obligation conversation where we audit your current operations — WhatsApp usage, customer database, payment tracking, and growth bottlenecks. You walk away with a clear picture of where you’re losing money, whether you work with us or not.',
     duration: '45-60 minutes',
   },
   {
     step: '02',
     title: 'Receive Your Custom Growth Plan',
     description:
-      'Based on the review, we build a tailored plan showing exactly which package addresses your most urgent revenue leakage, what results to expect, and the timeline. No generic proposals \u2014 every recommendation is specific to your business.',
+      'Based on the review, we build a tailored plan showing exactly which package addresses your most urgent revenue leakage, what results to expect, and the timeline. No generic proposals — every recommendation is specific to your business.',
     duration: 'Within 5 business days',
   },
   {
     step: '03',
     title: 'We Build and Launch Your Systems',
     description:
-      'Our team handles everything \u2014 setup, configuration, data migration, and integration. You don\u2019t need a technical team. We work alongside your existing staff, training them as we go so the systems become part of how your business operates.',
+      'Our team handles everything — setup, configuration, data migration, and integration. You don’t need a technical team. We work alongside your existing staff, training them as we go so the systems become part of how your business operates.',
     duration: '4-8 weeks per package',
   },
   {
     step: '04',
     title: 'Measure, Optimise, Compound',
     description:
-      'Every package includes monthly performance reporting. We track what\u2019s working, fix what isn\u2019t, and continuously optimise. The goal isn\u2019t just to set up systems \u2014 it\u2019s to make them compound, so each month is better than the last.',
+      'Every package includes monthly performance reporting. We track what’s working, fix what isn’t, and continuously optimise. The goal isn’t just to set up systems — it’s to make them compound, so each month is better than the last.',
     duration: 'Ongoing',
   },
 ]
@@ -79,7 +79,7 @@ const comparisonRows = [
   },
   {
     feature: 'Ongoing optimisation',
-    diy: 'You learn as you go, adjusting when something clearly isn\u2019t working',
+    diy: 'You learn as you go, adjusting when something clearly isn’t working',
     managed: 'Continuous data-driven optimisation with quarterly strategic reviews',
   },
   {
@@ -92,27 +92,27 @@ const comparisonRows = [
 const faqs = [
   {
     q: 'Do I need to start with Package 1?',
-    a: 'No \u2014 each package stands on its own. However, starting with Customer Reactivation means you generate revenue from your existing database before spending on anything else. That revenue often funds the subsequent packages. Most businesses find this sequence makes the most financial sense.',
+    a: 'No — each package stands on its own. However, starting with Customer Reactivation means you generate revenue from your existing database before spending on anything else. That revenue often funds the subsequent packages. Most businesses find this sequence makes the most financial sense.',
   },
   {
-    q: 'What\u2019s the typical ROI timeline?',
+    q: 'What’s the typical ROI timeline?',
     a: 'Package 1 (Customer Reactivation) typically shows measurable revenue within the first 30 days as dormant customers respond to reactivation campaigns. Package 2 results build over 60-90 days as your digital presence starts attracting organic traffic. Package 3 generates leads from day one of campaign launch, with optimisation improving results monthly.',
   },
   {
     q: 'Do I need a technical team to use these systems?',
-    a: 'No. We build, configure, and manage everything. Your team receives training on the day-to-day tools they\u2019ll use \u2014 primarily WhatsApp and a simple dashboard. If something breaks or needs adjustment, that\u2019s our responsibility.',
+    a: 'No. We build, configure, and manage everything. Your team receives training on the day-to-day tools they’ll use — primarily WhatsApp and a simple dashboard. If something breaks or needs adjustment, that’s our responsibility.',
   },
   {
     q: 'What happens after the package is delivered?',
-    a: 'Every package includes a handover period where we ensure your team is comfortable with the systems. For ongoing management and optimisation, we offer monthly retainer arrangements. But the systems are yours \u2014 if you choose to manage them independently, you can.',
+    a: 'Every package includes a handover period where we ensure your team is comfortable with the systems. For ongoing management and optimisation, we offer monthly retainer arrangements. But the systems are yours — if you choose to manage them independently, you can.',
   },
   {
     q: 'How is this different from hiring a marketing agency?',
-    a: 'Most marketing agencies focus on one thing: getting attention through ads and content. They don\u2019t touch your operations, customer data, payment tracking, or retention systems. We start with what you already have \u2014 your existing customers \u2014 and build systems that make every part of your business work together. The marketing comes after the foundation is solid.',
+    a: 'Most marketing agencies focus on one thing: getting attention through ads and content. They don’t touch your operations, customer data, payment tracking, or retention systems. We start with what you already have — your existing customers — and build systems that make every part of your business work together. The marketing comes after the foundation is solid.',
   },
   {
-    q: 'What if I\u2019m not sure which package I need?',
-    a: 'That\u2019s exactly what the Business Technology Review is for. It\u2019s free, takes about 45 minutes, and gives you a clear picture of where your business is losing money and which package addresses the most urgent gap. No commitment required.',
+    q: 'What if I’m not sure which package I need?',
+    a: 'That’s exactly what the Business Technology Review is for. It’s free, takes about 45 minutes, and gives you a clear picture of where your business is losing money and which package addresses the most urgent gap. No commitment required.',
   },
   {
     q: 'Can I see the pricing before booking a review?',
@@ -120,7 +120,7 @@ const faqs = [
   },
   {
     q: 'What industries do you work with?',
-    a: 'We work with established Nigerian businesses across retail, real estate, hospitality, professional services, healthcare, education, and e-commerce. Our systems are industry-agnostic at the core, but we customise workflows, templates, and strategies for each industry\u2019s specific patterns.',
+    a: 'We work with established Nigerian businesses across retail, real estate, hospitality, professional services, healthcare, education, and e-commerce. Our systems are industry-agnostic at the core, but we customise workflows, templates, and strategies for each industry’s specific patterns.',
   },
 ]
 
@@ -138,7 +138,7 @@ const proofPoints = [
   {
     metric: '3',
     label: 'Sequential Packages',
-    description: 'Each one generates revenue that funds the next \u2014 designed to compound, not just spend',
+    description: 'Each one generates revenue that funds the next — designed to compound, not just spend',
   },
   {
     metric: '\u20a60',
@@ -151,7 +151,7 @@ export default function PackagesPage() {
   return (
     <>
       {/* ================================================================ */}
-      {/* HERO \u2014 Pain-first, transformation-oriented                       */}
+      {/* HERO — Pain-first, transformation-oriented                       */}
       {/* ================================================================ */}
       <section className="section-dark pt-40 pb-20 md:pt-40 md:pb-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
@@ -179,7 +179,7 @@ export default function PackagesPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* PROOF POINTS \u2014 Numbers that build credibility                    */}
+      {/* PROOF POINTS — Numbers that build credibility                    */}
       {/* ================================================================ */}
       <section className="section-light py-16">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -204,7 +204,7 @@ export default function PackagesPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* SERVICE PHASES \u2014 Alternating light/dark with deliverables        */}
+      {/* SERVICE PHASES — Alternating light/dark with deliverables        */}
       {/* ================================================================ */}
       {c.phases.map((phase, i) => {
         const isDark = i % 2 === 1
@@ -320,7 +320,7 @@ export default function PackagesPage() {
       })}
 
       {/* ================================================================ */}
-      {/* HOW IT WORKS \u2014 Timeline                                          */}
+      {/* HOW IT WORKS — Timeline                                          */}
       {/* ================================================================ */}
       <section className="section-dark py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -333,7 +333,7 @@ export default function PackagesPage() {
                 How It Works
               </h2>
               <p className="text-base md:text-lg text-neutral-400 max-w-2xl mx-auto">
-                From first conversation to compounding results \u2014 here\u2019s what the journey looks like.
+                From first conversation to compounding results — here’s what the journey looks like.
               </p>
             </div>
           </ScrollReveal>
@@ -364,7 +364,7 @@ export default function PackagesPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* DIY vs MANAGED \u2014 Comparison table                               */}
+      {/* DIY vs MANAGED — Comparison table                               */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -377,7 +377,7 @@ export default function PackagesPage() {
                 Doing It Yourself vs. Having It Done For You
               </h2>
               <p className="text-base md:text-lg text-neutral-600 max-w-2xl mx-auto">
-                Both paths can work. Here\u2019s an honest look at what each involves so you can decide which fits your business.
+                Both paths can work. Here’s an honest look at what each involves so you can decide which fits your business.
               </p>
             </div>
           </ScrollReveal>
@@ -455,7 +455,7 @@ export default function PackagesPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* SOCIAL PROOF \u2014 Conservative framing, real capabilities          */}
+      {/* SOCIAL PROOF — Conservative framing, real capabilities          */}
       {/* ================================================================ */}
       <section className="bg-primary-900 py-16">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -465,7 +465,7 @@ export default function PackagesPage() {
                 Built for Nigerian Businesses, by People Who Understand Nigerian Business
               </h2>
               <p className="text-base text-neutral-400 max-w-2xl mx-auto">
-                We didn\u2019t build a generic platform and add a naira sign. Every system, workflow, and automation is designed around how Nigerian businesses actually operate \u2014 WhatsApp-first, voice-note heavy, relationship-driven.
+                We didn’t build a generic platform and add a naira sign. Every system, workflow, and automation is designed around how Nigerian businesses actually operate — WhatsApp-first, voice-note heavy, relationship-driven.
               </p>
             </div>
           </ScrollReveal>
@@ -475,13 +475,13 @@ export default function PackagesPage() {
               {
                 title: 'WhatsApp-Native Operations',
                 description:
-                  'Your customers are on WhatsApp. Your staff are on WhatsApp. We build systems that work where your business already lives \u2014 not in some separate app nobody opens.',
+                  'Your customers are on WhatsApp. Your staff are on WhatsApp. We build systems that work where your business already lives — not in some separate app nobody opens.',
                 icon: 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z',
               },
               {
                 title: 'Pidgin-Aware Intelligence',
                 description:
-                  '\u201CAbeg, I wan order that thing wey I buy last month\u201D \u2014 our AI understands this. Most platforms don\u2019t. We built language intelligence that works with how Nigerians actually communicate.',
+                  '“Abeg, I wan order that thing wey I buy last month” — our AI understands this. Most platforms don’t. We built language intelligence that works with how Nigerians actually communicate.',
                 icon: 'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z',
               },
               {
@@ -512,7 +512,7 @@ export default function PackagesPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* FAQ \u2014 Address package buyer concerns                            */}
+      {/* FAQ — Address package buyer concerns                            */}
       {/* ================================================================ */}
       <section className="section-light py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
@@ -557,7 +557,7 @@ export default function PackagesPage() {
       </section>
 
       {/* ================================================================ */}
-      {/* FINAL CTA \u2014 Strong, clear                                       */}
+      {/* FINAL CTA — Strong, clear                                       */}
       {/* ================================================================ */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#121228] via-primary-900 to-[#121228]" />
@@ -572,7 +572,7 @@ export default function PackagesPage() {
               {c.cta.description}
             </p>
             <p className="text-sm text-neutral-500 mb-10">
-              Free. No commitment. You\u2019ll walk away with actionable insights regardless of whether you work with us.
+              Free. No commitment. You’ll walk away with actionable insights regardless of whether you work with us.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/audit" className="btn-gold">

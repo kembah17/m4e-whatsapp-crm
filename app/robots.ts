@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/privacy'],
+        disallow: ['/api/'],
       },
       // AI crawlers - explicitly allow for AEO (Answer Engine Optimization)
       {
