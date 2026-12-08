@@ -345,7 +345,7 @@ export default function NewClientWizardPage() {
                   <Crown className="h-5 w-5 text-amber-400" />
                   Subscription Tier
                 </CardTitle>
-                <CardDescription>Select the subscription tier for this client</CardDescription>
+                <CardDescription>Select the subscription tier for this client <span className="text-red-400">*Required</span></CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -374,6 +374,9 @@ export default function NewClientWizardPage() {
                     )
                   })}
                 </div>
+                {!form.subscriptionTier && (form.cacStatus || form.packageKey) && (
+                  <p className="mt-2 text-sm text-amber-400">⚠ Please select a subscription tier to continue</p>
+                )}
               </CardContent>
             </Card>
 
@@ -428,7 +431,7 @@ export default function NewClientWizardPage() {
                   <FileText className="h-5 w-5 text-primary" />
                   CAC Documentation
                 </CardTitle>
-                <CardDescription>Business registration status</CardDescription>
+                <CardDescription>Business registration status <span className="text-red-400">*Required</span></CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 {CAC_OPTIONS.map((opt) => (
@@ -651,13 +654,20 @@ export default function NewClientWizardPage() {
             </Button>
 
             {step < 3 ? (
-              <Button
-                onClick={() => setStep((s) => s + 1)}
-                disabled={!canProceed()}
-              >
-                Next
-                <ChevronRight className="ml-1 h-4 w-4" />
-              </Button>
+              <div className="flex items-center gap-3">
+                {step === 1 && !canProceed() && (
+                  <span className="text-xs text-muted-foreground">
+                    {!form.subscriptionTier ? 'Select a tier' : !form.cacStatus ? 'Select CAC status' : ''}
+                  </span>
+                )}
+                <Button
+                  onClick={() => setStep((s) => s + 1)}
+                  disabled={!canProceed()}
+                >
+                  Next
+                  <ChevronRight className="ml-1 h-4 w-4" />
+                </Button>
+              </div>
             ) : (
               <Button
                 onClick={handleProvision}
