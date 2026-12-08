@@ -117,9 +117,9 @@ export default function NewClientWizardPage() {
     clientAddress: '',
     industry: '',
     businessSize: '',
-    subscriptionTier: 'starter',
+    subscriptionTier: '',
     packageKey: '',
-    cacStatus: 'provided',
+    cacStatus: '',
     cacDocumentUrl: '',
     industryBundleId: '',
     sendWelcomeEmail: true,
@@ -140,7 +140,7 @@ export default function NewClientWizardPage() {
       case 0:
         return !!(form.businessName && form.ownerName && form.ownerEmail && form.industry)
       case 1:
-        return !!(form.subscriptionTier && form.cacStatus)
+        return !!(form.subscriptionTier && form.packageKey !== undefined && form.cacStatus)
       case 2:
         return true // Bundle is optional
       case 3:

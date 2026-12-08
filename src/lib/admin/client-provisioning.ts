@@ -208,145 +208,221 @@ export async function provisionClient(
   const db = supabaseAdmin()
   const tempPassword = params.temporaryPassword || generateTemporaryPassword()
 
-  // 1. Create Supabase auth user
-  const { data: authData, error: authError } = await db.auth.admin.createUser({
-    email: params.ownerEmail,
-    password: tempPassword,
-    email_confirm: true,
-  })
+  let userId: string
+  let accountId: string
+  let isRetry = false
 
-  if (authError || !authData.user) {
-    throw new Error(`Failed to create auth user: ${authError?.message || 'Unknown error'}`)
+  // ── Step 1-3: Resolve or create auth user + account ───────
+
+  // Check if a user with this email already exists
+  const { data: listData, error: listError } = await db.auth.admin.listUsers()
+  if (listError) {
+    throw new Error(`Failed to list users for idempotency check: ${listError.message}`)
   }
 
-  const userId = authData.user.id
+  const existingUser = listData.users.find(
+    (u) => u.email?.toLowerCase() === params.ownerEmail.toLowerCase()
+  )
 
-  // 2. Wait for the signup trigger to create profile + account
-  await new Promise((resolve) => setTimeout(resolve, 500))
+  if (existingUser) {
+    // User exists — check if fully provisioned or orphaned
+    const { data: existingAccount } = await db
+      .from('accounts')
+      .select('id, provisioned_at')
+      .eq('owner_user_id', existingUser.id)
+      .maybeSingle()
 
-  // 3. Find the account created by the trigger
-  const { data: profile, error: profileErr } = await db
-    .from('profiles')
-    .select('account_id')
-    .eq('user_id', userId)
-    .maybeSingle()
-
-  if (profileErr || !profile?.account_id) {
-    throw new Error(`Profile or account not created by trigger: ${profileErr?.message || 'No account_id found'}`)
-  }
-
-  const accountId = profile.account_id
-
-  // 4. Update the account with business details
-  const { error: accountErr } = await db
-    .from('accounts')
-    .update({
-      name: params.businessName,
-      business_name: params.businessName,
-      subscription_tier: params.subscriptionTier,
-      subscription_status: 'active',
-      industry: params.industry,
-      business_size: params.businessSize || null,
-      cac_status: params.cacStatus,
-      cac_document_url: params.cacDocumentUrl || null,
-      provisioned_by: performedByUserId,
-      provisioned_at: new Date().toISOString(),
-      client_phone: params.ownerPhone || null,
-      client_email: params.ownerEmail,
-      client_address: params.clientAddress || null,
-      assigned_package: params.packageKey || null,
-      package_start_date: params.packageKey ? new Date().toISOString().split('T')[0] : null,
-      onboarding_completed: false,
-      onboarding_step: 0,
-    })
-    .eq('id', accountId)
-
-  if (accountErr) {
-    throw new Error(`Failed to update account: ${accountErr.message}`)
-  }
-
-  // 5. Update the profile
-  const { error: profUpdateErr } = await db
-    .from('profiles')
-    .update({
-      full_name: params.ownerName,
-      account_role: 'owner',
-    })
-    .eq('user_id', userId)
-
-  if (profUpdateErr) {
-    console.error('[provisioning] Failed to update profile:', profUpdateErr)
-  }
-
-  // 6. Apply industry bundle if provided
-  if (params.industryBundleId) {
-    try {
-      // Call the bundle apply endpoint internally
-      const bundleUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/bundles/apply`
-      await fetch(bundleUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          bundleId: params.industryBundleId,
-          accountId,
-        }),
-      })
-    } catch (err) {
-      console.error('[provisioning] Bundle apply failed (non-fatal):', err)
+    if (existingAccount?.provisioned_at) {
+      throw new Error(
+        'A client account for this email already exists and is fully provisioned. ' +
+        'Use the client management page to modify it.'
+      )
     }
-  }
 
-  // 7. Create default onboarding tasks
-  const tasks = getDefaultOnboardingTasks(params.packageKey, params.industry)
-  const taskRows = tasks.map((t) => ({
-    account_id: accountId,
-    task_key: t.key,
-    task_title: t.title,
-    task_category: t.category,
-    sort_order: t.sort_order,
-    status: t.key === 'account_created' || t.key === 'subscription_set'
-      ? 'completed'
-      : 'pending',
-    completed_by: t.key === 'account_created' || t.key === 'subscription_set'
-      ? performedByUserId
-      : null,
-    completed_at: t.key === 'account_created' || t.key === 'subscription_set'
-      ? new Date().toISOString()
-      : null,
-  }))
+    // Orphaned account — reuse existing user and account
+    console.log(
+      `[provisioning] Found orphaned account for ${params.ownerEmail}, resuming provisioning`
+    )
+    userId = existingUser.id
+    isRetry = true
 
-  const { error: tasksErr } = await db
-    .from('client_onboarding_tasks')
-    .insert(taskRows)
+    // Find the account (may exist via trigger)
+    const { data: profile } = await db
+      .from('profiles')
+      .select('account_id')
+      .eq('user_id', userId)
+      .maybeSingle()
 
-  if (tasksErr) {
-    console.error('[provisioning] Failed to create onboarding tasks:', tasksErr)
-  }
+    if (!profile?.account_id) {
+      throw new Error(
+        `Orphaned auth user found for ${params.ownerEmail} but no profile/account exists. ` +
+        'Please delete the auth user manually and retry.'
+      )
+    }
 
-  // 8. Log the provisioning action
-  await db.from('client_provisioning_log').insert({
-    account_id: accountId,
-    action: 'client_provisioned',
-    performed_by: performedByUserId,
-    details: {
-      business_name: params.businessName,
-      owner_email: params.ownerEmail,
-      subscription_tier: params.subscriptionTier,
-      package_key: params.packageKey || null,
-      industry: params.industry,
-      cac_status: params.cacStatus,
-      industry_bundle_id: params.industryBundleId || null,
-    },
-  })
-
-  // 9. Send welcome email if requested
-  if (params.sendWelcomeEmail !== false) {
-    await sendWelcomeEmail({
-      businessName: params.businessName,
-      ownerName: params.ownerName,
+    accountId = profile.account_id
+  } else {
+    // No existing user — create fresh
+    const { data: authData, error: authError } = await db.auth.admin.createUser({
       email: params.ownerEmail,
-      temporaryPassword: tempPassword,
+      password: tempPassword,
+      email_confirm: true,
     })
+
+    if (authError || !authData.user) {
+      throw new Error(`Failed to create auth user: ${authError?.message || 'Unknown error'}`)
+    }
+
+    userId = authData.user.id
+
+    // 2. Wait for the signup trigger to create profile + account
+    await new Promise((resolve) => setTimeout(resolve, 500))
+
+    // 3. Find the account created by the trigger
+    const { data: profile, error: profileErr } = await db
+      .from('profiles')
+      .select('account_id')
+      .eq('user_id', userId)
+      .maybeSingle()
+
+    if (profileErr || !profile?.account_id) {
+      throw new Error(
+        `Profile or account not created by trigger: ${profileErr?.message || 'No account_id found'}. ` +
+        'The auth user was created — you can safely retry this provisioning and the existing user will be reused.'
+      )
+    }
+
+    accountId = profile.account_id
+  }
+
+  // ── Steps 4-9: Configure account (wrapped for resilience) ─
+
+  try {
+    // 4. Update the account with business details
+    const { error: accountErr } = await db
+      .from('accounts')
+      .update({
+        name: params.businessName,
+        business_name: params.businessName,
+        subscription_tier: params.subscriptionTier,
+        subscription_status: 'active',
+        industry: params.industry,
+        business_size: params.businessSize || null,
+        cac_status: params.cacStatus,
+        cac_document_url: params.cacDocumentUrl || null,
+        provisioned_by: performedByUserId,
+        provisioned_at: new Date().toISOString(),
+        client_phone: params.ownerPhone || null,
+        client_email: params.ownerEmail,
+        client_address: params.clientAddress || null,
+        assigned_package: params.packageKey || null,
+        package_start_date: params.packageKey ? new Date().toISOString().split('T')[0] : null,
+        onboarding_completed: false,
+        onboarding_step: 0,
+      })
+      .eq('id', accountId)
+
+    if (accountErr) {
+      throw new Error(`Failed to update account: ${accountErr.message}`)
+    }
+
+    // 5. Update the profile
+    const { error: profUpdateErr } = await db
+      .from('profiles')
+      .update({
+        full_name: params.ownerName,
+        account_role: 'owner',
+      })
+      .eq('user_id', userId)
+
+    if (profUpdateErr) {
+      console.error('[provisioning] Failed to update profile:', profUpdateErr)
+    }
+
+    // 6. Apply industry bundle if provided
+    if (params.industryBundleId) {
+      try {
+        const bundleUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/bundles/apply`
+        await fetch(bundleUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            bundleId: params.industryBundleId,
+            accountId,
+          }),
+        })
+      } catch (err) {
+        console.error('[provisioning] Bundle apply failed (non-fatal):', err)
+      }
+    }
+
+    // 7. Create default onboarding tasks (clean up old ones on retry)
+    if (isRetry) {
+      await db
+        .from('client_onboarding_tasks')
+        .delete()
+        .eq('account_id', accountId)
+    }
+
+    const tasks = getDefaultOnboardingTasks(params.packageKey, params.industry)
+    const taskRows = tasks.map((t) => ({
+      account_id: accountId,
+      task_key: t.key,
+      task_title: t.title,
+      task_category: t.category,
+      sort_order: t.sort_order,
+      status: t.key === 'account_created' || t.key === 'subscription_set'
+        ? 'completed'
+        : 'pending',
+      completed_by: t.key === 'account_created' || t.key === 'subscription_set'
+        ? performedByUserId
+        : null,
+      completed_at: t.key === 'account_created' || t.key === 'subscription_set'
+        ? new Date().toISOString()
+        : null,
+    }))
+
+    const { error: tasksErr } = await db
+      .from('client_onboarding_tasks')
+      .insert(taskRows)
+
+    if (tasksErr) {
+      console.error('[provisioning] Failed to create onboarding tasks:', tasksErr)
+    }
+
+    // 8. Log the provisioning action
+    await db.from('client_provisioning_log').insert({
+      account_id: accountId,
+      action: isRetry ? 'client_reprovisioned' : 'client_provisioned',
+      performed_by: performedByUserId,
+      details: {
+        business_name: params.businessName,
+        owner_email: params.ownerEmail,
+        subscription_tier: params.subscriptionTier,
+        package_key: params.packageKey || null,
+        industry: params.industry,
+        cac_status: params.cacStatus,
+        industry_bundle_id: params.industryBundleId || null,
+        is_retry: isRetry,
+      },
+    })
+
+    // 9. Send welcome email if requested
+    if (params.sendWelcomeEmail !== false) {
+      await sendWelcomeEmail({
+        businessName: params.businessName,
+        ownerName: params.ownerName,
+        email: params.ownerEmail,
+        temporaryPassword: tempPassword,
+      })
+    }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unknown error'
+    throw new Error(
+      `Provisioning failed at configuration stage: ${message}. ` +
+      'The auth user and account exist — you can safely retry this provisioning ' +
+      'and the existing records will be reused automatically.'
+    )
   }
 
   return {
