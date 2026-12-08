@@ -25,8 +25,7 @@ SET
   why_you_need_it = 'Dormant customers represent untapped revenue. This campaign recovers 15-30% of inactive customers at zero ad spend, using proven psychological triggers: curiosity, FOMO, exclusivity, urgency, and loss aversion.',
   how_it_works = 'Day 0: Personalised check-in. Day 3: Value reminder showing what is new. Day 7: Exclusive limited-time offer. Day 10: Urgency reminder. Day 14: Final sunset message with binary stay/go choice. Sequence stops automatically if the customer replies at any phase.',
   best_for = 'Businesses with 100+ contacts who have not purchased or interacted in 60+ days. Especially effective for retail, services, and subscription businesses.',
-  example_result = 'A Lagos retail business reactivated 127 of 430 dormant customers (29.5%) in 30 days, generating ₦2.1M in recovered revenue at zero ad spend.',
-  updated_at = NOW()
+  example_result = 'A Lagos retail business reactivated 127 of 430 dormant customers (29.5%) in 30 days, generating ₦2.1M in recovered revenue at zero ad spend.'
 WHERE slug = 'win_back';
 
 -- Verify the update
