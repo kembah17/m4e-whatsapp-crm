@@ -28,6 +28,9 @@ export type TemplateSlug =
   | 'churn_competitor'
   // Human-in-the-loop escalation
   | 'high_value_escalation'
+  // Industry-flexible reactivation (dynamic)
+  | 'industry_reactivation'
+  | 'industry_reactivation_wave2'
 
 export interface TemplateStepSeed {
   step_type: AutomationStepType
@@ -222,6 +225,7 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
     ],
   },
 
+  /** @deprecated Use buildIndustryReactivationTemplate() for industry-specific reactivation */
   dormant_reactivation: {
     slug: 'dormant_reactivation',
     name: 'Dormant Contact Reactivation',
@@ -612,6 +616,252 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
 
 }
 
-export function getTemplate(slug: string): AutomationTemplateDefinition | null {
+
+import {
+  getIndustryReactivationConfig,
+  getIndustryReactivationWave2Config,
+} from '../campaigns/industry-reactivation-config'
+
+/**
+ * Build an industry-specific reactivation automation template (Wave 1).
+ * Generates a 5-phase win-back sequence with timing and messaging
+ * tailored to the industry's business cycle.
+ */
+export function buildIndustryReactivationTemplate(
+  industry: string,
+): AutomationTemplateDefinition {
+  const config = getIndustryReactivationConfig(industry)
+
+  return {
+    slug: 'industry_reactivation',
+    name: `${config.industry} Dormant Reactivation`,
+    description: `Re-engage ${config.industry.toLowerCase()} contacts inactive for ${config.dormantThresholdDays}+ days with a proven 5-phase win-back sequence tailored to ${config.industry.toLowerCase()} business cycles.`,
+    trigger_type: 'time_based',
+    trigger_config: {
+      delay_days: config.dormantThresholdDays,
+      condition: 'no_interaction',
+    },
+    steps: [
+      // ── Phase 1 (Day 0): Personalised check-in ──────────────
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.checkIn.message },
+      },
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: reactivation-started
+      },
+      // ── Check if contact replied → stop if yes ─────────────
+      {
+        step_type: 'wait',
+        step_config: { amount: config.phases.valueReminder.delayDays, unit: 'days' },
+      },
+      {
+        step_type: 'condition',
+        step_config: {
+          subject: 'message_content',
+          operand: '', // any reply from contact
+        },
+      },
+      // Branch YES → contact replied, tag and stop
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: reactivation-replied
+        parent_index: 3,
+        branch: 'yes',
+      },
+      // Branch NO → Phase 2: Value reminder
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.valueReminder.message },
+        parent_index: 3,
+        branch: 'no',
+      },
+      // ── Phase 3: Limited-time win-back offer ────────────────
+      {
+        step_type: 'wait',
+        step_config: {
+          amount: config.phases.offer.delayDays - config.phases.valueReminder.delayDays,
+          unit: 'days',
+        },
+        parent_index: 3,
+        branch: 'no',
+      },
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.offer.message },
+        parent_index: 3,
+        branch: 'no',
+      },
+      // ── Phase 4: Urgency reminder ──────────────────────────
+      {
+        step_type: 'wait',
+        step_config: {
+          amount: config.phases.urgency.delayDays - config.phases.offer.delayDays,
+          unit: 'days',
+        },
+        parent_index: 3,
+        branch: 'no',
+      },
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.urgency.message },
+        parent_index: 3,
+        branch: 'no',
+      },
+      // ── Phase 5: Sunset — binary choice ────────────────────
+      {
+        step_type: 'wait',
+        step_config: {
+          amount: config.phases.sunset.delayDays - config.phases.urgency.delayDays,
+          unit: 'days',
+        },
+        parent_index: 3,
+        branch: 'no',
+      },
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.sunset.message },
+        parent_index: 3,
+        branch: 'no',
+      },
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: reactivation-sunset
+        parent_index: 3,
+        branch: 'no',
+      },
+    ],
+  }
+}
+
+/**
+ * Build an industry-specific Wave 2 reactivation template.
+ * Targets deeper dormancy with more aggressive messaging and offers.
+ */
+export function buildIndustryReactivationWave2Template(
+  industry: string,
+): AutomationTemplateDefinition {
+  const config = getIndustryReactivationWave2Config(industry)
+
+  return {
+    slug: 'industry_reactivation_wave2',
+    name: `${config.industry} Deep Reactivation (Wave 2)`,
+    description: `Second-wave reactivation for ${config.industry.toLowerCase()} contacts dormant ${config.dormantThresholdDays}+ days. More direct messaging with stronger offers for deeply disengaged contacts.`,
+    trigger_type: 'time_based',
+    trigger_config: {
+      delay_days: config.dormantThresholdDays,
+      condition: 'no_interaction',
+    },
+    steps: [
+      // ── Phase 1 (Day 0): Direct re-engagement ──────────────
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.checkIn.message },
+      },
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: reactivation-wave2-started
+      },
+      // ── Check if contact replied ───────────────────────────
+      {
+        step_type: 'wait',
+        step_config: { amount: config.phases.valueReminder.delayDays, unit: 'days' },
+      },
+      {
+        step_type: 'condition',
+        step_config: {
+          subject: 'message_content',
+          operand: '',
+        },
+      },
+      // Branch YES → replied
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: reactivation-wave2-replied
+        parent_index: 3,
+        branch: 'yes',
+      },
+      // Branch NO → Value reminder
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.valueReminder.message },
+        parent_index: 3,
+        branch: 'no',
+      },
+      // ── Stronger offer ─────────────────────────────────────
+      {
+        step_type: 'wait',
+        step_config: {
+          amount: config.phases.offer.delayDays - config.phases.valueReminder.delayDays,
+          unit: 'days',
+        },
+        parent_index: 3,
+        branch: 'no',
+      },
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.offer.message },
+        parent_index: 3,
+        branch: 'no',
+      },
+      // ── Final urgency ──────────────────────────────────────
+      {
+        step_type: 'wait',
+        step_config: {
+          amount: config.phases.urgency.delayDays - config.phases.offer.delayDays,
+          unit: 'days',
+        },
+        parent_index: 3,
+        branch: 'no',
+      },
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.urgency.message },
+        parent_index: 3,
+        branch: 'no',
+      },
+      // ── Sunset ─────────────────────────────────────────────
+      {
+        step_type: 'wait',
+        step_config: {
+          amount: config.phases.sunset.delayDays - config.phases.urgency.delayDays,
+          unit: 'days',
+        },
+        parent_index: 3,
+        branch: 'no',
+      },
+      {
+        step_type: 'send_message',
+        step_config: { text: config.phases.sunset.message },
+        parent_index: 3,
+        branch: 'no',
+      },
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: reactivation-wave2-sunset
+        parent_index: 3,
+        branch: 'no',
+      },
+    ],
+  }
+}
+
+/**
+ * Get a static automation template by slug.
+ * For industry-specific reactivation, use buildIndustryReactivationTemplate() instead.
+ */
+export function getTemplate(
+  slug: string,
+  options?: { industry?: string },
+): AutomationTemplateDefinition | null {
+  // Dynamic templates — generated per industry
+  if (slug === 'industry_reactivation') {
+    return buildIndustryReactivationTemplate(options?.industry ?? 'default')
+  }
+  if (slug === 'industry_reactivation_wave2') {
+    return buildIndustryReactivationWave2Template(options?.industry ?? 'default')
+  }
+  // Static templates
   return AUTOMATION_TEMPLATES[slug as TemplateSlug] ?? null
 }

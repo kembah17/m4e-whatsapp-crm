@@ -365,3 +365,47 @@ export function getSegmentTemplatesByCategory(
 ): SegmentTemplate[] {
   return SEGMENT_TEMPLATES.filter((t) => t.category === category)
 }
+
+
+import {
+  getReactivationSegmentThreshold,
+  getIndustryReactivationConfig,
+} from '../campaigns/industry-reactivation-config'
+
+/**
+ * Build industry-specific dormant segment presets.
+ * Returns segments with the correct dormancy threshold for the given industry.
+ *
+ * For example, restaurant gets `dormant_30_plus` instead of the generic `dormant_60_plus`.
+ */
+export function buildIndustryDormantSegments(
+  industry: string,
+): SegmentTemplate[] {
+  const config = getIndustryReactivationConfig(industry)
+  const wave1Threshold = config.dormantThresholdDays
+  const wave2Threshold = config.wave2ThresholdDays
+
+  const wave1: SegmentTemplate = {
+    id: `dormant_${wave1Threshold}_plus`,
+    name: `Dormant ${wave1Threshold}+ Days`,
+    icon: '💤',
+    description: `Contacts with no interaction for over ${wave1Threshold} days — Wave 1 reactivation candidates`,
+    category: 'engagement',
+    rules: [
+      { field: 'last_interaction_at', operator: 'older_than_days', value: wave1Threshold },
+    ],
+  }
+
+  const wave2: SegmentTemplate = {
+    id: `dormant_${wave2Threshold}_plus`,
+    name: `Dormant ${wave2Threshold}+ Days (Deep)`,
+    icon: '❄️',
+    description: `Contacts with no interaction for over ${wave2Threshold} days — Wave 2 deep reactivation candidates`,
+    category: 'engagement',
+    rules: [
+      { field: 'last_interaction_at', operator: 'older_than_days', value: wave2Threshold },
+    ],
+  }
+
+  return [wave1, wave2]
+}

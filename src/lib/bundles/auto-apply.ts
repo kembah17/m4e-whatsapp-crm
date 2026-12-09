@@ -3,7 +3,11 @@ import { getBundlesByIndustry } from './registry'
 import { getTemplate } from '../automations/templates'
 import { getFlowTemplate } from '../flows/templates'
 import { insertSteps, type BuilderStepInput } from '../automations/steps-tree'
-import { SEGMENT_TEMPLATES } from '../segments/presets'
+import { SEGMENT_TEMPLATES, buildIndustryDormantSegments } from '../segments/presets'
+import {
+  buildIndustryReactivationTemplate,
+  buildIndustryReactivationWave2Template,
+} from '../automations/templates'
 import { seedDefaultCategories } from '../support/categories'
 
 // Lazy admin client — bypasses RLS for bundle provisioning.
@@ -240,44 +244,55 @@ export async function autoApplyIndustryBundles(
         createdAutomationSlugs.add(suggested.slug)
 
         try {
-          const template = getTemplate(suggested.slug)
-          if (!template) {
+          // For dormant_reactivation, use industry-specific templates instead
+          const templatesToCreate = suggested.slug === 'dormant_reactivation'
+            ? [
+                buildIndustryReactivationTemplate(bundle.industry),
+                buildIndustryReactivationWave2Template(bundle.industry),
+              ]
+            : [getTemplate(suggested.slug)].filter(Boolean)
+
+          if (templatesToCreate.length === 0) {
             errors.push(`Automation template "${suggested.slug}" not found`)
             continue
           }
 
-          const { data: automation, error: autoErr } = await admin
-            .from('automations')
-            .insert({
-              user_id: userId,
-              account_id: accountId,
-              name: template.name,
-              description: template.description,
-              trigger_type: template.trigger_type,
-              trigger_config: template.trigger_config,
-              is_active: false,
-            })
-            .select()
-            .single()
+          for (const template of templatesToCreate) {
+            if (!template) continue
 
-          if (autoErr || !automation) {
-            errors.push(`Automation "${suggested.slug}" insert failed: ${autoErr?.message}`)
-            continue
-          }
+            const { data: automation, error: autoErr } = await admin
+              .from('automations')
+              .insert({
+                user_id: userId,
+                account_id: accountId,
+                name: template.name,
+                description: template.description,
+                trigger_type: template.trigger_type,
+                trigger_config: template.trigger_config,
+                is_active: false,
+              })
+              .select()
+              .single()
 
-          if (template.steps && template.steps.length > 0) {
-            const stepsErr = await insertSteps(
-              automation.id,
-              template.steps as unknown as BuilderStepInput[],
-            )
-            if (stepsErr) {
-              await admin.from('automations').delete().eq('id', automation.id)
-              errors.push(`Automation steps for "${suggested.slug}" failed: ${stepsErr}`)
+            if (autoErr || !automation) {
+              errors.push(`Automation "${template.slug}" insert failed: ${autoErr?.message}`)
               continue
             }
-          }
 
-          automationsCreated++
+            if (template.steps && template.steps.length > 0) {
+              const stepsErr = await insertSteps(
+                automation.id,
+                template.steps as unknown as BuilderStepInput[],
+              )
+              if (stepsErr) {
+                await admin.from('automations').delete().eq('id', automation.id)
+                errors.push(`Automation steps for "${template.slug}" failed: ${stepsErr}`)
+                continue
+              }
+            }
+
+            automationsCreated++
+          }
         } catch (err) {
           errors.push(`Automation "${suggested.slug}" error: ${err instanceof Error ? err.message : 'Unknown'}`)
         }
@@ -369,6 +384,35 @@ export async function autoApplyIndustryBundles(
         } catch (err) {
           errors.push(`Flow "${slug}" error: ${err instanceof Error ? err.message : 'Unknown'}`)
         }
+      }
+
+      // ── 3b. Create Industry-Specific Dormant Segments ───
+      try {
+        const industryDormantSegments = buildIndustryDormantSegments(bundle.industry)
+        for (const preset of industryDormantSegments) {
+          if (createdSegmentIds.has(preset.id)) continue
+          createdSegmentIds.add(preset.id)
+
+          const { error: segErr } = await admin
+            .from('segments')
+            .insert({
+              account_id: accountId,
+              name: preset.name,
+              description: preset.description,
+              rules: preset.rules,
+              contact_count: 0,
+              last_calculated_at: new Date().toISOString(),
+            })
+
+          if (segErr) {
+            errors.push(`Industry dormant segment "${preset.id}" insert failed: ${segErr.message}`)
+            continue
+          }
+
+          segmentsCreated++
+        }
+      } catch (err) {
+        errors.push(`Industry dormant segments error: ${err instanceof Error ? err.message : 'Unknown'}`)
       }
 
       appliedIds.push(bundle.id)

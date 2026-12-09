@@ -36,7 +36,7 @@ export const CHURN_ARCHETYPES = [
     icon: '🍂',
     description: 'Seasonal buyer, project completed, natural end of engagement',
     signals: ['seasonal_pattern', 'project_completed', 'one_time_need'],
-    recommendedCampaign: 'seasonal_reactivation',
+    recommendedCampaign: 'industry_reactivation',
   },
   {
     id: 'other',
@@ -44,7 +44,7 @@ export const CHURN_ARCHETYPES = [
     icon: '❓',
     description: 'Churn reason not yet classified — requires manual review',
     signals: [],
-    recommendedCampaign: 'general_reactivation',
+    recommendedCampaign: 'industry_reactivation',
   },
 ] as const
 
