@@ -386,6 +386,26 @@ export default function AuditPage() {
       a.click()
       document.body.removeChild(a)
       URL.revokeObjectURL(url)
+
+      // Send lead to Brevo for post-audit nurture sequence
+      try {
+        const totalAnnual = results.reduce((sum, r) => sum + r.annual, 0)
+        const sorted = [...results].sort((a, b) => b.annual - a.annual)
+        await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: leadInfo.name,
+            email: leadInfo.email,
+            phone: leadInfo.phone,
+            company: leadInfo.businessName,
+            budget: '',
+            message: `Completed WhatsApp Leakage Audit. Total annual leakage: ₦${totalAnnual.toLocaleString()}. Top leakage: ${sorted[0]?.label || 'N/A'}. Industry: ${leadInfo.industry}.`,
+          }),
+        })
+      } catch (e) {
+        console.error('Failed to send lead to Brevo:', e)
+      }
     } catch (err) {
       console.error("PDF download error:", err)
       alert("There was an error generating your PDF. Please try again.")
@@ -767,10 +787,10 @@ export default function AuditPage() {
               Book a free Business Technology Review with Marketing Effect. In 45 minutes, we will verify these numbers against your actual business data and show you a customized recovery plan.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link href="/getting-started" className="btn-gold text-base px-8 py-4">
+              <Link href="/getting-started?utm_source=audit&utm_medium=tool&utm_campaign=leakage_audit" className="btn-gold text-base px-8 py-4">
                 Book Your FREE Business Technology Review
               </Link>
-              <Link href="/how-we-work" className="btn-outline">
+              <Link href="/how-we-work?utm_source=audit&utm_medium=tool&utm_campaign=leakage_audit" className="btn-outline">
                 See How We Work
               </Link>
             </div>
