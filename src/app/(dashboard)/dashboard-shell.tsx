@@ -9,6 +9,7 @@ import { useSessionTimeout } from "@/hooks/useSessionTimeout";
 import { SessionTimeoutWarning } from "@/components/session-timeout-warning";
 import { DashboardErrorBoundary } from "@/components/layout/dashboard-error-boundary";
 import { createClient } from "@/lib/supabase/client";
+import { ImpersonationBanner } from "@/components/admin/impersonation-banner";
 
 // Emails exempt from mandatory 2FA (e.g. meta-reviewer accounts)
 const MFA_EXEMPT_EMAILS = [
@@ -168,6 +169,8 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      {/* Impersonation banner — only renders when admin is viewing as client */}
+      <ImpersonationBanner />
       <div className="flex h-screen overflow-hidden bg-background">
         <Sidebar open={sidebarOpen} onClose={closeSidebar} />
         <div className="flex flex-1 flex-col overflow-hidden">

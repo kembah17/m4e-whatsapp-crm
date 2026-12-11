@@ -26,6 +26,11 @@ export async function middleware(request: NextRequest) {
     }
   )
 
+  // Allow auth callback through without session interference
+  if (request.nextUrl.pathname === '/auth/callback') {
+    return supabaseResponse
+  }
+
   const { data: { user } } = await supabase.auth.getUser()
 
   // Homepage — redirect authenticated users to dashboard

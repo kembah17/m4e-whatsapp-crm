@@ -343,8 +343,19 @@ export default function ClientDetailPage() {
         throw new Error(data.error || 'Impersonation failed')
       }
       const data = await res.json()
+
+      // Set the impersonation cookie BEFORE opening the magic link.
+      // This cookie is read by the ImpersonationBanner to show
+      // the admin indicator and enable secure exit.
+      // SameSite=Strict prevents CSRF; Secure ensures HTTPS-only.
+      if (data.impersonationToken) {
+        const maxAge = 3600 // 1 hour, matches token expiry
+        const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+        document.cookie = `m4e_impersonation=${encodeURIComponent(data.impersonationToken)}; path=/; max-age=${maxAge}; SameSite=Strict${secure}`
+      }
+
       window.open(data.url, '_blank')
-      toast.success('Opened client session in new tab')
+      toast.success(`Opened ${data.targetName || 'client'} session in new tab`)
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Impersonation failed')
       console.error(err)
