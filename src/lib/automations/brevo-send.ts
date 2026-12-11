@@ -63,6 +63,15 @@ export async function engineSendEmail(
   // Decrypt the stored API key (same encryption as WhatsApp tokens)
   const apiKey = decrypt(config.api_key)
 
+  // Look up account business_email for reply-to and CC
+  const { data: account } = await db
+    .from('accounts')
+    .select('business_email')
+    .eq('id', args.accountId)
+    .maybeSingle()
+
+  const bizEmail = account?.business_email?.trim() || undefined
+
   const { messageId } = await sendTransactionalEmail({
     apiKey,
     senderName: config.sender_name,
@@ -72,6 +81,12 @@ export async function engineSendEmail(
     subject: args.subject,
     htmlContent: args.htmlContent,
     textContent: args.textContent,
+    // Use business_email as reply-to so customer replies go to the client
+    ...(bizEmail ? { replyTo: { email: bizEmail } } : {}),
+    // CC the business_email so the client sees campaign emails (skip if same as recipient)
+    ...(bizEmail && bizEmail.toLowerCase() !== contact.email.toLowerCase()
+      ? { cc: [{ email: bizEmail }] }
+      : {}),
   })
 
   return { messageId }

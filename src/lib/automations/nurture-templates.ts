@@ -19,6 +19,19 @@ export interface NurtureTouch {
 export const POST_AUDIT_NURTURE_SEQUENCE: NurtureTouch[] = [
   {
     day: 0,
+    name: 'WhatsApp Thank You',
+    subject: '',
+    channel: 'whatsapp',
+    bodyTemplate: `Hi {name}, thank you for completing the WhatsApp Leakage Audit for {businessName}!
+
+Your results show an annual leakage of ₦{totalLeakage}. We've sent a detailed breakdown to your email.
+
+The good news? Every naira of that leakage is recoverable.
+
+Reply REVIEW to discuss your results with our team.`,
+  },
+  {
+    day: 0,
     name: 'Thank You',
     subject: 'Your WhatsApp Leakage Audit Results',
     channel: 'email',
@@ -82,6 +95,17 @@ Book here: https://marketing4effect.com/contact?utm_source=nurture&utm_medium=em
 
 Best,
 Marketing4Effect Team`,
+  },
+  {
+    day: 10,
+    name: 'WhatsApp BTR Reminder',
+    subject: '',
+    channel: 'whatsapp',
+    bodyTemplate: `Hi {name}, just sent you an email about a free Business Technology Review for {businessName}.
+
+In 45 minutes, we'll show you exactly how to recover the ₦{totalLeakage} your audit revealed.
+
+Reply BOOK to schedule yours — only 5 slots available this week.`,
   },
   {
     day: 10,

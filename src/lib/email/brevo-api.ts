@@ -15,6 +15,10 @@ export interface SendEmailParams {
   subject: string
   htmlContent: string
   textContent?: string
+  /** Optional reply-to address (e.g. the client's business email). */
+  replyTo?: { email: string; name?: string }
+  /** Optional CC recipients (e.g. the client's business email for visibility). */
+  cc?: Array<{ email: string; name?: string }>
 }
 
 export interface SendEmailResult {
@@ -44,6 +48,12 @@ export async function sendTransactionalEmail(
   }
   if (params.textContent) {
     body.textContent = params.textContent
+  }
+  if (params.replyTo?.email) {
+    body.replyTo = { email: params.replyTo.email, ...(params.replyTo.name ? { name: params.replyTo.name } : {}) }
+  }
+  if (params.cc?.length) {
+    body.cc = params.cc.map((r) => ({ email: r.email, ...(r.name ? { name: r.name } : {}) }))
   }
 
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {

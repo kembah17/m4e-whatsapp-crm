@@ -230,7 +230,7 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
     slug: 'dormant_reactivation',
     name: 'Dormant Contact Reactivation',
     description:
-      'Re-engage contacts inactive for 60+ days with a proven 5-phase win-back sequence: check-in → value reminder → limited-time offer → urgency → sunset.',
+      'Re-engage contacts inactive for 60+ days with a proven 5-phase dual-channel win-back sequence: check-in → value reminder → limited-time offer → urgency → sunset.',
     trigger_type: 'time_based',
     trigger_config: { delay_days: 60, condition: 'no_interaction' },
     steps: [
@@ -239,6 +239,14 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_type: 'send_message',
         step_config: {
           text: "Hi {{name}}, we noticed it's been a while since we last connected. We hope all is well! We've made some improvements we think you'll love. Would you like to hear what's new?",
+        },
+      },
+      // Phase 1 Email: Richer welcome-back content
+      {
+        step_type: 'send_email' as AutomationStepType,
+        step_config: {
+          subject: "We miss you, {{name}}! Here's what's new",
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Hello {{name}},</h2><p>It has been a while since we last connected, and we wanted to reach out personally.</p><p>We have been busy making improvements that we think you will appreciate:</p><ul><li>Faster response times across all channels</li><li>New features based on customer feedback</li><li>Enhanced service quality and reliability</li></ul><p>We would love to reconnect and show you what has changed. Simply reply to this email or send us a WhatsApp message to get started.</p><p style="margin-top: 24px;">Warm regards,<br/>The Team</p></div>',
         },
       },
       {
@@ -261,24 +269,24 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
       {
         step_type: 'add_tag',
         step_config: { tag_id: '' }, // tag: reactivation-replied
-        parent_index: 3,
+        parent_index: 4,
         branch: 'yes',
       },
       // Branch NO → no reply, continue to Phase 2
-      // ── Phase 2 (Day 3): Value reminder ─────────────────────
+      // ── Phase 2 (Day 3): Value reminder (WhatsApp only) ─────
       {
         step_type: 'send_message',
         step_config: {
           text: "Since your last visit, we've added new features and services that other customers are already benefiting from. Here's what you're missing out on — reply HELLO to get a quick update.",
         },
-        parent_index: 3,
+        parent_index: 4,
         branch: 'no',
       },
       // ── Phase 3 (Day 7): Limited-time win-back offer ────────
       {
         step_type: 'wait',
         step_config: { amount: 4, unit: 'days' },
-        parent_index: 3,
+        parent_index: 4,
         branch: 'no',
       },
       {
@@ -286,14 +294,24 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_config: {
           text: "We'd love to welcome you back! As a valued customer, here's an exclusive offer just for you — valid for the next 7 days only. Reply OFFER to claim it before it expires.",
         },
-        parent_index: 3,
+        parent_index: 4,
         branch: 'no',
       },
-      // ── Phase 4 (Day 10): Urgency reminder ──────────────────
+      // Phase 3 Email: Detailed offer with rich formatting
+      {
+        step_type: 'send_email' as AutomationStepType,
+        step_config: {
+          subject: 'Your exclusive welcome-back offer is inside, {{name}}',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Welcome Back, {{name}}!</h2><p>We have prepared something special just for you as a valued returning customer:</p><div style="background: #f8f9fa; border-left: 4px solid #e6b800; padding: 16px; margin: 16px 0; border-radius: 4px;"><h3 style="margin: 0 0 8px 0; color: #1a1a2e;">Exclusive Returning Customer Offer</h3><p style="margin: 0; font-size: 16px;">Valid for the next <strong>7 days only</strong></p></div><p>Here is why customers are coming back:</p><ul><li>Improved service quality and faster delivery</li><li>New products and features you will love</li><li>Dedicated support for returning customers</li></ul><p>Simply reply to this email or send us a WhatsApp message with OFFER to claim yours.</p><p style="margin-top: 24px;">Best regards,<br/>The Team</p></div>',
+        },
+        parent_index: 4,
+        branch: 'no',
+      },
+      // ── Phase 4 (Day 10): Urgency reminder (WhatsApp only) ──
       {
         step_type: 'wait',
         step_config: { amount: 3, unit: 'days' },
-        parent_index: 3,
+        parent_index: 4,
         branch: 'no',
       },
       {
@@ -301,14 +319,14 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_config: {
           text: "Just a heads-up — your exclusive offer expires in 4 days. We don't want you to miss out. Reply OFFER to claim it now.",
         },
-        parent_index: 3,
+        parent_index: 4,
         branch: 'no',
       },
       // ── Phase 5 (Day 14): Sunset — binary choice ────────────
       {
         step_type: 'wait',
         step_config: { amount: 4, unit: 'days' },
-        parent_index: 3,
+        parent_index: 4,
         branch: 'no',
       },
       {
@@ -316,18 +334,27 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_config: {
           text: "This is our last message to you. We respect your time and don't want to send messages you don't find useful. Reply STAY to keep hearing from us, or we'll remove you from our list. Either way, we wish you all the best!",
         },
-        parent_index: 3,
+        parent_index: 4,
+        branch: 'no',
+      },
+      // Phase 5 Email: Farewell with easy re-subscribe
+      {
+        step_type: 'send_email' as AutomationStepType,
+        step_config: {
+          subject: 'Before we say goodbye, {{name}}...',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">We are saying goodbye, {{name}}</h2><p>We have not heard from you in a while, and we respect your time. This will be our last message unless you would like to stay connected.</p><p>If you would like to continue receiving updates from us, simply:</p><ul><li>Reply to this email with <strong>STAY</strong></li><li>Send us a WhatsApp message</li></ul><p>If we do not hear from you, we will remove you from our contact list — no hard feelings at all.</p><p>It has been a pleasure serving you, and our door is always open if you would like to reconnect in the future.</p><p style="margin-top: 24px;">All the best,<br/>The Team</p></div>',
+        },
+        parent_index: 4,
         branch: 'no',
       },
       {
         step_type: 'add_tag',
         step_config: { tag_id: '' }, // tag: reactivation-sunset
-        parent_index: 3,
+        parent_index: 4,
         branch: 'no',
       },
     ],
   },
-
   new_enquiry_auto_assign: {
     slug: 'new_enquiry_auto_assign',
     name: 'Auto-Assign New Enquiries',
@@ -624,226 +651,309 @@ import {
 
 /**
  * Build an industry-specific reactivation automation template (Wave 1).
- * Generates a 5-phase win-back sequence with timing and messaging
- * tailored to the industry's business cycle.
+ * Generates a 5-phase dual-channel win-back sequence with timing and messaging
+ * tailored to the industry's business cycle. Phases 1, 3, and 5 include
+ * optional email steps alongside WhatsApp for richer engagement.
  */
 export function buildIndustryReactivationTemplate(
   industry: string,
 ): AutomationTemplateDefinition {
   const config = getIndustryReactivationConfig(industry)
+  const steps: TemplateStepSeed[] = []
+
+  // Phase 1 (Day 0): Personalised check-in
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.checkIn.message },
+  })
+  // Phase 1 Email (richer content, sent same day)
+  if (config.phases.checkIn.emailSubject) {
+    steps.push({
+      step_type: 'send_email' as AutomationStepType,
+      step_config: {
+        subject: config.phases.checkIn.emailSubject,
+        html_body: config.phases.checkIn.emailBody ?? '',
+      },
+    })
+  }
+  steps.push({
+    step_type: 'add_tag',
+    step_config: { tag_id: '' }, // tag: reactivation-started
+  })
+
+  // Check if contact replied -> stop if yes
+  steps.push({
+    step_type: 'wait',
+    step_config: { amount: config.phases.valueReminder.delayDays, unit: 'days' },
+  })
+  const conditionIndex = steps.length
+  steps.push({
+    step_type: 'condition',
+    step_config: {
+      subject: 'message_content',
+      operand: '', // any reply from contact
+    },
+  })
+
+  // Branch YES: contact replied, tag and stop
+  steps.push({
+    step_type: 'add_tag',
+    step_config: { tag_id: '' }, // tag: reactivation-replied
+    parent_index: conditionIndex,
+    branch: 'yes',
+  })
+
+  // Branch NO: Phase 2 Value reminder (WhatsApp only)
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.valueReminder.message },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+
+  // Phase 3: Limited-time win-back offer
+  steps.push({
+    step_type: 'wait',
+    step_config: {
+      amount: config.phases.offer.delayDays - config.phases.valueReminder.delayDays,
+      unit: 'days',
+    },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.offer.message },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  // Phase 3 Email (detailed offer with images and CTA)
+  if (config.phases.offer.emailSubject) {
+    steps.push({
+      step_type: 'send_email' as AutomationStepType,
+      step_config: {
+        subject: config.phases.offer.emailSubject,
+        html_body: config.phases.offer.emailBody ?? '',
+      },
+      parent_index: conditionIndex,
+      branch: 'no',
+    })
+  }
+
+  // Phase 4: Urgency reminder (WhatsApp only)
+  steps.push({
+    step_type: 'wait',
+    step_config: {
+      amount: config.phases.urgency.delayDays - config.phases.offer.delayDays,
+      unit: 'days',
+    },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.urgency.message },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+
+  // Phase 5: Sunset
+  steps.push({
+    step_type: 'wait',
+    step_config: {
+      amount: config.phases.sunset.delayDays - config.phases.urgency.delayDays,
+      unit: 'days',
+    },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.sunset.message },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  // Phase 5 Email (farewell with easy re-subscribe)
+  if (config.phases.sunset.emailSubject) {
+    steps.push({
+      step_type: 'send_email' as AutomationStepType,
+      step_config: {
+        subject: config.phases.sunset.emailSubject,
+        html_body: config.phases.sunset.emailBody ?? '',
+      },
+      parent_index: conditionIndex,
+      branch: 'no',
+    })
+  }
+  steps.push({
+    step_type: 'add_tag',
+    step_config: { tag_id: '' }, // tag: reactivation-sunset
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
 
   return {
     slug: 'industry_reactivation',
     name: `${config.industry} Dormant Reactivation`,
-    description: `Re-engage ${config.industry.toLowerCase()} contacts inactive for ${config.dormantThresholdDays}+ days with a proven 5-phase win-back sequence tailored to ${config.industry.toLowerCase()} business cycles.`,
+    description: `Re-engage ${config.industry.toLowerCase()} contacts inactive for ${config.dormantThresholdDays}+ days with a proven 5-phase dual-channel win-back sequence tailored to ${config.industry.toLowerCase()} business cycles.`,
     trigger_type: 'time_based',
     trigger_config: {
       delay_days: config.dormantThresholdDays,
       condition: 'no_interaction',
     },
-    steps: [
-      // ── Phase 1 (Day 0): Personalised check-in ──────────────
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.checkIn.message },
-      },
-      {
-        step_type: 'add_tag',
-        step_config: { tag_id: '' }, // tag: reactivation-started
-      },
-      // ── Check if contact replied → stop if yes ─────────────
-      {
-        step_type: 'wait',
-        step_config: { amount: config.phases.valueReminder.delayDays, unit: 'days' },
-      },
-      {
-        step_type: 'condition',
-        step_config: {
-          subject: 'message_content',
-          operand: '', // any reply from contact
-        },
-      },
-      // Branch YES → contact replied, tag and stop
-      {
-        step_type: 'add_tag',
-        step_config: { tag_id: '' }, // tag: reactivation-replied
-        parent_index: 3,
-        branch: 'yes',
-      },
-      // Branch NO → Phase 2: Value reminder
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.valueReminder.message },
-        parent_index: 3,
-        branch: 'no',
-      },
-      // ── Phase 3: Limited-time win-back offer ────────────────
-      {
-        step_type: 'wait',
-        step_config: {
-          amount: config.phases.offer.delayDays - config.phases.valueReminder.delayDays,
-          unit: 'days',
-        },
-        parent_index: 3,
-        branch: 'no',
-      },
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.offer.message },
-        parent_index: 3,
-        branch: 'no',
-      },
-      // ── Phase 4: Urgency reminder ──────────────────────────
-      {
-        step_type: 'wait',
-        step_config: {
-          amount: config.phases.urgency.delayDays - config.phases.offer.delayDays,
-          unit: 'days',
-        },
-        parent_index: 3,
-        branch: 'no',
-      },
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.urgency.message },
-        parent_index: 3,
-        branch: 'no',
-      },
-      // ── Phase 5: Sunset — binary choice ────────────────────
-      {
-        step_type: 'wait',
-        step_config: {
-          amount: config.phases.sunset.delayDays - config.phases.urgency.delayDays,
-          unit: 'days',
-        },
-        parent_index: 3,
-        branch: 'no',
-      },
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.sunset.message },
-        parent_index: 3,
-        branch: 'no',
-      },
-      {
-        step_type: 'add_tag',
-        step_config: { tag_id: '' }, // tag: reactivation-sunset
-        parent_index: 3,
-        branch: 'no',
-      },
-    ],
+    steps,
   }
 }
 
 /**
  * Build an industry-specific Wave 2 reactivation template.
  * Targets deeper dormancy with more aggressive messaging and offers.
+ * Includes dual-channel email steps for phases 1, 3, and 5 when available.
  */
 export function buildIndustryReactivationWave2Template(
   industry: string,
 ): AutomationTemplateDefinition {
   const config = getIndustryReactivationWave2Config(industry)
+  const steps: TemplateStepSeed[] = []
+
+  // Phase 1 (Day 0): Direct re-engagement
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.checkIn.message },
+  })
+  if (config.phases.checkIn.emailSubject) {
+    steps.push({
+      step_type: 'send_email' as AutomationStepType,
+      step_config: {
+        subject: config.phases.checkIn.emailSubject,
+        html_body: config.phases.checkIn.emailBody ?? '',
+      },
+    })
+  }
+  steps.push({
+    step_type: 'add_tag',
+    step_config: { tag_id: '' }, // tag: reactivation-wave2-started
+  })
+
+  // Check if contact replied
+  steps.push({
+    step_type: 'wait',
+    step_config: { amount: config.phases.valueReminder.delayDays, unit: 'days' },
+  })
+  const conditionIndex = steps.length
+  steps.push({
+    step_type: 'condition',
+    step_config: {
+      subject: 'message_content',
+      operand: '',
+    },
+  })
+
+  // Branch YES: replied
+  steps.push({
+    step_type: 'add_tag',
+    step_config: { tag_id: '' }, // tag: reactivation-wave2-replied
+    parent_index: conditionIndex,
+    branch: 'yes',
+  })
+
+  // Branch NO: Value reminder
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.valueReminder.message },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+
+  // Stronger offer
+  steps.push({
+    step_type: 'wait',
+    step_config: {
+      amount: config.phases.offer.delayDays - config.phases.valueReminder.delayDays,
+      unit: 'days',
+    },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.offer.message },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  if (config.phases.offer.emailSubject) {
+    steps.push({
+      step_type: 'send_email' as AutomationStepType,
+      step_config: {
+        subject: config.phases.offer.emailSubject,
+        html_body: config.phases.offer.emailBody ?? '',
+      },
+      parent_index: conditionIndex,
+      branch: 'no',
+    })
+  }
+
+  // Final urgency
+  steps.push({
+    step_type: 'wait',
+    step_config: {
+      amount: config.phases.urgency.delayDays - config.phases.offer.delayDays,
+      unit: 'days',
+    },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.urgency.message },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+
+  // Sunset
+  steps.push({
+    step_type: 'wait',
+    step_config: {
+      amount: config.phases.sunset.delayDays - config.phases.urgency.delayDays,
+      unit: 'days',
+    },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  steps.push({
+    step_type: 'send_message',
+    step_config: { text: config.phases.sunset.message },
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
+  if (config.phases.sunset.emailSubject) {
+    steps.push({
+      step_type: 'send_email' as AutomationStepType,
+      step_config: {
+        subject: config.phases.sunset.emailSubject,
+        html_body: config.phases.sunset.emailBody ?? '',
+      },
+      parent_index: conditionIndex,
+      branch: 'no',
+    })
+  }
+  steps.push({
+    step_type: 'add_tag',
+    step_config: { tag_id: '' }, // tag: reactivation-wave2-sunset
+    parent_index: conditionIndex,
+    branch: 'no',
+  })
 
   return {
     slug: 'industry_reactivation_wave2',
     name: `${config.industry} Deep Reactivation (Wave 2)`,
-    description: `Second-wave reactivation for ${config.industry.toLowerCase()} contacts dormant ${config.dormantThresholdDays}+ days. More direct messaging with stronger offers for deeply disengaged contacts.`,
+    description: `Second-wave dual-channel reactivation for ${config.industry.toLowerCase()} contacts dormant ${config.dormantThresholdDays}+ days. More direct messaging with stronger offers for deeply disengaged contacts.`,
     trigger_type: 'time_based',
     trigger_config: {
       delay_days: config.dormantThresholdDays,
       condition: 'no_interaction',
     },
-    steps: [
-      // ── Phase 1 (Day 0): Direct re-engagement ──────────────
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.checkIn.message },
-      },
-      {
-        step_type: 'add_tag',
-        step_config: { tag_id: '' }, // tag: reactivation-wave2-started
-      },
-      // ── Check if contact replied ───────────────────────────
-      {
-        step_type: 'wait',
-        step_config: { amount: config.phases.valueReminder.delayDays, unit: 'days' },
-      },
-      {
-        step_type: 'condition',
-        step_config: {
-          subject: 'message_content',
-          operand: '',
-        },
-      },
-      // Branch YES → replied
-      {
-        step_type: 'add_tag',
-        step_config: { tag_id: '' }, // tag: reactivation-wave2-replied
-        parent_index: 3,
-        branch: 'yes',
-      },
-      // Branch NO → Value reminder
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.valueReminder.message },
-        parent_index: 3,
-        branch: 'no',
-      },
-      // ── Stronger offer ─────────────────────────────────────
-      {
-        step_type: 'wait',
-        step_config: {
-          amount: config.phases.offer.delayDays - config.phases.valueReminder.delayDays,
-          unit: 'days',
-        },
-        parent_index: 3,
-        branch: 'no',
-      },
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.offer.message },
-        parent_index: 3,
-        branch: 'no',
-      },
-      // ── Final urgency ──────────────────────────────────────
-      {
-        step_type: 'wait',
-        step_config: {
-          amount: config.phases.urgency.delayDays - config.phases.offer.delayDays,
-          unit: 'days',
-        },
-        parent_index: 3,
-        branch: 'no',
-      },
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.urgency.message },
-        parent_index: 3,
-        branch: 'no',
-      },
-      // ── Sunset ─────────────────────────────────────────────
-      {
-        step_type: 'wait',
-        step_config: {
-          amount: config.phases.sunset.delayDays - config.phases.urgency.delayDays,
-          unit: 'days',
-        },
-        parent_index: 3,
-        branch: 'no',
-      },
-      {
-        step_type: 'send_message',
-        step_config: { text: config.phases.sunset.message },
-        parent_index: 3,
-        branch: 'no',
-      },
-      {
-        step_type: 'add_tag',
-        step_config: { tag_id: '' }, // tag: reactivation-wave2-sunset
-        parent_index: 3,
-        branch: 'no',
-      },
-    ],
+    steps,
   }
 }
 
