@@ -16,6 +16,8 @@ import {
   rateLimitResponse,
   RATE_LIMITS,
 } from '@/lib/rate-limit'
+import { getOrCreateFeatureAccess } from '@/lib/tier-gating'
+import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
 
 interface BroadcastResult {
   phone: string
@@ -93,6 +95,22 @@ export async function POST(request: Request) {
     if (!accountId) {
       return NextResponse.json(
         { error: 'Your profile is not linked to an account.' },
+        { status: 403 },
+      )
+    }
+
+    // Tier-gating: check monthly broadcast limit before allowing new broadcast
+    const tierConfig = await getOrCreateFeatureAccess(accountId)
+    const startOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()
+    const { count: monthlyBroadcasts } = await supabaseAdmin()
+      .from('broadcasts')
+      .select('id', { count: 'exact', head: true })
+      .eq('account_id', accountId)
+      .gte('created_at', startOfMonth)
+
+    if ((monthlyBroadcasts ?? 0) >= tierConfig.max_broadcasts_per_month) {
+      return NextResponse.json(
+        { error: `Monthly broadcast limit reached (${monthlyBroadcasts}/${tierConfig.max_broadcasts_per_month}). Upgrade your plan to send more broadcasts.` },
         { status: 403 },
       )
     }

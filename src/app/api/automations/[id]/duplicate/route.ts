@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { getOrCreateFeatureAccess } from '@/lib/tier-gating'
 
 export async function POST(
   _request: Request,
@@ -23,6 +24,23 @@ export async function POST(
       .maybeSingle()
     if (origErr) return NextResponse.json({ error: origErr.message }, { status: 500 })
     if (!original) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+
+    // Tier-gating: check automation limit before allowing duplication
+    const accountId = original.account_id
+    if (accountId) {
+      const tierConfig = await getOrCreateFeatureAccess(accountId)
+      const { count: currentAutomations } = await admin
+        .from('automations')
+        .select('id', { count: 'exact', head: true })
+        .eq('account_id', accountId)
+
+      if ((currentAutomations ?? 0) >= tierConfig.max_automations) {
+        return NextResponse.json(
+          { error: `Automation limit reached (${currentAutomations}/${tierConfig.max_automations}). Upgrade your plan to duplicate automations.` },
+          { status: 403 },
+        )
+      }
+    }
 
     const { data: copy, error: copyErr } = await admin
       .from('automations')

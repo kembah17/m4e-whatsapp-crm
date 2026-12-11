@@ -98,3 +98,54 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
+
+
+export async function PUT(req: NextRequest) {
+  try {
+    const account = await getCurrentAccount()
+    if (!account) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const supabase = await createClient()
+
+    // Mark onboarding as complete in the accounts table
+    const { error: accountError } = await supabase
+      .from('accounts')
+      .update({
+        onboarding_completed: true,
+        onboarding_step: 5,
+      })
+      .eq('id', account.account_id)
+
+    if (accountError) {
+      console.error('[Onboarding API] Failed to update account:', accountError)
+      return NextResponse.json({ error: 'Failed to complete onboarding' }, { status: 500 })
+    }
+
+    // Also mark the platform_onboarding record as complete if it exists
+    const { data: onboardingRecord } = await supabase
+      .from('platform_onboarding')
+      .select('id')
+      .eq('account_id', account.account_id)
+      .maybeSingle()
+
+    if (onboardingRecord) {
+      await supabase
+        .from('platform_onboarding')
+        .update({
+          is_complete: true,
+          completed_at: new Date().toISOString(),
+        })
+        .eq('account_id', account.account_id)
+    }
+
+    return NextResponse.json({
+      success: true,
+      onboarding_completed: true,
+    })
+  } catch (error) {
+    console.error('[Onboarding API] PUT Error:', error)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}

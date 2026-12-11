@@ -7,6 +7,8 @@ import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
 import { sendTransactionalEmail } from '@/lib/email/brevo-api'
 import type { SubscriptionTier, PackageKey } from '@/lib/billing/plans'
 import { autoApplyIndustryBundles } from '@/lib/bundles/auto-apply'
+import { getOrCreateFeatureAccess, updateAccountTier } from '@/lib/tier-gating'
+import type { FeatureTier } from '@/types/business-growth'
 
 
 // ── Bundle Auto-Apply Feature Flag ──────────────────────────
@@ -340,6 +342,13 @@ export async function provisionClient(
 
     if (accountErr) {
       throw new Error(`Failed to update account: ${accountErr.message}`)
+    }
+
+    // 4b. Create feature_access_config with correct tier limits
+    const provisionedTier = (params.subscriptionTier || 'free') as FeatureTier
+    await getOrCreateFeatureAccess(accountId)  // Creates row with free-tier defaults
+    if (provisionedTier !== 'free') {
+      await updateAccountTier(accountId, provisionedTier)  // Upgrade to correct tier
     }
 
     // 5. Update the profile

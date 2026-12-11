@@ -498,7 +498,7 @@ export interface LoyaltyTransaction {
 // ============================================================
 // Feature Access / Tier Gating
 // ============================================================
-export type FeatureTier = 'starter' | 'professional' | 'business' | 'enterprise'
+export type FeatureTier = 'free' | 'starter' | 'professional' | 'business' | 'enterprise'
 
 export interface FeatureAccessConfig {
   id: string

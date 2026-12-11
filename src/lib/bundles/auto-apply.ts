@@ -14,6 +14,7 @@ import {
   isChatbotEligible,
   seedIndustryKnowledgeBase,
 } from '@/lib/ai/chatbot-tier-gate'
+import { getOrCreateFeatureAccess } from '@/lib/tier-gating'
 
 // Lazy admin client — bypasses RLS for bundle provisioning.
 let _admin: SupabaseClient | null = null
@@ -172,6 +173,12 @@ export async function autoApplyIndustryBundles(
     }
   }
 
+  // Fetch tier limits for this account to enforce subscription caps
+  const tierConfig = await getOrCreateFeatureAccess(accountId)
+  const maxPipelines = tierConfig.max_pipelines
+  const maxAutomations = tierConfig.max_automations
+  const maxFlows = tierConfig.max_whatsapp_flows
+
   // Check if bundles already applied — pipelines exist for this account
   const { count: pipelineCount } = await admin
     .from('pipelines')
@@ -208,6 +215,10 @@ export async function autoApplyIndustryBundles(
     try {
       // ── 1. Create Pipeline + Stages ──────────────────────
       if (bundle.pipeline) {
+        // Tier-gating: check pipeline limit before creating
+        if (pipelinesCreated >= maxPipelines) {
+          errors.push(`Skipped pipeline '${bundle.pipeline.name}': tier limit reached (${pipelinesCreated}/${maxPipelines})`)
+        } else {
         const { data: pipeline, error: pipeErr } = await admin
           .from('pipelines')
           .insert({
@@ -242,6 +253,7 @@ export async function autoApplyIndustryBundles(
         }
 
         pipelinesCreated++
+        } // end tier-gating else
       }
 
       // ── 2. Create Automations ────────────────────────────
@@ -265,6 +277,12 @@ export async function autoApplyIndustryBundles(
 
           for (const template of templatesToCreate) {
             if (!template) continue
+
+            // Tier-gating: check automation limit before creating
+            if (automationsCreated >= maxAutomations) {
+              errors.push(`Skipped automation '${template.name}': tier limit reached (${automationsCreated}/${maxAutomations})`)
+              continue
+            }
 
             const { data: automation, error: autoErr } = await admin
               .from('automations')
@@ -342,6 +360,12 @@ export async function autoApplyIndustryBundles(
       for (const slug of bundle.suggested_flows) {
         if (createdFlowSlugs.has(slug)) continue
         createdFlowSlugs.add(slug)
+
+        // Tier-gating: check flow limit before creating
+        if (flowsCreated >= maxFlows) {
+          errors.push(`Skipped flow '${slug}': tier limit reached (${flowsCreated}/${maxFlows})`)
+          continue
+        }
 
         try {
           const template = getFlowTemplate(slug)

@@ -3,7 +3,7 @@ import type { FeatureAccessConfig, FeatureTier } from '@/types/business-growth';
 import { FEATURE_TIER_MAP } from '@/types/business-growth';
 
 // Tier hierarchy: higher index = higher tier
-const TIER_HIERARCHY: FeatureTier[] = ['starter', 'professional', 'business', 'enterprise'];
+const TIER_HIERARCHY: FeatureTier[] = ['free', 'starter', 'professional', 'business', 'enterprise'];
 
 function tierLevel(tier: FeatureTier): number {
   return TIER_HIERARCHY.indexOf(tier);
@@ -15,6 +15,20 @@ function tierLevel(tier: FeatureTier): number {
  * "Unlimited" = 999999 in code/DB.
  */
 const tierDefaults: Record<FeatureTier, Partial<FeatureAccessConfig>> = {
+  free: {
+    max_contacts: 100,
+    max_team_members: 1,
+    max_branches: 1,
+    max_pipelines: 1,
+    max_products: 10,
+    max_broadcasts_per_month: 50,
+    max_campaigns: 2,
+    max_automations: 1,
+    max_whatsapp_flows: 0,
+    max_ai_chatbot_msgs_per_month: 0,
+    max_ai_queries_per_day: 5,
+    max_invoices_per_month: 5,
+  },
   starter: {
     max_contacts: 500,
     max_team_members: 2,
@@ -105,23 +119,23 @@ export async function getOrCreateFeatureAccess(accountId: string): Promise<Featu
   const existing = await getFeatureAccess(accountId);
   if (existing) return existing;
 
-  // Create default starter config with all 12 limits
+  // Create default free-tier config with all 12 limits
   const defaults = {
     account_id: accountId,
-    current_tier: 'starter' as FeatureTier,
+    current_tier: 'free' as FeatureTier,
     feature_overrides: {},
-    max_contacts: 500,
-    max_team_members: 2,
+    max_contacts: 100,
+    max_team_members: 1,
     max_branches: 1,
     max_pipelines: 1,
-    max_products: 50,
-    max_broadcasts_per_month: 500,
-    max_campaigns: 4,
-    max_automations: 3,
+    max_products: 10,
+    max_broadcasts_per_month: 50,
+    max_campaigns: 2,
+    max_automations: 1,
     max_whatsapp_flows: 0,
     max_ai_chatbot_msgs_per_month: 0,
-    max_ai_queries_per_day: 10,
-    max_invoices_per_month: 20,
+    max_ai_queries_per_day: 5,
+    max_invoices_per_month: 5,
     upsell_prompts_shown: {},
     upsell_cooldown_days: 7,
     preview_features: [],
@@ -426,6 +440,12 @@ export const TIER_DISPLAY: Record<FeatureTier, {
   price: string;
   description: string;
 }> = {
+  free: {
+    label: 'Free',
+    color: 'text-gray-400 bg-gray-500/10 border-gray-500/30',
+    price: 'Free',
+    description: 'Basic CRM access with limited features',
+  },
   starter: {
     label: 'Starter',
     color: 'text-blue-400 bg-blue-500/10 border-blue-500/30',

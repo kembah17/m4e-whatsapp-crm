@@ -9,6 +9,7 @@ import {
 } from '@/lib/automations/validate'
 
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit';
+import { getOrCreateFeatureAccess } from '@/lib/tier-gating'
 export async function GET(request: Request) {
   try {
 
@@ -58,6 +59,20 @@ export async function POST(request: Request) {
     if (!accountId) {
       return NextResponse.json(
         { error: 'Your profile is not linked to an account.' },
+        { status: 403 },
+      )
+    }
+
+    // Tier-gating: check automation limit before allowing creation
+    const tierConfig = await getOrCreateFeatureAccess(accountId)
+    const { count: currentAutomations } = await supabaseAdmin()
+      .from('automations')
+      .select('id', { count: 'exact', head: true })
+      .eq('account_id', accountId)
+
+    if ((currentAutomations ?? 0) >= tierConfig.max_automations) {
+      return NextResponse.json(
+        { error: `Automation limit reached (${currentAutomations}/${tierConfig.max_automations}). Upgrade your plan to create more automations.` },
         { status: 403 },
       )
     }
