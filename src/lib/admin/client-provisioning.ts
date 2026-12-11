@@ -331,8 +331,10 @@ export async function provisionClient(
         client_address: params.clientAddress || null,
         assigned_package: params.packageKey || null,
         package_start_date: params.packageKey ? new Date().toISOString().split('T')[0] : null,
-        onboarding_completed: false,
-        onboarding_step: 0,
+        // Admin-provisioned clients skip the self-service onboarding wizard
+        // since the admin has already configured industry, package, subscription, etc.
+        onboarding_completed: true,
+        onboarding_step: 5,
       })
       .eq('id', accountId)
 
