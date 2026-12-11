@@ -528,7 +528,7 @@ export interface FeatureAccessConfig {
 
 // Feature definitions for tier gating
 export const FEATURE_TIER_MAP: Record<string, FeatureTier> = {
-  // Starter features (always available)
+  // Starter features (available during trial and starter subscription)
   inbox: 'starter',
   contacts: 'starter',
   quick_replies: 'starter',

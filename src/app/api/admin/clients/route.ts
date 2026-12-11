@@ -88,7 +88,7 @@ export async function GET(req: NextRequest) {
       byTier: {} as Record<string, number>,
       byStatus: {} as Record<string, number>,
       active: enriched.filter((a) => a.subscription_status === 'active').length,
-      trial: enriched.filter((a) => a.subscription_status === 'trialing').length,
+      trial: enriched.filter((a) => a.subscription_status === 'trial').length,
     }
 
     for (const a of enriched) {

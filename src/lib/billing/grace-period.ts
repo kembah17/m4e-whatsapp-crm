@@ -80,7 +80,13 @@ export async function getAccountAccessLevel(accountId: string): Promise<AccountB
   let isInGracePeriod = false
   let daysUntilSuspension: number | null = null
 
-  if (account.subscription_status === 'active' || isTrialing) {
+  // Check for expired trial (trial status but past end date)
+  const isTrialExpired = account.subscription_status === 'trial' && trialEndsAt !== null && trialEndsAt <= now
+
+  if (isTrialExpired) {
+    accessLevel = 'read_only'
+    message = 'Your 14-day free trial has ended. Subscribe to continue using all features.'
+  } else if (account.subscription_status === 'active' || isTrialing) {
     accessLevel = 'full'
     message = isTrialing
       ? `Trial active — ${daysUntilTrialEnd} days remaining`
