@@ -242,3 +242,80 @@ html[data-theme="rose"] {
     @apply font-sans;
   }
 }
+
+/* ── Print Styles for BTR Prep & Admin Pages ─────────────────────────── */
+@media print {
+  /* Hide navigation, sidebar, buttons, and non-content elements */
+  nav,
+  aside,
+  header,
+  [data-sidebar],
+  [role="navigation"],
+  .no-print,
+  button {
+    display: none !important;
+  }
+
+  /* Reset layout to full width */
+  main,
+  [role="main"] {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Clean background and text */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Ensure cards and containers print cleanly */
+  .rounded-lg,
+  .rounded-xl,
+  [class*="card"] {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    background: white !important;
+  }
+
+  /* Tables print nicely */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  th, td {
+    border: 1px solid #999 !important;
+    padding: 6px 8px !important;
+    text-align: left !important;
+  }
+
+  th {
+    background: #f0f0f0 !important;
+    font-weight: bold !important;
+  }
+
+  /* Page breaks */
+  h2, h3 {
+    break-after: avoid;
+  }
+
+  /* M4E branding in print header */
+  .print-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #1e1b4b;
+    padding-bottom: 10px;
+  }
+
+  /* Ensure progress bars show values */
+  [role="progressbar"]::after {
+    content: attr(aria-valuenow) "%";
+  }
+}

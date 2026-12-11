@@ -9,6 +9,11 @@ import {
   buildIndustryReactivationWave2Template,
 } from '../automations/templates'
 import { seedDefaultCategories } from '../support/categories'
+import type { SubscriptionTier } from '@/lib/billing/plans'
+import {
+  isChatbotEligible,
+  seedIndustryKnowledgeBase,
+} from '@/lib/ai/chatbot-tier-gate'
 
 // Lazy admin client — bypasses RLS for bundle provisioning.
 let _admin: SupabaseClient | null = null
@@ -127,6 +132,7 @@ export interface AutoApplyResult {
   tagsCreated: number
   supportCategoriesCreated: number
   flowsCreated: number
+  kbSeeded: boolean
   errors: string[]
   reason?: string
 }
@@ -161,7 +167,7 @@ export async function autoApplyIndustryBundles(
     return {
       applied: false, bundleIds: [], pipelinesCreated: 0,
       automationsCreated: 0, segmentsCreated: 0, tagsCreated: 0,
-      supportCategoriesCreated: 0, flowsCreated: 0, errors: [],
+      supportCategoriesCreated: 0, flowsCreated: 0, kbSeeded: false, errors: [],
       reason: 'No industry set',
     }
   }
@@ -176,7 +182,7 @@ export async function autoApplyIndustryBundles(
     return {
       applied: false, bundleIds: [], pipelinesCreated: 0,
       automationsCreated: 0, segmentsCreated: 0, tagsCreated: 0,
-      supportCategoriesCreated: 0, flowsCreated: 0, errors: [],
+      supportCategoriesCreated: 0, flowsCreated: 0, kbSeeded: false, errors: [],
       reason: 'Already applied',
     }
   }
@@ -187,7 +193,7 @@ export async function autoApplyIndustryBundles(
     return {
       applied: false, bundleIds: [], pipelinesCreated: 0,
       automationsCreated: 0, segmentsCreated: 0, tagsCreated: 0,
-      supportCategoriesCreated: 0, flowsCreated: 0, errors: [],
+      supportCategoriesCreated: 0, flowsCreated: 0, kbSeeded: false, errors: [],
       reason: 'No bundles available',
     }
   }
@@ -465,6 +471,32 @@ export async function autoApplyIndustryBundles(
     }
   }
 
+  // ── 7. Seed AI Chatbot Knowledge Base (tier-gated) ────
+  let kbSeeded = false
+  try {
+    const { data: account } = await admin
+      .from('accounts')
+      .select('subscription_tier, business_name, industry')
+      .eq('id', accountId)
+      .single()
+
+    if (
+      account &&
+      isChatbotEligible(account.subscription_tier as SubscriptionTier)
+    ) {
+      const result = await seedIndustryKnowledgeBase(
+        accountId,
+        account.industry,
+        account.business_name,
+      )
+      kbSeeded = result.seeded > 0 || result.skipped
+    }
+  } catch (err) {
+    errors.push(
+      `KB seeding error: ${err instanceof Error ? err.message : 'Unknown'}`,
+    )
+  }
+
   return {
     applied: appliedIds.length > 0,
     bundleIds: appliedIds,
@@ -474,6 +506,7 @@ export async function autoApplyIndustryBundles(
     tagsCreated,
     supportCategoriesCreated,
     flowsCreated,
+    kbSeeded,
     errors,
   }
 }

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
+import { handleTierChange } from '@/lib/ai/chatbot-tier-gate'
+import type { SubscriptionTier } from '@/lib/billing/plans'
 
 async function verifySuperAdmin(): Promise<{ userId: string } | NextResponse> {
   const supabase = await createClient()
@@ -119,13 +121,26 @@ export async function PUT(
       'name', 'business_name', 'subscription_tier', 'subscription_status',
       'industry', 'business_size', 'cac_status', 'cac_document_url',
       'client_phone', 'client_email', 'client_address',
-      'assigned_package', 'package_start_date',
+      'assigned_package', 'package_start_date', 'business_email', 'logo_url',
     ]
 
     const updates: Record<string, unknown> = { updated_at: new Date().toISOString() }
     for (const field of allowedFields) {
       if (body[field] !== undefined) {
         updates[field] = body[field]
+      }
+    }
+
+    // Fetch current account data before update (for tier change detection)
+    let oldTier: SubscriptionTier | null = null
+    if (updates.subscription_tier) {
+      const { data: current } = await admin
+        .from('accounts')
+        .select('subscription_tier, industry, business_name')
+        .eq('id', id)
+        .maybeSingle()
+      if (current) {
+        oldTier = (current.subscription_tier || 'free') as SubscriptionTier
       }
     }
 
@@ -140,6 +155,39 @@ export async function PUT(
       return NextResponse.json({ error: updateErr.message }, { status: 500 })
     }
 
+    // Handle subscription tier change — auto-seed or disable chatbot
+    let chatbotAction: { action: string; message: string } | null = null
+    if (oldTier && updates.subscription_tier && updated) {
+      const newTier = updates.subscription_tier as SubscriptionTier
+      if (oldTier !== newTier) {
+        try {
+          chatbotAction = await handleTierChange(
+            id,
+            oldTier,
+            newTier,
+            updated.industry,
+            updated.business_name,
+          )
+
+          // Log chatbot tier change
+          await admin.from('client_provisioning_log').insert({
+            account_id: id,
+            action: 'chatbot_tier_change',
+            performed_by: auth.userId,
+            details: {
+              old_tier: oldTier,
+              new_tier: newTier,
+              chatbot_action: chatbotAction.action,
+              chatbot_message: chatbotAction.message,
+            },
+          })
+        } catch (err) {
+          console.error('[admin/clients/[id]] Chatbot tier change error:', err)
+          // Don't fail the update — chatbot change is secondary
+        }
+      }
+    }
+
     // Log the change
     await admin.from('client_provisioning_log').insert({
       account_id: id,
@@ -148,7 +196,10 @@ export async function PUT(
       details: { updated_fields: Object.keys(updates).filter((k) => k !== 'updated_at') },
     })
 
-    return NextResponse.json({ client: updated })
+    return NextResponse.json({
+      client: updated,
+      ...(chatbotAction ? { chatbot: chatbotAction } : {}),
+    })
   } catch (err) {
     console.error('[admin/clients/[id]] PUT error:', err)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

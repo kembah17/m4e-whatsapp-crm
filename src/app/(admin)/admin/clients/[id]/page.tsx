@@ -30,6 +30,7 @@ import {
   CheckCircle2,
   Clock,
   TrendingUp,
+  TrendingDown,
   Wifi,
   WifiOff,
   Users,
@@ -43,7 +44,15 @@ import {
   Play,
   RotateCcw,
   Trash2,
+  LogIn,
+  BarChart3,
+  ArrowUpRight,
+  ArrowDownRight,
+  Minus,
+  Plus,
 } from 'lucide-react'
+
+// ── Types ────────────────────────────────────────────────────
 
 interface ClientDetail {
   id: string
@@ -54,6 +63,7 @@ interface ClientDetail {
   subscription_tier: string
   subscription_status: string
   client_email: string
+  business_email: string
   client_phone: string
   client_address: string
   assigned_package: string | null
@@ -89,9 +99,49 @@ interface LogEntry {
   created_at: string
 }
 
+interface BaselineRecord {
+  id: string
+  account_id: string
+  captured_at: string
+  capture_type: string
+  monthly_revenue: number | null
+  monthly_whatsapp_messages: number | null
+  avg_response_time_hours: number | null
+  customer_count: number | null
+  dormant_customer_percent: number | null
+  staff_count: number | null
+  monthly_missed_messages: number | null
+  audit_total_annual_leakage: number | null
+  platform_contact_count: number | null
+  platform_message_volume: number | null
+  platform_automation_count: number | null
+  notes: string | null
+  created_by: string | null
+}
+
+interface MetricComparison {
+  metric: string
+  label: string
+  before: number | null
+  after: number | null
+  change: number | null
+  percentChange: number | null
+  improved: boolean
+}
+
+interface ROIComparison {
+  onboarding: BaselineRecord
+  latest: BaselineRecord
+  daysBetween: number
+  comparisons: MetricComparison[]
+}
+
+// ── Constants ────────────────────────────────────────────────
+
 const TABS = [
   { key: 'overview', label: 'Overview', icon: Building2 },
   { key: 'onboarding', label: 'Onboarding', icon: ClipboardList },
+  { key: 'baselines', label: 'Baselines', icon: BarChart3 },
   { key: 'activity', label: 'Activity', icon: Activity },
   { key: 'settings', label: 'Settings', icon: Settings },
 ] as const
@@ -112,6 +162,8 @@ const CATEGORY_COLORS: Record<string, string> = {
   launch: 'bg-red-500/20 text-red-400',
 }
 
+// ── Component ────────────────────────────────────────────────
+
 export default function ClientDetailPage() {
   const params = useParams()
   const router = useRouter()
@@ -123,9 +175,27 @@ export default function ClientDetailPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [impersonating, setImpersonating] = useState(false)
   const [client, setClient] = useState<ClientDetail | null>(null)
   const [tasks, setTasks] = useState<OnboardingTask[]>([])
   const [logs, setLogs] = useState<LogEntry[]>([])
+
+  // Baselines state
+  const [baselines, setBaselines] = useState<BaselineRecord[]>([])
+  const [roiComparison, setRoiComparison] = useState<ROIComparison | null>(null)
+  const [baselinesLoading, setBaselinesLoading] = useState(false)
+  const [baselineSaving, setBaselineSaving] = useState(false)
+  const [baselineForm, setBaselineForm] = useState({
+    monthly_revenue: '',
+    monthly_whatsapp_messages: '',
+    avg_response_time_hours: '',
+    customer_count: '',
+    dormant_customer_percent: '',
+    staff_count: '',
+    monthly_missed_messages: '',
+    audit_total_annual_leakage: '',
+    notes: '',
+  })
 
   // Settings form state
   const [editForm, setEditForm] = useState({
@@ -136,9 +206,12 @@ export default function ClientDetailPage() {
     subscription_status: '',
     client_phone: '',
     client_email: '',
+    business_email: '',
     client_address: '',
     assigned_package: '',
   })
+
+  // ── Data Fetching ──────────────────────────────────────────
 
   const fetchClient = useCallback(async () => {
     try {
@@ -156,6 +229,7 @@ export default function ClientDetailPage() {
         subscription_status: data.client.subscription_status || 'active',
         client_phone: data.client.client_phone || '',
         client_email: data.client.client_email || '',
+        business_email: data.client.business_email || '',
         client_address: data.client.client_address || '',
         assigned_package: data.client.assigned_package || '',
       })
@@ -167,9 +241,39 @@ export default function ClientDetailPage() {
     }
   }, [clientId])
 
+  const fetchBaselines = useCallback(async () => {
+    setBaselinesLoading(true)
+    try {
+      const [blRes, roiRes] = await Promise.all([
+        fetch(`/api/admin/baselines/${clientId}`),
+        fetch(`/api/admin/baselines/${clientId}/roi`),
+      ])
+      if (blRes.ok) {
+        const blData = await blRes.json()
+        setBaselines(blData.baselines || [])
+      }
+      if (roiRes.ok) {
+        const roiData = await roiRes.json()
+        setRoiComparison(roiData.comparison || null)
+      }
+    } catch (err) {
+      console.error('Failed to fetch baselines:', err)
+    } finally {
+      setBaselinesLoading(false)
+    }
+  }, [clientId])
+
   useEffect(() => {
     fetchClient()
   }, [fetchClient])
+
+  useEffect(() => {
+    if (activeTab === 'baselines') {
+      fetchBaselines()
+    }
+  }, [activeTab, fetchBaselines])
+
+  // ── Actions ────────────────────────────────────────────────
 
   const updateTaskStatus = async (taskId: string, status: string) => {
     try {
@@ -226,6 +330,64 @@ export default function ClientDetailPage() {
     }
   }
 
+  const handleImpersonate = async () => {
+    setImpersonating(true)
+    try {
+      const res = await fetch('/api/admin/impersonate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accountId: clientId }),
+      })
+      if (!res.ok) {
+        const data = await res.json()
+        throw new Error(data.error || 'Impersonation failed')
+      }
+      const data = await res.json()
+      window.open(data.url, '_blank')
+      toast.success('Opened client session in new tab')
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Impersonation failed')
+      console.error(err)
+    } finally {
+      setImpersonating(false)
+    }
+  }
+
+  const saveBaseline = async () => {
+    setBaselineSaving(true)
+    try {
+      const metrics: Record<string, unknown> = { accountId: clientId }
+      if (baselineForm.monthly_revenue) metrics.monthly_revenue = parseFloat(baselineForm.monthly_revenue)
+      if (baselineForm.monthly_whatsapp_messages) metrics.monthly_whatsapp_messages = parseInt(baselineForm.monthly_whatsapp_messages)
+      if (baselineForm.avg_response_time_hours) metrics.avg_response_time_hours = parseFloat(baselineForm.avg_response_time_hours)
+      if (baselineForm.customer_count) metrics.customer_count = parseInt(baselineForm.customer_count)
+      if (baselineForm.dormant_customer_percent) metrics.dormant_customer_percent = parseFloat(baselineForm.dormant_customer_percent)
+      if (baselineForm.staff_count) metrics.staff_count = parseInt(baselineForm.staff_count)
+      if (baselineForm.monthly_missed_messages) metrics.monthly_missed_messages = parseInt(baselineForm.monthly_missed_messages)
+      if (baselineForm.audit_total_annual_leakage) metrics.audit_total_annual_leakage = parseFloat(baselineForm.audit_total_annual_leakage)
+      if (baselineForm.notes) metrics.notes = baselineForm.notes
+
+      const res = await fetch('/api/admin/baselines', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(metrics),
+      })
+      if (!res.ok) {
+        const data = await res.json()
+        throw new Error(data.error || 'Failed to save baseline')
+      }
+      toast.success('Baseline saved')
+      fetchBaselines()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to save baseline')
+      console.error(err)
+    } finally {
+      setBaselineSaving(false)
+    }
+  }
+
+  // ── Render Guards ──────────────────────────────────────────
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
@@ -244,6 +406,25 @@ export default function ClientDetailPage() {
       </div>
     )
   }
+
+  // ── Helpers ────────────────────────────────────────────────
+
+  const formatNumber = (n: number | null) => {
+    if (n == null) return '—'
+    return n.toLocaleString()
+  }
+
+  const formatCurrency = (n: number | null) => {
+    if (n == null) return '—'
+    return '₦' + n.toLocaleString()
+  }
+
+  const formatPercent = (n: number | null) => {
+    if (n == null) return '—'
+    return (n >= 0 ? '+' : '') + n.toFixed(1) + '%'
+  }
+
+  // ── Main Render ────────────────────────────────────────────
 
   return (
     <div className="min-h-screen bg-background p-6">
@@ -272,14 +453,56 @@ export default function ClientDetailPage() {
                 )}
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="text-right">
+            <div className="flex items-center gap-2">
+              <div className="text-right mr-2">
                 <p className="text-sm text-muted-foreground">Onboarding</p>
                 <div className="flex items-center gap-2">
                   <Progress value={client.onboarding_progress} className="h-2 w-24" />
                   <span className="text-sm font-medium text-foreground">{client.onboarding_progress}%</span>
                 </div>
               </div>
+
+              {/* Impersonate Button */}
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="border-amber-500/30 text-amber-500 hover:bg-amber-500/10 hover:text-amber-400"
+                    disabled={impersonating}
+                    title="Login as client"
+                  >
+                    {impersonating ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <LogIn className="h-4 w-4" />
+                    )}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent className="bg-card border-border">
+                  <AlertDialogHeader>
+                    <AlertDialogTitle className="text-foreground">Login as Client</AlertDialogTitle>
+                    <AlertDialogDescription className="text-muted-foreground">
+                      You will be logged into <strong className="text-foreground">{client.business_name || client.name}</strong>&apos;s account in a new tab. This action is logged for security.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel className="border-border">Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={handleImpersonate}
+                      className="bg-amber-600 text-white hover:bg-amber-700"
+                    >
+                      {impersonating ? (
+                        <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Opening...</>
+                      ) : (
+                        <><LogIn className="mr-2 h-4 w-4" /> Login as Client</>
+                      )}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+
+              {/* Delete Button */}
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button
@@ -343,7 +566,9 @@ export default function ClientDetailPage() {
           })}
         </div>
 
-        {/* Overview Tab */}
+        {/* ═══════════════════════════════════════════════════════
+            Overview Tab
+           ═══════════════════════════════════════════════════════ */}
         {activeTab === 'overview' && (
           <div className="grid gap-6 lg:grid-cols-2">
             <Card className="border-border bg-card">
@@ -394,6 +619,13 @@ export default function ClientDetailPage() {
                   <span className="text-muted-foreground">Email:</span>
                   <span className="text-foreground">{client.client_email || client.owner?.email || 'Not set'}</span>
                 </div>
+                {client.business_email && (
+                  <div className="flex items-center gap-2 text-sm">
+                    <Mail className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-muted-foreground">Business Email:</span>
+                    <span className="text-foreground">{client.business_email}</span>
+                  </div>
+                )}
                 <div className="flex items-center gap-2 text-sm">
                   <Phone className="h-4 w-4 text-muted-foreground" />
                   <span className="text-muted-foreground">Phone:</span>
@@ -460,7 +692,9 @@ export default function ClientDetailPage() {
           </div>
         )}
 
-        {/* Onboarding Tab */}
+        {/* ═══════════════════════════════════════════════════════
+            Onboarding Tab
+           ═══════════════════════════════════════════════════════ */}
         {activeTab === 'onboarding' && (
           <Card className="border-border bg-card">
             <CardHeader>
@@ -554,7 +788,296 @@ export default function ClientDetailPage() {
           </Card>
         )}
 
-        {/* Activity Tab */}
+        {/* ═══════════════════════════════════════════════════════
+            Baselines Tab
+           ═══════════════════════════════════════════════════════ */}
+        {activeTab === 'baselines' && (
+          <div className="space-y-6">
+            {/* ROI Comparison Card */}
+            {roiComparison && (
+              <Card className="border-border bg-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-foreground">
+                    <TrendingUp className="h-5 w-5 text-emerald-400" />
+                    ROI Comparison
+                  </CardTitle>
+                  <CardDescription>
+                    Comparing onboarding baseline ({new Date(roiComparison.onboarding.captured_at).toLocaleDateString()}) to latest snapshot ({new Date(roiComparison.latest.captured_at).toLocaleDateString()}) — {roiComparison.daysBetween} days
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {roiComparison.comparisons.map((c) => (
+                      <div
+                        key={c.metric}
+                        className={`rounded-lg border p-3 ${
+                          c.improved
+                            ? 'border-emerald-500/30 bg-emerald-500/5'
+                            : c.change === 0 || c.change == null
+                            ? 'border-border bg-muted/30'
+                            : 'border-red-500/30 bg-red-500/5'
+                        }`}
+                      >
+                        <p className="text-xs text-muted-foreground mb-1">{c.label}</p>
+                        <div className="flex items-end justify-between">
+                          <div>
+                            <span className="text-sm text-muted-foreground">{formatNumber(c.before)}</span>
+                            <span className="text-muted-foreground mx-1">→</span>
+                            <span className="text-sm font-medium text-foreground">{formatNumber(c.after)}</span>
+                          </div>
+                          {c.percentChange != null && (
+                            <div className={`flex items-center gap-0.5 text-xs font-medium ${
+                              c.improved ? 'text-emerald-400' : c.change === 0 ? 'text-muted-foreground' : 'text-red-400'
+                            }`}>
+                              {c.improved ? (
+                                <ArrowUpRight className="h-3 w-3" />
+                              ) : c.change === 0 ? (
+                                <Minus className="h-3 w-3" />
+                              ) : (
+                                <ArrowDownRight className="h-3 w-3" />
+                              )}
+                              {formatPercent(c.percentChange)}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Baseline Entry Form */}
+            <Card className="border-border bg-card">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <Plus className="h-5 w-5 text-primary" />
+                  Record Baseline Metrics
+                </CardTitle>
+                <CardDescription>
+                  Enter self-reported metrics from the client. These are captured at onboarding and compared over time.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="space-y-1">
+                    <Label className="text-xs text-muted-foreground">Monthly Revenue (₦)</Label>
+                    <Input
+                      type="number"
+                      value={baselineForm.monthly_revenue}
+                      onChange={(e) => setBaselineForm((p) => ({ ...p, monthly_revenue: e.target.value }))}
+                      placeholder="e.g. 5000000"
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs text-muted-foreground">Customer Count</Label>
+                    <Input
+                      type="number"
+                      value={baselineForm.customer_count}
+                      onChange={(e) => setBaselineForm((p) => ({ ...p, customer_count: e.target.value }))}
+                      placeholder="e.g. 500"
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs text-muted-foreground">WhatsApp Messages/Month</Label>
+                    <Input
+                      type="number"
+                      value={baselineForm.monthly_whatsapp_messages}
+                      onChange={(e) => setBaselineForm((p) => ({ ...p, monthly_whatsapp_messages: e.target.value }))}
+                      placeholder="e.g. 2000"
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs text-muted-foreground">Avg Response Time (hours)</Label>
+                    <Input
+                      type="number"
+                      step="0.5"
+                      value={baselineForm.avg_response_time_hours}
+                      onChange={(e) => setBaselineForm((p) => ({ ...p, avg_response_time_hours: e.target.value }))}
+                      placeholder="e.g. 4.5"
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs text-muted-foreground">Dormant Customers (%)</Label>
+                    <Input
+                      type="number"
+                      step="0.1"
+                      value={baselineForm.dormant_customer_percent}
+                      onChange={(e) => setBaselineForm((p) => ({ ...p, dormant_customer_percent: e.target.value }))}
+                      placeholder="e.g. 35"
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs text-muted-foreground">Staff Count</Label>
+                    <Input
+                      type="number"
+                      value={baselineForm.staff_count}
+                      onChange={(e) => setBaselineForm((p) => ({ ...p, staff_count: e.target.value }))}
+                      placeholder="e.g. 12"
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs text-muted-foreground">Missed Messages/Month</Label>
+                    <Input
+                      type="number"
+                      value={baselineForm.monthly_missed_messages}
+                      onChange={(e) => setBaselineForm((p) => ({ ...p, monthly_missed_messages: e.target.value }))}
+                      placeholder="e.g. 150"
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs text-muted-foreground">Annual Revenue Leakage (₦)</Label>
+                    <Input
+                      type="number"
+                      value={baselineForm.audit_total_annual_leakage}
+                      onChange={(e) => setBaselineForm((p) => ({ ...p, audit_total_annual_leakage: e.target.value }))}
+                      placeholder="e.g. 12000000"
+                      className="bg-muted border-border"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-xs text-muted-foreground">Notes</Label>
+                  <Input
+                    value={baselineForm.notes}
+                    onChange={(e) => setBaselineForm((p) => ({ ...p, notes: e.target.value }))}
+                    placeholder="Any additional context..."
+                    className="bg-muted border-border"
+                  />
+                </div>
+                <div className="flex justify-end">
+                  <Button onClick={saveBaseline} disabled={baselineSaving}>
+                    {baselineSaving ? (
+                      <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...</>
+                    ) : (
+                      <><Save className="mr-2 h-4 w-4" /> Save Baseline</>
+                    )}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Existing Baselines */}
+            <Card className="border-border bg-card">
+              <CardHeader>
+                <CardTitle className="text-foreground">Baseline History</CardTitle>
+                <CardDescription>
+                  {baselines.length} baseline{baselines.length !== 1 ? 's' : ''} recorded
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {baselinesLoading ? (
+                  <div className="flex items-center justify-center py-8">
+                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                  </div>
+                ) : baselines.length === 0 ? (
+                  <p className="text-sm text-muted-foreground py-8 text-center">
+                    No baselines recorded yet. Use the form above to capture the first baseline.
+                  </p>
+                ) : (
+                  <div className="space-y-3">
+                    {baselines.map((bl) => (
+                      <div key={bl.id} className="rounded-lg border border-border p-4">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-2">
+                            <Badge variant="outline" className="text-xs">
+                              {bl.capture_type}
+                            </Badge>
+                            <span className="text-xs text-muted-foreground">
+                              {new Date(bl.captured_at).toLocaleString()}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-4 text-xs">
+                          {bl.monthly_revenue != null && (
+                            <div>
+                              <span className="text-muted-foreground">Revenue: </span>
+                              <span className="text-foreground font-medium">{formatCurrency(bl.monthly_revenue)}</span>
+                            </div>
+                          )}
+                          {bl.customer_count != null && (
+                            <div>
+                              <span className="text-muted-foreground">Customers: </span>
+                              <span className="text-foreground font-medium">{formatNumber(bl.customer_count)}</span>
+                            </div>
+                          )}
+                          {bl.monthly_whatsapp_messages != null && (
+                            <div>
+                              <span className="text-muted-foreground">WA Msgs: </span>
+                              <span className="text-foreground font-medium">{formatNumber(bl.monthly_whatsapp_messages)}</span>
+                            </div>
+                          )}
+                          {bl.avg_response_time_hours != null && (
+                            <div>
+                              <span className="text-muted-foreground">Resp Time: </span>
+                              <span className="text-foreground font-medium">{bl.avg_response_time_hours}h</span>
+                            </div>
+                          )}
+                          {bl.dormant_customer_percent != null && (
+                            <div>
+                              <span className="text-muted-foreground">Dormant: </span>
+                              <span className="text-foreground font-medium">{bl.dormant_customer_percent}%</span>
+                            </div>
+                          )}
+                          {bl.staff_count != null && (
+                            <div>
+                              <span className="text-muted-foreground">Staff: </span>
+                              <span className="text-foreground font-medium">{bl.staff_count}</span>
+                            </div>
+                          )}
+                          {bl.monthly_missed_messages != null && (
+                            <div>
+                              <span className="text-muted-foreground">Missed: </span>
+                              <span className="text-foreground font-medium">{formatNumber(bl.monthly_missed_messages)}</span>
+                            </div>
+                          )}
+                          {bl.audit_total_annual_leakage != null && (
+                            <div>
+                              <span className="text-muted-foreground">Leakage: </span>
+                              <span className="text-foreground font-medium">{formatCurrency(bl.audit_total_annual_leakage)}</span>
+                            </div>
+                          )}
+                          {bl.platform_contact_count != null && (
+                            <div>
+                              <span className="text-muted-foreground">Platform Contacts: </span>
+                              <span className="text-foreground font-medium">{formatNumber(bl.platform_contact_count)}</span>
+                            </div>
+                          )}
+                          {bl.platform_message_volume != null && (
+                            <div>
+                              <span className="text-muted-foreground">Platform Msgs: </span>
+                              <span className="text-foreground font-medium">{formatNumber(bl.platform_message_volume)}</span>
+                            </div>
+                          )}
+                          {bl.platform_automation_count != null && (
+                            <div>
+                              <span className="text-muted-foreground">Automations: </span>
+                              <span className="text-foreground font-medium">{bl.platform_automation_count}</span>
+                            </div>
+                          )}
+                        </div>
+                        {bl.notes && (
+                          <p className="mt-2 text-xs text-muted-foreground italic">{bl.notes}</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* ═══════════════════════════════════════════════════════
+            Activity Tab
+           ═══════════════════════════════════════════════════════ */}
         {activeTab === 'activity' && (
           <Card className="border-border bg-card">
             <CardHeader>
@@ -588,7 +1111,9 @@ export default function ClientDetailPage() {
           </Card>
         )}
 
-        {/* Settings Tab */}
+        {/* ═══════════════════════════════════════════════════════
+            Settings Tab
+           ═══════════════════════════════════════════════════════ */}
         {activeTab === 'settings' && (
           <Card className="border-border bg-card">
             <CardHeader>
@@ -648,7 +1173,7 @@ export default function ClientDetailPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label className="text-foreground">Email</Label>
+                  <Label className="text-foreground">Owner Email</Label>
                   <Input
                     value={editForm.client_email}
                     onChange={(e) => setEditForm((p) => ({ ...p, client_email: e.target.value }))}
@@ -656,10 +1181,32 @@ export default function ClientDetailPage() {
                   />
                 </div>
                 <div className="space-y-2">
+                  <Label className="text-foreground">Business Email</Label>
+                  <Input
+                    type="email"
+                    value={editForm.business_email}
+                    onChange={(e) => setEditForm((p) => ({ ...p, business_email: e.target.value }))}
+                    placeholder="info@business.com"
+                    className="bg-muted border-border"
+                  />
+                  <p className="text-xs text-muted-foreground">General business contact email</p>
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
                   <Label className="text-foreground">Phone</Label>
                   <Input
                     value={editForm.client_phone}
                     onChange={(e) => setEditForm((p) => ({ ...p, client_phone: e.target.value }))}
+                    className="bg-muted border-border"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-foreground">Business Size</Label>
+                  <Input
+                    value={editForm.business_size}
+                    onChange={(e) => setEditForm((p) => ({ ...p, business_size: e.target.value }))}
                     className="bg-muted border-border"
                   />
                 </div>

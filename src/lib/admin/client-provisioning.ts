@@ -31,6 +31,7 @@ export interface ProvisionClientParams {
   subscriptionTier?: SubscriptionTier
   packageKey?: PackageKey
   industryBundleId?: string
+  businessEmail?: string
   cacStatus: 'provided' | 'alternative_docs' | 'm4e_provisioned'
   cacDocumentUrl?: string
   clientAddress?: string
@@ -326,6 +327,7 @@ export async function provisionClient(
         provisioned_at: new Date().toISOString(),
         client_phone: params.ownerPhone || null,
         client_email: params.ownerEmail,
+        business_email: params.businessEmail || null,
         client_address: params.clientAddress || null,
         assigned_package: params.packageKey || null,
         package_start_date: params.packageKey ? new Date().toISOString().split('T')[0] : null,
@@ -415,6 +417,7 @@ export async function provisionClient(
         industry: params.industry,
         cac_status: params.cacStatus,
         industry_bundle_id: params.industryBundleId || null,
+        business_email: params.businessEmail || null,
         is_retry: isRetry,
       },
     })

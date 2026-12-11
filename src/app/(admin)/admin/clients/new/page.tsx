@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -29,6 +29,9 @@ import {
   Zap,
   Star,
   Send,
+  Upload,
+  X,
+  Image as ImageIcon,
 } from 'lucide-react'
 
 const INDUSTRIES = [
@@ -84,6 +87,7 @@ interface FormData {
   businessName: string
   ownerName: string
   ownerEmail: string
+  businessEmail: string
   ownerPhone: string
   clientAddress: string
   industry: string
@@ -94,6 +98,8 @@ interface FormData {
   cacDocumentUrl: string
   industryBundleId: string
   sendWelcomeEmail: boolean
+  logoFile: File | null
+  logoPreview: string
 }
 
 interface ProvisionResult {
@@ -108,11 +114,13 @@ export default function NewClientWizardPage() {
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<ProvisionResult | null>(null)
   const [copiedField, setCopiedField] = useState<string | null>(null)
+  const logoInputRef = useRef<HTMLInputElement>(null)
 
   const [form, setForm] = useState<FormData>({
     businessName: '',
     ownerName: '',
     ownerEmail: '',
+    businessEmail: '',
     ownerPhone: '',
     clientAddress: '',
     industry: '',
@@ -123,10 +131,43 @@ export default function NewClientWizardPage() {
     cacDocumentUrl: '',
     industryBundleId: '',
     sendWelcomeEmail: true,
+    logoFile: null,
+    logoPreview: '',
   })
 
-  const updateForm = (field: keyof FormData, value: string | boolean) => {
+  const updateForm = (field: keyof FormData, value: string | boolean | File | null) => {
     setForm((prev) => ({ ...prev, [field]: value }))
+  }
+
+  const handleLogoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    // Validate type
+    const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml']
+    if (!allowed.includes(file.type)) {
+      toast.error('Invalid file type. Please use PNG, JPEG, WebP, or SVG.')
+      return
+    }
+
+    // Validate size (2MB)
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error('File too large. Maximum size is 2MB.')
+      return
+    }
+
+    const previewUrl = URL.createObjectURL(file)
+    setForm((prev) => ({ ...prev, logoFile: file, logoPreview: previewUrl }))
+  }
+
+  const removeLogo = () => {
+    if (form.logoPreview) {
+      URL.revokeObjectURL(form.logoPreview)
+    }
+    setForm((prev) => ({ ...prev, logoFile: null, logoPreview: '' }))
+    if (logoInputRef.current) {
+      logoInputRef.current.value = ''
+    }
   }
 
   const copyToClipboard = (text: string, field: string) => {
@@ -150,6 +191,28 @@ export default function NewClientWizardPage() {
     }
   }
 
+  const uploadLogo = async (accountId: string) => {
+    if (!form.logoFile) return
+    try {
+      const formData = new FormData()
+      formData.append('file', form.logoFile)
+      formData.append('accountId', accountId)
+      const res = await fetch('/api/upload/logo', {
+        method: 'POST',
+        body: formData,
+      })
+      if (!res.ok) {
+        const err = await res.json()
+        console.error('[wizard] Logo upload failed:', err.error)
+        toast.error('Logo upload failed: ' + (err.error || 'Unknown error'))
+      } else {
+        toast.success('Logo uploaded successfully')
+      }
+    } catch (err) {
+      console.error('[wizard] Logo upload error:', err)
+    }
+  }
+
   const handleProvision = async () => {
     setLoading(true)
     try {
@@ -160,6 +223,7 @@ export default function NewClientWizardPage() {
           businessName: form.businessName,
           ownerName: form.ownerName,
           ownerEmail: form.ownerEmail,
+          businessEmail: form.businessEmail || undefined,
           ownerPhone: form.ownerPhone || undefined,
           industry: form.industry,
           businessSize: form.businessSize || undefined,
@@ -182,6 +246,11 @@ export default function NewClientWizardPage() {
       setResult(data)
       setStep(4)
       toast.success('Client provisioned successfully!')
+
+      // Upload logo after successful provisioning
+      if (form.logoFile) {
+        await uploadLogo(data.accountId)
+      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Provisioning failed')
     } finally {
@@ -278,6 +347,23 @@ export default function NewClientWizardPage() {
                   </div>
                 </div>
                 <div className="space-y-2">
+                  <Label className="text-foreground">Business Email</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      type="email"
+                      value={form.businessEmail}
+                      onChange={(e) => updateForm('businessEmail', e.target.value)}
+                      placeholder="info@acme.ng"
+                      className="pl-10 bg-muted border-border"
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground">Optional — general business contact email</p>
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
                   <Label className="text-foreground">Owner Phone</Label>
                   <div className="relative">
                     <Phone className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -289,18 +375,17 @@ export default function NewClientWizardPage() {
                     />
                   </div>
                 </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label className="text-foreground">Business Address</Label>
-                <div className="relative">
-                  <MapPin className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    value={form.clientAddress}
-                    onChange={(e) => updateForm('clientAddress', e.target.value)}
-                    placeholder="123 Business Street, Lagos"
-                    className="pl-10 bg-muted border-border"
-                  />
+                <div className="space-y-2">
+                  <Label className="text-foreground">Business Address</Label>
+                  <div className="relative">
+                    <MapPin className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      value={form.clientAddress}
+                      onChange={(e) => updateForm('clientAddress', e.target.value)}
+                      placeholder="123 Business Street, Lagos"
+                      className="pl-10 bg-muted border-border"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -330,6 +415,65 @@ export default function NewClientWizardPage() {
                       <option key={s.value} value={s.value}>{s.label}</option>
                     ))}
                   </select>
+                </div>
+              </div>
+
+              {/* Logo Upload */}
+              <div className="space-y-2">
+                <Label className="text-foreground">Business Logo</Label>
+                <div className="flex items-start gap-4">
+                  {form.logoPreview ? (
+                    <div className="relative">
+                      <div className="h-20 w-20 rounded-lg border border-border bg-muted overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={form.logoPreview}
+                          alt="Logo preview"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={removeLogo}
+                        className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/80"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => logoInputRef.current?.click()}
+                      className="flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-border bg-muted/50 text-muted-foreground hover:border-primary/50 hover:text-foreground transition-colors"
+                    >
+                      <ImageIcon className="h-6 w-6" />
+                      <span className="text-[10px]">Upload</span>
+                    </button>
+                  )}
+                  <div className="flex-1 space-y-1">
+                    <input
+                      ref={logoInputRef}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                      onChange={handleLogoSelect}
+                      className="hidden"
+                    />
+                    {!form.logoPreview && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => logoInputRef.current?.click()}
+                        className="gap-1.5"
+                      >
+                        <Upload className="h-3.5 w-3.5" />
+                        Choose File
+                      </Button>
+                    )}
+                    <p className="text-xs text-muted-foreground">
+                      Optional — PNG, JPEG, WebP, or SVG. Max 2MB.
+                    </p>
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -527,6 +671,12 @@ export default function NewClientWizardPage() {
                     <p className="text-muted-foreground">Industry: <span className="text-foreground">{form.industry}</span></p>
                     <p className="text-muted-foreground">Size: <span className="text-foreground">{form.businessSize || 'Not specified'}</span></p>
                     <p className="text-muted-foreground">Address: <span className="text-foreground">{form.clientAddress || 'Not provided'}</span></p>
+                    {form.businessEmail && (
+                      <p className="text-muted-foreground">Business Email: <span className="text-foreground">{form.businessEmail}</span></p>
+                    )}
+                    {form.logoFile && (
+                      <p className="text-muted-foreground">Logo: <span className="text-foreground">{form.logoFile.name}</span></p>
+                    )}
                   </div>
                 </div>
                 <div className="space-y-3">

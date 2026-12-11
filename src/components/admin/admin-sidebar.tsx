@@ -10,6 +10,7 @@ import {
   ArrowLeft,
   BarChart3,
   Building2,
+  ClipboardList,
   DollarSign,
   HardDrive,
   LayoutDashboard,
@@ -64,6 +65,7 @@ const navItems: NavItem[] = [
   { href: "/admin/packages", label: "Packages", icon: Package },
   { href: "/admin/insights", label: "Insights", icon: TrendingUp },
   { href: "/admin/strategy-session", label: "Strategy", icon: Target },
+  { href: "/admin/btr-prep", label: "BTR Prep", icon: ClipboardList },
   { href: "/admin/learning", label: "Learning", icon: Brain },
   { href: "/admin/support", label: "Support", icon: Headphones },
 ]
