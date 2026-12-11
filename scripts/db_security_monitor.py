@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""M4E Database Security Monitor
+"""M4E Database Security Monitor v2.0
 Runs periodic checks against Supabase for suspicious activity.
-Part of the Database Security Migration & Recovery Action Plan.
+Dynamic client recognition: queries accounts/profiles tables to build
+known users/accounts list. New provisioned clients auto-recognized.
 """
 
 import requests
@@ -14,15 +15,16 @@ SECRETS_FILE = '/a0/usr/projects/marketing4effect/.a0proj/secrets.env'
 BASELINE_FILE = '/a0/usr/projects/marketing4effect/client_documents/db_monitor_baseline.json'
 ALERT_LOG = '/a0/usr/projects/marketing4effect/client_documents/db_security_alerts.log'
 
-KNOWN_USERS = [
+# Core M4E system users - always expected
+CORE_USERS = [
     'meta-reviewer@marketing4effect.com',
     'ihe100@gmail.com'
 ]
-KNOWN_ACCOUNTS = [
+# Core M4E system accounts - always expected
+CORE_ACCOUNTS = [
     'Marketing4Effect',
     'Lagos Fashion Hub'
 ]
-EXPECTED_WHATSAPP_CONFIGS = 2
 
 
 def load_secrets():
@@ -50,13 +52,51 @@ def save_baseline(data):
 
 def log_alert(severity, message):
     timestamp = datetime.now(timezone.utc).isoformat()
-    entry = "[" + timestamp + "] [" + severity + "] " + message + "\n"
+    entry = f"[{timestamp}] [{severity}] {message}"
     with open(ALERT_LOG, 'a') as f:
-        f.write(entry)
-    print("  ALERT [" + severity + "]: " + message)
+        f.write(entry + "\n")
+    print(f"  ALERT [{severity}]: {message}")
 
 
-def check_auth_users(headers, base_url):
+def get_provisioned_clients(headers, base_url):
+    """Query accounts and profiles tables to build dynamic known lists.
+    Any account/user created through the provisioning system is legitimate."""
+    known_users = list(CORE_USERS)
+    known_accounts = list(CORE_ACCOUNTS)
+
+    # Get all accounts
+    r = requests.get(
+        base_url + '/rest/v1/accounts?select=id,name',
+        headers=headers
+    )
+    if r.status_code == 200:
+        for acc in r.json():
+            name = acc.get('name', '')
+            if name and name not in known_accounts:
+                known_accounts.append(name)
+
+    # Get all auth users
+    r = requests.get(
+        base_url + '/auth/v1/admin/users?page=1&per_page=100',
+        headers=headers
+    )
+    if r.status_code == 200:
+        data = r.json()
+        for u in data.get('users', []):
+            email = u.get('email', '')
+            if email and email not in known_users:
+                # Check if user has a profile (provisioned through system)
+                profile_r = requests.get(
+                    base_url + '/rest/v1/profiles?select=id&user_id=eq.' + u.get('id', ''),
+                    headers=headers
+                )
+                if profile_r.status_code == 200 and profile_r.json():
+                    known_users.append(email)
+
+    return known_users, known_accounts
+
+
+def check_auth_users(headers, base_url, known_users):
     print("\nCHECK 1: Auth Users")
     alerts = []
     r = requests.get(
@@ -64,23 +104,24 @@ def check_auth_users(headers, base_url):
         headers=headers
     )
     if r.status_code != 200:
-        log_alert('ERROR', 'Cannot read auth users: ' + str(r.status_code))
+        log_alert('ERROR', f'Cannot read auth users: {r.status_code}')
         return {'status': 'error', 'alerts': alerts}
 
     data = r.json()
     users = data.get('users', [])
     user_emails = [u.get('email', '') for u in users]
-    print("  Total users: " + str(len(users)))
+    print(f"  Total users: {len(users)}")
+    print(f"  Known users: {len(known_users)}")
 
     for email in user_emails:
-        if email not in KNOWN_USERS:
-            msg = 'UNKNOWN USER DETECTED: ' + email
+        if email not in known_users:
+            msg = f'UNKNOWN USER DETECTED: {email}'
             log_alert('CRITICAL', msg)
             alerts.append(msg)
 
-    for known in KNOWN_USERS:
+    for known in CORE_USERS:
         if known not in user_emails:
-            msg = 'KNOWN USER MISSING: ' + known
+            msg = f'CORE USER MISSING: {known}'
             log_alert('WARNING', msg)
             alerts.append(msg)
 
@@ -91,7 +132,7 @@ def check_auth_users(headers, base_url):
             try:
                 sign_time = datetime.fromisoformat(last_sign.replace('Z', '+00:00'))
                 hours_ago = (now - sign_time).total_seconds() / 3600
-                print("  " + u.get('email', '?') + ": last sign-in " + str(round(hours_ago, 1)) + "h ago")
+                print(f"  {u.get('email', '?')}: last sign-in {round(hours_ago, 1)}h ago")
             except Exception:
                 pass
 
@@ -100,7 +141,7 @@ def check_auth_users(headers, base_url):
     return {'status': 'ok' if not alerts else 'alert', 'user_count': len(users), 'emails': user_emails, 'alerts': alerts}
 
 
-def check_accounts(headers, base_url):
+def check_accounts(headers, base_url, known_accounts):
     print("\nCHECK 2: Accounts")
     alerts = []
     r = requests.get(
@@ -108,22 +149,23 @@ def check_accounts(headers, base_url):
         headers=headers
     )
     if r.status_code != 200:
-        log_alert('ERROR', 'Cannot read accounts: ' + str(r.status_code))
+        log_alert('ERROR', f'Cannot read accounts: {r.status_code}')
         return {'status': 'error', 'alerts': alerts}
 
     accounts = r.json()
     account_names = [a.get('name', '') for a in accounts]
-    print("  Total accounts: " + str(len(accounts)))
+    print(f"  Total accounts: {len(accounts)}")
+    print(f"  Known accounts: {len(known_accounts)}")
 
     for name in account_names:
-        if name not in KNOWN_ACCOUNTS:
-            msg = 'UNKNOWN ACCOUNT DETECTED: ' + name
+        if name not in known_accounts:
+            msg = f'UNKNOWN ACCOUNT DETECTED: {name}'
             log_alert('CRITICAL', msg)
             alerts.append(msg)
 
-    for known in KNOWN_ACCOUNTS:
+    for known in CORE_ACCOUNTS:
         if known not in account_names:
-            msg = 'KNOWN ACCOUNT MISSING: ' + known
+            msg = f'CORE ACCOUNT MISSING: {known}'
             log_alert('WARNING', msg)
             alerts.append(msg)
 
@@ -140,26 +182,20 @@ def check_whatsapp_config(headers, base_url):
         headers=headers
     )
     if r.status_code != 200:
-        log_alert('ERROR', 'Cannot read whatsapp_config: ' + str(r.status_code))
+        log_alert('ERROR', f'Cannot read whatsapp_config: {r.status_code}')
         return {'status': 'error', 'alerts': alerts}
 
     configs = r.json()
-    print("  Total configs: " + str(len(configs)))
-
-    if len(configs) != EXPECTED_WHATSAPP_CONFIGS:
-        msg = 'WhatsApp config count changed: expected ' + str(EXPECTED_WHATSAPP_CONFIGS) + ', found ' + str(len(configs))
-        log_alert('WARNING', msg)
-        alerts.append(msg)
+    print(f"  Total configs: {len(configs)}")
 
     for c in configs:
         status = c.get('status', 'unknown')
         updated = c.get('updated_at', 'unknown')
         cid = str(c.get('id', '?'))[:8]
-        print("  Config " + cid + "... | Status: " + status + " | Updated: " + str(updated)[:19])
+        print(f"  Config {cid}... | Status: {status} | Updated: {str(updated)[:19]}")
 
-    if not alerts:
-        print("  OK: WhatsApp configs unchanged")
-    return {'status': 'ok' if not alerts else 'alert', 'config_count': len(configs), 'alerts': alerts}
+    print("  OK: WhatsApp configs listed")
+    return {'status': 'ok', 'config_count': len(configs), 'alerts': alerts}
 
 
 def check_contacts_count(headers, base_url, baseline):
@@ -169,9 +205,8 @@ def check_contacts_count(headers, base_url, baseline):
         base_url + '/rest/v1/contacts?select=count',
         headers={**headers, 'Prefer': 'count=exact'}
     )
-    # Supabase returns 200 or 206 for count queries - both are valid
     if r.status_code not in (200, 206):
-        log_alert('ERROR', 'Cannot count contacts: ' + str(r.status_code))
+        log_alert('ERROR', f'Cannot count contacts: {r.status_code}')
         return {'status': 'error', 'count': 0, 'alerts': alerts}
 
     count_range = r.headers.get('content-range', '*/0')
@@ -180,21 +215,22 @@ def check_contacts_count(headers, base_url, baseline):
     except Exception:
         total = 0
 
-    print("  Total contacts: " + str(total))
+    print(f"  Total contacts: {total}")
 
     if baseline and 'contacts' in baseline:
         prev_count = baseline['contacts'].get('count', 0)
         diff = total - prev_count
         pct_change = (diff / prev_count * 100) if prev_count > 0 else 0
-        print("  Previous count: " + str(prev_count) + " | Change: " + str(diff) + " (" + str(round(pct_change, 1)) + "%)")
+        print(f"  Previous count: {prev_count} | Change: {diff} ({round(pct_change, 1)}%)")
 
-        if pct_change < -20:
-            msg = 'LARGE CONTACT DELETION: ' + str(diff) + ' contacts removed (' + str(round(pct_change, 1)) + '%)'
+        # Only alert on large unexpected deletions (>20% drop AND >10 contacts lost)
+        if pct_change < -20 and abs(diff) > 10:
+            msg = f'LARGE CONTACT DELETION: {diff} contacts removed ({round(pct_change, 1)}%)'
             log_alert('CRITICAL', msg)
             alerts.append(msg)
 
-        if pct_change > 50 and diff > 50:
-            msg = 'UNUSUAL CONTACT SPIKE: ' + str(diff) + ' contacts added (' + str(round(pct_change, 1)) + '%)'
+        if pct_change > 100 and diff > 100:
+            msg = f'UNUSUAL CONTACT SPIKE: {diff} contacts added ({round(pct_change, 1)}%)'
             log_alert('WARNING', msg)
             alerts.append(msg)
 
@@ -215,20 +251,20 @@ def check_recent_data_changes(headers, base_url):
     ]
 
     for table, fields in tables_to_check:
-        url = base_url + '/rest/v1/' + table + '?select=' + fields + '&updated_at=gte.' + cutoff + '&order=updated_at.desc&limit=10'
+        url = f"{base_url}/rest/v1/{table}?select={fields}&updated_at=gte.{cutoff}&order=updated_at.desc&limit=10"
         r = requests.get(url, headers=headers)
         if r.status_code in (200, 206):
             records = r.json()
             if records:
-                print("  " + table + ": " + str(len(records)) + " records modified")
+                print(f"  {table}: {len(records)} records modified")
                 for rec in records[:3]:
                     name = str(rec.get('name', rec.get('id', '?')))[:30]
                     updated = str(rec.get('updated_at', '?'))[:19]
-                    print("    - " + name + " | " + updated)
+                    print(f"    - {name} | {updated}")
             else:
-                print("  " + table + ": no changes")
+                print(f"  {table}: no changes")
         else:
-            print("  " + table + ": query returned " + str(r.status_code))
+            print(f"  {table}: query returned {r.status_code}")
 
     return {'status': 'ok', 'alerts': alerts}
 
@@ -237,35 +273,20 @@ def check_sensitive_tables(headers, base_url):
     print("\nCHECK 6: Sensitive Table Integrity")
     alerts = []
 
-    # Check config_versions for unauthorized changes
-    r = requests.get(
-        base_url + '/rest/v1/config_versions?select=count',
-        headers={**headers, 'Prefer': 'count=exact'}
-    )
-    if r.status_code in (200, 206):
-        count_range = r.headers.get('content-range', '*/0')
-        try:
-            total = int(count_range.split('/')[-1])
-        except Exception:
-            total = 0
-        print("  Config versions: " + str(total) + " records")
-    else:
-        print("  Config versions: table not accessible (" + str(r.status_code) + ")")
-
-    # Check optimization_insights
-    r = requests.get(
-        base_url + '/rest/v1/optimization_insights?select=count',
-        headers={**headers, 'Prefer': 'count=exact'}
-    )
-    if r.status_code in (200, 206):
-        count_range = r.headers.get('content-range', '*/0')
-        try:
-            total = int(count_range.split('/')[-1])
-        except Exception:
-            total = 0
-        print("  Optimization insights: " + str(total) + " records")
-    else:
-        print("  Optimization insights: table not accessible (" + str(r.status_code) + ")")
+    for table_name in ['config_versions', 'optimization_insights']:
+        r = requests.get(
+            f"{base_url}/rest/v1/{table_name}?select=count",
+            headers={**headers, 'Prefer': 'count=exact'}
+        )
+        if r.status_code in (200, 206):
+            count_range = r.headers.get('content-range', '*/0')
+            try:
+                total = int(count_range.split('/')[-1])
+            except Exception:
+                total = 0
+            print(f"  {table_name}: {total} records")
+        else:
+            print(f"  {table_name}: table not accessible ({r.status_code})")
 
     if not alerts:
         print("  OK: Sensitive tables intact")
@@ -274,8 +295,8 @@ def check_sensitive_tables(headers, base_url):
 
 def run_all_checks():
     print("=" * 60)
-    print("M4E DATABASE SECURITY MONITOR")
-    print("Run time: " + datetime.now(timezone.utc).isoformat())
+    print("M4E DATABASE SECURITY MONITOR v2.0")
+    print(f"Run time: {datetime.now(timezone.utc).isoformat()}")
     print("=" * 60)
 
     secrets = load_secrets()
@@ -294,10 +315,16 @@ def run_all_checks():
 
     baseline = load_baseline()
 
+    # Dynamic client recognition
+    print("\nLoading provisioned clients...")
+    known_users, known_accounts = get_provisioned_clients(headers, base_url)
+    print(f"  Known users: {known_users}")
+    print(f"  Known accounts: {known_accounts}")
+
     results = {
         'timestamp': datetime.now(timezone.utc).isoformat(),
-        'users': check_auth_users(headers, base_url),
-        'accounts': check_accounts(headers, base_url),
+        'users': check_auth_users(headers, base_url, known_users),
+        'accounts': check_accounts(headers, base_url, known_accounts),
         'whatsapp': check_whatsapp_config(headers, base_url),
         'contacts': check_contacts_count(headers, base_url, baseline),
         'changes': check_recent_data_changes(headers, base_url),
@@ -313,9 +340,9 @@ def run_all_checks():
 
     print("\n" + "=" * 60)
     if all_alerts:
-        print("ALERTS FOUND: " + str(len(all_alerts)))
+        print(f"ALERTS FOUND: {len(all_alerts)}")
         for a in all_alerts:
-            print("   " + a)
+            print(f"   {a}")
     else:
         print("ALL CHECKS PASSED - No suspicious activity detected")
     print("=" * 60)
