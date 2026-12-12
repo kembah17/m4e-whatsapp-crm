@@ -221,4 +221,4 @@ Cut out or screenshot this checklist and tick items as you prepare them:
 ---
 
 *© 2026 Marketing4Effect. All rights reserved.*  
-*"We make the people who need you, know you."*
+*"M4E — Practical business intelligence."*

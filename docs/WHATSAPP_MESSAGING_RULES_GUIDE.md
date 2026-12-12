@@ -344,4 +344,4 @@ If you have questions about messaging rules or need help with templates:
 ---
 
 *© 2026 Marketing4Effect. All rights reserved.*  
-*"We make the people who need you, know you."*
+*"M4E — Practical business intelligence."*
