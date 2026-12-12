@@ -179,6 +179,7 @@ const navGroups: NavGroup[] = [
       { href: "/segments", label: "Segments", icon: Target, beta: true },
       { href: "/ads-performance", label: "Ads Performance", icon: BarChart3 },
       { href: "/email-activity", label: "Email Activity", icon: Mail },
+      { href: "/email-templates", label: "Email Templates", icon: FileText },
     ],
   },
   {
