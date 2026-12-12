@@ -1,9 +1,12 @@
 "use client"
 
+import { useRouter } from 'next/navigation'
 import { FileText } from 'lucide-react'
 import TemplateList from '@/components/email/template-list'
 
 export default function EmailTemplatesPage() {
+  const router = useRouter()
+
   return (
     <div className="space-y-5">
       <div>
@@ -18,12 +21,10 @@ export default function EmailTemplatesPage() {
 
       <TemplateList
         onEdit={(template) => {
-          // Phase 2: Navigate to TipTap editor
-          console.log('Edit template:', template.id)
+          router.push(`/email-templates/editor?id=${template.id}`)
         }}
         onCreateNew={() => {
-          // Phase 2: Navigate to TipTap editor in create mode
-          console.log('Create new template')
+          router.push('/email-templates/editor')
         }}
       />
     </div>

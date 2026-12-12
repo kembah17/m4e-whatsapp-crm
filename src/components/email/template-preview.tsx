@@ -49,7 +49,7 @@ export function TemplatePreview({ template, open, onClose }: TemplatePreviewProp
             <span className="text-xs text-muted-foreground">Variables:</span>
             {template.variables.map((v) => (
               <Badge key={v} variant="secondary" className="text-xs font-mono">
-                {'{{'}}{v}{{'}}'}}
+                {`{{${v}}}`}
               </Badge>
             ))}
           </div>
