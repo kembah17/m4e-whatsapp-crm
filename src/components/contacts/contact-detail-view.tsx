@@ -15,6 +15,7 @@ import {
   SheetDescription,
 } from '@/components/ui/sheet';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import EmailActivityList from '@/components/email/email-activity-list'
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -1059,6 +1060,10 @@ export function ContactDetailView({
                     ))}
                   </div>
                 )}
+              </TabsContent>
+              {/* Email Tab */}
+              <TabsContent value="email" className="flex-1 overflow-y-auto px-4 py-3">
+                <EmailActivityList contactId={contact.id} showStats={false} />
               </TabsContent>
             </Tabs>
           </div>

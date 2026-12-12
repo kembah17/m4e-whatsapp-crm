@@ -99,6 +99,8 @@ export async function sendLoginNotification(
       htmlContent,
       textContent: `New login detected on your BGE account at ${loginTime} from IP ${metadata.ip || 'Unknown'} (${deviceInfo}). If this was not you, change your password immediately.`,
     })
+    // Note: Email activity logging skipped for system-level login notifications
+    // (no account_id context available for these transactional emails)
   } catch (err) {
     console.error('[login-notification] Failed to send email:', err)
   }

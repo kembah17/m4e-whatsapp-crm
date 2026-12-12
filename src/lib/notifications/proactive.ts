@@ -1,6 +1,7 @@
 import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
 import { generateInsights } from '@/lib/ai/business-insights'
 import { sendTransactionalEmail } from '@/lib/email/brevo-api'
+import { logEmailActivity } from '@/lib/email/activity-logger'
 import type { BusinessInsight } from '@/types/business-growth'
 
 interface ProactiveAlertResult {
@@ -105,7 +106,7 @@ export async function sendProactiveAlerts(
   }
 
   try {
-    await sendTransactionalEmail({
+    const result = await sendTransactionalEmail({
       apiKey: brevoKey,
       senderName: 'Business Growth Engine',
       senderEmail: 'noreply@marketing4effect.com',
@@ -114,6 +115,21 @@ export async function sendProactiveAlerts(
       subject: `[BGE Alert] ${urgent.length} insight${urgent.length !== 1 ? 's' : ''} need${urgent.length === 1 ? 's' : ''} your attention`,
       htmlContent: html,
     })
+
+    // Log email activity (never break notification sending)
+    try {
+      await logEmailActivity({
+        accountId,
+        brevoMessageId: result?.messageId,
+        recipientEmail: profile.email,
+        recipientName: profile.full_name || undefined,
+        subject: `[BGE Alert] ${urgent.length} insight${urgent.length !== 1 ? 's' : ''} needs your attention`,
+        source: 'notification',
+      })
+    } catch (_) {
+      // Silently ignore logging failures
+    }
+
     return { sent: 1, insights: insights.length }
   } catch (err) {
     console.error('[proactive-alerts] email send failed:', err)

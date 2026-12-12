@@ -1,6 +1,7 @@
 import { sendTransactionalEmail } from '@/lib/email/brevo-api'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { supabaseAdmin } from './admin-client'
+import { logEmailActivity } from '@/lib/email/activity-logger'
 
 // ------------------------------------------------------------
 // Automation-side Brevo email sender.
@@ -88,6 +89,21 @@ export async function engineSendEmail(
       ? { cc: [{ email: bizEmail }] }
       : {}),
   })
+
+  // Log email activity (never let logging break sending)
+  try {
+    await logEmailActivity({
+      accountId: args.accountId,
+      contactId: args.contactId,
+      brevoMessageId: messageId,
+      recipientEmail: contact.email,
+      recipientName: contact.name ?? undefined,
+      subject: args.subject,
+      source: 'automation',
+    })
+  } catch (_) {
+    // Silently ignore logging failures
+  }
 
   return { messageId }
 }

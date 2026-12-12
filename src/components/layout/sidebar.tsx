@@ -54,6 +54,7 @@ import {
   TrendingUp,
   Cpu,
   Activity,
+  Mail,
   HeartPulse,
   Compass,
   MonitorCheck,
@@ -177,6 +178,7 @@ const navGroups: NavGroup[] = [
       { href: "/ad-leads", label: "Ad Leads", icon: Megaphone, beta: true },
       { href: "/segments", label: "Segments", icon: Target, beta: true },
       { href: "/ads-performance", label: "Ads Performance", icon: BarChart3 },
+      { href: "/email-activity", label: "Email Activity", icon: Mail },
     ],
   },
   {

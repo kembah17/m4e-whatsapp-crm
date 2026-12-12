@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { CampaignExecution, ComposedMessage } from '@/types/campaigns'
 import { engineSendText } from '@/lib/automations/meta-send'
 import { engineSendEmail } from '@/lib/automations/brevo-send'
+import { logEmailActivity } from '@/lib/email/activity-logger'
 import { engineSendSms } from '@/lib/automations/brevo-sms-send'
 import { resolveChannel } from '@/lib/campaigns/channel-router'
 import type { MessageType, ContactChannelInfo, AccountUsageStats } from '@/lib/campaigns/channel-router'
@@ -122,13 +123,28 @@ export async function processQueuedExecutions(
           .eq('id', execution.account_id)
           .single()
 
-        await engineSendEmail({
+        const emailResult = await engineSendEmail({
           accountId: execution.account_id,
           userId: account?.owner_id ?? execution.account_id,
           contactId: contact.id,
           subject: `Message from your store`,
           htmlContent: `<p>${composed.body.replace(/\n/g, '<br>')}</p>`,
         })
+
+        // Log email activity (never break campaign execution)
+        try {
+          await logEmailActivity({
+            accountId: execution.account_id,
+            contactId: contact.id,
+            brevoMessageId: emailResult.messageId,
+            recipientEmail: contact.email!,
+            recipientName: contact.name ?? undefined,
+            subject: 'Message from your store',
+            source: 'campaign',
+          })
+        } catch (_) {
+          // Silently ignore logging failures
+        }
       } else if (channel === 'sms' && contact.phone) {
         const { data: account } = await db
           .from('accounts')

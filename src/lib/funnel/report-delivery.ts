@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { sendTransactionalEmail } from '@/lib/email/brevo-api'
+import { logEmailActivity } from '@/lib/email/activity-logger'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { sendTextMessage } from '@/lib/whatsapp/meta-api'
 import { sanitizePhoneForMeta } from '@/lib/whatsapp/phone-utils'
@@ -188,7 +189,7 @@ async function deliverViaEmail(
   const accountName = account?.name ?? 'Your Business'
   const html = formatEmailHTML(report, accountName)
 
-  await sendTransactionalEmail({
+  const emailResult = await sendTransactionalEmail({
     apiKey,
     senderName: emailConfig.sender_name ?? 'Marketing4Effect',
     senderEmail: emailConfig.sender_email,
@@ -197,6 +198,20 @@ async function deliverViaEmail(
     subject: `Your Funnel Report is Ready - ${accountName}`,
     htmlContent: html,
   })
+
+  // Log email activity (never break report delivery)
+  try {
+    await logEmailActivity({
+      accountId,
+      brevoMessageId: emailResult?.messageId,
+      recipientEmail: profile.email,
+      recipientName: profile.full_name ?? undefined,
+      subject: `Your Funnel Report is Ready - ${accountName}`,
+      source: 'notification',
+    })
+  } catch (_) {
+    // Silently ignore logging failures
+  }
 }
 
 // ---------------------------------------------------------------------------
