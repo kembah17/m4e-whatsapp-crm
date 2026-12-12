@@ -7,8 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import {
   Loader2, TrendingUp, TrendingDown, DollarSign, Users,
   Package, FileText, Award, UserPlus, BarChart3, Activity,
-  ArrowUpRight, ArrowDownRight, Minus,
+  ArrowUpRight, ArrowDownRight, Minus, Mail,
 } from "lucide-react";
+import EmailAnalytics from '@/components/email/email-analytics';
 
 interface MetricCard {
   label: string;
@@ -238,6 +239,10 @@ export default function AnalyticsPage() {
           <TabsTrigger value="marketing" className="data-[state=active]:bg-muted">
             Marketing
           </TabsTrigger>
+          <TabsTrigger value="email" className="data-[state=active]:bg-muted">
+            <Mail className="h-4 w-4 mr-1.5" />
+            Email
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="operations" className="mt-6 space-y-6">
@@ -335,6 +340,10 @@ export default function AnalyticsPage() {
               </p>
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="email" className="mt-6">
+          <EmailAnalytics />
         </TabsContent>
       </Tabs>
     </div>

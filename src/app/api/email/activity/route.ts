@@ -12,27 +12,43 @@ export async function GET(req: NextRequest) {
     const contactId = url.searchParams.get('contact_id')
     const status = url.searchParams.get('status')
     const source = url.searchParams.get('source')
+    const search = url.searchParams.get('search')
+    const dateFrom = url.searchParams.get('date_from')
+    const dateTo = url.searchParams.get('date_to')
 
     const db = supabaseAdmin()
 
-    // Fetch stats
+    // Fetch stats (filtered by account only, not by search/filters)
     const { data: allRows } = await db
       .from('email_activity')
       .select('status', { count: 'exact' })
       .eq('account_id', accountId)
 
+    const total = allRows?.length || 0
+    const delivered = allRows?.filter(r => r.status === 'delivered').length || 0
+    const opened = allRows?.filter(r => r.status === 'opened').length || 0
+    const clicked = allRows?.filter(r => r.status === 'clicked').length || 0
+    const bounced = allRows?.filter(r => r.status === 'bounced').length || 0
+    const errorCount = allRows?.filter(r => r.status === 'error').length || 0
+    const spam = allRows?.filter(r => r.status === 'spam').length || 0
+    const sent = allRows?.filter(r => r.status === 'sent').length || 0
+
     const stats = {
-      total: allRows?.length || 0,
-      delivered: allRows?.filter(r => r.status === 'delivered').length || 0,
-      opened: allRows?.filter(r => r.status === 'opened').length || 0,
-      clicked: allRows?.filter(r => r.status === 'clicked').length || 0,
-      bounced: allRows?.filter(r => r.status === 'bounced').length || 0,
-      error: allRows?.filter(r => r.status === 'error').length || 0,
-      spam: allRows?.filter(r => r.status === 'spam').length || 0,
-      sent: allRows?.filter(r => r.status === 'sent').length || 0,
+      total,
+      delivered,
+      opened,
+      clicked,
+      bounced,
+      error: errorCount,
+      spam,
+      sent,
+      delivery_rate: total > 0 ? Math.round((delivered / total) * 1000) / 10 : 0,
+      open_rate: total > 0 ? Math.round((opened / total) * 1000) / 10 : 0,
+      click_rate: total > 0 ? Math.round((clicked / total) * 1000) / 10 : 0,
+      bounce_rate: total > 0 ? Math.round((bounced / total) * 1000) / 10 : 0,
     }
 
-    // Fetch paginated activity
+    // Fetch paginated activity with filters
     let query = db
       .from('email_activity')
       .select('*', { count: 'exact' })
@@ -42,6 +58,21 @@ export async function GET(req: NextRequest) {
     if (contactId) query = query.eq('contact_id', contactId)
     if (status) query = query.eq('status', status)
     if (source) query = query.eq('source', source)
+
+    // Search across recipient_email, recipient_name, subject
+    if (search) {
+      query = query.or(
+        `recipient_email.ilike.%${search}%,recipient_name.ilike.%${search}%,subject.ilike.%${search}%`
+      )
+    }
+
+    // Date range filters
+    if (dateFrom) {
+      query = query.gte('created_at', `${dateFrom}T00:00:00`)
+    }
+    if (dateTo) {
+      query = query.lte('created_at', `${dateTo}T23:59:59`)
+    }
 
     const offset = (page - 1) * limit
     query = query.range(offset, offset + limit - 1)
