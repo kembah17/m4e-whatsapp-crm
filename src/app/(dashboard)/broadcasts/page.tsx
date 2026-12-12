@@ -13,7 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Radio, Plus, Loader2 } from 'lucide-react';
+import { Radio, Plus, Loader2, Mail, MessageSquare } from 'lucide-react';
 import { useCan } from '@/hooks/use-can';
 import { GatedButton } from '@/components/ui/gated-button';
 import { getBroadcastStatus } from '@/lib/broadcast-status';
@@ -56,6 +56,22 @@ function RateCell({
   );
 }
 
+
+
+function ChannelBadge({ channel }: { channel?: string }) {
+  if (channel === 'email') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium text-blue-600">
+        <Mail className="h-2.5 w-2.5" /> Email
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-green-500/10 px-2 py-0.5 text-[10px] font-medium text-green-600">
+      <MessageSquare className="h-2.5 w-2.5" /> WhatsApp
+    </span>
+  );
+}
 export default function BroadcastsPage() {
   const router = useRouter();
   const canCreate = useCan('send-messages');
@@ -184,15 +200,26 @@ export default function BroadcastsPage() {
             Send bulk messages to your contacts using approved templates.
           </p>
         </div>
-        <GatedButton
-          canAct={canCreate}
-          gateReason="create broadcasts"
-          onClick={() => router.push('/broadcasts/new')}
-          className="bg-primary text-primary-foreground hover:bg-primary/90"
-        >
-          <Plus className="h-4 w-4" />
-          New Broadcast
-        </GatedButton>
+        <div className="flex items-center gap-2">
+          <GatedButton
+            canAct={canCreate}
+            gateReason="create broadcasts"
+            onClick={() => router.push('/broadcasts/new')}
+            className="bg-primary text-primary-foreground hover:bg-primary/90"
+          >
+            <MessageSquare className="h-4 w-4" />
+            WhatsApp Broadcast
+          </GatedButton>
+          <GatedButton
+            canAct={canCreate}
+            gateReason="create broadcasts"
+            onClick={() => router.push('/broadcasts/email')}
+            variant="outline"
+          >
+            <Mail className="h-4 w-4" />
+            Email Broadcast
+          </GatedButton>
+        </div>
       </div>
 
       {broadcasts.length === 0 ? (
@@ -218,6 +245,7 @@ export default function BroadcastsPage() {
             <TableHeader>
               <TableRow className="border-border hover:bg-transparent">
                 <TableHead className="text-muted-foreground">Name</TableHead>
+                <TableHead className="hidden text-muted-foreground sm:table-cell">Channel</TableHead>
                 <TableHead className="hidden text-muted-foreground md:table-cell">Template</TableHead>
                 <TableHead className="hidden text-right text-muted-foreground sm:table-cell">
                   Recipients
@@ -239,6 +267,9 @@ export default function BroadcastsPage() {
                   >
                     <TableCell className="font-medium text-foreground">
                       {broadcast.name}
+                    </TableCell>
+                    <TableCell className="hidden sm:table-cell">
+                      <ChannelBadge channel={broadcast.channel} />
                     </TableCell>
                     <TableCell className="hidden text-muted-foreground md:table-cell">
                       {broadcast.template_name}

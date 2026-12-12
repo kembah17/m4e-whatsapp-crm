@@ -15,6 +15,7 @@ import {
   seedIndustryKnowledgeBase,
 } from '@/lib/ai/chatbot-tier-gate'
 import { getOrCreateFeatureAccess } from '@/lib/tier-gating'
+import { seedEmailTemplates } from '@/lib/email/seed-templates'
 
 // Lazy admin client — bypasses RLS for bundle provisioning.
 let _admin: SupabaseClient | null = null
@@ -134,6 +135,7 @@ export interface AutoApplyResult {
   supportCategoriesCreated: number
   flowsCreated: number
   kbSeeded: boolean
+  emailTemplatesSeeded: number
   errors: string[]
   reason?: string
 }
@@ -495,6 +497,17 @@ export async function autoApplyIndustryBundles(
     }
   }
 
+  // ── 8. Seed Email Templates ──────────────────────────────
+  let emailTemplatesSeeded = 0
+  try {
+    const etResult = await seedEmailTemplates(accountId)
+    emailTemplatesSeeded = etResult.seeded
+  } catch (err) {
+    errors.push(
+      `Email template seeding error: ${err instanceof Error ? err.message : 'Unknown'}`,
+    )
+  }
+
   // ── 7. Seed AI Chatbot Knowledge Base (tier-gated) ────
   let kbSeeded = false
   try {
@@ -531,6 +544,7 @@ export async function autoApplyIndustryBundles(
     supportCategoriesCreated,
     flowsCreated,
     kbSeeded,
+    emailTemplatesSeeded,
     errors,
   }
 }

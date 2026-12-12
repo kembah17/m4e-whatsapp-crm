@@ -1,0 +1,214 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@supabase/supabase-js'
+import { sendTransactionalEmail } from '@/lib/email/brevo-api'
+import { logEmailActivity } from '@/lib/email/activity-logger'
+
+const supabaseAdmin = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!,
+)
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const {
+      account_id,
+      name,
+      template_id,
+      subject,
+      html_body,
+      text_body,
+      segment_id,
+      scheduled_at,
+    } = body as {
+      account_id: string
+      name: string
+      template_id?: string
+      subject: string
+      html_body: string
+      text_body?: string
+      segment_id?: string
+      scheduled_at?: string
+    }
+
+    if (!account_id || !name || !subject || !html_body) {
+      return NextResponse.json(
+        { error: 'Missing required fields: account_id, name, subject, html_body' },
+        { status: 400 },
+      )
+    }
+
+    // Get email config for sender info + API key
+    const { data: emailConfig } = await supabaseAdmin
+      .from('email_config')
+      .select('from_name, from_email, daily_limit')
+      .eq('account_id', account_id)
+      .single()
+
+    const fromName = emailConfig?.from_name || 'Business'
+    const fromEmail = emailConfig?.from_email || 'noreply@marketing4effect.com'
+    const dailyLimit = emailConfig?.daily_limit || 300
+    const apiKey = process.env.BREVO_API_KEY
+
+    if (!apiKey) {
+      return NextResponse.json({ error: 'Email service not configured' }, { status: 500 })
+    }
+
+    // Build contact query
+    let contactQuery = supabaseAdmin
+      .from('contacts')
+      .select('id, name, email, phone, tags, custom_fields')
+      .eq('account_id', account_id)
+      .not('email', 'is', null)
+
+    // Apply segment filter if provided
+    if (segment_id) {
+      const { data: segment } = await supabaseAdmin
+        .from('segments')
+        .select('filter_criteria')
+        .eq('id', segment_id)
+        .single()
+      if (segment?.filter_criteria) {
+        const criteria = segment.filter_criteria as Record<string, unknown>
+        if (criteria.tags && Array.isArray(criteria.tags)) {
+          contactQuery = contactQuery.contains('tags', criteria.tags as string[])
+        }
+      }
+    }
+
+    const { data: contacts, error: contactError } = await contactQuery
+    if (contactError) throw contactError
+
+    if (!contacts || contacts.length === 0) {
+      return NextResponse.json(
+        { error: 'No contacts with email addresses found' },
+        { status: 400 },
+      )
+    }
+
+    // Respect daily limit
+    const recipients = contacts.slice(0, dailyLimit)
+
+    // Create broadcast record
+    const { data: broadcast, error: broadcastError } = await supabaseAdmin
+      .from('broadcasts')
+      .insert({
+        account_id,
+        name,
+        template_name: template_id || 'custom_email',
+        template_language: 'en',
+        channel: 'email',
+        status: scheduled_at ? 'scheduled' : 'sending',
+        total_recipients: recipients.length,
+        sent_count: 0,
+        delivered_count: 0,
+        read_count: 0,
+        replied_count: 0,
+        failed_count: 0,
+        scheduled_at: scheduled_at || null,
+        email_subject: subject,
+        email_html_body: html_body,
+      })
+      .select()
+      .single()
+
+    if (broadcastError) throw broadcastError
+
+    if (scheduled_at) {
+      return NextResponse.json({
+        broadcast,
+        message: `Email broadcast scheduled for ${scheduled_at}`,
+        recipient_count: recipients.length,
+      })
+    }
+
+    // Send emails in batches
+    let sentCount = 0
+    let failedCount = 0
+    const BATCH_SIZE = 10
+
+    for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
+      const batch = recipients.slice(i, i + BATCH_SIZE)
+      const promises = batch.map(async (contact) => {
+        try {
+          // Replace variables
+          let personalizedHtml = html_body
+          let personalizedSubject = subject
+          const vars: Record<string, string> = {
+            name: contact.name || 'Valued Customer',
+            email: contact.email || '',
+            phone: contact.phone || '',
+            business_name: fromName,
+          }
+          for (const [key, val] of Object.entries(vars)) {
+            const pattern = new RegExp(`\{\{${key}\}\}`, 'gi')
+            personalizedHtml = personalizedHtml.replace(pattern, val)
+            personalizedSubject = personalizedSubject.replace(pattern, val)
+          }
+
+          const result = await sendTransactionalEmail({
+            apiKey,
+            senderName: fromName,
+            senderEmail: fromEmail,
+            toEmail: contact.email!,
+            toName: contact.name || undefined,
+            subject: personalizedSubject,
+            htmlContent: personalizedHtml,
+            textContent: text_body || undefined,
+          })
+
+          await logEmailActivity({
+            accountId: account_id,
+            contactId: contact.id,
+            brevoMessageId: result.messageId,
+            recipientEmail: contact.email!,
+            recipientName: contact.name || undefined,
+            subject: personalizedSubject,
+            source: 'broadcast',
+            status: 'sent',
+          })
+          sentCount++
+        } catch {
+          failedCount++
+          await logEmailActivity({
+            accountId: account_id,
+            contactId: contact.id,
+            recipientEmail: contact.email || 'unknown',
+            subject,
+            source: 'broadcast',
+            status: 'failed',
+          }).catch(() => {})
+        }
+      })
+      await Promise.all(promises)
+    }
+
+    // Update broadcast counts
+    await supabaseAdmin
+      .from('broadcasts')
+      .update({
+        status: 'completed',
+        sent_count: sentCount,
+        failed_count: failedCount,
+      })
+      .eq('id', broadcast.id)
+
+    // Increment template usage
+    if (template_id) {
+      await supabaseAdmin
+        .from('email_templates')
+        .update({ usage_count: sentCount, last_used_at: new Date().toISOString() })
+        .eq('id', template_id)
+        .catch(() => {})
+    }
+
+    return NextResponse.json({
+      broadcast: { ...broadcast, status: 'completed', sent_count: sentCount, failed_count: failedCount },
+      message: `Email broadcast complete: ${sentCount} sent, ${failedCount} failed`,
+      recipient_count: recipients.length,
+    })
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to send email broadcast'
+    return NextResponse.json({ error: message }, { status: 500 })
+  }
+}
