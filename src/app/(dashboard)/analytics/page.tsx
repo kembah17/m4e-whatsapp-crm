@@ -1,31 +1,47 @@
-"use client";
+"use client"
 
-import { useState, useEffect, useCallback } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
+import { useState, useEffect, useCallback } from "react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Badge } from "@/components/ui/badge"
 import {
-  Loader2, TrendingUp, TrendingDown, DollarSign, Users,
+  Loader2, TrendingUp, DollarSign, Users,
   Package, FileText, Award, UserPlus, BarChart3, Activity,
-  ArrowUpRight, ArrowDownRight, Minus, Mail,
-} from "lucide-react";
-import EmailAnalytics from '@/components/email/email-analytics';
+  ArrowUpRight, ArrowDownRight, Minus, Mail, Layers,
+} from "lucide-react"
+import EmailAnalytics from "@/components/email/email-analytics"
+import CrossChannelAnalytics from "@/components/analytics/cross-channel-analytics"
 
 interface MetricCard {
-  label: string;
-  value: string;
-  change?: number;
-  changeLabel?: string;
-  icon: React.ReactNode;
+  label: string
+  value: string
+  change?: number
+  changeLabel?: string
+  icon: React.ReactNode
 }
 
 interface OperationalData {
-  revenue: { current_month: number; previous_month: number; trend: number };
-  debts: { total_outstanding: number; total_overdue: number; collection_rate: number };
-  inventory: { total_value: number; low_stock_count: number; out_of_stock: number };
-  invoices: { unpaid_total: number; overdue_total: number; this_month_count: number };
-  loyalty: { active_members: number; points_outstanding: number; tier_distribution: Record<string, number> };
-  referrals: { total: number; converted: number; conversion_rate: number; pending: number };
+  revenue: { current_month: number; previous_month: number; trend: number }
+  debts: { total_outstanding: number; total_overdue: number; collection_rate: number }
+  inventory: { total_value: number; low_stock_count: number; out_of_stock: number }
+  invoices: { unpaid_total: number; overdue_total: number; this_month_count: number }
+  loyalty: { active_members: number; points_outstanding: number; tier_distribution: Record<string, number> }
+  referrals: { total: number; converted: number; conversion_rate: number; pending: number }
+}
+
+interface CampaignSummary {
+  total?: number
+  active?: number
+  completed?: number
+  messages_sent?: number
+  avg_open_rate?: number
+  avg_response_rate?: number
+}
+
+interface ContactSummary {
+  total?: number
+  active_30d?: number
+  new_30d?: number
 }
 
 function formatNaira(amount: number): string {
@@ -34,13 +50,13 @@ function formatNaira(amount: number): string {
     currency: "NGN",
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-  }).format(amount);
+  }).format(amount)
 }
 
 function TrendBadge({ value }: { value?: number }) {
-  if (value === undefined || value === null) return null;
-  const isPositive = value > 0;
-  const isNeutral = value === 0;
+  if (value === undefined || value === null) return null
+  const isPositive = value > 0
+  const isNeutral = value === 0
   return (
     <Badge
       variant="outline"
@@ -61,7 +77,7 @@ function TrendBadge({ value }: { value?: number }) {
       )}
       {Math.abs(value).toFixed(1)}%
     </Badge>
-  );
+  )
 }
 
 function StatCard({ card }: { card: MetricCard }) {
@@ -83,36 +99,36 @@ function StatCard({ card }: { card: MetricCard }) {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }
 
 export default function AnalyticsPage() {
-  const [activeTab, setActiveTab] = useState("operations");
-  const [loading, setLoading] = useState(true);
-  const [opsData, setOpsData] = useState<OperationalData | null>(null);
-  const [marketingData, setMarketingData] = useState<Record<string, unknown> | null>(null);
+  const [activeTab, setActiveTab] = useState("operations")
+  const [loading, setLoading] = useState(true)
+  const [opsData, setOpsData] = useState<OperationalData | null>(null)
+  const [campaignData, setCampaignData] = useState<CampaignSummary>({})
+  const [contactData, setContactData] = useState<ContactSummary>({})
 
   const fetchOperationalData = useCallback(async () => {
     try {
-      // Fetch from multiple endpoints
       const [debtRes, invRes, loyaltyRes, referralRes, inventoryRes] = await Promise.allSettled([
         fetch("/api/debt/summary"),
         fetch("/api/invoices?summary=true"),
         fetch("/api/loyalty"),
         fetch("/api/referrals?summary=true"),
         fetch("/api/inventory/summary"),
-      ]);
+      ])
 
       const debt = debtRes.status === "fulfilled" && debtRes.value.ok
-        ? await debtRes.value.json() : { total_outstanding: 0, total_overdue: 0, collection_rate: 0 };
+        ? await debtRes.value.json() : { total_outstanding: 0, total_overdue: 0, collection_rate: 0 }
       const inv = invRes.status === "fulfilled" && invRes.value.ok
-        ? await invRes.value.json() : { unpaid_total: 0, overdue_total: 0, this_month_count: 0 };
+        ? await invRes.value.json() : { unpaid_total: 0, overdue_total: 0, this_month_count: 0 }
       const loyalty = loyaltyRes.status === "fulfilled" && loyaltyRes.value.ok
-        ? await loyaltyRes.value.json() : { active_members: 0, points_outstanding: 0, tier_distribution: {} };
+        ? await loyaltyRes.value.json() : { active_members: 0, points_outstanding: 0, tier_distribution: {} }
       const referral = referralRes.status === "fulfilled" && referralRes.value.ok
-        ? await referralRes.value.json() : { total: 0, converted: 0, conversion_rate: 0, pending: 0 };
+        ? await referralRes.value.json() : { total: 0, converted: 0, conversion_rate: 0, pending: 0 }
       const inventory = inventoryRes.status === "fulfilled" && inventoryRes.value.ok
-        ? await inventoryRes.value.json() : { total_value: 0, low_stock_count: 0, out_of_stock: 0 };
+        ? await inventoryRes.value.json() : { total_value: 0, low_stock_count: 0, out_of_stock: 0 }
 
       setOpsData({
         revenue: { current_month: 0, previous_month: 0, trend: 0 },
@@ -121,35 +137,37 @@ export default function AnalyticsPage() {
         invoices: inv.summary || inv,
         loyalty: loyalty.stats || loyalty,
         referrals: referral.stats || referral,
-      });
+      })
     } catch {
       // Silently fail, show empty state
     }
-    setLoading(false);
-  }, []);
+    setLoading(false)
+  }, [])
 
   const fetchMarketingData = useCallback(async () => {
     try {
       const [campaignRes, contactRes] = await Promise.allSettled([
         fetch("/api/campaigns?summary=true"),
         fetch("/api/contacts?summary=true"),
-      ]);
+      ])
 
-      const campaigns = campaignRes.status === "fulfilled" && campaignRes.value.ok
-        ? await campaignRes.value.json() : {};
-      const contacts = contactRes.status === "fulfilled" && contactRes.value.ok
-        ? await contactRes.value.json() : {};
-
-      setMarketingData({ campaigns, contacts });
+      if (campaignRes.status === "fulfilled" && campaignRes.value.ok) {
+        const raw = await campaignRes.value.json()
+        setCampaignData(raw.summary || raw || {})
+      }
+      if (contactRes.status === "fulfilled" && contactRes.value.ok) {
+        const raw = await contactRes.value.json()
+        setContactData(raw.summary || raw || {})
+      }
     } catch {
       // Silently fail
     }
-  }, []);
+  }, [])
 
   useEffect(() => {
-    fetchOperationalData();
-    fetchMarketingData();
-  }, [fetchOperationalData, fetchMarketingData]);
+    fetchOperationalData()
+    fetchMarketingData()
+  }, [fetchOperationalData, fetchMarketingData])
 
   const operationalCards: MetricCard[] = opsData
     ? [
@@ -189,40 +207,42 @@ export default function AnalyticsPage() {
           changeLabel: `${opsData.referrals.converted || 0} converted (${(opsData.referrals.conversion_rate || 0).toFixed(1)}%)`,
         },
       ]
-    : [];
+    : []
 
   const marketingCards: MetricCard[] = [
     {
       label: "Total Contacts",
-      value: String((marketingData?.contacts as Record<string, unknown>)?.total || 0),
+      value: String(contactData.total || 0),
       icon: <Users className="h-5 w-5 text-blue-400" />,
+      changeLabel: contactData.new_30d ? `${contactData.new_30d} new this month` : undefined,
     },
     {
       label: "Active Campaigns",
-      value: String((marketingData?.campaigns as Record<string, unknown>)?.active || 0),
+      value: String(campaignData.active || 0),
       icon: <BarChart3 className="h-5 w-5 text-green-400" />,
+      changeLabel: campaignData.completed ? `${campaignData.completed} completed` : undefined,
     },
     {
       label: "Messages Sent (30d)",
-      value: String((marketingData?.campaigns as Record<string, unknown>)?.messages_sent || 0),
+      value: (campaignData.messages_sent || 0).toLocaleString(),
       icon: <Activity className="h-5 w-5 text-[#C9A84C]" />,
     },
     {
-      label: "Avg Open Rate",
-      value: `${((marketingData?.campaigns as Record<string, unknown>)?.avg_open_rate as number || 0).toFixed(1)}%`,
+      label: "Avg Response Rate",
+      value: `${(campaignData.avg_response_rate || campaignData.avg_open_rate || 0).toFixed(1)}%`,
       icon: <TrendingUp className="h-5 w-5 text-purple-400" />,
     },
-  ];
+  ]
 
   // Tier distribution chart (simple bar)
-  const tierDist = opsData?.loyalty.tier_distribution || {};
+  const tierDist = opsData?.loyalty.tier_distribution || {}
   const tierColors: Record<string, string> = {
     bronze: "bg-orange-600",
     silver: "bg-muted-foreground",
     gold: "bg-[#C9A84C]",
     platinum: "bg-purple-500",
-  };
-  const totalMembers = Object.values(tierDist).reduce((a, b) => a + (b as number), 0) || 1;
+  }
+  const totalMembers = Object.values(tierDist).reduce((a, b) => a + (b as number), 0) || 1
 
   return (
     <div className="space-y-6">
@@ -238,6 +258,10 @@ export default function AnalyticsPage() {
           </TabsTrigger>
           <TabsTrigger value="marketing" className="data-[state=active]:bg-muted">
             Marketing
+          </TabsTrigger>
+          <TabsTrigger value="cross-channel" className="data-[state=active]:bg-muted">
+            <Layers className="h-4 w-4 mr-1.5" />
+            Cross-Channel
           </TabsTrigger>
           <TabsTrigger value="email" className="data-[state=active]:bg-muted">
             <Mail className="h-4 w-4 mr-1.5" />
@@ -317,29 +341,87 @@ export default function AnalyticsPage() {
             ))}
           </div>
 
+          {/* Campaign Summary */}
           <Card className="bg-card/50 border-border">
             <CardHeader>
-              <CardTitle className="text-foreground text-sm">Campaign Performance</CardTitle>
+              <CardTitle className="text-foreground text-sm flex items-center gap-2">
+                <BarChart3 className="h-4 w-4 text-[#C9A84C]" />
+                Campaign Overview
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Detailed campaign analytics are available on individual campaign pages.
-                Visit the Campaigns section to view per-campaign metrics.
-              </p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="p-3 rounded-lg bg-muted/50 text-center">
+                  <p className="text-xs text-muted-foreground">Total Campaigns</p>
+                  <p className="text-xl font-bold text-foreground mt-1">
+                    {campaignData.total || 0}
+                  </p>
+                </div>
+                <div className="p-3 rounded-lg bg-green-500/5 border border-green-500/20 text-center">
+                  <p className="text-xs text-green-400">Active</p>
+                  <p className="text-xl font-bold text-green-400 mt-1">
+                    {campaignData.active || 0}
+                  </p>
+                </div>
+                <div className="p-3 rounded-lg bg-blue-500/5 border border-blue-500/20 text-center">
+                  <p className="text-xs text-blue-400">Completed</p>
+                  <p className="text-xl font-bold text-blue-400 mt-1">
+                    {campaignData.completed || 0}
+                  </p>
+                </div>
+                <div className="p-3 rounded-lg bg-[#C9A84C]/5 border border-[#C9A84C]/20 text-center">
+                  <p className="text-xs text-[#C9A84C]">Messages Sent</p>
+                  <p className="text-xl font-bold text-[#C9A84C] mt-1">
+                    {(campaignData.messages_sent || 0).toLocaleString()}
+                  </p>
+                </div>
+              </div>
             </CardContent>
           </Card>
 
+          {/* Contact Engagement */}
           <Card className="bg-card/50 border-border">
             <CardHeader>
-              <CardTitle className="text-foreground text-sm">Engagement Trends</CardTitle>
+              <CardTitle className="text-foreground text-sm flex items-center gap-2">
+                <Users className="h-4 w-4 text-blue-400" />
+                Contact Engagement
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Message engagement trends, response rates, and customer interaction
-                patterns will populate as you send more campaigns.
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-3 rounded-lg bg-muted/50">
+                  <p className="text-xs text-muted-foreground">Total Contacts</p>
+                  <p className="text-xl font-bold text-foreground mt-1">
+                    {(contactData.total || 0).toLocaleString()}
+                  </p>
+                </div>
+                <div className="p-3 rounded-lg bg-muted/50">
+                  <p className="text-xs text-muted-foreground">Active (30d)</p>
+                  <p className="text-xl font-bold text-foreground mt-1">
+                    {(contactData.active_30d || 0).toLocaleString()}
+                  </p>
+                  {contactData.total && contactData.active_30d ? (
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {Math.round((contactData.active_30d / contactData.total) * 100)}% engagement
+                    </p>
+                  ) : null}
+                </div>
+                <div className="p-3 rounded-lg bg-muted/50">
+                  <p className="text-xs text-muted-foreground">New This Month</p>
+                  <p className="text-xl font-bold text-foreground mt-1">
+                    {(contactData.new_30d || 0).toLocaleString()}
+                  </p>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground mt-4">
+                Visit individual campaign pages for detailed per-campaign performance metrics.
               </p>
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="cross-channel" className="mt-6">
+          <CrossChannelAnalytics />
         </TabsContent>
 
         <TabsContent value="email" className="mt-6">
@@ -347,5 +429,5 @@ export default function AnalyticsPage() {
         </TabsContent>
       </Tabs>
     </div>
-  );
+  )
 }
