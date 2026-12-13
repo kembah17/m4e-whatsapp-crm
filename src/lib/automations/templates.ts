@@ -31,6 +31,9 @@ export type TemplateSlug =
   // Industry-flexible reactivation (dynamic)
   | 'industry_reactivation'
   | 'industry_reactivation_wave2'
+  // Data enrichment campaigns
+  | 'collect_missing_email'
+  | 'collect_missing_phone'
 
 export interface TemplateStepSeed {
   step_type: AutomationStepType
@@ -66,6 +69,18 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_type: 'send_message',
         step_config: {
           text: "Hi! 👋 Thanks for reaching out. We'll get back to you shortly.",
+        },
+      },
+      {
+        step_type: 'wait',
+        step_config: { amount: 24, unit: 'hours' },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: `Welcome to {{business_name}} — Here's What to Expect`,
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Welcome, {{contact_name}}! 👋</h2><p>Thank you for reaching out to <strong>{{business_name}}</strong>. We are thrilled to have you here!</p><p>Here is what you can expect from us:</p><ul><li>Quick responses to your enquiries</li><li>Personalised recommendations tailored to your needs</li><li>Exclusive updates and offers delivered straight to you</li></ul><p>If you have any questions or need assistance, simply reply to this email or reach out to us on WhatsApp. We are always happy to help.</p><p style="margin-top: 24px;">Warm regards,<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Welcome, {{contact_name}}! Thank you for reaching out to {{business_name}}. We are thrilled to have you here. Expect quick responses, personalised recommendations, and exclusive updates. Reply to this email or reach out on WhatsApp if you need anything. Warm regards, The {{business_name}} Team.',
         },
       },
       {
@@ -118,6 +133,18 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
       },
       {
         step_type: 'wait',
+        step_config: { amount: 1, unit: 'hours' },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'Thanks for Your Interest — Next Steps',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Hi {{contact_name}},</h2><p>Thank you for your interest in <strong>{{business_name}}</strong>! We are glad you reached out.</p><p>Here is a quick summary of what we offer:</p><ul><li>Tailored solutions designed for your business needs</li><li>Competitive pricing with flexible packages</li><li>Dedicated support from our team</li></ul><p>We would love to learn more about what you are looking for. Simply reply to this email or send us a message on WhatsApp to get started.</p><p style="margin-top: 24px;">Looking forward to hearing from you,<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, thank you for your interest in {{business_name}}! We offer tailored solutions, competitive pricing, and dedicated support. Reply to this email or message us on WhatsApp to get started. Looking forward to hearing from you, The {{business_name}} Team.',
+        },
+      },
+      {
+        step_type: 'wait',
         step_config: { amount: 10, unit: 'minutes' },
       },
       {
@@ -144,6 +171,18 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
             "Just circling back — did you have any other questions for us? Happy to help!",
         },
       },
+      {
+        step_type: 'wait',
+        step_config: { amount: 4, unit: 'hours' },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: `Just Following Up — We're Here to Help`,
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Hi {{contact_name}},</h2><p>We just wanted to follow up on our recent conversation. We noticed we have not heard back from you and wanted to make sure you have everything you need.</p><p>If you had any questions or need further information, we are here to help. Simply reply to this email or send us a message on WhatsApp.</p><p>We value your time and look forward to assisting you.</p><p style="margin-top: 24px;">Kind regards,<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, we just wanted to follow up on our recent conversation. If you had any questions or need further information, we are here to help. Simply reply to this email or message us on WhatsApp. Kind regards, The {{business_name}} Team.',
+        },
+      },
     ],
   },
 
@@ -160,6 +199,18 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_type: 'send_message',
         step_config: {
           text: 'Hi! Just a friendly reminder that your payment is still pending. Please complete your transfer and share the receipt so we can process your order. Thank you!',
+        },
+      },
+      {
+        step_type: 'wait',
+        step_config: { amount: 2, unit: 'hours' },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'Payment Reminder — Your Order is Waiting',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Hi {{contact_name}},</h2><p>This is a friendly reminder that your payment is still pending with <strong>{{business_name}}</strong>.</p><p><strong>Payment Details:</strong></p><ul><li>Status: Pending</li><li>Please complete your transfer at your earliest convenience</li></ul><p>Once payment is made, kindly share your receipt so we can process your order promptly.</p><p>If you have already made the payment, please disregard this message. Should you have any questions about the payment process, do not hesitate to reach out.</p><p style="margin-top: 24px;">Thank you,<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, this is a friendly reminder that your payment is still pending with {{business_name}}. Please complete your transfer and share your receipt so we can process your order. If you have already paid, please disregard this message. Thank you, The {{business_name}} Team.',
         },
       },
       {
@@ -182,6 +233,14 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
           text: 'Great news! Your order has been dispatched and is on its way. Our delivery rider will contact you shortly. Please ensure someone is available to receive it.',
         },
       },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'Your Order Has Been Dispatched!',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Your Order Has Been Dispatched! 🚚</h2><p>Hi {{contact_name}},</p><p>Great news! Your order from <strong>{{business_name}}</strong> has been dispatched and is on its way to you.</p><p><strong>What to expect:</strong></p><ul><li>Our delivery rider will contact you shortly with updates</li><li>Please ensure someone is available at the delivery address to receive the package</li><li>Delivery is typically completed within a few hours</li></ul><p>If you have any questions about your delivery, feel free to reply to this email or reach out to us on WhatsApp.</p><p style="margin-top: 24px;">Thank you for shopping with us!<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, great news! Your order from {{business_name}} has been dispatched and is on its way. Our delivery rider will contact you shortly. Please ensure someone is available to receive it. Thank you for shopping with us! The {{business_name}} Team.',
+        },
+      },
     ],
   },
 
@@ -196,6 +255,14 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_type: 'send_message',
         step_config: {
           text: 'Hello! This is a reminder that you have an appointment with us tomorrow. Please confirm your attendance by replying YES or let us know if you need to reschedule.',
+        },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'Reminder: Your Appointment Tomorrow',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Appointment Reminder 📅</h2><p>Hi {{contact_name}},</p><p>This is a friendly reminder that you have an appointment with <strong>{{business_name}}</strong> tomorrow.</p><p><strong>Please remember to:</strong></p><ul><li>Arrive on time or a few minutes early</li><li>Bring any relevant documents or information</li><li>Contact us if you need to reschedule</li></ul><p>To confirm your attendance, simply reply to this email with YES. If you need to reschedule, please let us know as soon as possible.</p><p style="margin-top: 24px;">We look forward to seeing you!<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, this is a reminder that you have an appointment with {{business_name}} tomorrow. Please confirm by replying YES or let us know if you need to reschedule. We look forward to seeing you! The {{business_name}} Team.',
         },
       },
     ],
@@ -216,6 +283,18 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_type: 'send_message',
         step_config: {
           text: 'Hi! How was your experience with us? Reply with a number from 1 (poor) to 5 (excellent) — your feedback helps us improve.',
+        },
+      },
+      {
+        step_type: 'wait',
+        step_config: { amount: 48, unit: 'hours' },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'Your Review Means a Lot to Us',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Your Review Means a Lot to Us ⭐</h2><p>Hi {{contact_name}},</p><p>We hope you are enjoying your experience with <strong>{{business_name}}</strong>. Your opinion truly matters to us and helps other customers make informed decisions.</p><p>Would you mind taking a moment to leave us a review? Here is how:</p><ul><li>Share what you loved about your experience</li><li>Mention any specific products or services that stood out</li><li>Rate us on a scale of 1 to 5 stars</li></ul><p>As a thank you for your time, we may have a special surprise waiting for our reviewers!</p><p>Simply reply to this email with your review, or click the link we shared on WhatsApp.</p><p style="margin-top: 24px;">With gratitude,<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, we hope you are enjoying your experience with {{business_name}}. Would you mind leaving us a review? Share what you loved, mention standout products or services, and rate us 1 to 5 stars. As a thank you, we may have a special surprise for reviewers! Simply reply to this email. With gratitude, The {{business_name}} Team.',
         },
       },
       {
@@ -388,6 +467,14 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
           text: 'VIP ALERT: A high-value customer has just messaged. Please prioritise this conversation.',
         },
       },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'VIP Alert: High-Value Customer Activity',
+          html_body: `<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">🚨 VIP Customer Alert</h2><p>Hi {{contact_name}},</p><p>This is an automated alert from <strong>{{business_name}}</strong> to notify you of high-value customer activity that requires immediate attention.</p><p><strong>Action Required:</strong></p><ul><li>A VIP customer has initiated contact</li><li>Please prioritise this conversation immediately</li><li>Review the customer's history and previous interactions</li><li>Ensure a personalised and prompt response</li></ul><p>VIP customers represent significant revenue and loyalty. A swift, thoughtful response can strengthen this valuable relationship.</p><p style="margin-top: 24px;">— {{business_name}} Automation System</p></div>`,
+          text_body: 'VIP ALERT from {{business_name}}. A high-value customer has initiated contact. Please prioritise this conversation immediately. Review the customer history and ensure a personalised, prompt response. VIP customers represent significant revenue and loyalty.',
+        },
+      },
     ],
   },
 
@@ -402,6 +489,18 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_type: 'send_message',
         step_config: {
           text: 'Hello. This is a reminder that your payment of the outstanding balance is now 7 days overdue. Please arrange payment at your earliest convenience to avoid any service disruption. If you have already paid, kindly share your payment receipt.',
+        },
+      },
+      {
+        step_type: 'wait',
+        step_config: { amount: 4, unit: 'hours' },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'Important: Payment Overdue — Action Required',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Important: Payment Overdue ⚠️</h2><p>Hi {{contact_name}},</p><p>This is an important notice from <strong>{{business_name}}</strong> regarding your outstanding payment.</p><p><strong>Payment Status:</strong> Overdue (7+ days)</p><p>We kindly request that you arrange payment at your earliest convenience to avoid any disruption to your service. Here are your options:</p><ul><li>Bank transfer to our account (details provided previously)</li><li>Contact us for alternative payment arrangements</li><li>If you have already paid, please share your payment receipt</li></ul><p>We understand that delays can happen, and we are here to help find a solution that works for you. Please do not hesitate to reach out if you need to discuss payment terms.</p><p style="margin-top: 24px;">Kind regards,<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, this is an important notice from {{business_name}} regarding your outstanding payment. Your payment is overdue by 7+ days. Please arrange payment at your earliest convenience to avoid service disruption. Contact us for alternative payment arrangements or share your receipt if already paid. Kind regards, The {{business_name}} Team.',
         },
       },
       {
@@ -424,6 +523,14 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
           text: 'Your booking has been confirmed! We look forward to seeing you. If you need to make any changes, please let us know at least 24 hours in advance.',
         },
       },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'Booking Confirmed — Details Inside',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Booking Confirmed ✅</h2><p>Hi {{contact_name}},</p><p>Your booking with <strong>{{business_name}}</strong> has been confirmed! We are looking forward to seeing you.</p><p><strong>Important information:</strong></p><ul><li>Please arrive on time for your scheduled booking</li><li>If you need to make any changes, let us know at least 24 hours in advance</li><li>Cancellations within 24 hours may be subject to our cancellation policy</li></ul><p>If you have any questions or special requests, feel free to reply to this email or contact us on WhatsApp.</p><p style="margin-top: 24px;">See you soon!<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, your booking with {{business_name}} has been confirmed! Please arrive on time. If you need to make changes, let us know at least 24 hours in advance. See you soon! The {{business_name}} Team.',
+        },
+      },
     ],
   },
 
@@ -442,6 +549,18 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_type: 'send_message',
         step_config: {
           text: 'Thank you for choosing us! We hope you had a wonderful experience. We would love to hear your feedback. What did you enjoy most, and is there anything we could improve?',
+        },
+      },
+      {
+        step_type: 'wait',
+        step_config: { amount: 24, unit: 'hours' },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: `How Was Your Experience? We'd Love to Hear`,
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">How Was Your Experience? 🌟</h2><p>Hi {{contact_name}},</p><p>Thank you for choosing <strong>{{business_name}}</strong>! We hope you had a wonderful experience with us.</p><p>We would love to hear your feedback — it helps us serve you even better. Please take a moment to share your thoughts:</p><ul><li><strong>What did you enjoy most?</strong></li><li><strong>Is there anything we could improve?</strong></li><li><strong>How would you rate your overall experience?</strong> (1 = Poor, 5 = Excellent)</li></ul><p>Simply reply to this email with your feedback. Every response is read and appreciated.</p><p style="margin-top: 24px;">Thank you for your time,<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, thank you for choosing {{business_name}}! We hope you had a wonderful experience. We would love to hear your feedback. What did you enjoy most? Is there anything we could improve? How would you rate your experience from 1 to 5? Simply reply to this email. Thank you, The {{business_name}} Team.',
         },
       },
       {
@@ -469,6 +588,14 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_type: 'send_message',
         step_config: {
           text: "Hi {{name}}, we have not heard from you in a while and we respect your time. We are removing you from our messaging list. If you would like to stay connected, simply reply STAY within 48 hours and we will keep you on our list. We wish you all the best!",
+        },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: `We Miss You — Here's What's New`,
+          html_body: `<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">We Miss You — Here's What's New</h2><p>Hi {{contact_name}},</p><p>It has been a while since we last connected, and we wanted to reach out one more time from <strong>{{business_name}}</strong>.</p><p>A lot has changed since your last visit:</p><ul><li>New products and services tailored to your needs</li><li>Improved customer experience and faster delivery</li><li>Exclusive offers for returning customers</li></ul><p>We respect your time and do not want to send messages you do not find valuable. If you would like to stay connected, simply reply <strong>STAY</strong> to this email within 48 hours.</p><p>If we do not hear from you, we will remove you from our list — no hard feelings at all. We wish you all the best!</p><p style="margin-top: 24px;">Warm regards,<br/>The {{business_name}} Team</p></div>`,
+          text_body: 'Hi {{contact_name}}, it has been a while since we last connected. A lot has changed at {{business_name}} — new products, improved experience, and exclusive offers for returning customers. Reply STAY within 48 hours to stay connected. If we do not hear from you, we will remove you from our list. We wish you all the best! Warm regards, The {{business_name}} Team.',
         },
       },
       {
@@ -637,6 +764,60 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         } as Record<string, unknown>,
         branch: 'yes',
         parent_index: 0,
+      },
+    ],
+  },
+
+  // ── Data Enrichment Campaigns ──
+
+  collect_missing_email: {
+    slug: 'collect_missing_email',
+    name: 'Collect Missing Email',
+    description:
+      'Send a WhatsApp message to contacts without email addresses, asking them to share their email for better service.',
+    trigger_type: 'segment_entered',
+    trigger_config: { segment: 'missing_email' },
+    steps: [
+      {
+        step_type: 'wait',
+        step_config: { amount: 1, unit: 'days' },
+      },
+      {
+        step_type: 'send_message',
+        step_config: {
+          text: `Hi {{contact_name}}! 👋 We're improving how we share updates and exclusive offers with you. Could you share your email address? Just reply with your email and we'll add it to your profile. Thank you!`,
+        },
+      },
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: email-requested
+      },
+    ],
+  },
+
+  collect_missing_phone: {
+    slug: 'collect_missing_phone',
+    name: 'Collect Missing Phone',
+    description:
+      'Send an email to contacts without phone numbers, asking them to share their WhatsApp number.',
+    trigger_type: 'segment_entered',
+    trigger_config: { segment: 'missing_phone' },
+    steps: [
+      {
+        step_type: 'wait',
+        step_config: { amount: 1, unit: 'days' },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'Stay Connected — Share Your WhatsApp Number',
+          html_body: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Hi {{contact_name}},</h2><p>We would love to stay connected with you on WhatsApp for faster updates, exclusive offers, and personalised support.</p><p>Could you share your WhatsApp number with us? Simply reply to this email with your number and we will add it to your profile.</p><p>With WhatsApp, you will get:</p><ul><li>Instant order updates and delivery notifications</li><li>Quick responses to your questions</li><li>Exclusive deals sent directly to you</li></ul><p>Thank you for being a valued customer of {{business_name}}!</p><p style="margin-top: 24px;">Warm regards,<br/>The {{business_name}} Team</p></div>',
+          text_body: 'Hi {{contact_name}}, we would love to connect with you on WhatsApp for faster updates and exclusive offers. Please reply with your WhatsApp number. Thank you!',
+        },
+      },
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: phone-requested
       },
     ],
   },

@@ -318,5 +318,6 @@ export interface TriggerContext {
 export interface ComposedMessage {
   channel: string
   body: string
+  subject?: string
   variables: Record<string, string>
 }

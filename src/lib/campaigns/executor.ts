@@ -127,8 +127,8 @@ export async function processQueuedExecutions(
           accountId: execution.account_id,
           userId: account?.owner_id ?? execution.account_id,
           contactId: contact.id,
-          subject: `Message from your store`,
-          htmlContent: `<p>${composed.body.replace(/\n/g, '<br>')}</p>`,
+          subject: composed.subject || 'Update from our store',
+          htmlContent: composed.body.includes('<') ? composed.body : `<p>${composed.body.replace(/\n/g, '<br>')}</p>`,
         })
 
         // Log email activity (never break campaign execution)
@@ -139,7 +139,7 @@ export async function processQueuedExecutions(
             brevoMessageId: emailResult.messageId,
             recipientEmail: contact.email!,
             recipientName: contact.name ?? undefined,
-            subject: 'Message from your store',
+            subject: composed.subject || 'Update from our store',
             source: 'campaign',
           })
         } catch (_) {
@@ -281,6 +281,7 @@ export function composeMessageFromTemplate(
   // Build the variables map
   const variables: Record<string, string> = {
     '{{name}}': contact.name ?? 'Customer',
+    '{{contact_name}}': contact.name ?? 'Customer',
     '{{first_name}}': (contact.name ?? 'Customer').split(' ')[0],
     '{{phone}}': contact.phone ?? '',
     '{{email}}': contact.email ?? '',
@@ -321,11 +322,30 @@ export function composeMessageFromTemplate(
     body = body.replaceAll(key, value)
   }
 
+  // Extract subject from template if available
+  let subject = 'Update from {{business_name}}'
+  if (template) {
+    const messageTemplates = template.message_templates as
+      | Array<{ body: string; subject?: string }>
+      | undefined
+    if (messageTemplates && messageTemplates.length > 0 && messageTemplates[0].subject) {
+      subject = messageTemplates[0].subject
+    } else if (template.name) {
+      subject = `${String(template.name)} — {{business_name}}`
+    }
+  }
+
+  // Perform variable substitution on subject
+  for (const [key, value] of Object.entries(variables)) {
+    subject = subject.replaceAll(key, value)
+  }
+
   return {
     channel: template?.default_channel
       ? String(template.default_channel)
       : 'whatsapp',
     body,
+    subject,
     variables,
   }
 }

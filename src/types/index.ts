@@ -502,7 +502,8 @@ export type AutomationTriggerType =
   | 'conversation_assigned'
   | 'tag_added'
   | 'time_based'
-  | 'contact_updated';
+  | 'contact_updated'
+  | 'segment_entered';
 
 export type AutomationStepType =
   | 'send_message'

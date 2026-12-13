@@ -116,6 +116,16 @@ export const SEGMENT_TEMPLATES: SegmentTemplate[] = [
     ],
   },
   {
+    id: 'missing_phone',
+    name: 'Missing Phone/WhatsApp',
+    icon: '📱',
+    description: 'Contacts without phone number — collect via email',
+    category: 'lifecycle',
+    rules: [
+      { field: 'phone', operator: 'is_empty', value: true },
+    ],
+  },
+  {
     id: 'opted_out',
     name: 'Opted Out',
     icon: '🛑',
