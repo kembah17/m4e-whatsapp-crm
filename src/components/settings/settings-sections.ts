@@ -21,6 +21,7 @@ import {
   Crown,
   Headphones,
   Boxes,
+  Gauge,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -41,6 +42,7 @@ export const SETTINGS_SECTIONS = [
   'costs',
   'sms',
   'channels',
+  'frequency-caps',
   'templates',
   'fields',
   'item-types',
@@ -79,6 +81,7 @@ export const SECTION_META: Record<SettingsSection, SectionMeta> = {
   costs: { id: 'costs', label: 'WhatsApp Costs', icon: Receipt, group: 'workspace' },
   sms: { id: 'sms', label: 'SMS', icon: MessageSquare, group: 'workspace' },
   channels: { id: 'channels', label: 'Channels', icon: Globe, group: 'workspace' },
+  'frequency-caps': { id: 'frequency-caps', label: 'Broadcast caps', icon: Gauge, group: 'workspace' },
   templates: { id: 'templates', label: 'Templates', icon: FileText, group: 'workspace' },
   fields: { id: 'fields', label: 'Fields & tags', icon: Tags, group: 'workspace' },
   'item-types': { id: 'item-types', label: 'Item types', icon: Boxes, group: 'workspace' },

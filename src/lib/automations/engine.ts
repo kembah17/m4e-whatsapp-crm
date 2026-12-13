@@ -20,6 +20,7 @@ import { supabaseAdmin } from './admin-client'
 import { engineSendText, engineSendTemplate } from './meta-send'
 import { engineSendEmail } from './brevo-send'
 import { engineSendSms } from './brevo-sms-send'
+import { checkFrequencyCap, recordMessageSent } from '@/lib/campaigns/frequency-cap'
 
 // ------------------------------------------------------------
 // Public API
@@ -341,8 +342,39 @@ async function executeStepsFrom(args: ExecuteArgs): Promise<void> {
   }
 }
 
+/**
+ * Map step types to their messaging channel for frequency capping.
+ * Returns null for non-messaging steps.
+ */
+function stepChannel(stepType: string): string | null {
+  switch (stepType) {
+    case 'send_message':
+    case 'send_template':
+      return 'whatsapp'
+    case 'send_email':
+      return 'email'
+    case 'send_sms':
+      return 'sms'
+    default:
+      return null
+  }
+}
+
 async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string> {
   const db = supabaseAdmin()
+
+  // --- Frequency capping for send steps ---
+  const _channel = stepChannel(step.step_type)
+  if (_channel && args.contactId) {
+    const cap = await checkFrequencyCap(
+      args.automation.account_id,
+      args.contactId,
+      _channel,
+    )
+    if (!cap.allowed) {
+      return `skipped: frequency cap reached (${cap.sent}/${cap.limit} this week)`
+    }
+  }
 
   switch (step.step_type) {
     case 'send_message': {
@@ -358,6 +390,7 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
         contactId: args.contactId,
         text,
       })
+      await recordMessageSent(args.automation.account_id, args.contactId!, 'whatsapp', 'automation')
       return `sent via Meta (${whatsapp_message_id})`
     }
 
@@ -393,6 +426,7 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
         language: cfg.language,
         params,
       })
+      await recordMessageSent(args.automation.account_id, args.contactId!, 'whatsapp', 'automation')
       return `template sent via Meta (${whatsapp_message_id})`
     }
 
@@ -665,6 +699,7 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
         htmlContent: htmlBody,
         textContent: textBody,
       })
+      await recordMessageSent(args.automation.account_id, args.contactId!, 'email', 'automation')
       return `email sent via Brevo (${messageId})`
     }
     case 'send_sms': {
@@ -679,6 +714,7 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
         content: smsContent,
         tag: cfg.tag,
       })
+      await recordMessageSent(args.automation.account_id, args.contactId!, 'sms', 'automation')
       return `SMS sent via Brevo (${messageId})`
     }
     default:

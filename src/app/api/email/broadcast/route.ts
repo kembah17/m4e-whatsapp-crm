@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { sendTransactionalEmail } from '@/lib/email/brevo-api'
 import { logEmailActivity } from '@/lib/email/activity-logger'
+import { checkFrequencyCap, recordMessageSent } from '@/lib/campaigns/frequency-cap'
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -125,6 +126,7 @@ export async function POST(req: NextRequest) {
     // Send emails in batches
     let sentCount = 0
     let failedCount = 0
+    let skippedCount = 0
     const BATCH_SIZE = 10
 
     for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
@@ -144,6 +146,13 @@ export async function POST(req: NextRequest) {
             const pattern = new RegExp(`\{\{${key}\}\}`, 'gi')
             personalizedHtml = personalizedHtml.replace(pattern, val)
             personalizedSubject = personalizedSubject.replace(pattern, val)
+          }
+
+          // Frequency capping — skip contacts that exceed weekly limits
+          const freqCap = await checkFrequencyCap(account_id, contact.id, 'email')
+          if (!freqCap.allowed) {
+            skippedCount++
+            return // skip this contact
           }
 
           const result = await sendTransactionalEmail({
@@ -168,6 +177,7 @@ export async function POST(req: NextRequest) {
             status: 'sent',
           })
           sentCount++
+          void recordMessageSent(account_id, contact.id, 'email', 'broadcast')
         } catch {
           failedCount++
           await logEmailActivity({
@@ -204,7 +214,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       broadcast: { ...broadcast, status: 'completed', sent_count: sentCount, failed_count: failedCount },
-      message: `Email broadcast complete: ${sentCount} sent, ${failedCount} failed`,
+      message: `Email broadcast complete: ${sentCount} sent, ${failedCount} failed, ${skippedCount} skipped (frequency cap)`,
       recipient_count: recipients.length,
     })
   } catch (err: unknown) {

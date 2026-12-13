@@ -23,6 +23,7 @@ import { QuickRepliesPanel } from '@/components/settings/quick-replies-panel';
 import { SmsConfig } from '@/components/settings/sms-config';
 import { SmsTestPanel } from '@/components/settings/sms-test-panel';
 import { ChannelMatrix } from '@/components/settings/channel-matrix';
+import { FrequencyCapSettings } from '@/components/settings/frequency-cap-settings';
 import { WebsiteSyncSettings } from '@/components/settings/website-sync';
 import { TrustScoreSettings } from '@/components/settings/trust-score-settings';
 import { InvoicingSettings } from '@/components/settings/invoicing-settings';
@@ -74,6 +75,7 @@ export default function SettingsPage() {
     costs: <MetaCostPanel />,
     sms: <div className="space-y-6"><SmsConfig /><SmsTestPanel /><SmsSenderIdGuide /></div>,
     channels: <ChannelMatrix />,
+    'frequency-caps': <FrequencyCapSettings />,
     templates: <TemplateManager />,
     fields: <FieldsAndTagsPanel />,
     'item-types': <ItemTypeSettings />,

@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { updateEmailStatus, type EmailStatus } from '@/lib/email/activity-logger'
+import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { runAutomationsForTrigger } from '@/lib/automations/engine'
+import { recordChannelEngagement } from '@/lib/campaigns/channel-preference'
+import type { AutomationTriggerType } from '@/types'
 
 /**
  * Brevo webhook endpoint for email delivery events.
@@ -37,6 +41,23 @@ const EVENT_STATUS_MAP: Record<string, EmailStatus> = {
   loaded_by_proxy: 'delivered', // proxy open = at least delivered
 }
 
+// Map Brevo events to automation trigger types
+const EVENT_TRIGGER_MAP: Record<string, AutomationTriggerType> = {
+  opened: 'email_opened',
+  unique_opened: 'email_opened',
+  click: 'email_clicked',
+  hard_bounce: 'email_bounced',
+  soft_bounce: 'email_bounced',
+  invalid: 'email_bounced',
+}
+
+// Map Brevo events to channel engagement types
+const EVENT_ENGAGEMENT_MAP: Record<string, 'email_opened' | 'email_clicked'> = {
+  opened: 'email_opened',
+  unique_opened: 'email_opened',
+  click: 'email_clicked',
+}
+
 /**
  * Validate the webhook request token.
  * Brevo supports token auth via query param or header.
@@ -58,6 +79,29 @@ function isAuthenticated(req: NextRequest): boolean {
   if (customToken === BREVO_WEBHOOK_TOKEN) return true
 
   return false
+}
+
+/**
+ * Look up the email_activity record by brevo_message_id to get
+ * account_id and contact_id for automation triggers.
+ */
+async function lookupEmailActivity(
+  brevoMessageId: string,
+): Promise<{ accountId: string; contactId: string } | null> {
+  try {
+    const db = supabaseAdmin()
+    const { data, error } = await db
+      .from('email_activity')
+      .select('account_id, contact_id')
+      .eq('brevo_message_id', brevoMessageId)
+      .limit(1)
+      .single()
+
+    if (error || !data?.account_id || !data?.contact_id) return null
+    return { accountId: data.account_id, contactId: data.contact_id }
+  } catch {
+    return null
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -100,6 +144,39 @@ export async function POST(req: NextRequest) {
       const cleanId = messageId.replace(/^<|>$/g, '')
 
       await updateEmailStatus(cleanId, status, timestamp)
+
+      // --- Cross-channel triggers & engagement tracking ---
+      const triggerType = EVENT_TRIGGER_MAP[eventType]
+      const engagementType = EVENT_ENGAGEMENT_MAP[eventType]
+
+      if (triggerType || engagementType) {
+        const activity = await lookupEmailActivity(cleanId)
+        if (activity) {
+          // Fire automation trigger (non-blocking)
+          if (triggerType) {
+            runAutomationsForTrigger({
+              accountId: activity.accountId,
+              triggerType,
+              contactId: activity.contactId,
+            }).catch((err) =>
+              console.error('[brevo-webhook] Trigger fire failed:', err),
+            )
+          }
+
+          // Record channel engagement (non-blocking)
+          if (engagementType) {
+            recordChannelEngagement(
+              activity.accountId,
+              activity.contactId,
+              'email',
+              engagementType,
+            ).catch((err) =>
+              console.error('[brevo-webhook] Engagement record failed:', err),
+            )
+          }
+        }
+      }
+
       processed++
     }
 

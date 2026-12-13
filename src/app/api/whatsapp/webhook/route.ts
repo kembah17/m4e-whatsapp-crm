@@ -18,6 +18,7 @@ import { triggerSentimentAnalysis } from '@/lib/ai/sentiment-analyzer'
 import { autoCreateTicketFromHandoff, autoCreateTicketFromSentiment } from '@/lib/support/triage'
 import { checkAndRecord as circuitBreakerCheck } from '@/lib/safety/circuit-breaker'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit';
+import { recordChannelEngagement } from '@/lib/campaigns/channel-preference'
 import { handleQualityRatingUpdate } from '@/lib/whatsapp/ban-avoidance'
 import { isImportTrigger, handleImportMessage } from '@/lib/import/whatsapp-import-bridge'
 import { getActiveSession } from '@/lib/import/import-session'
@@ -485,6 +486,53 @@ async function handleStatusUpdate(status: {
   if (recUpdateErr) {
     console.error('Error updating broadcast recipient status:', recUpdateErr)
   }
+
+  // --- Cross-channel: fire whatsapp_failed trigger & track read engagement ---
+  // Look up the message to find the conversation, then contact & account
+  if (status.status === 'failed' || status.status === 'read') {
+    try {
+      const { data: msg } = await supabaseAdmin()
+        .from('messages')
+        .select('conversation_id')
+        .eq('message_id', status.id)
+        .maybeSingle()
+
+      if (msg?.conversation_id) {
+        const { data: conv } = await supabaseAdmin()
+          .from('conversations')
+          .select('contact_id, account_id')
+          .eq('id', msg.conversation_id)
+          .maybeSingle()
+
+        if (conv?.contact_id && conv?.account_id) {
+          if (status.status === 'failed') {
+            runAutomationsForTrigger({
+              accountId: conv.account_id,
+              triggerType: 'whatsapp_failed',
+              contactId: conv.contact_id,
+            }).catch((err) =>
+              console.error('[webhook] whatsapp_failed trigger failed:', err),
+            )
+          }
+
+          if (status.status === 'read') {
+            recordChannelEngagement(
+              conv.account_id,
+              conv.contact_id,
+              'whatsapp',
+              'message_read',
+            ).catch((err) =>
+              console.error('[webhook] read engagement record failed:', err),
+            )
+          }
+        }
+      }
+    } catch (err) {
+      // Never let cross-channel tracking break status updates
+      console.error('[webhook] cross-channel status tracking error:', err)
+    }
+  }
+
 }
 
 /**
@@ -770,6 +818,17 @@ async function processMessage(
   // so the broadcast's `replied_count` advances (via the aggregate
   // trigger installed in migration 003).
   await flagBroadcastReplyIfAny(accountId, contactRecord.id)
+
+  // Track WhatsApp engagement for channel preference learning
+  recordChannelEngagement(
+    accountId,
+    contactRecord.id,
+    'whatsapp',
+    'message_replied',
+  ).catch((err) =>
+    console.error('[webhook] inbound engagement record failed:', err),
+  )
+
 
   // CTWA lead tracking — fire-and-forget
   if (message.referral) {

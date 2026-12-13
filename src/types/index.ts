@@ -503,7 +503,11 @@ export type AutomationTriggerType =
   | 'tag_added'
   | 'time_based'
   | 'contact_updated'
-  | 'segment_entered';
+  | 'segment_entered'
+  | 'email_opened'
+  | 'email_clicked'
+  | 'email_bounced'
+  | 'whatsapp_failed';
 
 export type AutomationStepType =
   | 'send_message'

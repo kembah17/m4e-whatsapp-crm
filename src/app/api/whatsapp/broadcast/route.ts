@@ -11,6 +11,7 @@ import {
   isRecipientNotAllowedError,
 } from '@/lib/whatsapp/phone-utils'
 import { canSendMessage, recordSend } from '@/lib/whatsapp/ban-avoidance'
+import { checkFrequencyCap, recordMessageSent } from '@/lib/campaigns/frequency-cap'
 import {
   checkRateLimit,
   rateLimitResponse,
@@ -197,6 +198,7 @@ export async function POST(request: Request) {
     const results: BroadcastResult[] = []
     let sentCount = 0
     let failedCount = 0
+    let skippedCount = 0
 
     for (const recipient of recipients) {
       const sanitized = sanitizePhoneForMeta(recipient.phone)
@@ -238,6 +240,18 @@ export async function POST(request: Request) {
             error: `Blocked: ${banCheck.reason}`,
           })
           failedCount++
+          continue
+        }
+
+        // Frequency capping — skip contacts that exceed weekly limits
+        const freqCap = await checkFrequencyCap(accountId, recipientContact.id, 'whatsapp')
+        if (!freqCap.allowed) {
+          results.push({
+            phone: recipient.phone,
+            status: 'failed',
+            error: `Frequency cap reached (${freqCap.sent}/${freqCap.limit} this week)`,
+          })
+          skippedCount++
           continue
         }
       }
@@ -290,6 +304,7 @@ export async function POST(request: Request) {
             templateName: template_name,
             templateCategory: templateRow?.category ?? undefined,
           })
+          void recordMessageSent(accountId, recipientContact.id, 'whatsapp', 'broadcast')
         }      } else {
         console.error(
           `Failed to send broadcast to ${recipient.phone}:`,
@@ -309,6 +324,7 @@ export async function POST(request: Request) {
       total: recipients.length,
       sent: sentCount,
       failed: failedCount,
+      skipped: skippedCount,
       results,
     })
   } catch (error) {

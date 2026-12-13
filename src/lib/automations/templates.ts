@@ -34,6 +34,11 @@ export type TemplateSlug =
   // Data enrichment campaigns
   | 'collect_missing_email'
   | 'collect_missing_phone'
+  // Cross-channel dual-channel campaign templates
+  | 'email_bounce_whatsapp_followup'
+  | 'email_opened_whatsapp_nudge'
+  | 'whatsapp_failed_email_fallback'
+  | 'email_clicked_whatsapp_offer'
 
 export interface TemplateStepSeed {
   step_type: AutomationStepType
@@ -822,6 +827,108 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
     ],
   },
 
+
+  // -- Cross-channel dual-channel campaign templates ----------
+
+  email_bounce_whatsapp_followup: {
+    slug: 'email_bounce_whatsapp_followup',
+    name: 'Email Bounce → WhatsApp Followup',
+    description:
+      'When an email bounces, automatically send the same information via WhatsApp as a fallback channel.',
+    trigger_type: 'email_bounced',
+    trigger_config: {},
+    steps: [
+      {
+        step_type: 'wait',
+        step_config: { amount: 5, unit: 'minutes' },
+      },
+      {
+        step_type: 'send_message',
+        step_config: {
+          text: "Hi! We tried to send you an email but it couldn't be delivered. Here's the information via WhatsApp instead - we want to make sure you don't miss anything important. If you have an updated email address, please share it with us!",
+        },
+      },
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: email-bounced
+      },
+    ],
+  },
+
+  email_opened_whatsapp_nudge: {
+    slug: 'email_opened_whatsapp_nudge',
+    name: 'Email Opened → WhatsApp Nudge',
+    description:
+      'When a contact opens an email but does not reply within 24 hours, send a gentle WhatsApp nudge to encourage engagement.',
+    trigger_type: 'email_opened',
+    trigger_config: {},
+    steps: [
+      {
+        step_type: 'wait',
+        step_config: { amount: 24, unit: 'hours' },
+      },
+      {
+        step_type: 'send_message',
+        step_config: {
+          text: "Hi! We noticed you checked out our recent email. Just wanted to follow up in case you had any questions or needed more details. Feel free to reply here - we're happy to help!",
+        },
+      },
+    ],
+  },
+
+  whatsapp_failed_email_fallback: {
+    slug: 'whatsapp_failed_email_fallback',
+    name: 'WhatsApp Failed → Email Fallback',
+    description:
+      'When a WhatsApp message fails to deliver, automatically send the same content via email as a fallback.',
+    trigger_type: 'whatsapp_failed',
+    trigger_config: {},
+    steps: [
+      {
+        step_type: 'wait',
+        step_config: { amount: 10, unit: 'minutes' },
+      },
+      {
+        step_type: 'send_email',
+        step_config: {
+          subject: 'Message from {{business_name}}',
+          html_body:
+            '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;"><h2 style="color: #1a1a2e;">Hi {{contact_name}},</h2><p>We tried to reach you on WhatsApp but the message could not be delivered. Here is the information we wanted to share with you:</p><p>If you have any questions, feel free to reply to this email or reach out to us directly.</p><p style="margin-top: 24px;">Best regards,<br/>The {{business_name}} Team</p></div>',
+          text_body:
+            'Hi {{contact_name}}, we tried to reach you on WhatsApp but the message could not be delivered. Please reply to this email if you need any assistance. - The {{business_name}} Team',
+        },
+      },
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: whatsapp-failed-email-sent
+      },
+    ],
+  },
+
+  email_clicked_whatsapp_offer: {
+    slug: 'email_clicked_whatsapp_offer',
+    name: 'Email Link Clicked → WhatsApp Offer',
+    description:
+      'When a contact clicks a link in an email, send a personalized WhatsApp message with a relevant offer based on their demonstrated interest.',
+    trigger_type: 'email_clicked',
+    trigger_config: {},
+    steps: [
+      {
+        step_type: 'wait',
+        step_config: { amount: 2, unit: 'hours' },
+      },
+      {
+        step_type: 'send_message',
+        step_config: {
+          text: 'Hi! We noticed you were interested in what we shared in our recent email. We have something special for you - reply "YES" and we will send you an exclusive offer just for you!',
+        },
+      },
+      {
+        step_type: 'add_tag',
+        step_config: { tag_id: '' }, // tag: email-click-engaged
+      },
+    ],
+  },
 }
 
 

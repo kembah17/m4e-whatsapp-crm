@@ -35,6 +35,30 @@ export const TRIGGER_META: Record<AutomationTriggerType, TriggerMeta> = {
     label: 'Time-Based',
     pillClass: 'border-border/30 bg-muted/50 text-muted-foreground',
   },
+  contact_updated: {
+    label: 'Contact Updated',
+    pillClass: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+  },
+  segment_entered: {
+    label: 'Segment Entered',
+    pillClass: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300',
+  },
+  email_opened: {
+    label: 'Email Opened',
+    pillClass: 'border-green-500/30 bg-green-500/10 text-green-300',
+  },
+  email_clicked: {
+    label: 'Email Link Clicked',
+    pillClass: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
+  },
+  email_bounced: {
+    label: 'Email Bounced',
+    pillClass: 'border-red-500/30 bg-red-500/10 text-red-300',
+  },
+  whatsapp_failed: {
+    label: 'WhatsApp Failed',
+    pillClass: 'border-orange-500/30 bg-orange-500/10 text-orange-300',
+  },
 }
 
 export function triggerMeta(t: AutomationTriggerType | string): TriggerMeta {
