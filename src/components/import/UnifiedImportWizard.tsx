@@ -105,6 +105,53 @@ function readFileAsText(file: File): Promise<string> {
   })
 }
 
+/** Check if a file matches the accepted formats */
+function fileMatchesAccept(file: File, accept?: string): boolean {
+  if (!accept) return true
+  const acceptParts = accept.split(',').map(a => a.trim().toLowerCase())
+  const fileName = file.name.toLowerCase()
+  const fileType = file.type.toLowerCase()
+
+  return acceptParts.some(part => {
+    if (part.startsWith('.')) {
+      // Extension match: .csv, .xlsx, .vcf etc.
+      return fileName.endsWith(part)
+    }
+    if (part.endsWith('/*')) {
+      // MIME wildcard: image/*
+      const prefix = part.replace('/*', '')
+      return fileType.startsWith(prefix + '/')
+    }
+    // Exact MIME match
+    return fileType === part
+  })
+}
+
+/** Get human-readable format label from file extension */
+function getFileFormatBadge(fileName: string): { label: string; color: string } {
+  const ext = fileName.split('.').pop()?.toLowerCase() || ''
+  const formats: Record<string, { label: string; color: string }> = {
+    csv: { label: 'CSV', color: 'bg-emerald-100 text-emerald-700 border-emerald-200' },
+    txt: { label: 'TXT', color: 'bg-slate-100 text-slate-700 border-slate-200' },
+    xlsx: { label: 'Excel', color: 'bg-blue-100 text-blue-700 border-blue-200' },
+    xls: { label: 'Excel', color: 'bg-blue-100 text-blue-700 border-blue-200' },
+    vcf: { label: 'vCard', color: 'bg-purple-100 text-purple-700 border-purple-200' },
+    jpg: { label: 'Image', color: 'bg-amber-100 text-amber-700 border-amber-200' },
+    jpeg: { label: 'Image', color: 'bg-amber-100 text-amber-700 border-amber-200' },
+    png: { label: 'Image', color: 'bg-amber-100 text-amber-700 border-amber-200' },
+    webp: { label: 'Image', color: 'bg-amber-100 text-amber-700 border-amber-200' },
+    heic: { label: 'Image', color: 'bg-amber-100 text-amber-700 border-amber-200' },
+  }
+  return formats[ext] || { label: ext.toUpperCase(), color: 'bg-gray-100 text-gray-700 border-gray-200' }
+}
+
+/** Format file size for display */
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return bytes + ' B'
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
+}
+
 function formatCellValue<T extends BaseImportItem>(
   value: unknown, col: ColumnDef<T>, row: T,
 ): string {
@@ -125,7 +172,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
   const [step, setStep] = useState<WizardStep>(1)
   const [selectedSource, setSelectedSource] = useState<ImportSourceId | null>(null)
   const [items, setItems] = useState<ReviewItem<T>[]>([])
-  const [file, setFile] = useState<File | null>(null)
+  const [files, setFiles] = useState<File[]>([])
   const [textInput, setTextInput] = useState('')
   const [urlInput, setUrlInput] = useState('')
   const [processing, setProcessing] = useState(false)
@@ -147,7 +194,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
     setStep(1)
     setSelectedSource(null)
     setItems([])
-    setFile(null)
+    setFiles([])
     setTextInput('')
     setUrlInput('')
     setProcessing(false)
@@ -200,42 +247,68 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
       const endpoint = endpointMap[selectedSource]
       if (!endpoint) throw new Error(`No endpoint for source: ${selectedSource}`)
 
-      let body: FormData | string
       const headers: Record<string, string> = {
         Authorization: `Bearer ${session.access_token}`,
       }
 
-      if (activeDef.useFormData && file) {
-        const fd = new FormData()
-        fd.append('file', file)
-        fd.append('account_id', accountId)
-        body = fd
-      } else if (activeDef.readAsBase64 && file) {
-        const base64 = await readFileAsBase64(file)
+      // Process each file (or text/url input) and merge all parsed items
+      let allParsed: T[] = []
+
+      if (activeDef.isTextInput) {
         headers['Content-Type'] = 'application/json'
-        body = JSON.stringify({ image: base64, mimeType: file.type, account_id: accountId })
-      } else if (activeDef.isTextInput) {
-        headers['Content-Type'] = 'application/json'
-        body = JSON.stringify({ text: textInput, account_id: accountId })
+        const body = JSON.stringify({ text: textInput, account_id: accountId })
+        const res = await fetch(endpoint, { method: 'POST', headers, body })
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ error: res.statusText }))
+          throw new Error(err.error || err.message || `Server error ${res.status}`)
+        }
+        const json = await res.json()
+        allParsed = (json[config.responseKey] ?? []) as T[]
       } else if (activeDef.isUrlInput) {
         headers['Content-Type'] = 'application/json'
-        body = JSON.stringify({ url: urlInput, account_id: accountId })
-      } else if (file) {
-        const text = await readFileAsText(file)
-        headers['Content-Type'] = 'application/json'
-        body = JSON.stringify({ content: text, account_id: accountId })
+        const body = JSON.stringify({ url: urlInput, account_id: accountId })
+        const res = await fetch(endpoint, { method: 'POST', headers, body })
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ error: res.statusText }))
+          throw new Error(err.error || err.message || `Server error ${res.status}`)
+        }
+        const json = await res.json()
+        allParsed = (json[config.responseKey] ?? []) as T[]
+      } else if (files.length > 0) {
+        // Process each selected file
+        for (const currentFile of files) {
+          let body: FormData | string
+          const reqHeaders = { ...headers }
+
+          if (activeDef.useFormData) {
+            const fd = new FormData()
+            fd.append('file', currentFile)
+            fd.append('account_id', accountId)
+            body = fd
+          } else if (activeDef.readAsBase64) {
+            const base64 = await readFileAsBase64(currentFile)
+            reqHeaders['Content-Type'] = 'application/json'
+            body = JSON.stringify({ image: base64, mimeType: currentFile.type, account_id: accountId })
+          } else {
+            const text = await readFileAsText(currentFile)
+            reqHeaders['Content-Type'] = 'application/json'
+            body = JSON.stringify({ content: text, account_id: accountId })
+          }
+
+          const res = await fetch(endpoint, { method: 'POST', headers: reqHeaders, body })
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({ error: res.statusText }))
+            throw new Error(`Error processing ${currentFile.name}: ${err.error || err.message || `Server error ${res.status}`}`)
+          }
+          const json = await res.json()
+          const fileParsed = (json[config.responseKey] ?? []) as T[]
+          allParsed = [...allParsed, ...fileParsed]
+        }
       } else {
         throw new Error('No input provided')
       }
 
-      const res = await fetch(endpoint, { method: 'POST', headers, body })
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({ error: res.statusText }))
-        throw new Error(err.error || err.message || `Server error ${res.status}`)
-      }
-
-      const json = await res.json()
-      const parsed = (json[config.responseKey] ?? []) as T[]
+      const parsed = allParsed
       if (!parsed.length) throw new Error('No items found in the uploaded data')
 
       const dupResults = await config.checkDuplicates(parsed, accountId)
@@ -265,7 +338,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
     } finally {
       setProcessing(false)
     }
-  }, [selectedSource, activeDef, accountId, file, textInput, urlInput, config])
+  }, [selectedSource, activeDef, accountId, files, textInput, urlInput, config])
 
   // ── Step 4: Save ──────────────────────────────────────────
 
@@ -406,19 +479,44 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
   // ── File Handlers ─────────────────────────────────────────
 
   const onFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0]
-    if (f) setFile(f)
+    const selected = e.target.files
+    if (selected && selected.length > 0) {
+      const acceptFilter = guideMode ? '.vcf' : activeDef?.accept
+      const allSelected = Array.from(selected)
+      const valid = allSelected.filter(f => fileMatchesAccept(f, acceptFilter))
+      const rejected = allSelected.length - valid.length
+      if (rejected > 0) {
+        toast.warning(`${rejected} file${rejected > 1 ? 's' : ''} skipped — wrong format`)
+      }
+      if (valid.length > 0) {
+        setFiles(prev => [...prev, ...valid])
+      }
+    }
+    // Reset input so re-selecting the same file(s) triggers onChange
+    e.target.value = ''
   }
 
   const onDrop = (e: DragEvent) => {
     e.preventDefault()
     setDragOver(false)
-    const f = e.dataTransfer.files?.[0]
-    if (f) setFile(f)
+    const dropped = e.dataTransfer.files
+    if (dropped && dropped.length > 0) {
+      const acceptFilter = guideMode ? '.vcf' : activeDef?.accept
+      const allDropped = Array.from(dropped)
+      const valid = allDropped.filter(f => fileMatchesAccept(f, acceptFilter))
+      const rejected = allDropped.length - valid.length
+      if (rejected > 0) {
+        const formats = acceptFilter || 'supported formats'
+        toast.warning(`${rejected} file${rejected > 1 ? 's' : ''} skipped — only ${formats} accepted`)
+      }
+      if (valid.length > 0) {
+        setFiles(prev => [...prev, ...valid])
+      }
+    }
   }
 
   const canProceed = activeDef
-    ? activeDef.isFileUpload ? !!file
+    ? activeDef.isFileUpload ? files.length > 0
       : activeDef.isTextInput ? textInput.trim().length > 10
       : activeDef.isUrlInput ? urlInput.trim().startsWith('http')
       : false
@@ -461,14 +559,22 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
             onClick={() => fileRef.current?.click()}
           >
             <Upload className="mb-2 h-8 w-8 text-muted-foreground" />
-            {file ? (
-              <p className="text-sm font-medium">{file.name}</p>
+            {files.length > 0 ? (
+              <div className="text-center">
+                <p className="text-sm font-medium">
+                  {files.length === 1 ? files[0].name : `${files.length} files selected`}
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Click or drop to add more ({guideMode ? '.vcf' : activeDef.accept || 'any format'})
+                </p>
+              </div>
             ) : (
               <>
-                <p className="text-sm font-medium">Drop file here or click to browse</p>
+                <p className="text-sm font-medium">Drop files here or click to browse</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {guideMode ? '.vcf files' : activeDef.accept || 'Any supported file'}
+                  Accepted: <span className="font-medium text-foreground">{guideMode ? '.vcf' : activeDef.accept || 'Any supported file'}</span>
                 </p>
+                <p className="text-[10px] text-muted-foreground mt-0.5">You can select multiple files</p>
               </>
             )}
             <input
@@ -476,6 +582,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
               type="file"
               accept={guideMode ? '.vcf' : activeDef.accept}
               className="hidden"
+              multiple
               onChange={onFileChange}
             />
           </div>
@@ -491,6 +598,35 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
                 onChange={onFileChange}
               />
             </Button>
+          )}
+          {files.length > 0 && (
+            <div className="mt-3 space-y-1.5">
+              <p className="text-xs font-medium text-muted-foreground">
+                {files.length} file{files.length > 1 ? 's' : ''} selected
+              </p>
+              {files.map((f, i) => {
+                const fmt = getFileFormatBadge(f.name)
+                return (
+                  <div key={`${f.name}-${i}`} className="flex items-center justify-between rounded-md border border-border bg-card px-3 py-1.5 text-sm">
+                    <div className="flex items-center gap-2 min-w-0 mr-2">
+                      <span className={`shrink-0 inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium border ${fmt.color}`}>
+                        {fmt.label}
+                      </span>
+                      <span className="truncate text-xs">{f.name}</span>
+                      <span className="shrink-0 text-[10px] text-muted-foreground">{formatFileSize(f.size)}</span>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-6 w-6 p-0 shrink-0 text-muted-foreground hover:text-destructive"
+                      onClick={(e) => { e.stopPropagation(); setFiles(prev => prev.filter((_, idx) => idx !== i)) }}
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                )
+              })}
+            </div>
           )}
         </div>
       )
@@ -601,7 +737,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
                             className="flex items-start gap-3 rounded-lg border border-border p-3 text-left transition-colors hover:border-primary/50 hover:bg-muted/50"
                             onClick={() => {
                               setSelectedSource(src.id)
-                              setFile(null)
+                              setFiles([])
                               setTextInput('')
                               setUrlInput('')
                               setGuideMode(false)
@@ -626,7 +762,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
                       <button
                         type="button"
                         className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-                        onClick={() => { setSelectedSource(null); setFile(null); setGuideMode(false) }}
+                        onClick={() => { setSelectedSource(null); setFiles([]); setGuideMode(false) }}
                       >
                         <ArrowLeft className="h-3.5 w-3.5" /> Change source
                       </button>
@@ -893,7 +1029,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
             <div className="border-t px-6 py-3 flex items-center justify-between gap-2">
               <div>
                 {step === 1 && selectedSource && (
-                  <Button variant="ghost" size="sm" onClick={() => { setSelectedSource(null); setFile(null) }}>
+                  <Button variant="ghost" size="sm" onClick={() => { setSelectedSource(null); setFiles([]) }}>
                     <ArrowLeft className="mr-1.5 h-3.5 w-3.5" /> Back
                   </Button>
                 )}
@@ -911,7 +1047,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
                   </Button>
                 )}
                 {step === 1 && selectedSource && guideMode && (
-                  <Button size="sm" disabled={!file || processing} onClick={() => {
+                  <Button size="sm" disabled={files.length === 0 || processing} onClick={() => {
                     setSelectedSource('vcf')
                     setTimeout(processSource, 0)
                   }}>
