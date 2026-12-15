@@ -5,13 +5,29 @@ import { useRouter } from "next/navigation"
 import { AdminAuthProvider, useAdminAuth } from "@/hooks/use-admin-auth"
 import { AdminSidebar } from "@/components/admin/admin-sidebar"
 import { AdminHeader } from "@/components/admin/admin-header"
+import { useSessionTimeout } from "@/hooks/useSessionTimeout"
+import { SessionTimeoutWarning } from "@/components/session-timeout-warning"
+import { createClient } from "@/lib/supabase/client"
 
 function AdminShellInner({ children }: { children: React.ReactNode }) {
   const { user, profile, loading } = useAdminAuth()
   const router = useRouter()
+  const supabase = createClient()
 
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const closeSidebar = useCallback(() => setSidebarOpen(false), [])
+
+  // Session timeout — auto-logout after 30 min of inactivity
+  const handleSessionTimeout = useCallback(async () => {
+    await supabase.auth.signOut()
+    router.push("/login?reason=timeout")
+  }, [supabase, router])
+
+  const { showWarning, secondsRemaining, stayLoggedIn, logOutNow } =
+    useSessionTimeout({
+      onTimeout: handleSessionTimeout,
+      enabled: !!user && !loading,
+    })
 
   useEffect(() => {
     if (!loading && !user) {
@@ -42,6 +58,14 @@ function AdminShellInner({ children }: { children: React.ReactNode }) {
         <AdminHeader onOpenSidebar={() => setSidebarOpen(true)} />
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</main>
       </div>
+
+      {/* Session timeout warning modal */}
+      <SessionTimeoutWarning
+        open={showWarning}
+        secondsRemaining={secondsRemaining}
+        onStayLoggedIn={stayLoggedIn}
+        onLogOut={logOutNow}
+      />
     </div>
   )
 }
