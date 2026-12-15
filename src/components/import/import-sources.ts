@@ -1,0 +1,122 @@
+// ============================================================
+// Import Source Definitions
+// Shared source configurations used by all data type configs
+// ============================================================
+
+import {
+  FileSpreadsheet,
+  Camera,
+  FileText,
+  Globe,
+  BookUser,
+  MessageSquare,
+  Table2,
+} from 'lucide-react';
+import type { ImportSourceDef, ImportSourceId } from './import-types';
+
+export const IMPORT_SOURCE_DEFS: Record<ImportSourceId, ImportSourceDef> = {
+  csv: {
+    id: 'csv',
+    label: 'CSV File',
+    description: 'Upload a .csv or .txt file',
+    icon: FileSpreadsheet,
+    accept: '.csv,.txt',
+    isFileUpload: true,
+    isTextInput: false,
+    isUrlInput: false,
+    isGuide: false,
+    useFormData: false,
+    readAsBase64: false,
+    limitDescription: 'Up to 10,000 rows per file',
+    processingMessage: 'Parsing CSV data…',
+  },
+  excel: {
+    id: 'excel',
+    label: 'Excel File',
+    description: 'Upload .xlsx or .xls spreadsheet',
+    icon: Table2,
+    accept: '.xlsx,.xls',
+    isFileUpload: true,
+    isTextInput: false,
+    isUrlInput: false,
+    isGuide: false,
+    useFormData: true,
+    readAsBase64: false,
+    limitDescription: 'Up to 10,000 rows per file',
+    processingMessage: 'Parsing Excel spreadsheet…',
+  },
+  ocr: {
+    id: 'ocr',
+    label: 'Photo / Screenshot',
+    description: 'AI reads handwritten or printed lists',
+    icon: Camera,
+    accept: 'image/*',
+    isFileUpload: true,
+    isTextInput: false,
+    isUrlInput: false,
+    isGuide: false,
+    useFormData: false,
+    readAsBase64: true,
+    limitDescription: 'Up to 50 items per image',
+    processingMessage: 'Analysing image with AI…',
+    captureCamera: true,
+  },
+  text: {
+    id: 'text',
+    label: 'Paste Text',
+    description: 'Paste from WhatsApp, notes, or anywhere',
+    icon: MessageSquare,
+    isFileUpload: false,
+    isTextInput: true,
+    isUrlInput: false,
+    isGuide: false,
+    limitDescription: 'Up to 500 items per paste',
+    processingMessage: 'Extracting data from text…',
+    textPlaceholder: 'Paste your data here...\n\nExamples:\n• Name - 08012345678\n• Product Name, 5000, Category\n• Any format — AI will figure it out',
+  },
+  vcf: {
+    id: 'vcf',
+    label: 'vCard File',
+    description: 'Import .vcf contact files',
+    icon: BookUser,
+    accept: '.vcf',
+    isFileUpload: true,
+    isTextInput: false,
+    isUrlInput: false,
+    isGuide: false,
+    useFormData: true,
+    readAsBase64: false,
+    limitDescription: 'Up to 10,000 contacts per file',
+    processingMessage: 'Parsing vCard file…',
+  },
+  'google-sheets': {
+    id: 'google-sheets',
+    label: 'Google Sheets',
+    description: 'Import from a published Google Sheet',
+    icon: Globe,
+    isFileUpload: false,
+    isTextInput: false,
+    isUrlInput: true,
+    isGuide: false,
+    limitDescription: 'Sheet must be published to web',
+    processingMessage: 'Fetching Google Sheets data…',
+    urlPlaceholder: 'https://docs.google.com/spreadsheets/d/...',
+  },
+  'phone-guide': {
+    id: 'phone-guide',
+    label: 'Phone Contacts',
+    description: 'How to export from your phone',
+    icon: FileText,
+    isFileUpload: false,
+    isTextInput: false,
+    isUrlInput: false,
+    isGuide: true,
+    limitDescription: '',
+    processingMessage: '',
+  },
+};
+
+/** Get source definitions for a list of source IDs */
+export function getSourceDefs(ids: ImportSourceId[]): ImportSourceDef[] {
+  return ids.map((id) => IMPORT_SOURCE_DEFS[id]).filter(Boolean);
+}

@@ -36,6 +36,22 @@ export const IMPORT_LIMITS = {
     sessionTimeoutMinutes: 30,
     description: 'Up to 10,000 contacts per import session, 10 sessions per day',
   },
+  // Product import limits
+  products: {
+    csv: { perFile: 500, description: 'Up to 500 products per CSV file' },
+    excel: { perFile: 500, description: 'Up to 500 products per Excel file' },
+    googleSheets: { perSheet: 500, description: 'Up to 500 products per Google Sheet' },
+    photoOcr: { perImage: 50, description: 'Up to 50 products per photo' },
+    textPaste: { perPaste: 200, description: 'Up to 200 products per text paste' },
+  },
+  // Inventory import limits
+  inventory: {
+    csv: { perFile: 2_000, description: 'Up to 2,000 stock entries per CSV file' },
+    excel: { perFile: 2_000, description: 'Up to 2,000 stock entries per Excel file' },
+    googleSheets: { perSheet: 2_000, description: 'Up to 2,000 stock entries per Google Sheet' },
+    photoOcr: { perImage: 100, description: 'Up to 100 stock entries per photo' },
+    textPaste: { perPaste: 500, description: 'Up to 500 stock entries per text paste' },
+  },
 } as const;
 
 // Helper to format limit for display
@@ -45,6 +61,7 @@ export function formatLimit(limit: number): string {
 
 // Summary table for UI display
 export const IMPORT_LIMITS_SUMMARY = [
+  // Contact imports
   { method: 'WhatsApp — Contact Cards', limit: '20 per message', notes: 'Send multiple messages for more. No daily cap.' },
   { method: 'WhatsApp — VCF File', limit: '5,000 per file', notes: 'Export contacts from your phone as .vcf' },
   { method: 'WhatsApp — Excel/CSV File', limit: '10,000 per file', notes: 'Send spreadsheet directly on WhatsApp' },
@@ -57,4 +74,16 @@ export const IMPORT_LIMITS_SUMMARY = [
   { method: 'Web — Photo (OCR)', limit: '50 per photo', notes: 'Upload photo of handwritten or printed list' },
   { method: 'Web — Text Paste', limit: '200 per paste', notes: 'Copy-paste from any source' },
   { method: 'Email Attachment', limit: '10,000 per file', notes: 'Send CSV, Excel, or VCF to your import email' },
+  // Product imports
+  { method: 'Products — CSV Upload', limit: '500 per file', notes: 'Standard CSV with product name and price columns' },
+  { method: 'Products — Excel Upload', limit: '500 per file', notes: '.xlsx or .xls files with product data' },
+  { method: 'Products — Photo (OCR)', limit: '50 per photo', notes: 'AI reads menus, price lists, catalogs, receipts' },
+  { method: 'Products — Text Paste', limit: '200 per paste', notes: 'Paste product lists from WhatsApp, notes, etc.' },
+  { method: 'Products — Google Sheets', limit: '500 rows', notes: 'Paste your Google Sheets URL (sheet must be shared publicly)' },
+  // Inventory imports
+  { method: 'Inventory — CSV Upload', limit: '2,000 per file', notes: 'CSV with product, location, and quantity columns' },
+  { method: 'Inventory — Excel Upload', limit: '2,000 per file', notes: '.xlsx or .xls files with stock data' },
+  { method: 'Inventory — Photo (OCR)', limit: '100 per photo', notes: 'AI reads stock sheets, tally books, warehouse records' },
+  { method: 'Inventory — Text Paste', limit: '500 per paste', notes: 'Paste stock levels from WhatsApp, notes, etc.' },
+  { method: 'Inventory — Google Sheets', limit: '2,000 rows', notes: 'Paste your Google Sheets URL (sheet must be shared publicly)' },
 ] as const;

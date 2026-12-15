@@ -8,9 +8,11 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog'
-import { ImportWizard } from '@/components/contacts/import-wizard'
-import { ProductImportWizard } from '@/components/products/product-import-wizard'
-import { InventoryImportWizard } from '@/components/data-center/inventory-import-wizard'
+import { UnifiedImportWizard } from '@/components/import/UnifiedImportWizard'
+import { contactImportConfig } from '@/components/import/contact-import-config'
+import { productImportConfig } from '@/components/import/product-import-config'
+import { inventoryImportConfig } from '@/components/import/inventory-import-config'
+import type { BaseImportItem, ImportConfig } from '@/components/import/import-types'
 import {
   Users,
   Package,
@@ -77,13 +79,27 @@ const importOptions = [
   },
 ]
 
+function getConfigForMode(mode: ImportMode): ImportConfig<BaseImportItem> | null {
+  switch (mode) {
+    case 'contacts':
+    case 'both-contacts':
+      return contactImportConfig as unknown as ImportConfig<BaseImportItem>
+    case 'products':
+    case 'both-products':
+      return productImportConfig as unknown as ImportConfig<BaseImportItem>
+    case 'inventory':
+      return inventoryImportConfig as unknown as ImportConfig<BaseImportItem>
+    default:
+      return null
+  }
+}
+
 export function UnifiedImportHub({ open, onOpenChange, onImported }: UnifiedImportHubProps) {
   const [mode, setMode] = useState<ImportMode>('choose')
   const [contactsDone, setContactsDone] = useState(false)
 
   const handleClose = (isOpen: boolean) => {
     if (!isOpen) {
-      // Reset state when closing
       setMode('choose')
       setContactsDone(false)
     }
@@ -98,28 +114,28 @@ export function UnifiedImportHub({ open, onOpenChange, onImported }: UnifiedImpo
     }
   }
 
-  const handleContactsImported = () => {
+  const handleWizardImported = () => {
     onImported?.()
     if (mode === 'both-contacts') {
       setContactsDone(true)
       setMode('both-products')
-    } else {
-      handleClose(false)
-    }
-  }
-
-  const handleProductsImported = () => {
-    onImported?.()
-    if (mode === 'both-products') {
+    } else if (mode === 'both-products') {
       setMode('done')
     } else {
       handleClose(false)
     }
   }
 
-  const handleInventoryImported = () => {
-    onImported?.()
-    handleClose(false)
+  const handleWizardClose = (isOpen: boolean) => {
+    if (!isOpen) {
+      if (mode === 'both-contacts') {
+        setMode('choose')
+      } else if (mode === 'both-products') {
+        setMode('done')
+      } else {
+        handleClose(false)
+      }
+    }
   }
 
   // Show the chooser dialog
@@ -160,7 +176,6 @@ export function UnifiedImportHub({ open, onOpenChange, onImported }: UnifiedImpo
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <h3 className="font-semibold text-foreground">{option.title}</h3>
-                      <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
                     <p className="text-sm text-muted-foreground mt-0.5">{option.description}</p>
                     <div className="flex flex-wrap gap-1.5 mt-2">
@@ -209,67 +224,15 @@ export function UnifiedImportHub({ open, onOpenChange, onImported }: UnifiedImpo
     )
   }
 
-  // Show transition screen between contacts and products in "both" mode
-  if (mode === 'both-products' && contactsDone) {
+  // Render the unified wizard for any active import mode
+  const config = getConfigForMode(mode)
+  if (config) {
     return (
-      <>
-        {/* Brief transition — auto-open product wizard */}
-        <ProductImportWizard
-          open={true}
-          onOpenChange={(isOpen) => {
-            if (!isOpen) {
-              // If they close the product wizard, show completion
-              setMode('done')
-            }
-          }}
-          onImported={handleProductsImported}
-        />
-      </>
-    )
-  }
-
-  // Contacts wizard (standalone or first step of "both")
-  if (mode === 'contacts' || mode === 'both-contacts') {
-    return (
-      <ImportWizard
+      <UnifiedImportWizard
         open={true}
-        onOpenChange={(isOpen) => {
-          if (!isOpen) {
-            if (mode === 'both-contacts') {
-              // They closed without completing — go back to chooser
-              setMode('choose')
-            } else {
-              handleClose(false)
-            }
-          }
-        }}
-        onImported={handleContactsImported}
-      />
-    )
-  }
-
-  // Products wizard (standalone)
-  if (mode === 'products') {
-    return (
-      <ProductImportWizard
-        open={true}
-        onOpenChange={(isOpen) => {
-          if (!isOpen) handleClose(false)
-        }}
-        onImported={handleProductsImported}
-      />
-    )
-  }
-
-  // Inventory wizard (standalone)
-  if (mode === 'inventory') {
-    return (
-      <InventoryImportWizard
-        open={true}
-        onOpenChange={(isOpen) => {
-          if (!isOpen) handleClose(false)
-        }}
-        onImported={handleInventoryImported}
+        onOpenChange={handleWizardClose}
+        onImported={handleWizardImported}
+        config={config}
       />
     )
   }
