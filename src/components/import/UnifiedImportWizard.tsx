@@ -105,22 +105,38 @@ function readFileAsText(file: File): Promise<string> {
   })
 }
 
+/** Common image MIME types for fallback detection */
+const IMAGE_EXTENSIONS: Record<string, string> = {
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
+  '.gif': 'image/gif', '.webp': 'image/webp', '.bmp': 'image/bmp',
+  '.tiff': 'image/tiff', '.tif': 'image/tiff', '.heic': 'image/heic',
+  '.heif': 'image/heif', '.avif': 'image/avif', '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+}
+
 /** Check if a file matches the accepted formats */
 function fileMatchesAccept(file: File, accept?: string): boolean {
   if (!accept) return true
   const acceptParts = accept.split(',').map(a => a.trim().toLowerCase())
   const fileName = file.name.toLowerCase()
   const fileType = file.type.toLowerCase()
+  const fileExt = '.' + (fileName.split('.').pop() || '')
 
   return acceptParts.some(part => {
     if (part.startsWith('.')) {
-      // Extension match: .csv, .xlsx, .vcf etc.
+      // Extension match: .csv, .xlsx, .vcf, .jpg etc.
       return fileName.endsWith(part)
     }
     if (part.endsWith('/*')) {
       // MIME wildcard: image/*
       const prefix = part.replace('/*', '')
-      return fileType.startsWith(prefix + '/')
+      if (fileType && fileType.startsWith(prefix + '/')) return true
+      // Fallback: some browsers report empty MIME for HEIC, TIFF etc.
+      // Check if the extension maps to a known type in this category
+      if (!fileType && prefix === 'image') {
+        return fileExt in IMAGE_EXTENSIONS
+      }
+      return false
     }
     // Exact MIME match
     return fileType === part
@@ -133,6 +149,19 @@ function getFileFormatBadge(fileName: string): { label: string; color: string } 
   const formats: Record<string, { label: string; color: string }> = {
     csv: { label: 'CSV', color: 'bg-emerald-100 text-emerald-700 border-emerald-200' },
     txt: { label: 'TXT', color: 'bg-slate-100 text-slate-700 border-slate-200' },
+    jpg: { label: 'JPG', color: 'bg-blue-100 text-blue-700 border-blue-200' },
+    jpeg: { label: 'JPEG', color: 'bg-blue-100 text-blue-700 border-blue-200' },
+    png: { label: 'PNG', color: 'bg-purple-100 text-purple-700 border-purple-200' },
+    gif: { label: 'GIF', color: 'bg-pink-100 text-pink-700 border-pink-200' },
+    webp: { label: 'WebP', color: 'bg-teal-100 text-teal-700 border-teal-200' },
+    bmp: { label: 'BMP', color: 'bg-orange-100 text-orange-700 border-orange-200' },
+    tiff: { label: 'TIFF', color: 'bg-amber-100 text-amber-700 border-amber-200' },
+    tif: { label: 'TIFF', color: 'bg-amber-100 text-amber-700 border-amber-200' },
+    heic: { label: 'HEIC', color: 'bg-indigo-100 text-indigo-700 border-indigo-200' },
+    heif: { label: 'HEIF', color: 'bg-indigo-100 text-indigo-700 border-indigo-200' },
+    avif: { label: 'AVIF', color: 'bg-cyan-100 text-cyan-700 border-cyan-200' },
+    svg: { label: 'SVG', color: 'bg-rose-100 text-rose-700 border-rose-200' },
+    ico: { label: 'ICO', color: 'bg-gray-100 text-gray-700 border-gray-200' },
     xlsx: { label: 'Excel', color: 'bg-blue-100 text-blue-700 border-blue-200' },
     xls: { label: 'Excel', color: 'bg-blue-100 text-blue-700 border-blue-200' },
     vcf: { label: 'vCard', color: 'bg-purple-100 text-purple-700 border-purple-200' },
@@ -288,7 +317,8 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
           } else if (activeDef.readAsBase64) {
             const base64 = await readFileAsBase64(currentFile)
             reqHeaders['Content-Type'] = 'application/json'
-            body = JSON.stringify({ image: base64, mimeType: currentFile.type, account_id: accountId })
+            const inferredMime = currentFile.type || IMAGE_EXTENSIONS['.' + (currentFile.name.split('.').pop()?.toLowerCase() || '')] || 'image/jpeg'
+            body = JSON.stringify({ imageBase64: base64, mimeType: inferredMime, account_id: accountId })
           } else {
             const text = await readFileAsText(currentFile)
             reqHeaders['Content-Type'] = 'application/json'

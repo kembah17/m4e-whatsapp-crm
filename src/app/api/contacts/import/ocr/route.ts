@@ -3,6 +3,18 @@ import { createClient } from '@/lib/supabase/server';
 import { processImageForContacts } from '@/lib/import/ocr-processor';
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit';
 
+// Supported image formats for OCR processing
+const SUPPORTED_IMAGE_MIMES = new Set([
+  'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp',
+  'image/bmp', 'image/tiff', 'image/heic', 'image/heif',
+  'image/avif', 'image/svg+xml', 'image/x-icon',
+]);
+
+function isImageMimeSupported(mime: string): boolean {
+  return SUPPORTED_IMAGE_MIMES.has(mime.toLowerCase()) || mime.toLowerCase().startsWith('image/');
+}
+
+
 export async function POST(req: NextRequest) {
   try {
     const rlIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
@@ -41,6 +53,13 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       );
     }
+    if (!isImageMimeSupported(mimeType)) {
+      return NextResponse.json(
+        { error: `Unsupported image format: ${mimeType}. Supported: JPG, PNG, GIF, WebP, BMP, TIFF, HEIC, HEIF, AVIF, SVG` },
+        { status: 400 },
+      );
+    }
+
 
     const result = await processImageForContacts({
       imageBase64,

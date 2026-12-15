@@ -50,7 +50,7 @@ export const IMPORT_SOURCE_DEFS: Record<ImportSourceId, ImportSourceDef> = {
     label: 'Photo / Screenshot',
     description: 'AI reads handwritten or printed lists',
     icon: Camera,
-    accept: 'image/*',
+    accept: 'image/*,.jpg,.jpeg,.png,.gif,.webp,.bmp,.tiff,.tif,.heic,.heif,.avif,.svg,.ico',
     isFileUpload: true,
     isTextInput: false,
     isUrlInput: false,
