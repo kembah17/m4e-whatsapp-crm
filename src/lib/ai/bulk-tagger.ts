@@ -22,7 +22,7 @@ export interface TagSuggestion {
 }
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
-const MODEL = 'google/gemini-2.0-flash-001'
+const MODEL = 'google/gemini-3.5-flash'
 
 /**
  * Suggest tags for a batch of contacts using AI.

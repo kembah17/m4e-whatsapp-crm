@@ -20,11 +20,11 @@ function supabaseAdmin() {
   return _adminClient
 }
 
-// Gemini 2.0 Flash pricing (per 1K tokens)
+// Gemini 3.5 Flash pricing (per 1K tokens)
 const PRICING: Record<string, { input: number; output: number }> = {
-  'google/gemini-2.0-flash-001': { input: 0.0001, output: 0.0004 },
-  'google/gemini-2.0-flash': { input: 0.0001, output: 0.0004 },
-  'gemini-2.0-flash': { input: 0.0001, output: 0.0004 },
+  'google/gemini-3.5-flash': { input: 0.00015, output: 0.0006 },
+  'gemini-3.5-flash': { input: 0.00015, output: 0.0006 },
+  
   // Fallback for unknown models
   default: { input: 0.0002, output: 0.0006 },
 }
@@ -58,7 +58,7 @@ export function estimateCost(
  * Track an AI API call. Fire-and-forget — never throws.
  */
 export function trackAIUsage(input: TrackUsageInput): void {
-  const model = input.model || 'gemini-2.0-flash'
+  const model = input.model || 'gemini-3.5-flash'
   const cost = estimateCost(model, input.inputTokens, input.outputTokens)
 
   // Fire-and-forget insert

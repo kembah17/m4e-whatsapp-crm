@@ -70,7 +70,7 @@ export async function processImageForProducts(
     throw new Error('OPENROUTER_API_KEY is not configured');
   }
 
-  const model = 'google/gemini-2.0-flash-001';
+  const model = 'google/gemini-3.5-flash';
   const dataUrl = `data:${mimeType};base64,${imageBase64}`;
 
   const systemPrompt = `You are a product extraction specialist for Nigerian businesses. Analyse the image and extract every product you can find.
@@ -265,7 +265,7 @@ export async function processTextForProducts(
   }
 
   // Use AI to parse unstructured text into products
-  const model = 'google/gemini-2.0-flash-001';
+  const model = 'google/gemini-3.5-flash';
 
   const systemPrompt = `You are a product extraction specialist for Nigerian businesses. Parse the text and extract every product you can find.
 

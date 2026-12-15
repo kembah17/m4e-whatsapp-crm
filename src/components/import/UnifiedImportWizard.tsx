@@ -105,6 +105,62 @@ function readFileAsText(file: File): Promise<string> {
   })
 }
 
+/** Compress an image file using canvas. Returns a compressed Blob. */
+async function compressImage(file: File, maxDimension = 2048, quality = 0.8): Promise<{ blob: Blob; mimeType: string }> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    const url = URL.createObjectURL(file)
+    img.onload = () => {
+      URL.revokeObjectURL(url)
+      let { width, height } = img
+      if (width > maxDimension || height > maxDimension) {
+        const ratio = Math.min(maxDimension / width, maxDimension / height)
+        width = Math.round(width * ratio)
+        height = Math.round(height * ratio)
+      }
+      const canvas = document.createElement('canvas')
+      canvas.width = width
+      canvas.height = height
+      const ctx = canvas.getContext('2d')
+      if (!ctx) { reject(new Error('Canvas not supported')); return }
+      ctx.drawImage(img, 0, 0, width, height)
+      canvas.toBlob(
+        (blob) => {
+          if (blob) resolve({ blob, mimeType: 'image/jpeg' })
+          else reject(new Error('Compression failed'))
+        },
+        'image/jpeg',
+        quality
+      )
+    }
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Failed to load image')) }
+    img.src = url
+  })
+}
+
+/** Read a file as base64, with optional image compression */
+async function readFileAsBase64Compressed(file: File, compress = false): Promise<{ base64: string; mimeType: string }> {
+  if (compress && file.type.startsWith('image/')) {
+    try {
+      const { blob, mimeType } = await compressImage(file)
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => {
+          const result = reader.result as string
+          resolve({ base64: result.split(',')[1] || result, mimeType })
+        }
+        reader.onerror = reject
+        reader.readAsDataURL(blob)
+      })
+    } catch {
+      // Fall back to uncompressed
+    }
+  }
+  const base64 = await readFileAsBase64(file)
+  const mimeType = file.type || IMAGE_EXTENSIONS['.' + (file.name.split('.').pop()?.toLowerCase() || '')] || 'image/jpeg'
+  return { base64, mimeType }
+}
+
 /** Common image MIME types for fallback detection */
 const IMAGE_EXTENSIONS: Record<string, string> = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
@@ -315,10 +371,9 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
             fd.append('account_id', accountId)
             body = fd
           } else if (activeDef.readAsBase64) {
-            const base64 = await readFileAsBase64(currentFile)
+            const { base64, mimeType: compressedMime } = await readFileAsBase64Compressed(currentFile, true)
             reqHeaders['Content-Type'] = 'application/json'
-            const inferredMime = currentFile.type || IMAGE_EXTENSIONS['.' + (currentFile.name.split('.').pop()?.toLowerCase() || '')] || 'image/jpeg'
-            body = JSON.stringify({ imageBase64: base64, mimeType: inferredMime, account_id: accountId })
+            body = JSON.stringify({ imageBase64: base64, mimeType: compressedMime, account_id: accountId })
           } else {
             const text = await readFileAsText(currentFile)
             reqHeaders['Content-Type'] = 'application/json'

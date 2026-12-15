@@ -74,7 +74,7 @@ export async function processImageForInventory(
     throw new Error('OPENROUTER_API_KEY is not configured');
   }
 
-  const model = 'google/gemini-2.0-flash-001';
+  const model = 'google/gemini-3.5-flash';
   const dataUrl = `data:${mimeType};base64,${imageBase64}`;
 
   const systemPrompt = `You are an inventory/stock data extraction specialist for Nigerian businesses. Analyse the image and extract every stock/inventory entry you can find.
@@ -269,7 +269,7 @@ export async function processTextForInventory(
     return { items: [], rawText: content, confidence: 0, warnings: ['No content to parse'] };
   }
 
-  const model = 'google/gemini-2.0-flash-001';
+  const model = 'google/gemini-3.5-flash';
 
   const systemPrompt = `You are an inventory/stock data extraction specialist for Nigerian businesses. Parse the text and extract every stock/inventory entry you can find.
 

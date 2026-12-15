@@ -95,7 +95,7 @@ export async function processImageForContacts(
     throw new Error('OPENROUTER_API_KEY is not configured');
   }
 
-  const model = 'google/gemini-2.0-flash-001';
+  const model = 'google/gemini-3.5-flash';
   const dataUrl = `data:${mimeType};base64,${imageBase64}`;
 
   const systemPrompt = `You are a contact extraction specialist. Analyse the image and extract every contact you can find.

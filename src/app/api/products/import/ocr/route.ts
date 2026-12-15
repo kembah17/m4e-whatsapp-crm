@@ -4,6 +4,8 @@ import { processImageForProducts } from '@/lib/import/product-ocr-processor';
 import { trackAIUsage, extractTokensFromResponse } from '@/lib/ai/usage-tracker';
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit';
 
+export const maxDuration = 60;
+
 // Supported image formats for OCR processing
 const SUPPORTED_IMAGE_MIMES = new Set([
   'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp',

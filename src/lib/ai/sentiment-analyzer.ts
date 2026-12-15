@@ -79,7 +79,7 @@ export async function analyzeSentiment(opts: AnalyzeOpts): Promise<SentimentResu
           'HTTP-Referer': process.env.NEXT_PUBLIC_APP_URL || 'https://m4e-crm.vercel.app',
         },
         body: JSON.stringify({
-          model: 'google/gemini-2.0-flash-001',
+          model: 'google/gemini-3.5-flash',
           messages: [
             { role: 'system', content: SENTIMENT_PROMPT },
             { role: 'user', content: userMessage },

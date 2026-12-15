@@ -20,7 +20,7 @@ function supabaseAdmin() {
 }
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
-const TRANSCRIPTION_MODEL = 'google/gemini-2.0-flash-001'
+const TRANSCRIPTION_MODEL = 'google/gemini-3.5-flash'
 
 interface TranscribeResult {
   transcript: string
@@ -242,7 +242,7 @@ export async function extractActionItems(
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.0-flash-001',
+        model: 'google/gemini-3.5-flash',
         messages: [
           {
             role: 'system',

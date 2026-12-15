@@ -3,6 +3,8 @@ import { createClient } from '@/lib/supabase/server';
 import { processImageForContacts } from '@/lib/import/ocr-processor';
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit';
 
+export const maxDuration = 60;
+
 // Supported image formats for OCR processing
 const SUPPORTED_IMAGE_MIMES = new Set([
   'image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp',

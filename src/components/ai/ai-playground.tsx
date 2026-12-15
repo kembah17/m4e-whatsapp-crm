@@ -31,7 +31,7 @@ interface PlaygroundConfig {
 }
 
 const DEFAULT_CONFIG: PlaygroundConfig = {
-  model: "google/gemini-2.0-flash-001",
+  model: "google/gemini-3.5-flash",
   temperature: 0.7,
   maxTokens: 1024,
   systemPrompt: "You are a helpful business assistant for a Nigerian company. Be friendly, professional, and concise.",
@@ -39,10 +39,9 @@ const DEFAULT_CONFIG: PlaygroundConfig = {
 }
 
 const AVAILABLE_MODELS = [
-  { value: "google/gemini-2.0-flash-001", label: "Gemini 2.0 Flash" },
-  { value: "google/gemini-2.5-flash-preview", label: "Gemini 2.5 Flash" },
-  { value: "anthropic/claude-3.5-haiku", label: "Claude 3.5 Haiku" },
-  { value: "openai/gpt-4o-mini", label: "GPT-4o Mini" },
+  { value: "google/gemini-3.5-flash", label: "Gemini 3.5 Flash (Recommended)" },
+  { value: "google/gemini-3.5-flash-lite", label: "Gemini 3.5 Flash Lite" },
+  { value: "google/gemini-3.1-flash-lite", label: "Gemini 3.1 Flash Lite" },
 ]
 
 export function AIPlayground({ accountId }: { accountId: string }) {

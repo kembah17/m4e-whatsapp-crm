@@ -60,7 +60,7 @@ Respond ONLY with valid JSON:
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.0-flash-001',
+        model: 'google/gemini-3.5-flash',
         messages: [
           { role: 'system', content: 'You are a support ticket triage assistant. Respond only with valid JSON.' },
           { role: 'user', content: prompt },

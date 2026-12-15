@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       accountId,
       message,
       knowledgeContext,
-      model = 'google/gemini-2.0-flash-001',
+      model = 'google/gemini-3.5-flash',
       temperature = 0.7,
       maxTokens = 1024,
       systemPrompt,
