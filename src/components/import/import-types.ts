@@ -27,6 +27,19 @@ export interface ReviewItem<T extends BaseImportItem> {
   originalIndex: number;
 }
 
+
+// ── File Processing Status (Batch Processing) ──────────────
+
+export type FileProcessingState = 'pending' | 'processing' | 'success' | 'failed' | 'retrying'
+
+export interface FileProcessingStatus {
+  fileName: string
+  state: FileProcessingState
+  itemsExtracted: number
+  error?: string
+  retryCount: number
+}
+
 // ── Column Definition ───────────────────────────────────────
 
 export type ColumnType = 'text' | 'number' | 'currency' | 'phone' | 'email' | 'select' | 'tags';

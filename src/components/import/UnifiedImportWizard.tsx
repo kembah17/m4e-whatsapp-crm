@@ -32,7 +32,7 @@ import type { ItemType } from '@/types'
 import type {
   BaseImportItem, ReviewItem, ColumnDef, ColumnType, ImportConfig,
   ImportSourceId, ImportSourceDef, ImportResult, WizardStep,
-  UnifiedImportWizardProps,
+  UnifiedImportWizardProps, FileProcessingStatus, FileProcessingState,
 } from './import-types'
 import { STEP_LABELS } from './import-types'
 import { getSourceDefs } from './import-sources'
@@ -270,6 +270,9 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
   const [error, setError] = useState<string | null>(null)
   const [dragOver, setDragOver] = useState(false)
   const [guideMode, setGuideMode] = useState(false)
+  const [fileStatuses, setFileStatuses] = useState<FileProcessingStatus[]>([])
+  const [batchComplete, setBatchComplete] = useState(false)
+  const [partialItems, setPartialItems] = useState<T[]>([])
   const fileRef = useRef<HTMLInputElement>(null)
   const cameraRef = useRef<HTMLInputElement>(null)
   const { accountId } = useAuth()
@@ -292,6 +295,9 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
     setError(null)
     setDragOver(false)
     setGuideMode(false)
+    setFileStatuses([])
+    setBatchComplete(false)
+    setPartialItems([])
   }, [])
 
   useEffect(() => {
@@ -360,34 +366,88 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
         const json = await res.json()
         allParsed = (json[config.responseKey] ?? []) as T[]
       } else if (files.length > 0) {
-        // Process each selected file
-        for (const currentFile of files) {
-          let body: FormData | string
-          const reqHeaders = { ...headers }
+        // Smart Batch Processing: per-file progress, throttling, partial recovery
+        const statuses: FileProcessingStatus[] = files.map(f => ({
+          fileName: f.name,
+          state: 'pending' as FileProcessingState,
+          itemsExtracted: 0,
+          retryCount: 0,
+        }))
+        setFileStatuses(statuses)
+        setBatchComplete(false)
 
-          if (activeDef.useFormData) {
-            const fd = new FormData()
-            fd.append('file', currentFile)
-            fd.append('account_id', accountId)
-            body = fd
-          } else if (activeDef.readAsBase64) {
-            const { base64, mimeType: compressedMime } = await readFileAsBase64Compressed(currentFile, true)
-            reqHeaders['Content-Type'] = 'application/json'
-            body = JSON.stringify({ imageBase64: base64, mimeType: compressedMime, account_id: accountId })
-          } else {
-            const text = await readFileAsText(currentFile)
-            reqHeaders['Content-Type'] = 'application/json'
-            body = JSON.stringify({ content: text, account_id: accountId })
+        const collectedItems: T[] = []
+
+        for (let idx = 0; idx < files.length; idx++) {
+          const currentFile = files[idx]
+
+          // Update status to processing
+          setFileStatuses(prev => prev.map((s, i) =>
+            i === idx ? { ...s, state: 'processing' } : s
+          ))
+
+          // Throttle: wait 1500ms between requests (except first)
+          if (idx > 0) {
+            await new Promise(resolve => setTimeout(resolve, 1500))
           }
 
-          const res = await fetch(endpoint, { method: 'POST', headers: reqHeaders, body })
-          if (!res.ok) {
-            const err = await res.json().catch(() => ({ error: res.statusText }))
-            throw new Error(`Error processing ${currentFile.name}: ${err.error || err.message || `Server error ${res.status}`}`)
+          try {
+            let body: FormData | string
+            const reqHeaders = { ...headers }
+
+            if (activeDef.useFormData) {
+              const fd = new FormData()
+              fd.append('file', currentFile)
+              fd.append('account_id', accountId)
+              body = fd
+            } else if (activeDef.readAsBase64) {
+              const { base64, mimeType: compressedMime } = await readFileAsBase64Compressed(currentFile, true)
+              reqHeaders['Content-Type'] = 'application/json'
+              body = JSON.stringify({ imageBase64: base64, mimeType: compressedMime, account_id: accountId })
+            } else {
+              const text = await readFileAsText(currentFile)
+              reqHeaders['Content-Type'] = 'application/json'
+              body = JSON.stringify({ content: text, account_id: accountId })
+            }
+
+            const res = await fetch(endpoint, { method: 'POST', headers: reqHeaders, body })
+            if (!res.ok) {
+              const err = await res.json().catch(() => ({ error: res.statusText }))
+              throw new Error(err.error || err.message || `Server error ${res.status}`)
+            }
+            const json = await res.json()
+            const fileParsed = (json[config.responseKey] ?? []) as T[]
+            collectedItems.push(...fileParsed)
+
+            // Update status to success
+            setFileStatuses(prev => prev.map((s, i) =>
+              i === idx ? { ...s, state: 'success', itemsExtracted: fileParsed.length } : s
+            ))
+          } catch (fileErr) {
+            const errMsg = fileErr instanceof Error ? fileErr.message : 'Processing failed'
+            // Update status to failed - DO NOT throw, continue to next file
+            setFileStatuses(prev => prev.map((s, i) =>
+              i === idx ? { ...s, state: 'failed', error: errMsg } : s
+            ))
+            toast.warning(`File "${currentFile.name}" failed: ${errMsg}`)
           }
-          const json = await res.json()
-          const fileParsed = (json[config.responseKey] ?? []) as T[]
-          allParsed = [...allParsed, ...fileParsed]
+        }
+
+        setBatchComplete(true)
+        allParsed = collectedItems
+
+        // If all files failed, throw to trigger error handling
+        if (collectedItems.length === 0 && files.length > 0) {
+          const failedCount = files.length
+          throw new Error(`All ${failedCount} files failed to process. Check individual file errors above.`)
+        }
+
+        // If partial success with failures, stay on step 2 for user decision
+        const hasFailures = statuses.length > collectedItems.length || collectedItems.length < files.length
+        if (hasFailures && collectedItems.length > 0) {
+          setPartialItems(collectedItems)
+          setProcessing(false)
+          return // Stay on step 2 - user clicks "Continue" or "Retry"
         }
       } else {
         throw new Error('No input provided')
@@ -424,6 +484,142 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
       setProcessing(false)
     }
   }, [selectedSource, activeDef, accountId, files, textInput, urlInput, config])
+
+  // ── Retry Failed Files ─────────────────────────────────────
+
+  const retryFailedFiles = useCallback(async () => {
+    if (!selectedSource || !activeDef || !accountId) return
+    setProcessing(true)
+
+    const supabase = createClient()
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) { setProcessing(false); return }
+
+    const endpointMap: Partial<Record<ImportSourceId, string | undefined>> = {
+      csv: config.endpoints.csv,
+      excel: config.endpoints.excel,
+      ocr: config.endpoints.ocr,
+      text: config.endpoints.text,
+      vcf: config.endpoints.vcf,
+      'google-sheets': config.endpoints.googleSheets,
+    }
+    const endpoint = endpointMap[selectedSource]
+    if (!endpoint) { setProcessing(false); return }
+
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${session.access_token}`,
+    }
+
+    const failedIndices = fileStatuses
+      .map((s, i) => s.state === 'failed' ? i : -1)
+      .filter(i => i >= 0)
+
+    const additionalItems: T[] = []
+
+    for (let fi = 0; fi < failedIndices.length; fi++) {
+      const idx = failedIndices[fi]
+      const currentFile = files[idx]
+      setFileStatuses(prev => prev.map((s, i) =>
+        i === idx ? { ...s, state: 'retrying', retryCount: s.retryCount + 1 } : s
+      ))
+
+      if (fi > 0) {
+        await new Promise(resolve => setTimeout(resolve, 1500))
+      }
+
+      try {
+        let body: FormData | string
+        const reqHeaders = { ...headers }
+
+        if (activeDef.useFormData) {
+          const fd = new FormData()
+          fd.append('file', currentFile)
+          fd.append('account_id', accountId)
+          body = fd
+        } else if (activeDef.readAsBase64) {
+          const { base64, mimeType: compressedMime } = await readFileAsBase64Compressed(currentFile, true)
+          reqHeaders['Content-Type'] = 'application/json'
+          body = JSON.stringify({ imageBase64: base64, mimeType: compressedMime, account_id: accountId })
+        } else {
+          const text = await readFileAsText(currentFile)
+          reqHeaders['Content-Type'] = 'application/json'
+          body = JSON.stringify({ content: text, account_id: accountId })
+        }
+
+        const res = await fetch(endpoint, { method: 'POST', headers: reqHeaders, body })
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ error: res.statusText }))
+          throw new Error(err.error || err.message || `Server error ${res.status}`)
+        }
+        const json = await res.json()
+        const fileParsed = (json[config.responseKey] ?? []) as T[]
+        additionalItems.push(...fileParsed)
+
+        setFileStatuses(prev => prev.map((s, i) =>
+          i === idx ? { ...s, state: 'success', itemsExtracted: fileParsed.length, error: undefined } : s
+        ))
+      } catch (fileErr) {
+        const errMsg = fileErr instanceof Error ? fileErr.message : 'Retry failed'
+        setFileStatuses(prev => prev.map((s, i) =>
+          i === idx ? { ...s, state: 'failed', error: errMsg } : s
+        ))
+      }
+    }
+
+    // Merge additional items into existing partial items and review items
+    if (additionalItems.length > 0) {
+      setPartialItems(prev => [...prev, ...additionalItems])
+      if (items.length > 0) {
+        // Already on review step - merge into review items
+        const dupResults = await config.checkDuplicates(additionalItems, accountId)
+        const newReviewItems: ReviewItem<T>[] = additionalItems.map((data, i) => {
+          const dup = dupResults[i]
+          const validationError = config.validateItem?.(data)
+          return {
+            data: validationError ? { ...data, warnings: [...(data.warnings || []), validationError] } : data,
+            selected: !dup?.isDuplicate,
+            isDuplicate: dup?.isDuplicate ?? false,
+            editing: false,
+            originalIndex: items.length + i,
+          }
+        })
+        setItems(prev => [...prev, ...newReviewItems])
+        toast.success(`Recovered ${additionalItems.length} items from ${failedIndices.length} retried files`)
+      } else {
+        toast.success(`Recovered ${additionalItems.length} items from retried files`)
+      }
+    }
+
+    setProcessing(false)
+  }, [selectedSource, activeDef, accountId, files, fileStatuses, items, config])
+
+  // ── Continue with Partial Results ──────────────────────────
+
+  const continueWithPartialResults = useCallback(async () => {
+    if (!accountId || partialItems.length === 0) return
+    setProcessing(true)
+    try {
+      const dupResults = await config.checkDuplicates(partialItems, accountId)
+      const reviewItems: ReviewItem<T>[] = partialItems.map((data, i) => {
+        const dup = dupResults[i]
+        const validationError = config.validateItem?.(data)
+        return {
+          data: validationError ? { ...data, warnings: [...(data.warnings || []), validationError] } : data,
+          selected: !dup?.isDuplicate,
+          isDuplicate: dup?.isDuplicate ?? false,
+          editing: false,
+          originalIndex: i,
+        }
+      })
+      setItems(reviewItems)
+      setStep(3)
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Processing failed'
+      toast.error(msg)
+    } finally {
+      setProcessing(false)
+    }
+  }, [accountId, partialItems, config])
 
   // ── Step 4: Save ──────────────────────────────────────────
 
@@ -713,6 +909,18 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
               })}
             </div>
           )}
+          {files.length > 0 && activeDef?.readAsBase64 && (
+            <div className="rounded-lg border border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/30 px-3 py-2">
+              <p className="text-xs text-blue-700 dark:text-blue-300">
+                <strong>Tip:</strong> For best results, process up to 10 images at a time.
+                Each image takes about 5-10 seconds. {files.length > 10 && (
+                  <span className="text-amber-600 dark:text-amber-400 font-medium">
+                    You have {files.length} files — this may take {Math.ceil(files.length * 8 / 60)} minutes.
+                  </span>
+                )}
+              </p>
+            </div>
+          )}
         </div>
       )
     }
@@ -871,11 +1079,70 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
 
               {/* ── Step 2: Processing ────────────────────── */}
               {step === 2 && (
-                <div className="flex flex-col items-center justify-center gap-4 py-16">
-                  <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                  <p className="text-sm text-muted-foreground">
-                    {activeDef?.processingMessage || 'Processing…'}
-                  </p>
+                <div className="flex-1 flex flex-col items-center justify-center gap-4 p-6">
+                  {fileStatuses.length > 0 ? (
+                    <div className="w-full max-w-md space-y-4">
+                      <div className="text-center mb-4">
+                        <h3 className="font-semibold text-foreground">
+                          Processing {files.length} file{files.length > 1 ? 's' : ''}...
+                        </h3>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          {fileStatuses.filter(s => s.state === 'success').length} of {fileStatuses.length} complete
+                        </p>
+                        <Progress
+                          value={(fileStatuses.filter(s => s.state === 'success' || s.state === 'failed').length / fileStatuses.length) * 100}
+                          className="mt-2"
+                        />
+                      </div>
+                      <div className="space-y-2 max-h-[300px] overflow-y-auto">
+                        {fileStatuses.map((status, i) => (
+                          <div key={i} className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2">
+                            <div className="flex-shrink-0">
+                              {status.state === 'pending' && <div className="h-4 w-4 rounded-full bg-muted" />}
+                              {status.state === 'processing' && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
+                              {status.state === 'retrying' && <Loader2 className="h-4 w-4 animate-spin text-amber-500" />}
+                              {status.state === 'success' && <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
+                              {status.state === 'failed' && <XCircle className="h-4 w-4 text-destructive" />}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-sm truncate">{status.fileName}</p>
+                              {status.state === 'success' && (
+                                <p className="text-xs text-emerald-600">{status.itemsExtracted} items found</p>
+                              )}
+                              {status.state === 'failed' && (
+                                <p className="text-xs text-destructive truncate">{status.error}</p>
+                              )}
+                              {status.state === 'retrying' && (
+                                <p className="text-xs text-amber-600">Retrying (attempt {status.retryCount + 1})...</p>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      {batchComplete && fileStatuses.some(s => s.state === 'failed') && (
+                        <div className="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30 px-4 py-3">
+                          <div>
+                            <p className="text-sm font-medium text-amber-800 dark:text-amber-200">
+                              {fileStatuses.filter(s => s.state === 'failed').length} file{fileStatuses.filter(s => s.state === 'failed').length > 1 ? 's' : ''} failed
+                            </p>
+                            <p className="text-xs text-amber-600 dark:text-amber-400">You can retry or continue with successful results</p>
+                          </div>
+                          <Button size="sm" variant="outline" onClick={retryFailedFiles} disabled={processing}>
+                            {processing ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Undo2 className="mr-1.5 h-3.5 w-3.5" />}
+                            Retry Failed
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    /* Original simple spinner for non-file sources */
+                    <div className="text-center">
+                      <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
+                      <p className="mt-3 text-sm text-muted-foreground">
+                        {activeDef?.processingMessage || 'Processing...'}
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1126,6 +1393,12 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
               </div>
 
               <div className="flex items-center gap-2">
+                {step === 2 && batchComplete && fileStatuses.some(s => s.state === 'success') && !processing && (
+                  <Button size="sm" onClick={continueWithPartialResults}>
+                    Continue with {fileStatuses.filter(s => s.state === 'success').reduce((sum, s) => sum + s.itemsExtracted, 0)} items
+                    <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                  </Button>
+                )}
                 {step === 1 && selectedSource && !activeDef?.isGuide && (
                   <Button size="sm" disabled={!canProceed || processing} onClick={processSource}>
                     Next <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
