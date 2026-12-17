@@ -6,7 +6,7 @@
 // ============================================================
 
 export const IMPORT_LIMITS = {
-  // WhatsApp import limits
+  // WhatsApp import limits (contacts)
   whatsapp: {
     contactCards: { perMessage: 20, description: '20 contact cards per message (WhatsApp API limit)' },
     vcfFile: { perFile: 5_000, description: 'Up to 5,000 contacts per .vcf file' },
@@ -14,6 +14,20 @@ export const IMPORT_LIMITS = {
     csvFile: { perFile: 10_000, description: 'Up to 10,000 contacts per CSV file' },
     photoOcr: { perImage: 50, description: 'Up to 50 contacts per photo (AI reads handwriting)' },
     textMessage: { perMessage: 100, description: 'Up to 100 contacts per text message' },
+  },
+  // WhatsApp import limits (products)
+  whatsappProducts: {
+    photoOcr: { perImage: 50, description: 'Up to 50 products per photo' },
+    textMessage: { perMessage: 200, description: 'Up to 200 products per text message' },
+    excelFile: { perFile: 500, description: 'Up to 500 products per Excel file' },
+    csvFile: { perFile: 500, description: 'Up to 500 products per CSV file' },
+  },
+  // WhatsApp import limits (inventory)
+  whatsappInventory: {
+    photoOcr: { perImage: 100, description: 'Up to 100 stock entries per photo' },
+    textMessage: { perMessage: 500, description: 'Up to 500 stock entries per text message' },
+    excelFile: { perFile: 2_000, description: 'Up to 2,000 stock entries per Excel file' },
+    csvFile: { perFile: 2_000, description: 'Up to 2,000 stock entries per CSV file' },
   },
   // Web UI import limits
   web: {
@@ -32,11 +46,13 @@ export const IMPORT_LIMITS = {
   // Session limits
   session: {
     maxContactsPerSession: 10_000,
+    maxProductsPerSession: 500,
+    maxInventoryPerSession: 2_000,
     maxSessionsPerDay: 10,
     sessionTimeoutMinutes: 30,
-    description: 'Up to 10,000 contacts per import session, 10 sessions per day',
+    description: 'Up to 10,000 contacts / 500 products / 2,000 stock entries per session',
   },
-  // Product import limits
+  // Product import limits (web)
   products: {
     csv: { perFile: 500, description: 'Up to 500 products per CSV file' },
     excel: { perFile: 500, description: 'Up to 500 products per Excel file' },
@@ -44,7 +60,7 @@ export const IMPORT_LIMITS = {
     photoOcr: { perImage: 50, description: 'Up to 50 products per photo' },
     textPaste: { perPaste: 200, description: 'Up to 200 products per text paste' },
   },
-  // Inventory import limits
+  // Inventory import limits (web)
   inventory: {
     csv: { perFile: 2_000, description: 'Up to 2,000 stock entries per CSV file' },
     excel: { perFile: 2_000, description: 'Up to 2,000 stock entries per Excel file' },
@@ -75,12 +91,18 @@ export const IMPORT_LIMITS_SUMMARY = [
   { method: 'Web — Text Paste', limit: '200 per paste', notes: 'Copy-paste from any source' },
   { method: 'Email Attachment', limit: '10,000 per file', notes: 'Send CSV, Excel, or VCF to your import email' },
   // Product imports
+  { method: 'Products — WhatsApp Photo', limit: '50 per photo', notes: 'AI reads menus, price lists, catalogs' },
+  { method: 'Products — WhatsApp Text', limit: '200 per message', notes: 'Type or paste product names & prices' },
+  { method: 'Products — WhatsApp Excel/CSV', limit: '500 per file', notes: 'Send spreadsheet directly on WhatsApp' },
   { method: 'Products — CSV Upload', limit: '500 per file', notes: 'Standard CSV with product name and price columns' },
   { method: 'Products — Excel Upload', limit: '500 per file', notes: '.xlsx or .xls files with product data' },
   { method: 'Products — Photo (OCR)', limit: '50 per photo', notes: 'AI reads menus, price lists, catalogs, receipts' },
   { method: 'Products — Text Paste', limit: '200 per paste', notes: 'Paste product lists from WhatsApp, notes, etc.' },
   { method: 'Products — Google Sheets', limit: '500 rows', notes: 'Paste your Google Sheets URL (sheet must be shared publicly)' },
   // Inventory imports
+  { method: 'Inventory — WhatsApp Photo', limit: '100 per photo', notes: 'AI reads stock sheets, tally books' },
+  { method: 'Inventory — WhatsApp Text', limit: '500 per message', notes: 'Type or paste stock levels' },
+  { method: 'Inventory — WhatsApp Excel/CSV', limit: '2,000 per file', notes: 'Send spreadsheet directly on WhatsApp' },
   { method: 'Inventory — CSV Upload', limit: '2,000 per file', notes: 'CSV with product, location, and quantity columns' },
   { method: 'Inventory — Excel Upload', limit: '2,000 per file', notes: '.xlsx or .xls files with stock data' },
   { method: 'Inventory — Photo (OCR)', limit: '100 per photo', notes: 'AI reads stock sheets, tally books, warehouse records' },

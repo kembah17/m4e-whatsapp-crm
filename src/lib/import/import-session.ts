@@ -4,10 +4,14 @@
 // Manages import sessions stored in the import_sessions table.
 // States: collecting → previewing → confirmed → cancelled → expired
 // Uses supabase admin client (service role) like the webhook does.
+//
+// Supports three entity types: contacts, products, inventory.
 // ============================================================
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import type { ExtractedContact } from '@/lib/import/ocr-processor';
+import type { ParsedProduct } from '@/lib/import/product-ocr-processor';
+import type { ParsedInventoryItem } from '@/lib/import/inventory-ocr-processor';
 import { IMPORT_LIMITS } from '@/lib/import/import-limits';
 
 // ── Admin Client (singleton, same pattern as webhook) ───────
@@ -25,6 +29,8 @@ function supabaseAdmin(): SupabaseClient {
 
 // ── Types ────────────────────────────────────────────────────
 
+export type ImportEntityType = 'contacts' | 'products' | 'inventory';
+
 export type ImportSessionStatus =
   | 'collecting'
   | 'previewing'
@@ -39,7 +45,10 @@ export interface ImportSession {
   contact_id: string | null;
   channel: string;
   status: ImportSessionStatus;
+  entity_type: ImportEntityType;
   collected_contacts: ExtractedContact[];
+  collected_products: ParsedProduct[];
+  collected_inventory: ParsedInventoryItem[];
   validation_summary: ValidationSummary | null;
   source_types: string[];
   created_at: string;
@@ -85,6 +94,14 @@ export async function getActiveSession(
     return null;
   }
 
+  // Ensure defaults for backward compatibility
+  if (data) {
+    data.entity_type = data.entity_type || 'contacts';
+    data.collected_products = data.collected_products || [];
+    data.collected_inventory = data.collected_inventory || [];
+    data.collected_contacts = data.collected_contacts || [];
+  }
+
   return data as ImportSession | null;
 }
 
@@ -95,7 +112,8 @@ export async function createSession(
   accountId: string,
   conversationId: string,
   contactId: string,
-  channel: string = 'whatsapp'
+  channel: string = 'whatsapp',
+  entityType: ImportEntityType = 'contacts'
 ): Promise<ImportSession | null> {
   const { data, error } = await supabaseAdmin()
     .from('import_sessions')
@@ -105,7 +123,10 @@ export async function createSession(
       contact_id: contactId,
       channel,
       status: 'collecting',
+      entity_type: entityType,
       collected_contacts: [],
+      collected_products: [],
+      collected_inventory: [],
       source_types: [],
     })
     .select()
@@ -119,53 +140,78 @@ export async function createSession(
   return data as ImportSession;
 }
 
-/**
- * Append contacts to an existing session.
- */
-export async function addContacts(
+// ── Helper: get session max for entity type ─────────────────
+
+function getMaxPerSession(entityType: ImportEntityType): number {
+  switch (entityType) {
+    case 'products': return IMPORT_LIMITS.session.maxProductsPerSession;
+    case 'inventory': return IMPORT_LIMITS.session.maxInventoryPerSession;
+    default: return IMPORT_LIMITS.session.maxContactsPerSession;
+  }
+}
+
+function getEntityLabel(entityType: ImportEntityType): string {
+  switch (entityType) {
+    case 'products': return 'products';
+    case 'inventory': return 'stock entries';
+    default: return 'contacts';
+  }
+}
+
+// ── Add Items (generic helper) ──────────────────────────────
+
+interface AddItemsResult {
+  total: number;
+  warning?: string;
+  truncated?: boolean;
+}
+
+async function addItemsGeneric<T>(
   sessionId: string,
-  contacts: ExtractedContact[],
-  sourceType: string
-): Promise<{ total: number } | null> {
-  // Fetch current session
+  items: T[],
+  sourceType: string,
+  columnName: string,
+  entityType: ImportEntityType
+): Promise<AddItemsResult | null> {
   const { data: session, error: fetchErr } = await supabaseAdmin()
     .from('import_sessions')
-    .select('collected_contacts, source_types')
+    .select(`${columnName}, source_types`)
     .eq('id', sessionId)
     .single();
 
   if (fetchErr || !session) {
-    console.error('[import-session] addContacts fetch error:', fetchErr);
+    console.error(`[import-session] addItems(${columnName}) fetch error:`, fetchErr);
     return null;
   }
 
-  const existing: ExtractedContact[] = session.collected_contacts || [];
-  const maxPerSession = IMPORT_LIMITS.session.maxContactsPerSession;
+  const existing: T[] = (session as Record<string, unknown>)[columnName] as T[] || [];
+  const maxPerSession = getMaxPerSession(entityType);
+  const label = getEntityLabel(entityType);
   const currentCount = existing.length;
   let warning: string | undefined;
   let truncated = false;
 
   // Enforce session limit
-  let contactsToAdd = contacts;
   if (currentCount >= maxPerSession) {
     return {
       total: currentCount,
-      warning: `Session limit reached (${maxPerSession.toLocaleString()} contacts). ` +
+      warning: `Session limit reached (${maxPerSession.toLocaleString()} ${label}). ` +
         `Confirm the current batch, then start a new import session for more.`,
       truncated: true,
     };
   }
 
+  let itemsToAdd = items;
   const remaining = maxPerSession - currentCount;
-  if (contacts.length > remaining) {
-    contactsToAdd = contacts.slice(0, remaining);
-    warning = `Session limit: only ${remaining.toLocaleString()} of ${contacts.length.toLocaleString()} contacts were added. ` +
-      `Session now has ${maxPerSession.toLocaleString()} contacts (maximum). ` +
+  if (items.length > remaining) {
+    itemsToAdd = items.slice(0, remaining);
+    warning = `Session limit: only ${remaining.toLocaleString()} of ${items.length.toLocaleString()} ${label} were added. ` +
+      `Session now has ${maxPerSession.toLocaleString()} ${label} (maximum). ` +
       `Confirm this batch, then start a new session for the rest.`;
     truncated = true;
   }
 
-  const merged = [...existing, ...contactsToAdd];
+  const merged = [...existing, ...itemsToAdd];
   const sources: string[] = session.source_types || [];
   if (!sources.includes(sourceType)) {
     sources.push(sourceType);
@@ -174,14 +220,14 @@ export async function addContacts(
   const { error: updateErr } = await supabaseAdmin()
     .from('import_sessions')
     .update({
-      collected_contacts: merged,
+      [columnName]: merged,
       source_types: sources,
       updated_at: new Date().toISOString(),
     })
     .eq('id', sessionId);
 
   if (updateErr) {
-    console.error('[import-session] addContacts update error:', updateErr);
+    console.error(`[import-session] addItems(${columnName}) update error:`, updateErr);
     return null;
   }
 
@@ -189,14 +235,50 @@ export async function addContacts(
 }
 
 /**
+ * Append contacts to an existing session.
+ */
+export async function addContacts(
+  sessionId: string,
+  contacts: ExtractedContact[],
+  sourceType: string
+): Promise<AddItemsResult | null> {
+  return addItemsGeneric(sessionId, contacts, sourceType, 'collected_contacts', 'contacts');
+}
+
+/**
+ * Append products to an existing session.
+ */
+export async function addProducts(
+  sessionId: string,
+  products: ParsedProduct[],
+  sourceType: string
+): Promise<AddItemsResult | null> {
+  return addItemsGeneric(sessionId, products, sourceType, 'collected_products', 'products');
+}
+
+/**
+ * Append inventory items to an existing session.
+ */
+export async function addInventory(
+  sessionId: string,
+  items: ParsedInventoryItem[],
+  sourceType: string
+): Promise<AddItemsResult | null> {
+  return addItemsGeneric(sessionId, items, sourceType, 'collected_inventory', 'inventory');
+}
+
+// ── Preview Generation ──────────────────────────────────────
+
+/**
  * Generate a validation summary for the session.
+ * Routes to the correct preview logic based on entity_type.
  */
 export async function generatePreview(
   sessionId: string
 ): Promise<ValidationSummary | null> {
   const { data: session, error } = await supabaseAdmin()
     .from('import_sessions')
-    .select('collected_contacts')
+    .select('entity_type, collected_contacts, collected_products, collected_inventory')
     .eq('id', sessionId)
     .single();
 
@@ -205,48 +287,20 @@ export async function generatePreview(
     return null;
   }
 
-  const contacts: ExtractedContact[] = session.collected_contacts || [];
+  const entityType: ImportEntityType = session.entity_type || 'contacts';
+  let summary: ValidationSummary;
 
-  // Deduplicate by phone
-  const phoneSet = new Set<string>();
-  let duplicates = 0;
-  let valid = 0;
-  let invalid = 0;
-  let high = 0;
-  let medium = 0;
-  let low = 0;
-
-  for (const c of contacts) {
-    // Count confidence buckets
-    if (c.confidence >= 0.8) high++;
-    else if (c.confidence >= 0.5) medium++;
-    else low++;
-
-    // Check validity
-    if (!c.phone && !c.email) {
-      invalid++;
-      continue;
-    }
-
-    // Check duplicates by phone
-    if (c.phone) {
-      if (phoneSet.has(c.phone)) {
-        duplicates++;
-        continue;
-      }
-      phoneSet.add(c.phone);
-    }
-
-    valid++;
+  switch (entityType) {
+    case 'products':
+      summary = generateProductPreview(session.collected_products || []);
+      break;
+    case 'inventory':
+      summary = generateInventoryPreview(session.collected_inventory || []);
+      break;
+    default:
+      summary = generateContactPreview(session.collected_contacts || []);
+      break;
   }
-
-  const summary: ValidationSummary = {
-    total: contacts.length,
-    valid,
-    duplicates,
-    invalid,
-    byConfidence: { high, medium, low },
-  };
 
   // Update session with summary and move to previewing
   await supabaseAdmin()
@@ -259,6 +313,125 @@ export async function generatePreview(
     .eq('id', sessionId);
 
   return summary;
+}
+
+function generateContactPreview(contacts: ExtractedContact[]): ValidationSummary {
+  const phoneSet = new Set<string>();
+  let duplicates = 0;
+  let valid = 0;
+  let invalid = 0;
+  let high = 0;
+  let medium = 0;
+  let low = 0;
+
+  for (const c of contacts) {
+    if (c.confidence >= 0.8) high++;
+    else if (c.confidence >= 0.5) medium++;
+    else low++;
+
+    if (!c.phone && !c.email) {
+      invalid++;
+      continue;
+    }
+
+    if (c.phone) {
+      if (phoneSet.has(c.phone)) {
+        duplicates++;
+        continue;
+      }
+      phoneSet.add(c.phone);
+    }
+
+    valid++;
+  }
+
+  return {
+    total: contacts.length,
+    valid,
+    duplicates,
+    invalid,
+    byConfidence: { high, medium, low },
+  };
+}
+
+function generateProductPreview(products: ParsedProduct[]): ValidationSummary {
+  const nameSet = new Set<string>();
+  let duplicates = 0;
+  let valid = 0;
+  let invalid = 0;
+  let high = 0;
+  let medium = 0;
+  let low = 0;
+
+  for (const p of products) {
+    if (p.confidence >= 0.8) high++;
+    else if (p.confidence >= 0.5) medium++;
+    else low++;
+
+    // A product needs at least a name to be valid
+    if (!p.name || !p.name.trim()) {
+      invalid++;
+      continue;
+    }
+
+    // Check duplicates by normalized name + SKU
+    const key = (p.sku || p.name).toLowerCase().trim();
+    if (nameSet.has(key)) {
+      duplicates++;
+      continue;
+    }
+    nameSet.add(key);
+
+    valid++;
+  }
+
+  return {
+    total: products.length,
+    valid,
+    duplicates,
+    invalid,
+    byConfidence: { high, medium, low },
+  };
+}
+
+function generateInventoryPreview(items: ParsedInventoryItem[]): ValidationSummary {
+  const keySet = new Set<string>();
+  let duplicates = 0;
+  let valid = 0;
+  let invalid = 0;
+  let high = 0;
+  let medium = 0;
+  let low = 0;
+
+  for (const item of items) {
+    if (item.confidence >= 0.8) high++;
+    else if (item.confidence >= 0.5) medium++;
+    else low++;
+
+    // An inventory entry needs product_identifier and quantity
+    if (!item.product_identifier || !item.product_identifier.trim() || item.quantity == null) {
+      invalid++;
+      continue;
+    }
+
+    // Check duplicates by product + location
+    const key = `${item.product_identifier.toLowerCase().trim()}|${(item.location_name || '').toLowerCase().trim()}`;
+    if (keySet.has(key)) {
+      duplicates++;
+      continue;
+    }
+    keySet.add(key);
+
+    valid++;
+  }
+
+  return {
+    total: items.length,
+    valid,
+    duplicates,
+    invalid,
+    byConfidence: { high, medium, low },
+  };
 }
 
 /**
