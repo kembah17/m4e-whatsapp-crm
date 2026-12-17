@@ -10,15 +10,17 @@ export async function GET(req: NextRequest) {
     const url = new URL(req.url)
     const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10))
     const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') || '20', 10)))
-    const status = url.searchParams.get('status')
+    const entityType = url.searchParams.get('entity_type')
 
     let query = db
-      .from('import_sessions')
+      .from('import_history')
       .select('*', { count: 'exact' })
       .eq('account_id', ctx.accountId)
       .order('created_at', { ascending: false })
 
-    if (status) query = query.eq('status', status)
+    if (entityType && entityType !== 'all') {
+      query = query.eq('entity_type', entityType)
+    }
 
     const offset = (page - 1) * limit
     query = query.range(offset, offset + limit - 1)

@@ -96,6 +96,7 @@ export const inventoryImportConfig: ImportConfig<ImportInventoryItem> = {
     ocr: '/api/inventory/import/ocr',
     text: '/api/inventory/import/text',
     save: '/api/inventory/import/save',
+    undo: '/api/inventory/import/undo',
     template: '/api/inventory/import/csv',
     googleSheets: '/api/inventory/import/google-sheets',
   },
@@ -106,7 +107,7 @@ export const inventoryImportConfig: ImportConfig<ImportInventoryItem> = {
   // ── Features ────────────────────────────────────────────
   features: {
     tags: false,
-    undo: false,
+    undo: true,
     updateExisting: true,
     itemTypeSelector: false,
     templateDownload: true,

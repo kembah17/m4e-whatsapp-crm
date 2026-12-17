@@ -270,6 +270,8 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
   const [error, setError] = useState<string | null>(null)
   const [dragOver, setDragOver] = useState(false)
   const [guideMode, setGuideMode] = useState(false)
+  const [confidenceThreshold, setConfidenceThreshold] = useState(0.5)
+  const [lastSaveResponse, setLastSaveResponse] = useState<Record<string, unknown> | null>(null)
   const [fileStatuses, setFileStatuses] = useState<FileProcessingStatus[]>([])
   const [batchComplete, setBatchComplete] = useState(false)
   const [partialItems, setPartialItems] = useState<T[]>([])
@@ -298,11 +300,23 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
     setFileStatuses([])
     setBatchComplete(false)
     setPartialItems([])
+    setConfidenceThreshold(0.5)
+    setLastSaveResponse(null)
   }, [])
 
   useEffect(() => {
     if (!open) reset()
   }, [open, reset])
+
+  // Auto-deselect rows below confidence threshold
+  useEffect(() => {
+    if (step !== 3 || items.length === 0) return
+    setItems(prev => prev.map(r => ({
+      ...r,
+      selected: r.data.confidence >= confidenceThreshold ? r.selected : false,
+    })))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [confidenceThreshold, step])
 
   const sourceDefs = getSourceDefs(config.sources)
   const activeDef = selectedSource ? sourceDefs.find(s => s.id === selectedSource) : null
@@ -660,6 +674,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
       }
 
       const json = await res.json()
+      setLastSaveResponse(json)
       const importResult = config.parseSaveResponse(json)
       setSaveProgress(100)
       setResult(importResult)
@@ -681,21 +696,33 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
       const supabase = createClient()
       const { data: { session } } = await supabase.auth.getSession()
       if (!session) return
+
+      // Build undo body based on data type
+      const undoBody: Record<string, unknown> = { account_id: accountId }
+      if (lastSaveResponse?.tagName) {
+        undoBody.tagName = lastSaveResponse.tagName
+      }
+      if (lastSaveResponse?.importedIds) {
+        undoBody.importedIds = lastSaveResponse.importedIds
+      }
+
       const res = await fetch(config.endpoints.undo, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
-        body: JSON.stringify({ account_id: accountId }),
+        body: JSON.stringify(undoBody),
       })
       if (res.ok) {
-        toast.success('Import undone')
+        const data = await res.json()
+        toast.success(data.message || 'Import undone')
         setResult(null)
         setStep(1)
         reset()
       } else {
-        toast.error('Undo failed')
+        const data = await res.json().catch(() => ({}))
+        toast.error(data.error || 'Undo failed')
       }
     } catch { toast.error('Undo failed') }
-  }, [config.endpoints.undo, accountId, reset])
+  }, [config.endpoints.undo, accountId, lastSaveResponse, reset])
 
   // ── Template Download ─────────────────────────────────────
 
@@ -1158,6 +1185,8 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
                     }
                     {warnCount > 0 && <><span>·</span><span className="text-amber-600">{warnCount} warnings</span></>
                     }
+                    {items.filter(r => r.data.confidence < confidenceThreshold).length > 0 && <><span>·</span><span className="text-red-600">{items.filter(r => r.data.confidence < confidenceThreshold).length} below threshold (auto-excluded)</span></>
+                    }
                   </div>
 
                   {/* Controls */}
@@ -1170,6 +1199,21 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
                       />
                       Select all
                     </label>
+
+                    <Select
+                      value={String(confidenceThreshold)}
+                      onValueChange={(v) => setConfidenceThreshold(Number(v))}
+                    >
+                      <SelectTrigger className="h-7 w-44 text-xs">
+                        <SelectValue placeholder="Min confidence" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="0">No minimum</SelectItem>
+                        <SelectItem value="0.25">25% minimum</SelectItem>
+                        <SelectItem value="0.5">50% minimum</SelectItem>
+                        <SelectItem value="0.75">75% minimum</SelectItem>
+                      </SelectContent>
+                    </Select>
 
                     {config.features.updateExisting && dupCount > 0 && (
                       <label className="flex items-center gap-2 text-xs">
@@ -1235,7 +1279,7 @@ export function UnifiedImportWizard<T extends BaseImportItem>({
                         {items.map((row, idx) => (
                           <TableRow
                             key={row.originalIndex}
-                            className={row.isDuplicate ? 'bg-amber-500/5' : undefined}
+                            className={`${row.isDuplicate ? 'bg-amber-500/5' : ''} ${row.data.confidence < confidenceThreshold ? 'opacity-40' : ''}`}
                           >
                             <TableCell>
                               <Checkbox

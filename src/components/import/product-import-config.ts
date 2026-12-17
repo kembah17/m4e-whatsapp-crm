@@ -100,6 +100,7 @@ export const productImportConfig: ImportConfig<ImportProduct> = {
     ocr: '/api/products/import/ocr',
     text: '/api/products/import/text',
     save: '/api/products/import/save',
+    undo: '/api/products/import/undo',
     template: '/api/products/import/csv',
     googleSheets: '/api/products/import/google-sheets',
   },
@@ -110,8 +111,8 @@ export const productImportConfig: ImportConfig<ImportProduct> = {
   // ── Features ────────────────────────────────────────────
   features: {
     tags: false,
-    undo: false,
-    updateExisting: false,
+    undo: true,
+    updateExisting: true,
     itemTypeSelector: true,
     templateDownload: true,
     showLimits: true,
@@ -147,10 +148,10 @@ export const productImportConfig: ImportConfig<ImportProduct> = {
   // ── Save Payload ────────────────────────────────────────
   buildSavePayload: (
     newItems: ImportProduct[],
-    _updateItems: ImportProduct[],
-    _options: { tagName?: string; itemType?: ItemType },
+    updateItems: ImportProduct[],
+    options: { tagName?: string; itemType?: ItemType },
   ) => ({
-    products: newItems.map((p) => ({
+    products: [...newItems, ...(updateItems || [])].map((p) => ({
       name: p.name,
       price: p.price,
       category: p.category,
@@ -160,14 +161,16 @@ export const productImportConfig: ImportConfig<ImportProduct> = {
       unit_of_measure: p.unit_of_measure,
       tags: p.tags,
     })),
+    updateExisting: updateItems.length > 0,
   }),
 
   // ── Parse Save Response ─────────────────────────────────
   parseSaveResponse: (response: Record<string, unknown>): ImportResult => ({
     imported: (response.imported as number) || 0,
-    updated: 0,
-    duplicates: 0,
-    failed: 0,
+    updated: (response.updated as number) || 0,
+    duplicates: (response.duplicates as number) || 0,
+    failed: (response.failed as number) || 0,
+    errors: (response.errors as ImportResult['errors']) || undefined,
   }),
 
   // ── Row Identifier ──────────────────────────────────────

@@ -245,14 +245,21 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Record import history
+    // Record import history (with both old and new column names for compatibility)
     await supabase.from('import_history').insert({
       account_id: accountId,
       source: 'csv',
+      entity_type: 'contacts',
+      source_type: 'csv',
       total_records: contacts.length,
       imported,
       duplicates,
       failed,
+      items_imported: imported,
+      items_updated: updated,
+      items_failed: failed,
+      items_duplicate: duplicates,
+      import_tag: tagName?.trim() || null,
       status: 'completed',
       metadata: {
         tag: tagName?.trim() || null,

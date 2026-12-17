@@ -77,6 +77,7 @@ export async function POST(req: NextRequest) {
     let imported = 0;
     let updated = 0;
     let failed = 0;
+    const importedIds: string[] = [];
     const errors: { row: number; identifier: string; reason: string }[] = [];
 
     for (let i = 0; i < items.length; i++) {
@@ -200,9 +201,11 @@ export async function POST(req: NextRequest) {
         }
       } else {
         // Insert new level
-        const { error: insErr } = await ctx.supabase
+        const { data: insData, error: insErr } = await ctx.supabase
           .from('inventory_levels')
-          .insert(row);
+          .insert(row)
+          .select('id')
+          .single();
 
         if (insErr) {
           errors.push({
@@ -214,15 +217,29 @@ export async function POST(req: NextRequest) {
         } else {
           imported++;
           existingLevelKeys.add(key);
+          if (insData?.id) importedIds.push(insData.id);
         }
       }
     }
+
+    // ── Log to import_history ────────────────────────────
+    await ctx.supabase.from('import_history').insert({
+      account_id: ctx.accountId,
+      entity_type: 'inventory',
+      source_type: body.sourceType || 'csv',
+      items_imported: imported,
+      items_updated: updated,
+      items_failed: failed,
+      items_duplicate: 0,
+      metadata: { errors: errors.length > 0 ? errors.slice(0, 20) : undefined },
+    }).then(() => {}).catch(() => {}); // non-blocking
 
     return NextResponse.json({
       imported,
       updated,
       failed,
       errors: errors.length > 0 ? errors : undefined,
+      importedIds,
     });
   } catch (err) {
     return toErrorResponse(err);
