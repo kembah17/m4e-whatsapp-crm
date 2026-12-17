@@ -8,6 +8,7 @@
 // ============================================================
 
 import { trackAIUsage, extractTokensFromResponse } from '@/lib/ai/usage-tracker';
+import { buildCorrectionHints } from '@/lib/import/correction-tracker';
 
 // ── Interfaces ──────────────────────────────────────────────
 
@@ -77,6 +78,9 @@ export async function processImageForInventory(
   const model = 'google/gemini-3.5-flash';
   const dataUrl = `data:${mimeType};base64,${imageBase64}`;
 
+  // Phase 4: Fetch correction hints from past user edits
+  const correctionHints = await buildCorrectionHints(accountId, 'inventory');
+
   const systemPrompt = `You are an inventory/stock data extraction specialist for Nigerian businesses. Analyse the image and extract every stock/inventory entry you can find.
 
 You will see photos of:
@@ -131,7 +135,7 @@ Rules:
   const body = {
     model,
     messages: [
-      { role: 'system', content: systemPrompt },
+      { role: 'system', content: systemPrompt + (correctionHints ? `\nIMPORTANT - Apply these correction patterns from past imports:\n${correctionHints}` : '') },
       {
         role: 'user',
         content: [
@@ -286,6 +290,9 @@ export async function processTextForInventory(
 
   const model = 'google/gemini-3.5-flash';
 
+    // Phase 4: Fetch correction hints
+  const textCorrectionHints = await buildCorrectionHints(accountId, 'inventory');
+
   const systemPrompt = `You are an inventory/stock data extraction specialist for Nigerian businesses. Parse the text and extract every stock/inventory entry you can find.
 
 Return ONLY valid JSON (no markdown fences) in this exact format:
@@ -315,7 +322,7 @@ Rules:
   const body = {
     model,
     messages: [
-      { role: 'system', content: systemPrompt },
+      { role: 'system', content: systemPrompt + (textCorrectionHints ? `\nIMPORTANT - Apply these correction patterns from past imports:\n${textCorrectionHints}` : '') },
       { role: 'user', content: `Extract all inventory/stock entries from this text:\n\n${content}` },
     ],
     temperature: 0.1,

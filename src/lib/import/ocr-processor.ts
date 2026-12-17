@@ -7,6 +7,7 @@
 
 import { trackAIUsage, extractTokensFromResponse } from '@/lib/ai/usage-tracker';
 import { IMPORT_LIMITS } from '@/lib/import/import-limits';
+import { buildCorrectionHints } from '@/lib/import/correction-tracker';
 
 // ── Interfaces ──────────────────────────────────────────────
 
@@ -98,6 +99,9 @@ export async function processImageForContacts(
   const model = 'google/gemini-3.5-flash';
   const dataUrl = `data:${mimeType};base64,${imageBase64}`;
 
+  // Phase 4: Fetch correction hints from past user edits
+  const correctionHints = await buildCorrectionHints(accountId, 'contacts');
+
   const systemPrompt = `You are a contact extraction specialist. Analyse the image and extract every contact you can find.
 
 Return ONLY valid JSON (no markdown fences) in this exact format:
@@ -138,7 +142,7 @@ Rules:
   const body = {
     model,
     messages: [
-      { role: 'system', content: systemPrompt },
+      { role: 'system', content: systemPrompt + (correctionHints ? `\nIMPORTANT - Apply these correction patterns from past imports:\n${correctionHints}` : '') },
       {
         role: 'user',
         content: [
