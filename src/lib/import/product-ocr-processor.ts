@@ -92,6 +92,21 @@ Return ONLY valid JSON (no markdown fences) in this exact format:
   "rawText": "The full text you can read in the image"
 }
 
+LAYOUT DETECTION:
+- First, determine the document layout: single-column list, multi-column table, grid, or free-form
+- If tabular: identify column headers first, then extract data row by row maintaining alignment
+- If multi-column: process left-to-right, top-to-bottom
+- If handwritten with drawn lines: use the lines as column/row separators
+- Pay special attention to alignment — ensure data from the same row stays together
+
+TABLE & LAYOUT HANDLING FOR PRODUCTS:
+- If the image contains a price list table: identify columns (Product, Price, Qty, etc.) first, then extract row by row
+- For menu layouts: detect sections/categories, then extract items within each section preserving price alignment
+- For catalog grids: process each product cell as a unit, extracting name and price together
+- For multi-column price lists (2-3 columns side by side): process each column independently left-to-right
+- For receipt formats: extract each line item preserving item-quantity-price alignment on the same row
+- For handwritten price lists: use spacing and alignment to determine which price belongs to which product
+
 Rules:
 - Extract ALL products visible in the image
 - Keep prices exactly as written (we normalise later)

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireRole, toErrorResponse } from '@/lib/auth/account';
 import { processImageForInventory } from '@/lib/import/inventory-ocr-processor';
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit';
+import { validateImageForOCR } from '@/lib/import/image-validator';
 
 export const maxDuration = 60;
 
@@ -42,13 +43,36 @@ export async function POST(req: NextRequest) {
     }
 
 
+    // Validate image quality before sending to AI
+    const validation = validateImageForOCR(imageBase64, mimeType);
+    if (!validation.valid) {
+      return NextResponse.json(
+        {
+          items: [],
+          rawText: '',
+          confidence: 0,
+          warnings: validation.errors,
+          validation: validation.metadata,
+        },
+        { status: 422 },
+      );
+    }
+
     const result = await processImageForInventory({
       imageBase64,
       mimeType,
       accountId,
     });
 
-    return NextResponse.json(result);
+    // Merge validation warnings into result
+    if (validation.warnings.length > 0) {
+      result.warnings = [...validation.warnings, ...result.warnings];
+    }
+
+    return NextResponse.json({
+      ...result,
+      validation: validation.metadata,
+    });
   } catch (err) {
     return toErrorResponse(err);
   }

@@ -103,6 +103,21 @@ Return ONLY valid JSON (no markdown fences) in this exact format:
   "rawText": "The full text you can read in the image"
 }
 
+LAYOUT DETECTION:
+- First, determine the document layout: single-column list, multi-column table, grid, or free-form
+- If tabular: identify column headers first, then extract data row by row maintaining alignment
+- If multi-column: process left-to-right, top-to-bottom
+- If handwritten with drawn lines: use the lines as column/row separators
+- Pay special attention to alignment — ensure data from the same row stays together
+
+TABLE & LAYOUT HANDLING FOR INVENTORY:
+- If the image contains a stock sheet table: identify columns (Product, Qty, Location, Reorder, etc.) first, then extract row by row
+- For tally mark columns next to product names: count each tally group (||||| with strikethrough = 5, |||| = 4, etc.) and sum them
+- Detect header rows and apply column mapping — headers may be handwritten, abbreviated, or in Pidgin English
+- For exercise book layouts with hand-drawn lines/columns: use the drawn lines as column and row separators
+- For multi-page stock counts: if a location header appears at the top, apply it to all items below until a new location appears
+- For stock cards with IN/OUT columns: extract the current balance or the most recent entry
+
 Rules:
 - Extract ALL stock entries visible in the image
 - Keep product names exactly as written — even if abbreviated (e.g., "Jol Rice", "Chkn", "Grndnt Oil")

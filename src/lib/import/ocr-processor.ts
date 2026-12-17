@@ -114,6 +114,20 @@ Return ONLY valid JSON (no markdown fences) in this exact format:
   "rawText": "The full text you can read in the image"
 }
 
+LAYOUT DETECTION:
+- First, determine the document layout: single-column list, multi-column table, grid, or free-form
+- If tabular: identify column headers first, then extract data row by row maintaining alignment
+- If multi-column: process left-to-right, top-to-bottom
+- If handwritten with drawn lines: use the lines as column/row separators
+- Pay special attention to alignment — ensure data from the same row stays together
+
+TABLE & LAYOUT HANDLING FOR CONTACTS:
+- If the image contains a table or spreadsheet: identify column headers (Name, Phone, Email, etc.) first, then extract each row as a separate contact
+- For multi-column business card layouts: treat each card/block as a separate contact
+- For phone directories with columns: map each column to the correct field based on headers or position
+- For address books: detect if entries are separated by lines, spacing, or numbering
+- For handwritten tables: use drawn lines and spacing to determine column boundaries
+
 Rules:
 - Extract ALL contacts visible in the image
 - Keep phone numbers exactly as written (we normalise later)

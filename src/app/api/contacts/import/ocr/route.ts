@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { processImageForContacts } from '@/lib/import/ocr-processor';
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit';
+import { validateImageForOCR } from '@/lib/import/image-validator';
 
 export const maxDuration = 60;
 
@@ -63,13 +64,36 @@ export async function POST(req: NextRequest) {
     }
 
 
+    // Validate image quality before sending to AI
+    const validation = validateImageForOCR(imageBase64, mimeType);
+    if (!validation.valid) {
+      return NextResponse.json(
+        {
+          contacts: [],
+          rawText: '',
+          confidence: 0,
+          warnings: validation.errors,
+          validation: validation.metadata,
+        },
+        { status: 422 },
+      );
+    }
+
     const result = await processImageForContacts({
       imageBase64,
       mimeType,
       accountId: profile.account_id,
     });
 
-    return NextResponse.json(result);
+    // Merge validation warnings into result
+    if (validation.warnings.length > 0) {
+      result.warnings = [...validation.warnings, ...result.warnings];
+    }
+
+    return NextResponse.json({
+      ...result,
+      validation: validation.metadata,
+    });
   } catch (err) {
     console.error('[ocr-import] error:', err);
     return NextResponse.json(
