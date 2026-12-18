@@ -9,6 +9,7 @@
 
 import { trackAIUsage, extractTokensFromResponse } from '@/lib/ai/usage-tracker';
 import { buildCorrectionHints } from '@/lib/import/correction-tracker';
+import { handleOcrContinuation } from '@/lib/import/ocr-continuation';
 
 // ── Interfaces ──────────────────────────────────────────────
 
@@ -104,7 +105,7 @@ Return ONLY valid JSON (no markdown fences) in this exact format:
       "notes": "Any extra info like expiry date, condition, batch number, or empty string"
     }
   ],
-  "rawText": "The full text you can read in the image"
+  "rawText": "Brief 1-line description of what the image shows"
 }
 
 LAYOUT DETECTION:
@@ -129,7 +130,7 @@ Rules:
 - If quantity is unclear, give your best estimate
 - For handwritten numbers, be very careful — Nigerian handwriting may mix styles
 - If a location/warehouse name is visible at the top of the page, apply it to all items
-- rawText should contain all readable text from the image
+- rawText should be a brief 1-line description of the image content
 - Handle Pidgin English and local language product names as-is`;
 
   const body = {
@@ -145,7 +146,7 @@ Rules:
       },
     ],
     temperature: 0.1,
-    max_tokens: 4096,
+    max_tokens: 16384,
   };
 
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -177,23 +178,36 @@ Rules:
     metadata: { source: 'inventory_image_ocr', mimeType },
   });
 
-  // Parse AI response
-  const content = data.choices?.[0]?.message?.content || '';
-  let parsed: { items: Array<Record<string, string>>; rawText: string };
+  // Parse AI response with continuation support
+  const responseContent = data.choices?.[0]?.message?.content || '';
 
-  try {
-    const cleaned = content.replace(/^```(?:json)?\n?/m, '').replace(/\n?```$/m, '').trim();
-    parsed = JSON.parse(cleaned);
-  } catch {
+  const continuationResult = await handleOcrContinuation({
+    apiKey,
+    model,
+    imageDataUrl: dataUrl,
+    firstResponseContent: responseContent,
+    arrayKey: 'items',
+    itemType: 'inventory item',
+    accountId,
+    trackingFeature: 'inventory_ocr_import',
+    trackingMetadata: { source: 'inventory_image_ocr', mimeType },
+  });
+
+  if (continuationResult.mergedItems.length === 0 && continuationResult.warnings.length > 0) {
     return {
       items: [],
-      rawText: content,
+      rawText: continuationResult.rawText || responseContent,
       confidence: 0.2,
-      warnings: ['AI response was not valid JSON. Raw text returned for manual review.'],
+      warnings: continuationResult.warnings,
     };
   }
 
-  const warnings: string[] = [];
+  const parsed = {
+    items: continuationResult.mergedItems,
+    rawText: continuationResult.rawText,
+  };
+
+  const warnings: string[] = [...continuationResult.warnings];
   const items: ParsedInventoryItem[] = [];
 
   for (const raw of parsed.items || []) {
@@ -326,7 +340,7 @@ Rules:
       { role: 'user', content: `Extract all inventory/stock entries from this text:\n\n${content}` },
     ],
     temperature: 0.1,
-    max_tokens: 4096,
+    max_tokens: 16384,
   };
 
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {

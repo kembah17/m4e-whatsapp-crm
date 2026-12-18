@@ -7,6 +7,7 @@
 
 import { trackAIUsage, extractTokensFromResponse } from '@/lib/ai/usage-tracker';
 import { buildCorrectionHints } from '@/lib/import/correction-tracker';
+import { handleOcrContinuation } from '@/lib/import/ocr-continuation';
 
 // ── Interfaces ──────────────────────────────────────────────
 
@@ -93,7 +94,7 @@ Return ONLY valid JSON (no markdown fences) in this exact format:
       "tags": "Comma-separated tags if applicable or empty string"
     }
   ],
-  "rawText": "The full text you can read in the image"
+  "rawText": "Brief 1-line description of what the image shows"
 }
 
 LAYOUT DETECTION:
@@ -117,7 +118,7 @@ Rules:
 - If a field is not visible, use an empty string
 - For price lists, menus, catalogs, receipts, handwritten lists — extract everything
 - For receipts, each line item is a product
-- rawText should contain all readable text from the image
+- rawText should be a brief 1-line description of the image content
 - Nigerian Naira prices may appear as ₦, N, NGN, or just numbers`;
 
   const body = {
@@ -133,7 +134,7 @@ Rules:
       },
     ],
     temperature: 0.1,
-    max_tokens: 4096,
+    max_tokens: 16384,
   };
 
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -165,25 +166,36 @@ Rules:
     metadata: { source: 'product_image_ocr', mimeType },
   });
 
-  // Parse AI response
-  const content = data.choices?.[0]?.message?.content || '';
-  let parsed: { products: Array<Record<string, string>>; rawText: string };
+  // Parse AI response with continuation support
+  const responseContent = data.choices?.[0]?.message?.content || '';
 
-  try {
-    // Strip markdown code fences if present
-    const cleaned = content.replace(/^```(?:json)?\n?/m, '').replace(/\n?```$/m, '').trim();
-    parsed = JSON.parse(cleaned);
-  } catch {
-    // If JSON parsing fails, return raw text for manual review
+  const continuationResult = await handleOcrContinuation({
+    apiKey,
+    model,
+    imageDataUrl: dataUrl,
+    firstResponseContent: responseContent,
+    arrayKey: 'products',
+    itemType: 'product',
+    accountId,
+    trackingFeature: 'product_ocr_import',
+    trackingMetadata: { source: 'product_image_ocr', mimeType },
+  });
+
+  if (continuationResult.mergedItems.length === 0 && continuationResult.warnings.length > 0) {
     return {
       products: [],
-      rawText: content,
+      rawText: continuationResult.rawText || responseContent,
       confidence: 0.2,
-      warnings: ['AI response was not valid JSON. Raw text returned for manual review.'],
+      warnings: continuationResult.warnings,
     };
   }
 
-  const warnings: string[] = [];
+  const parsed = {
+    products: continuationResult.mergedItems,
+    rawText: continuationResult.rawText,
+  };
+
+  const warnings: string[] = [...continuationResult.warnings];
   const products: ParsedProduct[] = [];
 
   for (const raw of parsed.products || []) {
@@ -320,7 +332,7 @@ Rules:
       { role: 'user', content: `Extract all products from this text:\n\n${content}` },
     ],
     temperature: 0.1,
-    max_tokens: 4096,
+    max_tokens: 16384,
   };
 
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
