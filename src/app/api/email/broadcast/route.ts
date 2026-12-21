@@ -255,11 +255,11 @@ export async function POST(req: NextRequest) {
 
     // Increment template usage
     if (template_id) {
-      await supabaseAdmin
+      const { error: tmplErr } = await supabaseAdmin
         .from('email_templates')
         .update({ usage_count: sentCount, last_used_at: new Date().toISOString() })
         .eq('id', template_id)
-        .catch(() => {})
+      if (tmplErr) console.warn('Template usage update failed:', tmplErr.message)
     }
 
     return NextResponse.json({

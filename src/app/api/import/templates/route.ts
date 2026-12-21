@@ -147,19 +147,19 @@ export async function PATCH(req: NextRequest) {
 
     // Increment use_count separately if needed
     if (updates.incrementUseCount && data) {
-      await supabase.rpc('increment_counter', {
+      const { error: rpcErr } = await supabase.rpc('increment_counter', {
         row_id: id,
         table_name: 'import_templates',
         column_name: 'use_count',
-      }).then(() => {}).catch(() => {
+      })
+      if (rpcErr) {
         // Fallback: just update directly
-        supabase
+        await supabase
           .from('import_templates')
           .update({ use_count: (data.use_count || 0) + 1 })
           .eq('id', id)
           .eq('account_id', accountId)
-          .then(() => {});
-      });
+      }
     }
 
     return NextResponse.json({ template: data });

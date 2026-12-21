@@ -87,8 +87,8 @@ export async function POST(
       logoUrl: account.logo_url || null,
     })
 
-    // Log the action
-    await admin
+    // Log the action (non-fatal)
+    const { error: logErr } = await admin
       .from('activity_log')
       .insert({
         account_id: accountId,
@@ -100,7 +100,7 @@ export async function POST(
           emailError: emailResult.error || null,
         },
       })
-      .catch(() => {}) // non-fatal
+    if (logErr) console.warn('Activity log failed:', logErr.message)
 
     if (!emailResult.success) {
       return NextResponse.json(
