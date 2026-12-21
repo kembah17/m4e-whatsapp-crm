@@ -61,8 +61,10 @@ export async function POST(
       )
     }
 
-    // Generate a new temporary password
-    const tempPassword = crypto.randomBytes(6).toString('base64url').slice(0, 10)
+    // Generate a new temporary password that meets Supabase complexity requirements
+    // Must contain: lowercase, uppercase, and digit
+    const randomPart = crypto.randomBytes(4).toString('base64url').slice(0, 6)
+    const tempPassword = 'M4e' + randomPart + '7'
 
     // Update the auth user's password
     const { error: updateErr } = await admin.auth.admin.updateUserById(
