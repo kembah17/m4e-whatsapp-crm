@@ -1,6 +1,6 @@
 import { supabaseAdmin } from '@/lib/automations/admin-client'
 
-export type EmailSource = 'automation' | 'campaign' | 'notification' | 'invoice' | 'manual'
+export type EmailSource = 'automation' | 'campaign' | 'broadcast' | 'notification' | 'welcome' | 'login' | 'disconnect' | 'invoice' | 'manual'
 export type EmailStatus = 'sent' | 'delivered' | 'opened' | 'clicked' | 'bounced' | 'error' | 'spam'
 
 export interface LogEmailParams {

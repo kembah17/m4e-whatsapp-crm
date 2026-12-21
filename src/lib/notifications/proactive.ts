@@ -1,7 +1,6 @@
 import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
 import { generateInsights } from '@/lib/ai/business-insights'
-import { sendTransactionalEmail } from '@/lib/email/brevo-api'
-import { logEmailActivity } from '@/lib/email/activity-logger'
+import { sendPlatformEmail } from '@/lib/email/platform-email'
 import type { BusinessInsight } from '@/types/business-growth'
 
 interface ProactiveAlertResult {
@@ -98,41 +97,30 @@ export async function sendProactiveAlerts(
     </div>
   `
 
-  // 5. Send email via Brevo
-  const brevoKey = process.env.BREVO_API_KEY
-  if (!brevoKey) {
-    console.error('[proactive-alerts] BREVO_API_KEY not configured')
-    return { sent: 0, insights: insights.length }
-  }
-
+  // 5. Fetch account logo for branded email
+  let logoUrl: string | null = null
   try {
-    const result = await sendTransactionalEmail({
-      apiKey: brevoKey,
-      senderName: 'Business Growth Engine',
-      senderEmail: 'noreply@marketing4effect.com',
-      toEmail: profile.email,
-      toName: profile.full_name || undefined,
-      subject: `[BGE Alert] ${urgent.length} insight${urgent.length !== 1 ? 's' : ''} need${urgent.length === 1 ? 's' : ''} your attention`,
-      htmlContent: html,
-    })
+    const { data: acct } = await db
+      .from('accounts')
+      .select('logo_url')
+      .eq('id', accountId)
+      .maybeSingle()
+    logoUrl = acct?.logo_url || null
+  } catch (_) { /* non-fatal */ }
 
-    // Log email activity (never break notification sending)
-    try {
-      await logEmailActivity({
-        accountId,
-        brevoMessageId: result?.messageId,
-        recipientEmail: profile.email,
-        recipientName: profile.full_name || undefined,
-        subject: `[BGE Alert] ${urgent.length} insight${urgent.length !== 1 ? 's' : ''} needs your attention`,
-        source: 'notification',
-      })
-    } catch (_) {
-      // Silently ignore logging failures
-    }
+  // 6. Send email via centralised platform sender
+  const subject = `[BGE Alert] ${urgent.length} insight${urgent.length !== 1 ? 's' : ''} need${urgent.length === 1 ? 's' : ''} your attention`
 
-    return { sent: 1, insights: insights.length }
-  } catch (err) {
-    console.error('[proactive-alerts] email send failed:', err)
-    return { sent: 0, insights: insights.length }
-  }
+  const result = await sendPlatformEmail({
+    toEmail: profile.email,
+    toName: profile.full_name || undefined,
+    subject,
+    bodyHtml: html,
+    source: 'notification',
+    accountId,
+    logoUrl,
+    businessName: 'Business Growth Engine',
+  })
+
+  return { sent: result.success ? 1 : 0, insights: insights.length }
 }

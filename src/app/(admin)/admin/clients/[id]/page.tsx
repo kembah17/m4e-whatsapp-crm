@@ -176,6 +176,7 @@ export default function ClientDetailPage() {
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [impersonating, setImpersonating] = useState(false)
+  const [resendingEmail, setResendingEmail] = useState(false)
   const [client, setClient] = useState<ClientDetail | null>(null)
   const [tasks, setTasks] = useState<OnboardingTask[]>([])
   const [logs, setLogs] = useState<LogEntry[]>([])
@@ -363,6 +364,37 @@ export default function ClientDetailPage() {
       setImpersonating(false)
     }
   }
+  const handleResendWelcome = async () => {
+    if (!client) return
+    setResendingEmail(true)
+    try {
+      const res = await fetch(`/api/admin/clients/${client.id}/resend-welcome`, {
+        method: 'POST',
+      })
+      const data = await res.json()
+      if (res.ok && data.success) {
+        toast.success('Welcome email resent', {
+          description: `Sent to ${client.client_email}. New temp password: ${data.temporaryPassword}`,
+          duration: 10000,
+        })
+      } else if (res.status === 207) {
+        // Password reset but email failed
+        toast.warning('Password reset but email failed', {
+          description: `New temp password: ${data.temporaryPassword}. Email error: ${data.error}`,
+          duration: 15000,
+        })
+      } else {
+        toast.error('Failed to resend welcome email', {
+          description: data.error || 'Unknown error',
+        })
+      }
+    } catch {
+      toast.error('Failed to resend welcome email')
+    } finally {
+      setResendingEmail(false)
+    }
+  }
+
 
   const saveBaseline = async () => {
     setBaselineSaving(true)
@@ -472,6 +504,46 @@ export default function ClientDetailPage() {
                   <span className="text-sm font-medium text-foreground">{client.onboarding_progress}%</span>
                 </div>
               </div>
+
+              {/* Resend Welcome Email Button */}
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="border-blue-500/30 text-blue-500 hover:bg-blue-500/10 hover:text-blue-400"
+                    disabled={resendingEmail}
+                    title="Resend welcome email"
+                  >
+                    {resendingEmail ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Mail className="h-4 w-4" />
+                    )}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent className="bg-card border-border">
+                  <AlertDialogHeader>
+                    <AlertDialogTitle className="text-foreground">Resend Welcome Email</AlertDialogTitle>
+                    <AlertDialogDescription className="text-muted-foreground">
+                      This will generate a <strong className="text-foreground">new temporary password</strong> and send a welcome email to <strong className="text-foreground">{client.client_email}</strong>. The previous password will stop working.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel className="border-border">Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={handleResendWelcome}
+                      className="bg-blue-600 text-white hover:bg-blue-700"
+                    >
+                      {resendingEmail ? (
+                        <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...</>
+                      ) : (
+                        <><Mail className="mr-2 h-4 w-4" /> Resend Welcome Email</>
+                      )}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
 
               {/* Impersonate Button */}
               <AlertDialog>

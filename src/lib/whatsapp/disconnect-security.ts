@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
+import { sendPlatformEmail } from '@/lib/email/platform-email'
 import { decrypt } from '@/lib/whatsapp/encryption'
 
 const META_GRAPH_URL = 'https://graph.facebook.com/v21.0'
@@ -132,73 +133,51 @@ export async function logDisconnectAction(
 // ── Email notification ──
 
 export async function sendDisconnectNotification(params: {
+  accountId: string
   accountName: string
   accountEmail: string
   disconnectedByName: string
   disconnectType: 'owner' | 'super_admin'
   reason?: string
   actionsTaken: string[]
+  logoUrl?: string | null
 }): Promise<void> {
-  const apiKey = process.env.BREVO_API_KEY
-  if (!apiKey) {
-    console.warn('[disconnect] BREVO_API_KEY not set — skipping email notification')
-    return
-  }
-
   const typeLabel = params.disconnectType === 'super_admin' ? 'Super Admin' : 'Account Owner'
   const actionsHtml = params.actionsTaken.length > 0
     ? `<ul>${params.actionsTaken.map((a) => `<li>${a}</li>`).join('')}</ul>`
     : '<p>No actions were taken.</p>'
 
-  const htmlContent = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <div style="background: #1e1b4b; padding: 24px; border-radius: 8px 8px 0 0;">
-        <h1 style="color: #d4940a; margin: 0; font-size: 20px;">WhatsApp Connection Disconnected</h1>
-      </div>
-      <div style="background: #ffffff; padding: 24px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;">
-        <p>The WhatsApp Business connection for <strong>${params.accountName}</strong> has been disconnected.</p>
-        <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
-          <tr>
-            <td style="padding: 8px; border-bottom: 1px solid #e5e7eb; color: #6b7280; width: 140px;">Disconnected by</td>
-            <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">${params.disconnectedByName} (${typeLabel})</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px; border-bottom: 1px solid #e5e7eb; color: #6b7280;">When</td>
-            <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">${new Date().toLocaleString('en-NG', { dateStyle: 'full', timeStyle: 'short' })}</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px; border-bottom: 1px solid #e5e7eb; color: #6b7280;">Reason</td>
-            <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">${params.reason || 'Not specified'}</td>
-          </tr>
-        </table>
-        <h3 style="margin: 16px 0 8px;">Actions Taken</h3>
-        ${actionsHtml}
-        <p style="margin-top: 24px; color: #6b7280; font-size: 13px;">To reconnect, visit the WhatsApp settings page in your BGE dashboard and use Embedded Signup or Manual Setup.</p>
-      </div>
-    </div>
+  const bodyHtml = `
+    <h2 style="color: #1e1b4b; margin: 0 0 16px;">WhatsApp Connection Disconnected</h2>
+    <p>The WhatsApp Business connection for <strong>${params.accountName}</strong> has been disconnected.</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+      <tr>
+        <td style="padding: 8px; border-bottom: 1px solid #e5e7eb; color: #6b7280; width: 140px;">Disconnected by</td>
+        <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">${params.disconnectedByName} (${typeLabel})</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border-bottom: 1px solid #e5e7eb; color: #6b7280;">When</td>
+        <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">${new Date().toLocaleString('en-NG', { dateStyle: 'full', timeStyle: 'short' })}</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border-bottom: 1px solid #e5e7eb; color: #6b7280;">Reason</td>
+        <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">${params.reason || 'Not specified'}</td>
+      </tr>
+    </table>
+    <h3 style="margin: 16px 0 8px;">Actions Taken</h3>
+    ${actionsHtml}
+    <p style="margin-top: 24px; color: #6b7280; font-size: 13px;">To reconnect, visit the WhatsApp settings page in your BGE dashboard and use Embedded Signup or Manual Setup.</p>
   `
 
-  try {
-    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
-      method: 'POST',
-      headers: {
-        'api-key': apiKey,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        sender: { email: 'info@marketing4effect.com', name: 'Marketing Effect' },
-        to: [{ email: params.accountEmail }],
-        subject: `WhatsApp Connection Disconnected - ${params.accountName}`,
-        htmlContent,
-      }),
-    })
-    if (!res.ok) {
-      const body = await res.text()
-      console.warn(`[disconnect] Brevo email failed (${res.status}):`, body)
-    }
-  } catch (err) {
-    console.error('[disconnect] Email notification error:', err)
-  }
+  await sendPlatformEmail({
+    toEmail: params.accountEmail,
+    subject: `WhatsApp Connection Disconnected - ${params.accountName}`,
+    bodyHtml,
+    source: 'disconnect',
+    accountId: params.accountId,
+    logoUrl: params.logoUrl || null,
+    businessName: 'Business Growth Engine',
+  })
 }
 
 // ── DB field reset helper ──

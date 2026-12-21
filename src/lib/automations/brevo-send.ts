@@ -2,6 +2,7 @@ import { sendTransactionalEmail } from '@/lib/email/brevo-api'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { supabaseAdmin } from './admin-client'
 import { logEmailActivity } from '@/lib/email/activity-logger'
+import { buildClientBrandedHtml, BRANDED_WRAPPER_MARKER } from '@/lib/email/branded-wrapper'
 
 // ------------------------------------------------------------
 // Automation-side Brevo email sender.
@@ -67,11 +68,31 @@ export async function engineSendEmail(
   // Look up account business_email for reply-to and CC
   const { data: account } = await db
     .from('accounts')
-    .select('business_email')
+    .select('business_email, logo_url, name')
     .eq('id', args.accountId)
     .maybeSingle()
 
   const bizEmail = account?.business_email?.trim() || undefined
+
+  // Inject logo into template or wrap with branded HTML
+  let finalHtml = args.htmlContent
+  const logoUrl = account?.logo_url || null
+  const businessName = account?.name || config.sender_name
+
+  if (finalHtml.includes(BRANDED_WRAPPER_MARKER)) {
+    // Template already has branded wrapper — just inject logo variable
+    const logoHtml = logoUrl
+      ? `<img src="${logoUrl}" alt="${businessName}" style="max-height: 48px; max-width: 200px; display: block; margin: 0 auto 8px;" />`
+      : ''
+    finalHtml = finalHtml.replace(/\{\{business_logo_html\}\}/g, logoHtml)
+  } else {
+    // No branded wrapper — wrap the content
+    finalHtml = buildClientBrandedHtml({
+      innerHtml: finalHtml,
+      businessName,
+      logoUrl,
+    })
+  }
 
   const { messageId } = await sendTransactionalEmail({
     apiKey,
@@ -80,7 +101,7 @@ export async function engineSendEmail(
     toEmail: contact.email,
     toName: contact.name ?? undefined,
     subject: args.subject,
-    htmlContent: args.htmlContent,
+    htmlContent: finalHtml,
     textContent: args.textContent,
     // Use business_email as reply-to so customer replies go to the client
     ...(bizEmail ? { replyTo: { email: bizEmail } } : {}),

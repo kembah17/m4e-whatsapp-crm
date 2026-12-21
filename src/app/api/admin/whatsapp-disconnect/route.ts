@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
     // 7. Get account info for logging/notification
     const { data: account } = await admin
       .from('accounts')
-      .select('name')
+      .select('name, logo_url')
       .eq('id', accountId)
       .single()
 
@@ -145,12 +145,14 @@ export async function POST(req: NextRequest) {
     const accountEmail = ownerProfile?.email || ''
     if (accountEmail) {
       await sendDisconnectNotification({
+        accountId,
         accountName,
         accountEmail,
         disconnectedByName: profile.full_name || 'Super Admin',
         disconnectType: 'super_admin',
         reason,
         actionsTaken,
+        logoUrl: account?.logo_url || null,
       })
     }
 

@@ -3,6 +3,8 @@ import { createClient } from '@supabase/supabase-js'
 import { sendTransactionalEmail } from '@/lib/email/brevo-api'
 import { logEmailActivity } from '@/lib/email/activity-logger'
 import { checkFrequencyCap, recordMessageSent } from '@/lib/campaigns/frequency-cap'
+import { decrypt } from '@/lib/whatsapp/encryption'
+import { buildClientBrandedHtml, BRANDED_WRAPPER_MARKER } from '@/lib/email/branded-wrapper'
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -39,21 +41,52 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Get email config for sender info + API key
+    // Get email config for sender info + API key (use correct column names)
     const { data: emailConfig } = await supabaseAdmin
       .from('email_config')
-      .select('from_name, from_email, daily_limit')
+      .select('sender_name, sender_email, api_key, daily_limit, status')
       .eq('account_id', account_id)
       .single()
 
-    const fromName = emailConfig?.from_name || 'Business'
-    const fromEmail = emailConfig?.from_email || 'noreply@marketing4effect.com'
-    const dailyLimit = emailConfig?.daily_limit || 300
-    const apiKey = process.env.BREVO_API_KEY
-
-    if (!apiKey) {
-      return NextResponse.json({ error: 'Email service not configured' }, { status: 500 })
+    if (!emailConfig || emailConfig.status !== 'connected') {
+      return NextResponse.json(
+        { error: 'Email (Brevo) not configured or disconnected for this account' },
+        { status: 400 },
+      )
     }
+
+    if (!emailConfig.sender_email) {
+      return NextResponse.json(
+        { error: 'No sender email configured — set up email in Settings' },
+        { status: 400 },
+      )
+    }
+
+    const fromName = emailConfig.sender_name || 'Business'
+    const fromEmail = emailConfig.sender_email
+    const dailyLimit = emailConfig.daily_limit || 300
+
+    // Use the per-account encrypted API key
+    let apiKey: string
+    try {
+      apiKey = decrypt(emailConfig.api_key)
+    } catch {
+      return NextResponse.json(
+        { error: 'Failed to decrypt email API key — reconfigure in Settings' },
+        { status: 500 },
+      )
+    }
+
+    // Fetch account info for logo and business name
+    const { data: account } = await supabaseAdmin
+      .from('accounts')
+      .select('name, logo_url, business_email')
+      .eq('id', account_id)
+      .maybeSingle()
+
+    const businessName = account?.name || fromName
+    const logoUrl = account?.logo_url || null
+    const bizEmail = account?.business_email?.trim() || undefined
 
     // Build contact query
     let contactQuery = supabaseAdmin
@@ -123,6 +156,11 @@ export async function POST(req: NextRequest) {
       })
     }
 
+    // Pre-compute logo HTML for variable injection
+    const logoHtml = logoUrl
+      ? `<img src="${logoUrl}" alt="${businessName}" style="max-height: 48px; max-width: 200px; display: block; margin: 0 auto 8px;" />`
+      : ''
+
     // Send emails in batches
     let sentCount = 0
     let failedCount = 0
@@ -140,12 +178,22 @@ export async function POST(req: NextRequest) {
             name: contact.name || 'Valued Customer',
             email: contact.email || '',
             phone: contact.phone || '',
-            business_name: fromName,
+            business_name: businessName,
+            business_logo_html: logoHtml,
           }
           for (const [key, val] of Object.entries(vars)) {
             const pattern = new RegExp(`\{\{${key}\}\}`, 'gi')
             personalizedHtml = personalizedHtml.replace(pattern, val)
             personalizedSubject = personalizedSubject.replace(pattern, val)
+          }
+
+          // Wrap with branded HTML if not already wrapped
+          if (!personalizedHtml.includes(BRANDED_WRAPPER_MARKER)) {
+            personalizedHtml = buildClientBrandedHtml({
+              innerHtml: personalizedHtml,
+              businessName,
+              logoUrl,
+            })
           }
 
           // Frequency capping — skip contacts that exceed weekly limits
@@ -164,6 +212,8 @@ export async function POST(req: NextRequest) {
             subject: personalizedSubject,
             htmlContent: personalizedHtml,
             textContent: text_body || undefined,
+            // Use business_email as reply-to so customer replies go to the client
+            ...(bizEmail ? { replyTo: { email: bizEmail } } : {}),
           })
 
           await logEmailActivity({

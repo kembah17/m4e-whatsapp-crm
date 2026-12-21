@@ -19,7 +19,8 @@ export interface EmailTemplatePreset {
 
 // ── Shared HTML wrapper ─────────────────────────────────────
 const wrap = (inner: string) => `<div style="font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6;">
-  <div style="background: #1B1F3B; padding: 24px 32px; border-radius: 8px 8px 0 0;">
+  <div style="background: #1B1F3B; padding: 24px 32px; border-radius: 8px 8px 0 0; text-align: center;">
+    {{business_logo_html}}
     <h1 style="color: #C9A84C; margin: 0; font-size: 22px;">{{business_name}}</h1>
   </div>
   <div style="padding: 32px; background: #ffffff; border: 1px solid #e5e7eb; border-top: none;">

@@ -4,7 +4,7 @@
 // ============================================================
 
 import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
-import { sendTransactionalEmail } from '@/lib/email/brevo-api'
+import { sendPlatformEmail, type PlatformEmailResult } from '@/lib/email/platform-email'
 import type { SubscriptionTier, PackageKey } from '@/lib/billing/plans'
 import { autoApplyIndustryBundles } from '@/lib/bundles/auto-apply'
 import { getOrCreateFeatureAccess, updateAccountTier } from '@/lib/tier-gating'
@@ -45,6 +45,8 @@ export interface ProvisionResult {
   accountId: string
   userId: string
   temporaryPassword: string
+  emailSent: boolean
+  emailError?: string
 }
 
 export interface OnboardingTaskDef {
@@ -189,29 +191,20 @@ export async function sendWelcomeEmail(params: {
   ownerName: string
   email: string
   temporaryPassword: string
-}): Promise<{ messageId: string } | null> {
-  const apiKey = process.env.BREVO_API_KEY
-  if (!apiKey) {
-    console.error('[provisioning] BREVO_API_KEY not set, skipping welcome email')
-    return null
-  }
-
-  try {
-    const result = await sendTransactionalEmail({
-      apiKey,
-      senderName: 'Marketing4Effect',
-      senderEmail: 'noreply@marketing4effect.com',
-      toEmail: params.email,
-      toName: params.ownerName,
-      subject: `Welcome to M4E Business Growth Engine - ${params.businessName}`,
-      htmlContent: buildWelcomeEmailHtml(params),
-      textContent: `Hello ${params.ownerName}, your M4E Business Growth Engine account for ${params.businessName} is ready. Email: ${params.email} | Temporary Password: ${params.temporaryPassword} | Please change your password after first login. Get started: https://crm.marketing4effect.com/getting-started`,
-    })
-    return result
-  } catch (err) {
-    console.error('[provisioning] Failed to send welcome email:', err)
-    return null
-  }
+  accountId?: string
+  logoUrl?: string | null
+}): Promise<PlatformEmailResult> {
+  return sendPlatformEmail({
+    toEmail: params.email,
+    toName: params.ownerName,
+    subject: `Welcome to M4E Business Growth Engine - ${params.businessName}`,
+    bodyHtml: buildWelcomeEmailHtml(params),
+    bodyText: `Hello ${params.ownerName}, your M4E Business Growth Engine account for ${params.businessName} is ready. Email: ${params.email} | Temporary Password: ${params.temporaryPassword} | Please change your password after first login. Get started: https://crm.marketing4effect.com/getting-started`,
+    source: 'welcome',
+    accountId: params.accountId || null,
+    logoUrl: params.logoUrl || null,
+    businessName: 'Marketing4Effect',
+  })
 }
 
 // ── Main Provisioning Function ──────────────────────────────
@@ -311,6 +304,8 @@ export async function provisionClient(
   }
 
   // ── Steps 4-9: Configure account (wrapped for resilience) ─
+
+  let emailResult: PlatformEmailResult = { success: false, error: 'Email not attempted' }
 
   try {
     // 4. Update the account with business details
@@ -449,11 +444,24 @@ export async function provisionClient(
 
         // 9. Send welcome email if requested
     if (params.sendWelcomeEmail !== false) {
-      await sendWelcomeEmail({
+      // Fetch logo_url for the branded email
+      let logoUrl: string | null = null
+      try {
+        const { data: acctLogo } = await db
+          .from('accounts')
+          .select('logo_url')
+          .eq('id', accountId)
+          .maybeSingle()
+        logoUrl = acctLogo?.logo_url || null
+      } catch (_) { /* non-fatal */ }
+
+      emailResult = await sendWelcomeEmail({
         businessName: params.businessName,
         ownerName: params.ownerName,
         email: params.ownerEmail,
         temporaryPassword: tempPassword,
+        accountId,
+        logoUrl,
       })
     }
   } catch (err) {
@@ -469,5 +477,7 @@ export async function provisionClient(
     accountId,
     userId,
     temporaryPassword: tempPassword,
+    emailSent: emailResult.success,
+    emailError: emailResult.error,
   }
 }
