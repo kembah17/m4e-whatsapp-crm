@@ -39,6 +39,7 @@ import { OperationalSummary } from '@/components/dashboard/operational-summary'
 import { AIInsightsWidget } from '@/components/dashboard/ai-insights-widget'
 import { FinancialAlertsWidget } from '@/components/dashboard/financial-alerts-widget'
 import { IndustryMetricsWidget } from '@/components/dashboard/industry-metrics-widget'
+import { UnrespondedAlert } from '@/components/dashboard/unresponded-alert'
 
 type RangeDays = 7 | 30 | 90
 
@@ -184,6 +185,10 @@ export default function DashboardPage() {
           </button>
         </div>
       </div>
+
+
+      {/* Unresponded messages alert */}
+      <UnrespondedAlert />
 
       {/* Metric cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
