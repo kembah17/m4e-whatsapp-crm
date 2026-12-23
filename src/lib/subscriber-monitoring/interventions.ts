@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
+import { isTestPhaseActive } from '@/lib/test-phase'
 import type { RiskLevel } from './health-score'
 
 // Intervention types and their triggers
@@ -400,6 +401,7 @@ async function checkTrigger(
       return (healthData?.days_since_login as number || 0) >= 14
 
     case 'trial_ending_soon': {
+      if (isTestPhaseActive()) return false  // Suppress during test phase
       const trialEnd = account.trial_ends_at ? new Date(account.trial_ends_at as string) : null
       if (!trialEnd) return false
       const daysUntil = Math.ceil((trialEnd.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
@@ -407,6 +409,7 @@ async function checkTrigger(
     }
 
     case 'trial_ended': {
+      if (isTestPhaseActive()) return false  // Suppress during test phase
       const trialEnd = account.trial_ends_at ? new Date(account.trial_ends_at as string) : null
       if (!trialEnd) return false
       const daysSinceEnd = Math.floor((now.getTime() - trialEnd.getTime()) / (1000 * 60 * 60 * 24))
@@ -414,9 +417,11 @@ async function checkTrigger(
     }
 
     case 'payment_failure':
+      if (isTestPhaseActive()) return false  // Suppress during test phase
       return account.subscription_status === 'suspended'
 
     case 'approaching_limits':
+      if (isTestPhaseActive()) return false  // Suppress during test phase
       // This would check tier limits - simplified for now
       return false
 

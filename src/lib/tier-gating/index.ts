@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/ecommerce/admin-client';
+import { isTestPhaseActive, getTestPhaseTier } from '@/lib/test-phase'
 import type { FeatureAccessConfig, FeatureTier } from '@/types/business-growth';
 import { FEATURE_TIER_MAP } from '@/types/business-growth';
 
@@ -7,6 +8,20 @@ const TIER_HIERARCHY: FeatureTier[] = ['free', 'starter', 'professional', 'busin
 
 function tierLevel(tier: FeatureTier): number {
   return TIER_HIERARCHY.indexOf(tier);
+}
+
+/**
+ * Get the effective tier for an account, considering test phase override.
+ * During test phase, all accounts are treated as Professional tier.
+ * Only upgrades, never downgrades (enterprise accounts stay enterprise).
+ */
+export function getEffectiveTier(accountTier: FeatureTier): FeatureTier {
+  if (isTestPhaseActive()) {
+    const testTier = getTestPhaseTier()
+    // Only upgrade, never downgrade
+    return tierLevel(testTier) > tierLevel(accountTier) ? testTier : accountTier
+  }
+  return accountTier
 }
 
 /**
@@ -202,7 +217,7 @@ export async function canAccessFeature(
     return { allowed: true, reason: 'no_tier_requirement' };
   }
 
-  if (tierMeetsRequirement(config.current_tier, requiredTier)) {
+  if (tierMeetsRequirement(getEffectiveTier(config.current_tier), requiredTier)) {
     return { allowed: true };
   }
 
@@ -223,7 +238,7 @@ export async function showUpsellPrompt(
   const config = await getOrCreateFeatureAccess(accountId);
   const requiredTier = FEATURE_TIER_MAP[featureName];
 
-  if (!requiredTier || tierMeetsRequirement(config.current_tier, requiredTier)) {
+  if (!requiredTier || tierMeetsRequirement(getEffectiveTier(config.current_tier), requiredTier)) {
     return { show: false };
   }
 
@@ -296,12 +311,18 @@ export async function getUsageLimits(accountId: string): Promise<{
       .gte('created_at', new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()),
   ]);
 
+  // During test phase, use effective tier limits (professional or higher)
+  const effectiveTier = getEffectiveTier(config.current_tier)
+  const effectiveLimits = effectiveTier !== config.current_tier
+    ? tierDefaults[effectiveTier]
+    : config
+
   return {
-    contacts: { current: contactsRes.count ?? 0, max: config.max_contacts },
-    broadcasts: { current: broadcastsRes.count ?? 0, max: config.max_broadcasts_per_month },
-    campaigns: { current: campaignsRes.count ?? 0, max: config.max_campaigns },
-    invoices: { current: invoicesRes.count ?? 0, max: config.max_invoices_per_month },
-    ai_queries: { current: 0, max: config.max_ai_queries_per_day },
+    contacts: { current: contactsRes.count ?? 0, max: effectiveLimits.max_contacts ?? config.max_contacts },
+    broadcasts: { current: broadcastsRes.count ?? 0, max: effectiveLimits.max_broadcasts_per_month ?? config.max_broadcasts_per_month },
+    campaigns: { current: campaignsRes.count ?? 0, max: effectiveLimits.max_campaigns ?? config.max_campaigns },
+    invoices: { current: invoicesRes.count ?? 0, max: effectiveLimits.max_invoices_per_month ?? config.max_invoices_per_month },
+    ai_queries: { current: 0, max: effectiveLimits.max_ai_queries_per_day ?? config.max_ai_queries_per_day },
   };
 }
 
@@ -342,6 +363,12 @@ export async function checkAccountLimit(
     console.error('Error checking limit:', error);
     return { allowed: true, current: 0, max: 999999, percentage: 0, approaching_limit: false, at_limit: false };
   }
+
+  // During test phase, always allow (professional tier limits are generous)
+  if (isTestPhaseActive()) {
+    return { ...data, allowed: true, approaching_limit: false, at_limit: false };
+  }
+
   return data as {
     allowed: boolean;
     current: number;

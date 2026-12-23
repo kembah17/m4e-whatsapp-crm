@@ -7,6 +7,7 @@ import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
 import { sendPlatformEmail, type PlatformEmailResult } from '@/lib/email/platform-email'
 import type { SubscriptionTier, PackageKey } from '@/lib/billing/plans'
 import { autoApplyIndustryBundles } from '@/lib/bundles/auto-apply'
+import { isTestPhaseActive, getTestPhaseTrialEnd } from '@/lib/test-phase'
 import { getOrCreateFeatureAccess, updateAccountTier } from '@/lib/tier-gating'
 import type { FeatureTier } from '@/types/business-growth'
 
@@ -314,9 +315,11 @@ export async function provisionClient(
       .update({
         name: params.businessName,
         business_name: params.businessName,
-        subscription_tier: params.subscriptionTier || 'starter',
-        subscription_status: params.subscriptionTier ? 'active' : 'trial',
-        trial_ends_at: !params.subscriptionTier ? new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString() : null,
+        subscription_tier: isTestPhaseActive() ? 'professional' : (params.subscriptionTier || 'starter'),
+        subscription_status: isTestPhaseActive() ? 'trial' : (params.subscriptionTier ? 'active' : 'trial'),
+        trial_ends_at: isTestPhaseActive()
+          ? getTestPhaseTrialEnd()
+          : (!params.subscriptionTier ? new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString() : null),
         industry: params.industry,
         business_size: params.businessSize || null,
         cac_status: params.cacStatus,
@@ -341,7 +344,7 @@ export async function provisionClient(
     }
 
     // 4b. Create feature_access_config with correct tier limits
-    const provisionedTier = (params.subscriptionTier || 'starter') as FeatureTier
+    const provisionedTier = (isTestPhaseActive() ? 'professional' : (params.subscriptionTier || 'starter')) as FeatureTier
     await getOrCreateFeatureAccess(accountId)  // Creates row with starter-tier defaults
     if (provisionedTier !== 'starter') {
       await updateAccountTier(accountId, provisionedTier)  // Upgrade to higher tier if specified
@@ -419,7 +422,7 @@ export async function provisionClient(
       details: {
         business_name: params.businessName,
         owner_email: params.ownerEmail,
-        subscription_tier: params.subscriptionTier || 'starter',
+        subscription_tier: isTestPhaseActive() ? 'professional' : (params.subscriptionTier || 'starter'),
         package_key: params.packageKey || null,
         industry: params.industry,
         cac_status: params.cacStatus,

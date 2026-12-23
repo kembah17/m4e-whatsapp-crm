@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/ecommerce/admin-client'
+import { isTestPhaseActive } from '@/lib/test-phase'
 
 /**
  * Grace Period Timeline:
@@ -60,6 +61,25 @@ export async function getAccountAccessLevel(accountId: string): Promise<AccountB
       failedPaymentCount: 0,
       lastPaymentAt: null,
       message: 'Account not found',
+    }
+  }
+
+  // Platform test phase: grant full access regardless of billing status
+  if (isTestPhaseActive()) {
+    return {
+      accountId,
+      tier: account.subscription_tier,
+      status: account.subscription_status,
+      accessLevel: 'full',
+      isTrialing: false,
+      trialEndsAt: account.trial_ends_at,
+      daysUntilTrialEnd: null,
+      isInGracePeriod: false,
+      gracePeriodEndsAt: null,
+      daysUntilSuspension: null,
+      failedPaymentCount: 0,
+      lastPaymentAt: account.last_payment_at,
+      message: 'Platform test phase — full access until February 14, 2027',
     }
   }
 
