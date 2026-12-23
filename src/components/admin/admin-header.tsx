@@ -119,7 +119,7 @@ export function AdminHeader({ onOpenSidebar }: AdminHeaderProps) {
               }
             >
               <User className="size-4" />
-              Back to CRM
+              Back to Dashboard
             </DropdownMenuItem>
             <DropdownMenuSeparator className="bg-border" />
             <DropdownMenuItem

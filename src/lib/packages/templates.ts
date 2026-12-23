@@ -202,7 +202,7 @@ export function generateBudgetModelling(ctx: AccountContext): StrategySessionDoc
 
 | Item | Monthly Cost |
 |------|-------------|
-| CRM Platform | Included in package |
+| Growth Engine Platform | Included in package |
 | WhatsApp Business API | ${formatNaira(15000)} (estimated) |
 | Message Costs | Variable based on volume |
 

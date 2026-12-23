@@ -20,9 +20,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "M4E Business Growth Engine — CRM Platform",
+  title: "M4E Business Growth Engine Platform",
   description:
-    "WhatsApp-first CRM built for Nigerian businesses. Reactivate dormant customers, automate campaigns, and grow revenue with AI-powered tools. Plans from ₦50,000/mo.",
+    "WhatsApp-first Growth Engine built for Nigerian businesses. Reactivate dormant customers, automate campaigns, and grow revenue with AI-powered tools. Plans from ₦50,000/mo.",
   robots: { index: true, follow: true },
 };
 
@@ -38,7 +38,7 @@ const features = [
   },
   {
     icon: Users,
-    title: "Smart Contact CRM",
+    title: "Smart Contact Management",
     desc: "RFM scoring, tags, segments, and import/export. Know every customer inside out.",
   },
   {
@@ -109,7 +109,7 @@ const tiers: PricingTier[] = [
     name: "Starter",
     price: "₦50,000",
     annual: "₦480,000/yr",
-    desc: "Perfect for small businesses getting started with WhatsApp CRM.",
+    desc: "Perfect for small businesses getting started with WhatsApp marketing.",
     features: [
       "Up to 500 contacts",
       "2 team members",
@@ -194,7 +194,7 @@ interface ComparisonRow {
 }
 
 const comparison: ComparisonRow[] = [
-  { feature: "", starter: "", professional: "", business: "", category: "Core CRM" },
+  { feature: "", starter: "", professional: "", business: "", category: "Core Platform" },
   { feature: "WhatsApp Inbox", starter: "✅", professional: "✅", business: "✅" },
   { feature: "Contacts", starter: "500", professional: "2,000", business: "Unlimited" },
   { feature: "Team Members", starter: "2", professional: "5", business: "Unlimited" },
@@ -238,15 +238,15 @@ const faqs = [
   },
   {
     q: "Do I need a WhatsApp Business API account?",
-    a: "Yes. The CRM connects to the official WhatsApp Business API through Meta. We\u2019ll help you set up your Meta Business account and get verified during onboarding.",
+    a: "Yes. The platform connects to the official WhatsApp Business API through Meta. We\u2019ll help you set up your Meta Business account and get verified during onboarding.",
   },
   {
     q: "Can I upgrade or downgrade my plan?",
     a: "Absolutely. You can change plans at any time. Upgrades take effect immediately, and downgrades apply at the start of your next billing cycle.",
   },
   {
-    q: "Is the CRM included with M4E service packages?",
-    a: "Yes! If you purchase any M4E marketing service package (Customer Reactivation, Online Presence, or Growth Engine), full CRM access is included at no extra cost for the duration of your engagement plus 3-6 months post-delivery.",
+    q: "Is the Growth Engine included with M4E service packages?",
+    a: "Yes! If you purchase any M4E marketing service package (Customer Reactivation, Online Presence, or Growth Engine), full platform access is included at no extra cost for the duration of your engagement plus 3-6 months post-delivery.",
   },
   {
     q: "What payment methods do you accept?",
@@ -261,16 +261,16 @@ const faqs = [
     a: "The AI chatbot uses advanced language models to understand and respond to customer messages in English and Nigerian Pidgin. You configure its knowledge base, personality, and business hours. It handles enquiries automatically and escalates complex issues to your team.",
   },
   {
-    q: "What\u2019s the difference between the CRM and M4E service packages?",
-    a: "The CRM is the software tool — it gives you the platform to manage WhatsApp conversations, campaigns, and customer data. M4E service packages include the CRM PLUS expert strategy, campaign design, copywriting, and hands-on management by our marketing team. Think of it as: CRM = the car, Service Package = the car + a professional driver.",
+    q: "What\u2019s the difference between the Growth Engine and M4E service packages?",
+    a: "The Growth Engine is the software platform — it gives you the tools to manage WhatsApp conversations, campaigns, and customer data. M4E service packages include the Growth Engine PLUS expert strategy, campaign design, copywriting, and hands-on management by our marketing team. Think of it as: Growth Engine = the car, Service Package = the car + a professional driver.",
   },
   {
     q: "Is my data secure?",
     a: "Yes. We use row-level security, encrypted data at rest, team-based access controls, and comply with NDPR (Nigeria Data Protection Regulation). Your data is hosted on enterprise-grade infrastructure.",
   },
   {
-    q: "Can I get a CRM subscription credit if I upgrade to a service package?",
-    a: "Yes! Starter clients get their first 3 months of CRM fees credited toward any service package. Professional clients get 6 months credited, and Business clients get 12 months credited.",
+    q: "Can I get a platform subscription credit if I upgrade to a service package?",
+    a: "Yes! Starter clients get their first 3 months of platform fees credited toward any service package. Professional clients get 6 months credited, and Business clients get 12 months credited.",
   },
 ];
 
@@ -338,7 +338,7 @@ function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-foreground/60 sm:text-xl">
-          The WhatsApp-first CRM that helps Nigerian businesses reactivate dormant
+          The WhatsApp-first Growth Engine that helps Nigerian businesses reactivate dormant
           customers, automate campaigns, and grow revenue with AI-powered tools
           that understand your market.
         </p>
@@ -417,7 +417,7 @@ function PricingSection() {
         <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-[#d4af37]/20 bg-[#d4af37]/5 p-4 text-center">
           <p className="text-sm text-[#d4af37]">
             <Star className="mb-0.5 mr-1 inline h-4 w-4" />
-            <strong>Already an M4E client?</strong> Full CRM access is included FREE with
+            <strong>Already an M4E client?</strong> Full platform access is included FREE with
             any M4E marketing service package. No separate subscription needed.
           </p>
         </div>
@@ -599,7 +599,7 @@ function CTASection() {
             \u2728 Prefer the full service experience?
           </p>
           <p className="mt-2 text-sm text-foreground/50">
-            Our marketing service packages (from \u20a62,000,000) include full CRM access
+            Our marketing service packages (from \u20a62,000,000) include full platform access
             PLUS expert strategy, campaign design, and hands-on management.{" "}
             <Link
               href="https://marketing4effect.vercel.app/#pricing"

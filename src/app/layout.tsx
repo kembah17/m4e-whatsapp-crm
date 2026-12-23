@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     default: "Business Growth Engine",
     template: "%s — Business Growth Engine",
   },
-  description: "Your dormant customer reclamation engine! Multi-channel CRM powered by Marketing4Effect.",
+  description: "Your dormant customer reclamation engine! Multi-channel Growth Engine powered by Marketing4Effect.",
   robots: {
     index: false,
     follow: false,

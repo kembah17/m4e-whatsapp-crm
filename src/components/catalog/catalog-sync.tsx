@@ -115,7 +115,7 @@ export function CatalogSync() {
             <div className="text-center py-8">
               <p className="text-sm text-muted-foreground">
                 No catalogs found. Create a catalog in Meta Business Suite first,
-                then come back to sync your CRM products.
+                then come back to sync your products.
               </p>
             </div>
           ) : (

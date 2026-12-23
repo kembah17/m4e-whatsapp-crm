@@ -143,7 +143,7 @@ const tiers = [
 ]
 
 const advantages = [
-  'Only Nigerian CRM with debt book and invoicing',
+  'Only Nigerian platform with debt book and invoicing',
   'AI chatbot that understands Pidgin English',
   '7 ways to import customers (including WhatsApp)',
   'Built-in inventory tracking',

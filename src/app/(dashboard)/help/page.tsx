@@ -431,7 +431,7 @@ const HELP_SECTIONS: HelpSection[] = [
       {
         question: "What is the 24-hour conversation window?",
         answer:
-          "When a customer messages you, a 24-hour window opens where you can reply freely. After it closes, you must use approved message templates. The CRM handles this automatically.",
+          "When a customer messages you, a 24-hour window opens where you can reply freely. After it closes, you must use approved message templates. The platform handles this automatically.",
       },
       {
         question: "What are message templates?",
@@ -441,17 +441,17 @@ const HELP_SECTIONS: HelpSection[] = [
       {
         question: "What can I NOT send on WhatsApp?",
         answer:
-          "Messages to non-opted-in contacts, spam, misleading content, adult content, requests for sensitive info (passwords, BVN, bank details). The CRM\u2019s Ban Avoidance Engine blocks most violations automatically.",
+          "Messages to non-opted-in contacts, spam, misleading content, adult content, requests for sensitive info (passwords, BVN, bank details). The platform\u2019s Ban Avoidance Engine blocks most violations automatically.",
       },
       {
         question: "How do I handle opt-outs?",
         answer:
-          "Include \u2018Reply STOP to unsubscribe\u2019 in marketing messages. The CRM automatically detects opt-out keywords (STOP, UNSUBSCRIBE, CANCEL) and removes contacts from campaigns.",
+          "Include \u2018Reply STOP to unsubscribe\u2019 in marketing messages. The platform automatically detects opt-out keywords (STOP, UNSUBSCRIBE, CANCEL) and removes contacts from campaigns.",
       },
       {
         question: "What is the quality rating?",
         answer:
-          "Meta rates your account Green (good), Yellow (warning), or Red (restricted) based on customer engagement. The CRM monitors this and pauses campaigns if quality drops.",
+          "Meta rates your account Green (good), Yellow (warning), or Red (restricted) based on customer engagement. The platform monitors this and pauses campaigns if quality drops.",
       },
     ],
   },
@@ -469,7 +469,7 @@ const HELP_SECTIONS: HelpSection[] = [
       {
         question: "How can I see my messaging costs?",
         answer:
-          "Your CRM dashboard shows real-time cost tracking. Go to the Cost Transparency section in your dashboard for detailed breakdowns.",
+          "Your dashboard shows real-time cost tracking. Go to the Cost Transparency section in your dashboard for detailed breakdowns.",
       },
       {
         question: "How does M4E help reduce costs?",
@@ -487,7 +487,7 @@ const HELP_SECTIONS: HelpSection[] = [
       {
         question: "What are messaging tier limits?",
         answer:
-          "New accounts start at Tier 1 (250 unique customers/day). Maintaining green quality for 7 days upgrades you: Tier 2 (1,000), Tier 3 (10,000), Tier 4 (100,000), Unlimited. The CRM manages sending within your tier.",
+          "New accounts start at Tier 1 (250 unique customers/day). Maintaining green quality for 7 days upgrades you: Tier 2 (1,000), Tier 3 (10,000), Tier 4 (100,000), Unlimited. The platform manages sending within your tier.",
       },
       {
         question: "How do I improve a low quality rating?",

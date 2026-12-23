@@ -1001,8 +1001,8 @@ export function ImportWizard({ open, onOpenChange, onImported }: ImportWizardPro
                       <li>Open any WhatsApp chat</li>
                       <li>Tap the <strong>📎 Attach</strong> button → <strong>Contact</strong></li>
                       <li>Select the contacts you want to share</li>
-                      <li>Send them to your CRM WhatsApp number</li>
-                      <li>The CRM will automatically detect and import them!</li>
+                      <li>Send them to your BGE WhatsApp number</li>
+                      <li>The system will automatically detect and import them!</li>
                     </ol>
                   </div>
 

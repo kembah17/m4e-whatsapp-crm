@@ -675,7 +675,7 @@ export function Step3Audience({
                   </TooltipTrigger>
                   <TooltipContent side="top">
                     <p className="max-w-xs">
-                      Filter contacts by tags assigned in your CRM. Contacts must
+                      Filter contacts by tags assigned in your Growth Engine. Contacts must
                       have at least one of the specified tags.
                     </p>
                   </TooltipContent>

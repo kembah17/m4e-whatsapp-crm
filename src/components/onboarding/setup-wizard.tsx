@@ -300,8 +300,10 @@ export function SetupWizard() {
 
   const skipStep = useCallback(async () => {
     const skipData = { ...data }
+    if (currentStep === 1) skipData.business_basics = "skipped"
     if (currentStep === 2) skipData.whatsapp_setup = "skipped"
     if (currentStep === 3) skipData.contact_method = "skipped"
+    if (currentStep === 4) skipData.quick_wins = "skipped"
     setData(skipData)
     await saveStep(currentStep + 1, skipData)
     setCurrentStep((s) => Math.min(s + 1, TOTAL_STEPS))
@@ -337,7 +339,7 @@ export function SetupWizard() {
       {/* Header */}
       <div className="mb-8 text-center">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Welcome to your CRM
+          Welcome to Your Growth Engine
         </h1>
         <p className="mt-2 text-muted-foreground">
           Let&apos;s get you set up in just a few minutes
@@ -378,6 +380,17 @@ export function SetupWizard() {
         )}
       </Card>
 
+      {/* Skip to Dashboard shortcut */}
+      <div className="mt-3 text-center">
+        <button
+          onClick={completeOnboarding}
+          disabled={saving}
+          className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors underline-offset-2 hover:underline"
+        >
+          I&apos;ll set this up later &rarr; Skip to Dashboard
+        </button>
+      </div>
+
       {/* Navigation */}
       <div className="mt-6 flex items-center justify-between">
         <Button
@@ -391,7 +404,7 @@ export function SetupWizard() {
         </Button>
 
         <div className="flex items-center gap-2">
-          {(currentStep === 2 || currentStep === 3) && (
+          {currentStep < TOTAL_STEPS && (
             <Button
               variant="ghost"
               onClick={skipStep}
@@ -406,10 +419,7 @@ export function SetupWizard() {
           {currentStep < TOTAL_STEPS ? (
             <Button
               onClick={goNext}
-              disabled={
-                saving ||
-                (currentStep === 1 && !step1Valid)
-              }
+              disabled={saving}
               className="gap-1"
             >
               {saving ? "Saving..." : "Next"}
@@ -657,7 +667,7 @@ function Step3Contacts({ data, updateField }: StepProps) {
           <CardTitle>Your First Contact</CardTitle>
         </div>
         <CardDescription>
-          Add a test contact to see how the CRM works
+          Add a test contact to see how the Growth Engine works
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -757,7 +767,7 @@ function Step4QuickWins({ data, updateField }: StepProps) {
           <CardTitle>Quick Wins</CardTitle>
         </div>
         <CardDescription>
-          Configure a few things to get the most out of your CRM right away
+          Configure a few things to get the most out of your Growth Engine right away
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">

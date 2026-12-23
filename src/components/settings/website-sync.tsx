@@ -127,7 +127,7 @@ export function WebsiteSyncSettings() {
                 <Globe2 className="size-4" />Website Content Sync
               </CardTitle>
               <CardDescription>
-                Expose CRM data via API for your website to consume. Products, testimonials, and stats stay in sync automatically.
+                Expose your data via API for your website to consume. Products, testimonials, and stats stay in sync automatically.
               </CardDescription>
             </div>
             <Switch

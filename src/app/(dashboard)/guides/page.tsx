@@ -339,10 +339,10 @@ const GUIDE_CATEGORIES: GuideCategory[] = [
       {
         id: "level1",
         title: "Level 1: Getting Started (Modules 1-6)",
-        summary: "What is a CRM, account setup, adding customers, understanding your dashboard, first WhatsApp message, adding products.",
+        summary: "What is a Growth Engine, account setup, adding customers, understanding your dashboard, first WhatsApp message, adding products.",
         readTime: "45 min total",
         audience: "New Users",
-        content: "Module 1: What Is a CRM and Why Your Business Needs One \u2014 Understanding the basics of customer relationship management and how it transforms Nigerian businesses.\n\nModule 2: Setting Up Your M4E Account \u2014 Step-by-step account creation, industry selection, and initial configuration.\n\nModule 3: Adding Your First Customers \u2014 Manual entry, CSV import, and contact validation.\n\nModule 4: Your Dashboard \u2014 Understanding the Numbers \u2014 Reading KPIs, interpreting trends, and using the dashboard for daily decisions.\n\nModule 5: Sending Your First WhatsApp Message \u2014 Connecting WhatsApp, understanding templates, and sending your first campaign message.\n\nModule 6: Adding Your Products and Services \u2014 Product catalog setup, categories, pricing, and the Smart Item System basics.",
+        content: "Module 1: What Is a Growth Engine and Why Your Business Needs One \u2014 Understanding the basics of customer growth management and how it transforms Nigerian businesses.\n\nModule 2: Setting Up Your M4E Account \u2014 Step-by-step account creation, industry selection, and initial configuration.\n\nModule 3: Adding Your First Customers \u2014 Manual entry, CSV import, and contact validation.\n\nModule 4: Your Dashboard \u2014 Understanding the Numbers \u2014 Reading KPIs, interpreting trends, and using the dashboard for daily decisions.\n\nModule 5: Sending Your First WhatsApp Message \u2014 Connecting WhatsApp, understanding templates, and sending your first campaign message.\n\nModule 6: Adding Your Products and Services \u2014 Product catalog setup, categories, pricing, and the Smart Item System basics.",
       },
       {
         id: "level2",
@@ -350,7 +350,7 @@ const GUIDE_CATEGORIES: GuideCategory[] = [
         summary: "Inbox management, customer pipeline, broadcasting, campaigns, reports, and daily routines.",
         readTime: "60 min total",
         audience: "Active Users",
-        content: "Module 7: Managing Your Inbox Like a Pro \u2014 Conversation management, quick replies, team assignment, and the 24-hour window.\n\nModule 8: The Customer Pipeline \u2014 Moving Customers Forward \u2014 Pipeline stages, deal tracking, and conversion optimisation.\n\nModule 9: Broadcasting Messages to Many Customers \u2014 Audience selection, scheduling, compliance, and performance tracking.\n\nModule 10: Running Your First Campaign \u2014 Template selection, audience targeting, message customisation, and launch.\n\nModule 11: Reading Your Reports and Numbers \u2014 Campaign metrics, revenue reports, customer analytics, and trend identification.\n\nModule 12: Your Daily CRM Routine \u2014 The 15-minute daily checklist that keeps your business running smoothly.",
+        content: "Module 7: Managing Your Inbox Like a Pro \u2014 Conversation management, quick replies, team assignment, and the 24-hour window.\n\nModule 8: The Customer Pipeline \u2014 Moving Customers Forward \u2014 Pipeline stages, deal tracking, and conversion optimisation.\n\nModule 9: Broadcasting Messages to Many Customers \u2014 Audience selection, scheduling, compliance, and performance tracking.\n\nModule 10: Running Your First Campaign \u2014 Template selection, audience targeting, message customisation, and launch.\n\nModule 11: Reading Your Reports and Numbers \u2014 Campaign metrics, revenue reports, customer analytics, and trend identification.\n\nModule 12: Your Daily Growth Engine Routine \u2014 The 15-minute daily checklist that keeps your business running smoothly.",
       },
       {
         id: "level3",
@@ -358,7 +358,7 @@ const GUIDE_CATEGORIES: GuideCategory[] = [
         summary: "Automation, AI chatbot, e-commerce, advanced campaigns, QR codes, and customer segments.",
         readTime: "75 min total",
         audience: "Growing Businesses",
-        content: "Module 13: Automation Magic \u2014 Let the CRM Work for You \u2014 Trigger-based automations, common recipes, and testing.\n\nModule 14: AI Chatbot \u2014 Your 24/7 Customer Service Agent \u2014 Knowledge base setup, conversation flows, and handoff rules.\n\nModule 15: Connecting Your Online Store \u2014 Shopify and WooCommerce integration, data sync, and abandoned cart recovery.\n\nModule 16: Advanced Campaigns That Bring Customers Back \u2014 Multi-step sequences, A/B testing, and reactivation strategies.\n\nModule 17: QR Codes and WhatsApp Links \u2014 Generate QR codes for in-store, print, and digital use.\n\nModule 18: Customer Segments \u2014 The Right Message to the Right Person \u2014 Smart segments, behavioural targeting, and personalisation.",
+        content: "Module 13: Automation Magic \u2014 Let the Growth Engine Work for You \u2014 Trigger-based automations, common recipes, and testing.\n\nModule 14: AI Chatbot \u2014 Your 24/7 Customer Service Agent \u2014 Knowledge base setup, conversation flows, and handoff rules.\n\nModule 15: Connecting Your Online Store \u2014 Shopify and WooCommerce integration, data sync, and abandoned cart recovery.\n\nModule 16: Advanced Campaigns That Bring Customers Back \u2014 Multi-step sequences, A/B testing, and reactivation strategies.\n\nModule 17: QR Codes and WhatsApp Links \u2014 Generate QR codes for in-store, print, and digital use.\n\nModule 18: Customer Segments \u2014 The Right Message to the Right Person \u2014 Smart segments, behavioural targeting, and personalisation.",
       },
     ],
   },

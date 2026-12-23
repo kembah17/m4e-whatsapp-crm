@@ -201,7 +201,7 @@ export function SmsTestPanel() {
             <Textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Hello! This is a test SMS from M4E CRM."
+              placeholder="Hello! This is a test SMS from M4E."
               rows={3}
               maxLength={160}
             />

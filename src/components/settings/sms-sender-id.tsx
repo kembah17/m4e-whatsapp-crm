@@ -193,7 +193,7 @@ export function SmsSenderIdGuide() {
               </li>
               <li className="flex items-start gap-3">
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">5</span>
-                <span><strong className="text-foreground">Configure in M4E CRM</strong> — Once approved, enter your Sender ID in the SMS Configuration section above.</span>
+                <span><strong className="text-foreground">Configure in M4E BGE</strong> — Once approved, enter your Sender ID in the SMS Configuration section above.</span>
               </li>
             </ol>
           </CardContent>

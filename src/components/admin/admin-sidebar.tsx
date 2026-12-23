@@ -180,7 +180,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
 
           <div className="my-4 border-t border-border" />
 
-          {/* Back to CRM link */}
+          {/* Back to Dashboard link */}
           <ul className="flex flex-col gap-1">
             <li>
               <Link
@@ -188,7 +188,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
                 className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:py-2"
               >
                 <ArrowLeft className="h-4 w-4" />
-                Back to CRM
+                Back to Dashboard
               </Link>
             </li>
           </ul>
@@ -239,7 +239,7 @@ export function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
                 }
               >
                 <User className="size-4" />
-                Back to CRM
+                Back to Dashboard
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-border" />
               <DropdownMenuItem
